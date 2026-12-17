@@ -12,6 +12,9 @@ const nextConfig: NextConfig = {
         },
     },
     allowedDevOrigins: ["192.168.1.*"],
+    // Gera os arquivos estáticos em out/, que o Capacitor empacota no app de celular
+    output: "export",
+    trailingSlash: true,
     images: { unoptimized: true },
 };
 

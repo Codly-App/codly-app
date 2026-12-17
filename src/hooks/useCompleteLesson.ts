@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { COURSES_KEY } from "@/hooks/useCourses";
 import { SUMMARY_KEY } from "@/hooks/useSummary";
 import { api } from "@/lib/api";
+import type { Achievement } from "@/types/summary";
 
 interface CompleteLessonInput {
     courseId: string;
@@ -12,6 +13,7 @@ export interface CompleteLessonResult {
     xpEarned: number;
     alreadyDone: boolean;
     lessonsDone: number;
+    newAchievements: Achievement[];
 }
 
 export function useCompleteLesson() {

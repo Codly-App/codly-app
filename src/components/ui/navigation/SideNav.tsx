@@ -3,8 +3,8 @@
 import clsx from "clsx";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { LogoutButton } from "@/components/ui/buttons/LogoutButton";
 import { NAV_ITEMS } from "@/components/ui/navigation/nav-items";
-import { LogoutButton } from "../buttons/LogoutButton";
 
 export function SideNav() {
     const pathname = usePathname();

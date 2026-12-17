@@ -1,0 +1,125 @@
+[
+    {
+        "id": "decisoes-1",
+        "intro": "Os operadores fazem contas: + soma, - subtrai, * multiplica, / divide e % dá o resto da divisão. A multiplicação acontece antes da soma, como na matemática.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "console.log(10 % 3);",
+                "options": ["1", "3", "0", "3.33"],
+                "explanation": "10 dividido por 3 dá 3 e sobra 1."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete: a soma e o produto de 4 e 2.",
+                "template": "let soma = 4 ___ 2;\nlet produto = 4 ___ 2;",
+                "blanks": ["+", "*"],
+                "extra": ["-", "/"],
+                "explanation": "+ soma e * multiplica."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "console.log(2 + 3 * 4);",
+                "options": ["14", "20", "24", "9"],
+                "explanation": "Primeiro 3 * 4 = 12, depois 2 + 12 = 14."
+            }
+        ]
+    },
+    {
+        "id": "decisoes-2",
+        "intro": "Comparações devolvem true ou false. Use === para igual, !== para diferente, > para maior e < para menor. Prefira === porque ele também compara o tipo.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "console.log(5 === '5');",
+                "options": ["false", "true", "'5'", "Erro"],
+                "explanation": "=== compara o tipo também, e 5 é número enquanto '5' é texto."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para as duas linhas mostrarem true: maior ou igual a 18 e menor que 20.",
+                "template": "let idade = 18;\nconsole.log(idade ___ 18);\nconsole.log(idade ___ 20);",
+                "blanks": [">=", "<"],
+                "extra": ["=", "=>"],
+                "explanation": ">= é maior ou igual e < é menor."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para mostrar true.",
+                "items": [
+                    "let nota = 7;",
+                    "let aprovado = nota >= 6;",
+                    "console.log(aprovado);"
+                ],
+                "explanation": "A comparação gera um booleano que fica guardado em aprovado."
+            }
+        ]
+    },
+    {
+        "id": "decisoes-3",
+        "intro": "O if executa um bloco só se a condição for verdadeira, e o else roda quando ela é falsa. O switch escolhe entre vários casos e usa break para sair.",
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete para mostrar grande quando n é maior que 3.",
+                "template": "let n = 5;\n___ (n > 3) {\n  console.log('grande');\n} ___ {\n  console.log('pequeno');\n}",
+                "blanks": ["if", "else"],
+                "extra": ["for", "switch"],
+                "explanation": "if testa a condição e else cobre o resto."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "let dia = 2;\nswitch (dia) {\n  case 1:\n    console.log('A');\n    break;\n  case 2:\n    console.log('B');\n    break;\n  default:\n    console.log('C');\n}",
+                "options": ["B", "A", "C", "A e B"],
+                "explanation": "Como dia é 2, o switch executa o case 2 e para no break."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o if e else completo.",
+                "items": [
+                    "if (x > 0) {",
+                    "console.log('positivo');",
+                    "} else {",
+                    "console.log('não positivo');",
+                    "}"
+                ],
+                "explanation": "O if abre o bloco, o else vem depois do fechamento."
+            }
+        ]
+    },
+    {
+        "id": "decisoes-desafio",
+        "intro": "Combine operadores, comparações e decisões. Use && para exigir que duas condições sejam verdadeiras ao mesmo tempo.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "let nota = 7;\nif (nota >= 9) {\n  console.log('A');\n} else if (nota >= 6) {\n  console.log('B');\n} else {\n  console.log('C');\n}",
+                "options": ["B", "A", "C", "Nada"],
+                "explanation": "7 não é maior ou igual a 9, mas é maior ou igual a 6."
+            },
+            {
+                "kind": "code",
+                "prompt": "A pessoa só pode dirigir se for maior de idade E tiver carteira.",
+                "template": "let idade = 20;\nlet temCarteira = true;\nif (idade >= 18 ___ temCarteira) {\n  console.log('pode dirigir');\n}",
+                "blanks": ["&&"],
+                "extra": ["||", "!"],
+                "explanation": "&& exige que as duas condições sejam verdadeiras."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para mostrar Boa tarde.",
+                "items": [
+                    "let hora = 15;",
+                    "if (hora < 12) console.log('Bom dia');",
+                    "else console.log('Boa tarde');"
+                ],
+                "explanation": "Como 15 não é menor que 12, vale o else."
+            }
+        ]
+    }
+]

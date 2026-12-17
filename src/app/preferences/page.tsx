@@ -1,4 +1,4 @@
-import AuthGuard from "@/components/auth/AuthGuard";
+import { AuthGuard } from "@/components/auth/AuthGuard";
 import { PreferencesMain } from "@/components/preferences/PreferencesMain";
 
 export default function PreferencesPage() {

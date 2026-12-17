@@ -12,9 +12,19 @@ import { useCourses } from "@/hooks/useCourses";
 
 export function TrailMain() {
     const courseId = useSearchParams().get("course") ?? "";
-    const { data: courses } = useCourses();
-    const course = courses.find((item) => item.id === courseId);
+    const { data: courses, isLoading } = useCourses();
+    const course = courses?.find((item) => item.id === courseId);
     const trail = TRAILS[courseId];
+
+    if (isLoading) {
+        return (
+            <SubPageLayout title="Trilha" backHref="/courses">
+                <output className="block text-sm text-foreground/70">
+                    Carregando a trilha...
+                </output>
+            </SubPageLayout>
+        );
+    }
 
     if (!course || !trail) {
         return (

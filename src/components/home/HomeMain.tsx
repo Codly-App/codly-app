@@ -5,10 +5,13 @@ import { CourseList } from "@/components/home/sections/CourseList";
 import { DailyGoalCard } from "@/components/home/sections/DailyGoalCard";
 import { HomeHeader } from "@/components/home/sections/HomeHeader";
 import { AppShell } from "@/components/ui/navigation/AppShell";
+import { useOnboardingRedirect } from "@/hooks/useOnboardingRedirect";
 import { useSummary } from "@/hooks/useSummary";
 
 export function HomeMain() {
     const { data, isLoading, isError } = useSummary();
+
+    useOnboardingRedirect();
     const [current] = data?.courses ?? [];
 
     return (

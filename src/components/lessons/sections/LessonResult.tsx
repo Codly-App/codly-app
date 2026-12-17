@@ -55,6 +55,24 @@ export function LessonResult({
                     +{result.xpEarned} XP
                 </p>
             )}
+            {!repeated && result && result.newAchievements.length > 0 && (
+                <ul className="flex w-full flex-col gap-2">
+                    {result.newAchievements.map((item) => (
+                        <li
+                            key={item.id}
+                            className="flex items-center gap-2 rounded-2xl bg-selection p-3 text-left text-sm text-title"
+                        >
+                            <FiAward
+                                aria-hidden
+                                className="shrink-0 text-primary"
+                            />
+                            <span>
+                                <strong>Nova conquista:</strong> {item.title}
+                            </span>
+                        </li>
+                    ))}
+                </ul>
+            )}
             {isError && (
                 <div className="flex flex-col items-center gap-2">
                     <p role="alert" className="text-sm text-danger">

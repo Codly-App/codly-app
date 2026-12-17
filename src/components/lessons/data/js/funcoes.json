@@ -1,0 +1,125 @@
+[
+    {
+        "id": "funcoes-1",
+        "intro": "Uma função é um bloco de código com nome que você pode usar quantas vezes quiser. Crie com function saudar() { ... } e execute escrevendo saudar().",
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Crie e chame a função saudar.",
+                "template": "___ saudar() {\n  console.log('Oi');\n}\n___();",
+                "blanks": ["function", "saudar"],
+                "extra": ["def", "return"],
+                "explanation": "function cria a função e o nome seguido de () executa."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console, em ordem?",
+                "code": "function dizer() {\n  console.log('A');\n}\nconsole.log('B');\ndizer();",
+                "options": ["B depois A", "A depois B", "Só B", "Só A"],
+                "explanation": "Declarar a função não executa nada, só a chamada dizer() mostra A."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para criar e usar a função oi.",
+                "items": [
+                    "function oi() {",
+                    "console.log('Oi!');",
+                    "}",
+                    "oi();"
+                ],
+                "explanation": "A função é criada primeiro e chamada depois."
+            }
+        ]
+    },
+    {
+        "id": "funcoes-2",
+        "intro": "Parâmetros são os dados que a função recebe, como em function somar(a, b). O return devolve um resultado para quem chamou a função.",
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Faça a função devolver a soma.",
+                "template": "function somar(a, b) {\n  ___ a + b;\n}\nconsole.log(somar(2, 3));",
+                "blanks": ["return"],
+                "extra": ["print", "give"],
+                "explanation": "return devolve o valor calculado."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "function dobro(n) {\n  return n * 2;\n}\nconsole.log(dobro(4));",
+                "options": ["8", "4", "2", "6"],
+                "explanation": "4 * 2 = 8."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que uma função devolve se não tiver return?",
+                "options": ["undefined", "0", "null", "Um texto vazio"],
+                "explanation": "Sem return, o resultado é undefined."
+            }
+        ]
+    },
+    {
+        "id": "funcoes-3",
+        "intro": "Arrow functions são um jeito mais curto de escrever funções, com uma seta: const soma = (a, b) => a + b. Se tiver uma linha só, o return é automático.",
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete a arrow function de soma.",
+                "template": "const soma = (a, b) ___ a + b;",
+                "blanks": ["=>"],
+                "extra": ["->", "=="],
+                "explanation": "A seta => separa os parâmetros do corpo."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "const quadrado = n => n * n;\nconsole.log(quadrado(5));",
+                "options": ["25", "10", "5", "55"],
+                "explanation": "5 * 5 = 25."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a arrow function com chaves e a chamada dela.",
+                "items": [
+                    "const dobro = (n) => {",
+                    "return n * 2;",
+                    "};",
+                    "console.log(dobro(3));"
+                ],
+                "explanation": "Com chaves, é preciso usar return."
+            }
+        ]
+    },
+    {
+        "id": "funcoes-desafio",
+        "intro": "Crie funções que recebem dados, decidem e devolvem resultados. Combine parâmetros, return, if e arrow functions.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "function ola(nome) {\n  return 'Olá, ' + nome;\n}\nconsole.log(ola('Ana'));",
+                "options": ["Olá, Ana", "Olá, nome", "ola('Ana')", "undefined"],
+                "explanation": "O parâmetro nome recebe 'Ana' e o return devolve o texto."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a função que devolve o maior de dois números.",
+                "template": "const maior = (a, b) => {\n  ___ (a > b) {\n    ___ a;\n  }\n  return b;\n};",
+                "blanks": ["if", "return"],
+                "extra": ["for", "else"],
+                "explanation": "Se a for maior devolve a, senão devolve b."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para mostrar a média 5.",
+                "items": [
+                    "function media(a, b) {",
+                    "return (a + b) / 2;",
+                    "}",
+                    "console.log(media(4, 6));"
+                ],
+                "explanation": "(4 + 6) / 2 = 5."
+            }
+        ]
+    }
+]

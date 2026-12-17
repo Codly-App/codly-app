@@ -1,0 +1,122 @@
+[
+    {
+        "id": "colecoes-1",
+        "intro": "Um array guarda vários valores em uma lista, como ['maçã', 'uva']. Cada item tem uma posição que começa em 0, e length diz quantos itens existem.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "const frutas = ['maçã', 'uva', 'pera'];\nconsole.log(frutas[1]);",
+                "options": ["uva", "maçã", "pera", "undefined"],
+                "explanation": "A posição 1 é o segundo item, porque a contagem começa em 0."
+            },
+            {
+                "kind": "code",
+                "prompt": "Mostre o primeiro item e a quantidade de itens.",
+                "template": "const nums = [10, 20, 30];\nconsole.log(nums[___]);\nconsole.log(nums.___);",
+                "blanks": ["0", "length"],
+                "extra": ["1", "size"],
+                "explanation": "O primeiro item é a posição 0 e length conta os itens."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "const a = [1, 2, 3];\nconsole.log(a[a.length - 1]);",
+                "options": ["3", "2", "1", "undefined"],
+                "explanation": "length - 1 é a posição do último item."
+            }
+        ]
+    },
+    {
+        "id": "colecoes-2",
+        "intro": "Arrays têm métodos prontos: push adiciona no fim, pop remove o último, map transforma cada item, filter escolhe alguns itens e includes confere se um valor existe.",
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Adicione o 3 no fim da lista e depois remova o último item.",
+                "template": "const lista = [1, 2];\nlista.___(3);\nlista.___();",
+                "blanks": ["push", "pop"],
+                "extra": ["add", "shift"],
+                "explanation": "push coloca no fim e pop tira o último."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "const n = [1, 2, 3];\nconst d = n.map(x => x * 2);\nconsole.log(d);",
+                "options": ["[2, 4, 6]", "[1, 2, 3]", "[1, 4, 9]", "6"],
+                "explanation": "map devolve uma nova lista com cada item dobrado."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "const n = [5, 8, 12];\nconsole.log(n.includes(8), n.filter(x => x > 6).length);",
+                "options": ["true 2", "true 3", "false 2", "false 1"],
+                "explanation": "O array tem o 8 e dois itens são maiores que 6 (8 e 12)."
+            }
+        ]
+    },
+    {
+        "id": "colecoes-3",
+        "intro": "Um objeto guarda dados com nome, em pares chave e valor: { nome: 'Ana', idade: 20 }. Para acessar, use o ponto: pessoa.nome.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "const pessoa = { nome: 'Ana', idade: 20 };\nconsole.log(pessoa.nome);",
+                "options": ["Ana", "20", "nome", "undefined"],
+                "explanation": "pessoa.nome acessa o valor da chave nome."
+            },
+            {
+                "kind": "code",
+                "prompt": "Mude a nota do aluno para 9.",
+                "template": "const aluno = { nome: 'Leo', nota: 8 };\naluno.___ = 9;",
+                "blanks": ["nota"],
+                "extra": ["nome", "idade"],
+                "explanation": "Usamos o ponto com o nome da chave para trocar o valor."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene as linhas para criar o objeto carro.",
+                "items": [
+                    "const carro = {",
+                    "marca: 'Fiat',",
+                    "ano: 2020",
+                    "};"
+                ],
+                "explanation": "O objeto abre com chave, tem os pares e fecha com chave."
+            }
+        ]
+    },
+    {
+        "id": "colecoes-desafio",
+        "intro": "Junte arrays e objetos: listas de alunos, filtros e transformações. Lembre dos métodos push, map, filter e length.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "const alunos = ['Ana', 'Leo'];\nalunos.push('Bia');\nconsole.log(alunos.length);",
+                "options": ["3", "2", "1", "Bia"],
+                "explanation": "Depois do push a lista tem três nomes."
+            },
+            {
+                "kind": "code",
+                "prompt": "Pegue só os alunos aprovados (nota 6 ou mais) e mostre quantos são.",
+                "template": "const alunos = [{ nome: 'Ana', nota: 9 }, { nome: 'Leo', nota: 5 }];\nconst aprovados = alunos.___(a => a.nota >= 6);\nconsole.log(aprovados.___);",
+                "blanks": ["filter", "length"],
+                "extra": ["map", "size"],
+                "explanation": "filter guarda só quem passa na regra e length conta."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para mostrar os nomes em maiúsculas.",
+                "items": [
+                    "const nomes = ['Ana', 'Leo'];",
+                    "nomes.push('Bia');",
+                    "const maiusculos = nomes.map(n => n.toUpperCase());",
+                    "console.log(maiusculos);"
+                ],
+                "explanation": "Primeiro a lista é montada e depois transformada com map."
+            }
+        ]
+    }
+]

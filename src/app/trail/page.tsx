@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import AuthGuard from "@/components/auth/AuthGuard";
+import { AuthGuard } from "@/components/auth/AuthGuard";
 import { TrailMain } from "@/components/trail/TrailMain";
 
 export default function TrailPage() {

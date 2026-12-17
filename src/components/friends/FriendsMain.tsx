@@ -2,53 +2,66 @@
 
 import { useState } from "react";
 import { FriendsHeader } from "@/components/friends/sections/FriendsHeader";
-import { FriendsList } from "@/components/friends/sections/FriendsList";
-import { FriendsSearch } from "@/components/friends/sections/FriendsSearch";
+import { FriendsListSection } from "@/components/friends/sections/FriendsListSection";
+import { RequestsSection } from "@/components/friends/sections/RequestsSection";
+import { SearchSection } from "@/components/friends/sections/SearchSection";
+import type { FriendsTab } from "@/components/friends/types";
+import { SegmentedControl } from "@/components/ui/buttons/SegmentedControl";
 import { AppShell } from "@/components/ui/navigation/AppShell";
-import { useFriends } from "@/hooks/useFriend";
-import { normalizeText } from "@/lib/normalize-text";
+import { useFriends } from "@/hooks/useFriends";
 
 export function FriendsMain() {
-    const [search, setSearch] = useState("");
-    const [notice, setNotice] = useState("");
+    const [tab, setTab] = useState<FriendsTab>("friends");
+    const { data, isLoading, isError } = useFriends();
 
-    const { users, sendRequest } = useFriends();
-
-    const query = normalizeText(search.trim().replace(/^@/, ""));
-
-    const filteredUsers = users.filter((user) =>
-        [user.name, user.username, user.uid].some((value) =>
-            normalizeText(value).includes(query),
-        ),
-    );
+    const pending = data?.received.length ?? 0;
 
     return (
         <AppShell>
-            <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 p-4 md:p-8">
+            <div className="mx-auto flex w-full max-w-5xl flex-col gap-6">
                 <FriendsHeader />
 
-                <FriendsSearch value={search} onChange={setSearch} />
+                <SegmentedControl
+                    label="Seção de amigos"
+                    value={tab}
+                    onChange={setTab}
+                    options={[
+                        { value: "friends", label: "Amigos" },
+                        {
+                            value: "requests",
+                            label:
+                                pending > 0
+                                    ? `Pedidos (${pending})`
+                                    : "Pedidos",
+                        },
+                        { value: "search", label: "Buscar" },
+                    ]}
+                />
 
-                {notice && (
-                    <output className="block rounded-xl bg-selection p-3 text-sm text-foreground">
-                        {notice}
+                {tab === "search" && <SearchSection />}
+
+                {tab !== "search" && isLoading && (
+                    <output className="block text-sm text-foreground/70">
+                        Carregando...
                     </output>
                 )}
 
-                <FriendsList
-                    users={filteredUsers}
-                    onAdd={sendRequest}
-                    onViewProfile={() =>
-                        setNotice(
-                            "Perfil público: aguardando integração com a API.",
-                        )
-                    }
-                    onMessage={() =>
-                        setNotice(
-                            "Mensagens: funcionalidade em desenvolvimento.",
-                        )
-                    }
-                />
+                {tab !== "search" && isError && (
+                    <p role="alert" className="text-sm text-danger">
+                        Não foi possível carregar seus amigos.
+                    </p>
+                )}
+
+                {tab === "friends" && data && (
+                    <FriendsListSection friends={data.friends} />
+                )}
+
+                {tab === "requests" && data && (
+                    <RequestsSection
+                        received={data.received}
+                        sent={data.sent}
+                    />
+                )}
             </div>
         </AppShell>
     );

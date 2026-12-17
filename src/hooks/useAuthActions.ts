@@ -11,7 +11,7 @@ import {
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { getErrorMessage } from "@/components/login/data/auth-errors";
-import { validateRegister } from "@/components/login/schema/register-validation";
+import { validateRegister } from "@/components/login/schemas/register-validation";
 import type { AuthMode, EmailAuthValues } from "@/components/login/types";
 import { auth } from "@/lib/firebase";
 

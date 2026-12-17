@@ -21,9 +21,20 @@ export interface SummaryCourse {
     lessonsTotal: number;
 }
 
+export interface Achievement {
+    id: string;
+    title: string;
+    description: string;
+}
+
+export interface AchievementStatus extends Achievement {
+    unlocked: boolean;
+}
+
 export interface UserSummary {
     plan: SummaryPlan;
     stats: UserStats;
     dailyGoal: DailyGoal;
+    achievements: AchievementStatus[];
     courses: SummaryCourse[];
 }

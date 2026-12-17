@@ -1,4 +1,4 @@
-import AuthGuard from "@/components/auth/AuthGuard";
+import { AuthGuard } from "@/components/auth/AuthGuard";
 import { CoursesMain } from "@/components/courses/CoursesMain";
 
 export default function CoursesPage() {

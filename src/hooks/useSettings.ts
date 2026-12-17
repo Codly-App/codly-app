@@ -17,6 +17,8 @@ export const DEFAULT_SETTINGS: UserSettings = {
         soundEffects: true,
         reduceMotion: false,
     },
+    // Começa como concluído para ninguém ser levado ao onboarding antes de carregar
+    onboarding: { completed: true, goal: "career", experience: "none" },
     notifications: {
         dailyReminder: true,
         achievements: true,

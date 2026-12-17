@@ -1,9 +1,10 @@
-import { FiSettings, FiShield, FiSliders } from "react-icons/fi";
+import { FiSettings, FiShield, FiSliders, FiStar } from "react-icons/fi";
 import { MenuItem } from "@/components/ui/navigation/MenuItem";
 
 export function ProfileMenu() {
     return (
         <nav aria-label="Opções da conta" className="flex flex-col gap-3">
+            <MenuItem href="/plans" icon={<FiStar />} label="Planos" />
             <MenuItem
                 href="/preferences"
                 icon={<FiSliders />}

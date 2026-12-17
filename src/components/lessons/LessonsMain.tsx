@@ -13,9 +13,9 @@ export function LessonsMain() {
     const params = useSearchParams();
     const courseId = params.get("course") ?? "";
     const lessonId = params.get("lesson") ?? "";
-    const { data: courses } = useCourses();
+    const { data: courses, isLoading } = useCourses();
 
-    const course = courses.find((item) => item.id === courseId);
+    const course = courses?.find((item) => item.id === courseId);
     const trail = TRAILS[courseId];
     const content = LESSONS[courseId]?.[lessonId];
     const trailHref = `/trail?course=${courseId}`;
@@ -26,6 +26,16 @@ export function LessonsMain() {
                   .flatMap((unit) => unit.lessons)
                   .find((item) => item.id === lessonId)
             : undefined;
+
+    if (isLoading) {
+        return (
+            <SubPageLayout title="Lição" backHref="/courses">
+                <output className="block text-sm text-foreground/70">
+                    Carregando a lição...
+                </output>
+            </SubPageLayout>
+        );
+    }
 
     if (!course || !lesson || !content) {
         return (

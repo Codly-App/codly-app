@@ -4,7 +4,7 @@ App web (Next.js 16, React 19, TypeScript) empacotado com Capacitor para Android
 
 ## Arquitetura
 
-- Exportação estática (`output: "export"`): não use Server Actions, rotas de API do Next nem SSR dinâmico.
+- Exportação estática (`output: "export"`, já ativa no `next.config.ts`): não use Server Actions, rotas de API do Next nem SSR dinâmico. Toda página que lê a URL (`useSearchParams`) usa `Suspense`. Confira com `npm run build` antes de gerar o app de celular.
 - O app nunca acessa o Firestore. É proibido importar `firebase/firestore` ou usar `getFirestore`, `getDoc`, `setDoc` e similares. Todo dado (perfil, XP, progresso, cursos, amigos, plano) vem da API via `src/lib/api.ts` (axios), com o token de login no cabeçalho `Authorization`.
 - O Firebase no app serve **só para o login** (Firebase Auth), em `src/lib/firebase.ts`. As imagens (avatar e conteúdo) usam o Supabase Storage.
 - Perfil, XP, sequência e progresso nunca são gravados pelo app: quem grava é a API, que aplica as regras de plano e de acesso.
@@ -39,6 +39,10 @@ App web (Next.js 16, React 19, TypeScript) empacotado com Capacitor para Android
 - Preferências do usuário (privacidade, preferências e notificações) são gravadas pela API em `PATCH /me/settings`, nunca no app. Use `useUpdateSettings`, que atualiza a tela na hora e desfaz se a API falhar. Quem aplica as flags de privacidade é a API, nunca o app. A meta diária escolhida aparece na tela inicial pelo resumo (`useSummary`), por isso `useUpdateSettings` recarrega o resumo também.
 - As preferências do app são aplicadas pelo `PreferencesProvider` (dentro do `AuthGuard`). A tela de carregamento do `AuthGuard` é exceção (aparece antes do login) e segue só a preferência do sistema. Animação nova nas telas logadas usa o `useReduceMotion` de `src/hooks/` (e não o `useReducedMotion` do `framer-motion` direto), para respeitar a opção "reduzir animações" além da preferência do sistema. Som usa o `useSoundEffects`, que só toca com a opção ligada. Não chame `playSound` direto, exceto para o som de teste ao ligar a opção.
 - Toda rota de tela com menu (`page.tsx`) usa o `AuthGuard`, inclusive Amigos e Ranking. É por ele que passam as preferências e o redirecionamento para o login.
+- Amigos, ranking e conquistas vêm da API (`useFriends`, `useUserSearch`, `useRanking` e o resumo). O app só mostra o que recebe: o que a pessoa escondeu na privacidade (online, curso atual, sequência) chega como `null` e a tela simplesmente não mostra. Conquistas são decididas pela API ao concluir a lição (`newAchievements` na resposta).
+- Primeiro acesso: quem não concluiu o onboarding (`settings.onboarding.completed`) é levado para `/onboarding` pela tela inicial. A tela de onboarding e a de login são as únicas sem `AppShell` nem `SubPageLayout`.
+- PWA: `public/sw.js` guarda só arquivos estáticos e mostra `offline.html` sem internet, e nunca guarda chamadas à API. Ele só é registrado em produção e fora do app nativo.
+- Pagamento do plano Pro ainda não existe: a tela de planos mostra o botão desligado. Não crie fluxo de pagamento no app; quem libera o Pro é a API.
 - A tela de login tem o próprio layout (sem `AppShell`). Seu formulário é dividido em `LoginForm` (estado), `EmailForm` (campos) e componentes pequenos, e a lógica do Firebase fica em `useAuthActions`.
 - Lições: a tela fica em `src/components/lessons/` e o conteúdo em arquivos `.json` por unidade (`data/sql/`), sempre validados por `schemas/lesson-schema.ts`. Em toda múltipla escolha a **primeira opção é a certa** (a tela embaralha). Os ids das lições são os mesmos da trilha (`data/sql-trail.ts`), na mesma ordem. Ao criar uma lição nova, ela entra nos três lugares: trilha, conteúdo e `seed-lessons.ts` da API. Quem concede XP e libera a próxima lição é a API (`POST .../lessons/:lessonId/complete`): o app nunca manda XP nem grava o progresso, só mostra o que a API devolveu.
 - Acerto usa o verde da plataforma (`text-success`, `bg-success`) e erro usa `text-danger`/`bg-danger`. Opções de múltipla escolha são botões de marcar (`<input type="radio">`) com letra de A a E.
@@ -56,7 +60,7 @@ App web (Next.js 16, React 19, TypeScript) empacotado com Capacitor para Android
 - Nome do arquivo = nome do componente, em PascalCase e em inglês. Hooks em `useXxx.ts`.
 - Arquivos curtos e focados. Se um arquivo passa de cerca de 100 linhas, divida.
 - Props tipadas com `interface` no próprio arquivo do componente. Sem `any`.
-- Prefira `export function Nome` (exportação nomeada). `export default` só em `page.tsx` e `layout.tsx`.
+- Prefira `export function Nome` (exportação nomeada). `export default` só em `page.tsx` e `layout.tsx`. Até o `AuthGuard` é exportação nomeada (`import { AuthGuard }`).
 - Marque `"use client"` apenas nos arquivos que realmente precisam (estado, efeitos, eventos).
 - O React Compiler está ativo: não use `useMemo`, `useCallback` nem `memo` por padrão.
 

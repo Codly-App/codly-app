@@ -1,0 +1,124 @@
+[
+    {
+        "id": "variaveis-1",
+        "intro": "Variáveis guardam valores com um nome. Use let quando o valor pode mudar e const quando ele nunca muda, como em const PI = 3.14.",
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Use let para o que muda (nome) e const para o que nunca muda (PI).",
+                "template": "___ nome = 'Ana';\n___ PI = 3.14;",
+                "blanks": ["let", "const"],
+                "extra": ["function", "return"],
+                "explanation": "let permite trocar o valor, const não."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que acontece ao tentar dar um novo valor a uma const?",
+                "options": [
+                    "Dá erro",
+                    "O valor muda normalmente",
+                    "Nada, o JavaScript ignora",
+                    "Ela vira let"
+                ],
+                "explanation": "Uma const não pode ser reatribuída."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para o console mostrar 11.",
+                "items": [
+                    "let idade = 10;",
+                    "idade = 11;",
+                    "console.log(idade);"
+                ],
+                "explanation": "O valor é trocado antes de ser mostrado."
+            }
+        ]
+    },
+    {
+        "id": "variaveis-2",
+        "intro": "Textos (strings) ficam entre aspas, como 'Ana'. Números não usam aspas, como 5. O comando typeof diz o tipo de um valor.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "let b = '5';\nconsole.log(typeof b);",
+                "options": ["string", "number", "boolean", "undefined"],
+                "explanation": "Com aspas, o 5 é um texto."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para juntar os textos e mostrar Oi, Ana.",
+                "template": "let nome = 'Ana';\nconsole.log('Oi, ' ___ nome);",
+                "blanks": ["+"],
+                "extra": ["-", "*"],
+                "explanation": "O + junta textos."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "console.log(2 + '3');",
+                "options": ["23", "5", "NaN", "Erro"],
+                "explanation": "Somar número com texto junta os dois como texto."
+            }
+        ]
+    },
+    {
+        "id": "variaveis-3",
+        "intro": "Um booleano é true (verdadeiro) ou false (falso). null significa vazio de propósito, e undefined é uma variável criada sem valor.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual destes é um booleano?",
+                "options": ["true", "'true'", "1", "null"],
+                "explanation": "true sem aspas é um valor booleano."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete: ativo é verdadeiro e vazio não tem valor.",
+                "template": "let ativo = ___;\nlet vazio = ___;",
+                "blanks": ["true", "null"],
+                "extra": ["yes", "none"],
+                "explanation": "true e null são valores próprios do JavaScript."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "let x;\nconsole.log(x);",
+                "options": ["undefined", "null", "0", "Erro"],
+                "explanation": "Uma variável sem valor é undefined."
+            }
+        ]
+    },
+    {
+        "id": "variaveis-desafio",
+        "intro": "Junte tudo: let, const, textos, números e reatribuição. Pense qual variável pode mudar e qual não pode.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "const nome = 'Leo';\nlet idade = 20;\nidade = idade + 1;\nconsole.log(nome, idade);",
+                "options": ["Leo 21", "Leo 20", "nome 21", "Erro"],
+                "explanation": "A idade foi aumentada em 1 antes de ser mostrada."
+            },
+            {
+                "kind": "code",
+                "prompt": "A cidade vai mudar depois e o valor ativo nunca muda.",
+                "template": "___ cidade = 'Rio';\n___ ativo = true;\ncidade = 'SP';",
+                "blanks": ["let", "const"],
+                "extra": ["null", "function"],
+                "explanation": "cidade é reatribuída, então precisa ser let."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para mostrar Bia 10.",
+                "items": [
+                    "const nome = 'Bia';",
+                    "let pontos = 0;",
+                    "pontos = pontos + 10;",
+                    "console.log(nome, pontos);"
+                ],
+                "explanation": "Primeiro criamos as variáveis, depois somamos e mostramos."
+            }
+        ]
+    }
+]

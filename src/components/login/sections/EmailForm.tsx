@@ -1,15 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import {
-    FiEye,
-    FiEyeOff,
-    FiLock,
-    FiMail,
-    FiPhone,
-    FiUser,
-} from "react-icons/fi";
+import { FiMail, FiPhone, FiUser } from "react-icons/fi";
 import { FormMessages } from "@/components/login/components/FormMessages";
+import { PasswordField } from "@/components/login/components/PasswordField";
 import { SubmitButton } from "@/components/login/components/SubmitButton";
 import { TextField } from "@/components/login/components/TextField";
 import type { AuthMode, EmailAuthValues } from "@/components/login/types";
@@ -35,9 +28,7 @@ export function EmailForm({
     onSubmit,
     onResetPassword,
 }: EmailFormProps) {
-    const [showPassword, setShowPassword] = useState(false);
     const isRegister = mode === "register";
-    const passwordType = showPassword ? "text" : "password";
 
     return (
         <form
@@ -82,11 +73,9 @@ export function EmailForm({
                     onChange={(value) => onChange("phone", value)}
                 />
             )}
-            <TextField
+            <PasswordField
                 id="password"
-                type={passwordType}
                 label="Senha"
-                icon={<FiLock />}
                 autoComplete={isRegister ? "new-password" : "current-password"}
                 placeholder={
                     isRegister ? "Mínimo de 8 caracteres" : "Digite sua senha"
@@ -94,25 +83,11 @@ export function EmailForm({
                 minLength={isRegister ? 8 : undefined}
                 value={values.password}
                 onChange={(value) => onChange("password", value)}
-                trailing={
-                    <button
-                        type="button"
-                        onClick={() => setShowPassword(!showPassword)}
-                        aria-label={
-                            showPassword ? "Ocultar senha" : "Mostrar senha"
-                        }
-                        className="absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer text-foreground/70 hover:text-primary"
-                    >
-                        {showPassword ? <FiEyeOff /> : <FiEye />}
-                    </button>
-                }
             />
             {isRegister && (
-                <TextField
+                <PasswordField
                     id="confirmPassword"
-                    type={passwordType}
                     label="Confirmar senha"
-                    icon={<FiLock />}
                     autoComplete="new-password"
                     placeholder="Repita sua senha"
                     value={values.confirmPassword}
