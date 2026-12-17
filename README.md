@@ -156,6 +156,8 @@ codly-app/
    │  │  └─ page.tsx
    │  ├─ rank/
    │  │  └─ page.tsx
+   │  ├─ lessons/
+   │  │  └─ page.tsx
    │  ├─ preferences/
    │  │  └─ page.tsx
    │  ├─ settings/
@@ -180,6 +182,14 @@ codly-app/
    │  │  ├─ sections/        TrailSummary, TrailUnitSection
    │  │  ├─ components/      UnitBanner, TrailNode, TrailConnector, NodePulse, StartBubble
    │  │  ├─ data/            sql-trail.ts, trails.ts, trail-layout.ts, trail-progress.ts
+   │  │  └─ types/           index.ts
+   │  ├─ lessons/
+   │  │  ├─ LessonsMain.tsx
+   │  │  ├─ sections/        LessonPlayer, LessonIntro, ExerciseStep, LessonResult
+   │  │  ├─ components/      ChoiceQuestion, CodeQuestion, OrderQuestion, ExerciseRenderer, FeedbackPanel, Chip, CodeBlock, LessonUnavailable
+   │  │  ├─ hooks/           useLessonRunner.ts
+   │  │  ├─ schemas/         lesson-schema.ts
+   │  │  ├─ data/            lessons.ts, correct-answer.ts, sql/ (banco, select, where, ordem, agregacao e join, em .json)
    │  │  └─ types/           index.ts
    │  ├─ friends/
    │  │  ├─ FriendsMain.tsx
@@ -233,7 +243,8 @@ codly-app/
    │  ├─ useAuthActions.ts
    │  ├─ useReduceMotion.ts
    │  ├─ useSoundEffects.ts
-   │  └─ useStudyReminder.ts
+   │  ├─ useStudyReminder.ts
+   │  └─ useCompleteLesson.ts
    ├─ types/
    │  ├─ settings.ts
    │  └─ summary.ts
@@ -243,6 +254,7 @@ codly-app/
    │  ├─ query-client.ts
    │  ├─ normalize-text.ts
    │  ├─ sounds.ts
+   │  ├─ shuffle.ts
    │  ├─ study-reminder.ts
    │  └─ supabase/
    ├─ providers/
@@ -314,7 +326,9 @@ O projeto confere sozinho se o código segue as regras do `CLAUDE.md`. O mesmo t
 | `src/app/courses/` | Rota `/courses`: protegida pelo `AuthGuard`, só monta o `CoursesMain`. É aberta pelo botão Cursos da barra de navegação. |
 | `src/components/courses/` | Tela de cursos, onde o usuário gerencia os cursos dele. Duas abas: **Meus cursos** (progresso, Continuar, que abre a trilha, e Remover com confirmação, mantendo o progresso salvo) e **Explorar** (barra de busca por título e descrição, que ignora acentos e maiúsculas, e Adicionar). Cada curso vem da API com um `lockReason`: `plan` (curso exclusivo do plano Pro) ou `limit` (o plano gratuito atingiu o limite de cursos ao mesmo tempo), e a tela só mostra a mensagem (`data/lock-messages.ts`). Quem aplica as regras é a API. Os ícones são escolhidos pela chave `iconKey`, pelo `CourseIcon` de `ui/display/`, que a tela inicial também usa. Enquanto a API não responde, usa dados fictícios (`data/mock-data.ts`) e mostra um aviso. |
 | `src/app/trail/` | Rota `/trail?course=<id>`: protegida pelo `AuthGuard`, só monta o `TrailMain`. O curso vem da URL (por isso a página usa `Suspense`, exigido pela exportação estática). |
-| `src/components/trail/` | Trilha do curso, em estilo de caminho. Cada unidade (`TrailUnitSection`) tem um banner (`UnitBanner`) e as lições em zigue-zague (`NODE_X` em `data/trail-layout.ts`), ligadas por uma linha pontilhada curva (`TrailConnector`) que fica roxa até onde o aluno já chegou. Cada lição (`TrailNode`) pode estar **feita** (check), **atual** (play, com pulso e o balão "Começar") ou **bloqueada** (cadeado), e o último item de cada unidade é um desafio, maior e com troféu. O status vem do `lessonsDone` do curso (`withProgress` em `data/trail-progress.ts`, que também tem o `getNextLesson`, usado pela tela inicial), e o resumo no topo mostra progresso, próxima lição e XP ganho. Hoje existe só a trilha de SQL, com 6 unidades e 24 lições fixas (`data/sql-trail.ts`, registrada em `data/trails.ts`). Cursos sem trilha mostram "Trilha em construção". As animações respeitam a preferência de movimento reduzido do sistema. Tocar numa lição leva a `/lessons`, que ainda não existe. |
+| `src/components/trail/` | Trilha do curso, em estilo de caminho. Cada unidade (`TrailUnitSection`) tem um banner (`UnitBanner`) e as lições em zigue-zague (`NODE_X` em `data/trail-layout.ts`), ligadas por uma linha pontilhada curva (`TrailConnector`) que fica roxa até onde o aluno já chegou. Cada lição (`TrailNode`) pode estar **feita** (check), **atual** (play, com pulso e o balão "Começar") ou **bloqueada** (cadeado), e o último item de cada unidade é um desafio, maior e com troféu. O status vem do `lessonsDone` do curso (`withProgress` em `data/trail-progress.ts`, que também tem o `getNextLesson`, usado pela tela inicial), e o resumo no topo mostra progresso, próxima lição e XP ganho. Hoje existe só a trilha de SQL, com 6 unidades e 24 lições fixas (`data/sql-trail.ts`, registrada em `data/trails.ts`). Cursos sem trilha mostram "Trilha em construção". As animações respeitam a preferência de movimento reduzido do sistema. Tocar numa lição (feita ou atual) abre `/lessons`. Ao concluir uma lição, a trilha libera a próxima sozinha, porque o `useCompleteLesson` recarrega os cursos. |
+| `src/app/lessons/` | Rota `/lessons?course=<id>&lesson=<id>`: protegida pelo `AuthGuard`, só monta o `LessonsMain` (usa `Suspense`, como a trilha, por causa da exportação estática). |
+| `src/components/lessons/` | Tela de lição, no estilo de um quiz. O `LessonsMain` acha o curso, a lição da trilha e o conteúdo, e barra quem não pode abrir (lição não encontrada, curso não adicionado ou lição bloqueada). O `LessonPlayer` conduz os passos: **introdução** (explicação, número de exercícios e XP), **exercícios** (barra de progresso no topo e "Verificar") e **resultado** (acertos e XP ganho). Há 3 tipos de exercício: **múltipla escolha** (opções embaralhadas, com letras A a E e botões de marcar), **completar o código** (tocar nas palavras para preencher as lacunas) e **ordenar** (tocar nos itens na ordem certa). Depois de verificar, o `FeedbackPanel` mostra acerto em verde ou erro em vermelho, com a resposta certa e a explicação. Ao concluir, o app avisa a API (`POST /me/courses/:courseId/lessons/:lessonId/complete`) e mostra o XP que ela devolveu. Se a API falhar, aparece "Tentar de novo". Uma lição já concluída pode ser refeita só como prática, sem chamar a API e sem XP. O conteúdo fica em arquivos `.json` por unidade (`data/sql/`), validados com `zod` quando o app carrega (`schemas/lesson-schema.ts`): em cada múltipla escolha a **primeira opção é a certa** (a tela embaralha), e nos exercícios de completar `___` marca cada lacuna. Hoje só existe o conteúdo do curso de SQL (24 lições, 72 exercícios, com os mesmos ids da trilha). |
 | `src/app/friends/` | Rota `/friends`: protegida pelo `AuthGuard`, só monta o `FriendsMain`. É aberta pelo botão Amigos do menu. |
 | `src/components/friends/` | Tela de amigos: `FriendsMain` compõe o cabeçalho, a busca (por nome, usuário ou código, sem acento nem maiúscula, com `normalizeText`) e a lista de pessoas (`FriendCard`), com ações de enviar pedido, ver perfil e mensagem. Hoje usa dados fictícios (`data/mock-data.ts`) pelo hook `useFriends`, e o perfil público e as mensagens ainda mostram só um aviso. |
 | `src/app/rank/` | Rota da tela de ranking, protegida pelo `AuthGuard`. Atenção: a pasta se chama `rank`, mas o menu abre `/ranking`, então o botão ainda leva a um erro 404 até renomear a pasta para `ranking`. |
@@ -327,9 +341,9 @@ O projeto confere sozinho se o código segue as regras do `CLAUDE.md`. O mesmo t
 | `src/components/security-privacy/` | Privacidade e segurança: flags de privacidade (mostrar online, mostrar o curso atual, aparecer no ranking, mostrar a sequência e permitir pedidos de amizade), status do e-mail e redefinição de senha por e-mail (só para quem entra com e-mail e senha). |
 | `src/components/ui/navigation/AppShell.tsx` | Casca de layout das telas principais (Início, Cursos, Ranking, Amigos e Perfil, itens de `nav-items.ts`): mostra a barra inferior no celular e o menu lateral a partir de 768 px (`md`), e define a largura do conteúdo (coluna estreita no celular, mais larga no computador), já respeitando a área segura do celular. A tela só passa o conteúdo. As telas internas usam o `SubPageLayout`, e o login não usa nenhum dos dois porque não tem menu. |
 | `src/components/ui/` | Componentes compartilhados entre telas, divididos por tipo: `navigation/` (`AppShell`, barra inferior, menu lateral, lista de itens do menu, item de menu e layout das telas internas com botão de voltar), `buttons/` (botão de ícone, alternador de tema, interruptor, linha com interruptor, seletor segmentado, campo de busca e botão de sair, com as variantes `card` e `nav` e a prop `className`) e `display/` (avatar, barra de progresso, indicador de estatística, grupo de configurações, estado vazio e o foguinho da sequência: `StreakFlame` e `StreakIcon`, que mostra a chama com mais de 3 dias e um raio nas sequências curtas). |
-| `src/hooks/` | Hooks que chamam a API com React Query: `useProfile` (`GET /me`, nome e foto), `useSummary` (`GET /me/summary`, XP, sequência, meta do dia e cursos ativos), `useUpdateName` (`PATCH /me`), `useSettings` (`GET /me/settings`), `useUpdateSettings` (`PATCH /me/settings`, e recarrega também o resumo, porque a meta diária aparece nele), `useCourses` (`GET /courses`), `useSetEnrollment` (`PUT` e `DELETE /me/courses/:courseId`, e recarrega também o resumo) e `useFriends` (amigos, hoje com dados fictícios, ainda sem a API). Os hooks de preferência são `useReduceMotion` (sistema ou opção ligada), `useSoundEffects` (toca só se a opção estiver ligada) e `useStudyReminder` (liga ou desliga o lembrete quando a opção muda), e o `useAuthActions` guarda a lógica do Firebase da tela de login. Os que gravam usam atualização otimista: a tela muda na hora e volta atrás se a API falhar. |
+| `src/hooks/` | Hooks que chamam a API com React Query: `useProfile` (`GET /me`, nome e foto), `useSummary` (`GET /me/summary`, XP, sequência, meta do dia e cursos ativos), `useUpdateName` (`PATCH /me`), `useSettings` (`GET /me/settings`), `useUpdateSettings` (`PATCH /me/settings`, e recarrega também o resumo, porque a meta diária aparece nele), `useCourses` (`GET /courses`), `useSetEnrollment` (`PUT` e `DELETE /me/courses/:courseId`, e recarrega também o resumo), `useCompleteLesson` (`POST /me/courses/:courseId/lessons/:lessonId/complete`; ao dar certo recarrega os cursos, para a trilha liberar a próxima lição, e o resumo, para o XP e a meta) e `useFriends` (amigos, hoje com dados fictícios, ainda sem a API). Os hooks de preferência são `useReduceMotion` (sistema ou opção ligada), `useSoundEffects` (toca só se a opção estiver ligada) e `useStudyReminder` (liga ou desliga o lembrete quando a opção muda), e o `useAuthActions` guarda a lógica do Firebase da tela de login. Os que gravam usam atualização otimista: a tela muda na hora e volta atrás se a API falhar. |
 | `src/types/` | Tipos TypeScript globais usados em mais de uma tela, como `settings.ts` (privacidade, preferências e notificações) e `summary.ts` (o resumo do aluno: plano, estatísticas, meta do dia e cursos ativos). |
-| `src/lib/` | Código de infraestrutura, sem interface: cliente HTTP (`api.ts`), Firebase Auth (`firebase.ts`), cache de dados (`query-client.ts`), o cliente do Supabase (`supabase/`), o `normalize-text.ts`, que tira acentos e maiúsculas para comparar textos nas buscas, o `sounds.ts` (gera os efeitos sonoros no próprio aparelho, sem arquivos de áudio) e o `study-reminder.ts` (liga, desliga e pede permissão para o lembrete diário, só no app nativo). |
+| `src/lib/` | Código de infraestrutura, sem interface: cliente HTTP (`api.ts`), Firebase Auth (`firebase.ts`), cache de dados (`query-client.ts`), o cliente do Supabase (`supabase/`), o `normalize-text.ts`, que tira acentos e maiúsculas para comparar textos nas buscas, o `shuffle.ts` (embaralha as opções dos exercícios), o `sounds.ts` (gera os efeitos sonoros no próprio aparelho, sem arquivos de áudio) e o `study-reminder.ts` (liga, desliga e pede permissão para o lembrete diário, só no app nativo). |
 | `src/providers/` | Componentes que envolvem o app e fornecem recursos a todas as telas: MUI, tema claro/escuro e React Query. O `PreferencesProvider` fica dentro do `AuthGuard` (só para quem está logado) e aplica as preferências: liga a classe `reduce-motion` no `<html>` e o `MotionConfig` quando "reduzir animações" está ativo (ou o sistema pediu menos movimento) e agenda o lembrete de estudo. |
 | `src/theme/` | Tema do Material UI: cores, tipografia e modo claro/escuro. |
 | `.env.example` | Modelo das variáveis de ambiente. Copie para `.env.local` e preencha (o `.env` nunca vai para o Git). |
@@ -338,7 +352,7 @@ O projeto confere sozinho se o código segue as regras do `CLAUDE.md`. O mesmo t
 
 **Organização dentro de cada tela:** só o arquivo `XxxMain.tsx` fica na raiz da pasta. O restante vai em subpastas: `sections/` (blocos grandes da tela), `components/` (peças menores usadas pelas sections), `data/` (dados fictícios e listas de opções), `types/` (tipos da tela) e `schemas/` (validações `zod`).
 
-Conforme o app crescer, a próxima tela prevista é `lessons` (o `friends` já existe, com dados fictícios, e o `rank` é um placeholder), seguindo a mesma organização em subpastas. A rota em `src/app/` apenas monta o componente da tela.
+Conforme o app crescer, as próximas telas previstas são o ranking de verdade e os amigos ligados à API (o `friends` já existe, com dados fictícios, e o `rank` é um placeholder), seguindo a mesma organização em subpastas. A rota em `src/app/` apenas monta o componente da tela.
 
 ### Rotas da API usadas pelas telas
 
@@ -350,6 +364,7 @@ Conforme o app crescer, a próxima tela prevista é `lessons` (o `friends` já e
 | `GET /courses` | Cursos | Existe. Devolve os cursos com o progresso e o `lockReason`. |
 | `PUT /me/courses/:courseId` | Cursos (Adicionar) | Existe. `403` se o curso é do Pro ou se o limite do plano foi atingido. |
 | `DELETE /me/courses/:courseId` | Cursos (Remover) | Existe. Mantém o progresso salvo. |
+| `POST /me/courses/:courseId/lessons/:lessonId/complete` | Lição (ao concluir) | Existe. A API só aceita a lição que é a próxima do aluno (`403` se pulou uma, se o curso é do Pro ou se não adicionou o curso), soma o XP, atualiza a sequência e o XP do dia, e devolve `xpEarned`, `alreadyDone` e `lessonsDone`. Precisa do seed `seed-lessons.ts` rodado na API. |
 | `GET /me/settings` | Preferências, configurações e privacidade | Existe. Devolve os padrões para o que o usuário nunca mudou. |
 | `PATCH /me/settings` | Preferências, configurações e privacidade | Existe. Valida só os campos conhecidos, e a meta diária só aceita 20, 50 ou 100. |
 | `DELETE /me` | Excluir conta | A criar. Apaga Firestore, Supabase e o usuário do Firebase Auth. |

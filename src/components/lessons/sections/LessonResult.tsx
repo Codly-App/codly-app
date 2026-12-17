@@ -8,6 +8,7 @@ interface LessonResultProps {
     readonly practice: boolean;
     readonly isPending: boolean;
     readonly isError: boolean;
+    readonly errorMessage: string;
     readonly result?: CompleteLessonResult;
     readonly backHref: string;
     readonly onRetry: () => void;
@@ -19,6 +20,7 @@ export function LessonResult({
     practice,
     isPending,
     isError,
+    errorMessage,
     result,
     backHref,
     onRetry,
@@ -56,7 +58,7 @@ export function LessonResult({
             {isError && (
                 <div className="flex flex-col items-center gap-2">
                     <p role="alert" className="text-sm text-danger">
-                        Não foi possível salvar seu progresso.
+                        {errorMessage}
                     </p>
                     <button
                         type="button"

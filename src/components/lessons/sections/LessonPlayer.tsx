@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { useLessonRunner } from "@/hooks/useLessonRunner";
 import { ExerciseStep } from "@/components/lessons/sections/ExerciseStep";
 import { LessonIntro } from "@/components/lessons/sections/LessonIntro";
 import { LessonResult } from "@/components/lessons/sections/LessonResult";
@@ -9,7 +8,9 @@ import type { LessonContent } from "@/components/lessons/types";
 import type { ProgressLesson } from "@/components/trail/types";
 import { ProgressBar } from "@/components/ui/display/ProgressBar";
 import { useCompleteLesson } from "@/hooks/useCompleteLesson";
+import { useLessonRunner } from "@/hooks/useLessonRunner";
 import { useSoundEffects } from "@/hooks/useSoundEffects";
+import { apiErrorMessage } from "@/lib/api-error";
 
 interface LessonPlayerProps {
     readonly courseId: string;
@@ -82,6 +83,10 @@ export function LessonPlayer({
                     practice={practice}
                     isPending={complete.isPending}
                     isError={complete.isError}
+                    errorMessage={apiErrorMessage(
+                        complete.error,
+                        "Não foi possível salvar seu progresso.",
+                    )}
                     result={complete.data}
                     backHref={backHref}
                     onRetry={save}

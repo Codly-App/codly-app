@@ -40,6 +40,8 @@ App web (Next.js 16, React 19, TypeScript) empacotado com Capacitor para Android
 - As preferências do app são aplicadas pelo `PreferencesProvider` (dentro do `AuthGuard`). A tela de carregamento do `AuthGuard` é exceção (aparece antes do login) e segue só a preferência do sistema. Animação nova nas telas logadas usa o `useReduceMotion` de `src/hooks/` (e não o `useReducedMotion` do `framer-motion` direto), para respeitar a opção "reduzir animações" além da preferência do sistema. Som usa o `useSoundEffects`, que só toca com a opção ligada. Não chame `playSound` direto, exceto para o som de teste ao ligar a opção.
 - Toda rota de tela com menu (`page.tsx`) usa o `AuthGuard`, inclusive Amigos e Ranking. É por ele que passam as preferências e o redirecionamento para o login.
 - A tela de login tem o próprio layout (sem `AppShell`). Seu formulário é dividido em `LoginForm` (estado), `EmailForm` (campos) e componentes pequenos, e a lógica do Firebase fica em `useAuthActions`.
+- Lições: a tela fica em `src/components/lessons/` e o conteúdo em arquivos `.json` por unidade (`data/sql/`), sempre validados por `schemas/lesson-schema.ts`. Em toda múltipla escolha a **primeira opção é a certa** (a tela embaralha). Os ids das lições são os mesmos da trilha (`data/sql-trail.ts`), na mesma ordem. Ao criar uma lição nova, ela entra nos três lugares: trilha, conteúdo e `seed-lessons.ts` da API. Quem concede XP e libera a próxima lição é a API (`POST .../lessons/:lessonId/complete`): o app nunca manda XP nem grava o progresso, só mostra o que a API devolveu.
+- Acerto usa o verde da plataforma (`text-success`, `bg-success`) e erro usa `text-danger`/`bg-danger`. Opções de múltipla escolha são botões de marcar (`<input type="radio">`) com letra de A a E.
 - A próxima lição do cartão "Continuar" é sempre calculada pela trilha com `getNextLesson` (`trail/data/trail-progress.ts`), a partir do `lessonsDone` que a API devolve. A API não diz qual é a próxima lição.
 - `src/components/auth/`: proteção de rotas (`AuthGuard`).
 - `src/lib/`: infraestrutura sem interface (api, Firebase Auth, Supabase, query client) e utilitários puros sem tela, como `normalize-text.ts`.
@@ -83,6 +85,7 @@ App web (Next.js 16, React 19, TypeScript) empacotado com Capacitor para Android
 | `text-on-primary` | Texto sobre fundo primário |
 | `text-flame` / `bg-flame` | Chama da sequência diária (laranja, claro e escuro) |
 | `text-danger` | Mensagens de erro (vermelho, claro e escuro) |
+| `text-success` / `bg-success` | Acerto nas lições (verde, claro e escuro). Texto sobre fundo verde usa `text-background` |
 
 Use apenas classes de cor desta tabela. Classes como `text-muted` só podem ser usadas depois de existirem no `globals.css`. Para texto secundário, use `text-foreground/70`.
 
