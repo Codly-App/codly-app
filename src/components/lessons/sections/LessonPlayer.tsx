@@ -5,6 +5,7 @@ import { ExerciseStep } from "@/components/lessons/sections/ExerciseStep";
 import { LessonIntro } from "@/components/lessons/sections/LessonIntro";
 import { LessonResult } from "@/components/lessons/sections/LessonResult";
 import type { LessonContent } from "@/components/lessons/types";
+import { getNextLesson } from "@/components/trail/data/trail-progress";
 import type { ProgressLesson } from "@/components/trail/types";
 import { ProgressBar } from "@/components/ui/display/ProgressBar";
 import { useCompleteLesson } from "@/hooks/useCompleteLesson";
@@ -31,6 +32,10 @@ export function LessonPlayer({
     const { play } = useSoundEffects();
     // Lição já feita antes: o aluno só pratica e não chama a API nem ganha XP
     const [practice] = useState(lesson.status === "done");
+
+    const next = complete.data
+        ? getNextLesson(courseId, complete.data.lessonsDone)
+        : null;
 
     function save() {
         complete.mutate({ courseId, lessonId: lesson.id });
@@ -89,6 +94,11 @@ export function LessonPlayer({
                     )}
                     result={complete.data}
                     backHref={backHref}
+                    nextHref={
+                        next && next.id !== lesson.id
+                            ? `/lessons?course=${courseId}&lesson=${next.id}`
+                            : undefined
+                    }
                     onRetry={save}
                 />
             )}

@@ -51,6 +51,29 @@
                 "explanation": "MAX traz o maior valor."
             },
             {
+                "kind": "match",
+                "prompt": "Ligue cada função ao que ela calcula.",
+                "pairs": [
+                    {
+                        "left": "COUNT",
+                        "right": "Conta as linhas"
+                    },
+                    {
+                        "left": "SUM",
+                        "right": "Soma os valores"
+                    },
+                    {
+                        "left": "AVG",
+                        "right": "Calcula a média"
+                    },
+                    {
+                        "left": "MAX",
+                        "right": "Traz o maior valor"
+                    }
+                ],
+                "explanation": "As funções de resumo transformam várias linhas em um valor."
+            },
+            {
                 "kind": "code",
                 "prompt": "Complete para trazer o menor e o maior valor:",
                 "template": "SELECT ___(valor), ___(valor) FROM vendas;",
@@ -93,6 +116,19 @@
                 "blanks": ["HAVING"],
                 "extra": ["WHERE", "LIMIT"],
                 "explanation": "O HAVING filtra grupos, e o WHERE não consegue usar o COUNT."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha está errada?",
+                "lines": [
+                    "SELECT cidade, COUNT(*)",
+                    "FROM alunos",
+                    "GROUP BY cidade",
+                    "WHERE COUNT(*) > 2;"
+                ],
+                "bug": 4,
+                "fix": "HAVING COUNT(*) > 2;",
+                "explanation": "O WHERE não filtra resultados de funções de resumo. Para filtrar grupos, use HAVING."
             },
             {
                 "kind": "order",

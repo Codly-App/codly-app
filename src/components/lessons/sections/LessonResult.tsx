@@ -11,6 +11,7 @@ interface LessonResultProps {
     readonly errorMessage: string;
     readonly result?: CompleteLessonResult;
     readonly backHref: string;
+    readonly nextHref?: string;
     readonly onRetry: () => void;
 }
 
@@ -23,6 +24,7 @@ export function LessonResult({
     errorMessage,
     result,
     backHref,
+    nextHref,
     onRetry,
 }: LessonResultProps) {
     const repeated = practice || result?.alreadyDone;
@@ -88,9 +90,21 @@ export function LessonResult({
                 </div>
             )}
 
+            {nextHref && (
+                <Link
+                    href={nextHref}
+                    className="w-full rounded-2xl bg-primary py-3 font-semibold text-on-primary transition active:scale-95"
+                >
+                    Próxima lição
+                </Link>
+            )}
             <Link
                 href={backHref}
-                className="w-full rounded-2xl bg-primary py-3 font-semibold text-on-primary transition active:scale-95"
+                className={
+                    nextHref
+                        ? "w-full rounded-2xl bg-background py-3 font-semibold text-title transition active:scale-95"
+                        : "w-full rounded-2xl bg-primary py-3 font-semibold text-on-primary transition active:scale-95"
+                }
             >
                 Voltar à trilha
             </Link>

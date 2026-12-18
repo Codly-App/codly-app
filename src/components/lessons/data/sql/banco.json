@@ -53,6 +53,25 @@
                 "explanation": "Cada linha é um registro inteiro, com todas as colunas de um aluno."
             },
             {
+                "kind": "match",
+                "prompt": "Ligue cada termo ao seu significado.",
+                "pairs": [
+                    {
+                        "left": "Tabela",
+                        "right": "Conjunto de dados sobre um assunto"
+                    },
+                    {
+                        "left": "Coluna",
+                        "right": "Um tipo de informação, como nome"
+                    },
+                    {
+                        "left": "Linha",
+                        "right": "Um registro completo, como um aluno"
+                    }
+                ],
+                "explanation": "A tabela tem colunas (tipos de dado) e linhas (registros)."
+            },
+            {
                 "kind": "code",
                 "prompt": "Complete a frase:",
                 "template": "Uma ___ guarda um tipo de informação e uma ___ guarda um registro completo.",
@@ -93,6 +112,20 @@
                     "Só em tabelas pequenas"
                 ],
                 "explanation": "Se pudesse repetir, não identificaria uma linha só."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Este comando para criar a tabela tem um erro. Qual linha?",
+                "lines": [
+                    "CREATE TABLE alunos (",
+                    "  id INT PRIMARY KEY,",
+                    "  nome TEXT",
+                    "  idade INT",
+                    ");"
+                ],
+                "bug": 3,
+                "fix": "  nome TEXT,",
+                "explanation": "Cada coluna da lista é separada da próxima por vírgula."
             },
             {
                 "kind": "code",

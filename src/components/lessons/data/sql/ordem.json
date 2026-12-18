@@ -46,6 +46,29 @@
                 "explanation": "O LIMIT corta o resultado no número de linhas pedido."
             },
             {
+                "kind": "match",
+                "prompt": "Ligue cada palavra ao que ela faz.",
+                "pairs": [
+                    {
+                        "left": "LIMIT",
+                        "right": "Define quantas linhas voltam"
+                    },
+                    {
+                        "left": "OFFSET",
+                        "right": "Pula linhas do começo"
+                    },
+                    {
+                        "left": "ORDER BY",
+                        "right": "Ordena o resultado"
+                    },
+                    {
+                        "left": "DESC",
+                        "right": "Do maior para o menor"
+                    }
+                ],
+                "explanation": "LIMIT e OFFSET juntos fazem a paginação."
+            },
+            {
                 "kind": "code",
                 "prompt": "Complete para pular 10 linhas e trazer 5:",
                 "template": "SELECT * FROM alunos LIMIT 5 ___ 10;",
@@ -88,6 +111,18 @@
                 "blanks": ["DISTINCT"],
                 "extra": ["LIMIT", "ORDER"],
                 "explanation": "DISTINCT remove as linhas repetidas."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "SELECT DISTINCT cidade",
+                    "FROM alunos",
+                    "ORDER cidade;"
+                ],
+                "bug": 3,
+                "fix": "ORDER BY cidade;",
+                "explanation": "A ordenação é escrita ORDER BY, com o BY."
             },
             {
                 "kind": "choice",

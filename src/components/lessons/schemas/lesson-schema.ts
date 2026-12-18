@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { CodeExercise } from "@/components/lessons/types";
+import type { BugExercise, CodeExercise } from "@/components/lessons/types";
 
 const choiceSchema = z.object({
     kind: z.literal("choice"),
@@ -44,12 +44,50 @@ const orderSchema = z.object({
     explanation: z.string().min(1),
 });
 
+const matchSchema = z.object({
+    kind: z.literal("match"),
+    prompt: z.string().min(1),
+    pairs: z
+        .array(z.object({ left: z.string().min(1), right: z.string().min(1) }))
+        .min(2)
+        .max(5)
+        .refine(
+            (pairs) =>
+                new Set(pairs.map((pair) => pair.right)).size === pairs.length,
+            "Respostas repetidas.",
+        ),
+    explanation: z.string().min(1),
+});
+
+const bugSchema = z
+    .object({
+        kind: z.literal("bug"),
+        prompt: z.string().min(1),
+        lines: z.array(z.string().min(1)).min(2),
+        /** Número da linha com erro, contando a partir de 1. */
+        bug: z.number().int().min(1),
+        fix: z.string().min(1),
+        explanation: z.string().min(1),
+    })
+    .refine((item) => item.bug <= item.lines.length, "Linha fora do código.")
+    .transform(
+        ({ bug, ...rest }): BugExercise => ({ ...rest, bugIndex: bug - 1 }),
+    );
+
 export const lessonListSchema = z.array(
     z.object({
         id: z.string().min(1),
         intro: z.string().min(1),
         exercises: z
-            .array(z.union([choiceSchema, codeSchema, orderSchema]))
+            .array(
+                z.union([
+                    choiceSchema,
+                    codeSchema,
+                    orderSchema,
+                    matchSchema,
+                    bugSchema,
+                ]),
+            )
             .min(1),
     }),
 );

@@ -44,6 +44,29 @@
                 "explanation": "return devolve o valor calculado."
             },
             {
+                "kind": "match",
+                "prompt": "Ligue cada termo ao seu papel.",
+                "pairs": [
+                    {
+                        "left": "function",
+                        "right": "Cria uma função com nome"
+                    },
+                    {
+                        "left": "return",
+                        "right": "Devolve um resultado"
+                    },
+                    {
+                        "left": "Parâmetro",
+                        "right": "Dado que a função recebe"
+                    },
+                    {
+                        "left": "=>",
+                        "right": "Seta das arrow functions"
+                    }
+                ],
+                "explanation": "A função recebe parâmetros e devolve com return."
+            },
+            {
                 "kind": "choice",
                 "prompt": "O que aparece no console?",
                 "code": "function dobro(n) {\n  return n * 2;\n}\nconsole.log(dobro(4));",
@@ -76,6 +99,19 @@
                 "code": "const quadrado = n => n * n;\nconsole.log(quadrado(5));",
                 "options": ["25", "10", "5", "55"],
                 "explanation": "5 * 5 = 25."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "function somar(a, b) {",
+                    "  a + b;",
+                    "}",
+                    "console.log(somar(2, 3));"
+                ],
+                "bug": 2,
+                "fix": "  return a + b;",
+                "explanation": "Sem return a função devolve undefined."
             },
             {
                 "kind": "order",

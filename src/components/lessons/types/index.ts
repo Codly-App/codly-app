@@ -28,7 +28,37 @@ export interface OrderExercise {
     explanation: string;
 }
 
-export type Exercise = ChoiceExercise | CodeExercise | OrderExercise;
+export interface MatchPair {
+    left: string;
+    right: string;
+}
+
+export interface MatchExercise {
+    kind: "match";
+    prompt: string;
+    /** Pares certos. A coluna da direita é embaralhada pela tela. */
+    pairs: MatchPair[];
+    explanation: string;
+}
+
+export interface BugExercise {
+    kind: "bug";
+    prompt: string;
+    /** Linhas do código, uma delas com erro. */
+    lines: string[];
+    /** Posição (a partir de 0) da linha com erro. */
+    bugIndex: number;
+    /** Como a linha com erro deve ficar. */
+    fix: string;
+    explanation: string;
+}
+
+export type Exercise =
+    | ChoiceExercise
+    | CodeExercise
+    | OrderExercise
+    | MatchExercise
+    | BugExercise;
 
 export interface LessonContent {
     id: string;

@@ -1,5 +1,7 @@
+import { BugQuestion } from "@/components/lessons/components/BugQuestion";
 import { ChoiceQuestion } from "@/components/lessons/components/ChoiceQuestion";
 import { CodeQuestion } from "@/components/lessons/components/CodeQuestion";
+import { MatchQuestion } from "@/components/lessons/components/MatchQuestion";
 import { OrderQuestion } from "@/components/lessons/components/OrderQuestion";
 import type { Exercise, ExerciseProps } from "@/components/lessons/types";
 
@@ -21,6 +23,26 @@ export function ExerciseRenderer({
     if (exercise.kind === "code") {
         return (
             <CodeQuestion
+                exercise={exercise}
+                locked={locked}
+                onChange={onChange}
+            />
+        );
+    }
+
+    if (exercise.kind === "match") {
+        return (
+            <MatchQuestion
+                exercise={exercise}
+                locked={locked}
+                onChange={onChange}
+            />
+        );
+    }
+
+    if (exercise.kind === "bug") {
+        return (
+            <BugQuestion
                 exercise={exercise}
                 locked={locked}
                 onChange={onChange}

@@ -41,6 +41,29 @@
                 "explanation": "O AND só aceita a linha se as duas condições forem verdadeiras."
             },
             {
+                "kind": "match",
+                "prompt": "Ligue cada operador ao seu efeito.",
+                "pairs": [
+                    {
+                        "left": "AND",
+                        "right": "As duas condições precisam ser verdadeiras"
+                    },
+                    {
+                        "left": "OR",
+                        "right": "Basta uma condição ser verdadeira"
+                    },
+                    {
+                        "left": "NOT",
+                        "right": "Inverte a condição"
+                    },
+                    {
+                        "left": "<>",
+                        "right": "Diferente de"
+                    }
+                ],
+                "explanation": "AND exige as duas, OR aceita uma, NOT inverte."
+            },
+            {
                 "kind": "code",
                 "prompt": "Complete para trazer alunos de Recife OU de Natal:",
                 "template": "WHERE cidade = 'Recife' ___ cidade = 'Natal'",
@@ -83,6 +106,18 @@
                 "blanks": ["IN"],
                 "extra": ["LIKE", "AS"],
                 "explanation": "O IN confere se a cidade está na lista entre parênteses."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "SELECT * FROM alunos",
+                    "WHERE nome LIKE 'A%'",
+                    "AND cidade IN ('Recife' 'Olinda');"
+                ],
+                "bug": 3,
+                "fix": "AND cidade IN ('Recife', 'Olinda');",
+                "explanation": "Os itens dentro do IN são separados por vírgula."
             },
             {
                 "kind": "order",
