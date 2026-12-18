@@ -11,6 +11,7 @@ function applyPatch(
     return {
         privacy: { ...settings.privacy, ...patch.privacy },
         preferences: { ...settings.preferences, ...patch.preferences },
+        onboarding: { ...settings.onboarding, ...patch.onboarding },
         notifications: { ...settings.notifications, ...patch.notifications },
     };
 }

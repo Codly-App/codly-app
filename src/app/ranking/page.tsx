@@ -1,4 +1,4 @@
-import AuthGuard from "@/components/auth/AuthGuard";
+import { AuthGuard } from "@/components/auth/AuthGuard";
 import { RankMain } from "@/components/rank/RankMain";
 
 export default function RankingPage() {

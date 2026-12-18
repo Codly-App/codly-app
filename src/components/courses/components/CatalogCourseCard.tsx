@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { FiLock } from "react-icons/fi";
 import { AddCourseButton } from "@/components/courses/components/AddCourseButton";
 import { LOCK_MESSAGES } from "@/components/courses/data/lock-messages";
@@ -26,7 +27,12 @@ export function CatalogCourseCard({ course }: CatalogCourseCardProps) {
             {course.lockReason ? (
                 <p className="flex items-start gap-2 text-sm font-medium text-foreground/70">
                     <FiLock aria-hidden className="mt-0.5 shrink-0" />
-                    {LOCK_MESSAGES[course.lockReason]}
+                    <span>
+                        {LOCK_MESSAGES[course.lockReason]}{" "}
+                        <Link href="/plans" className="text-primary underline">
+                            Ver planos
+                        </Link>
+                    </span>
                 </p>
             ) : (
                 <div className="flex justify-end">

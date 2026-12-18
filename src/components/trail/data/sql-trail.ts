@@ -1,35 +1,5 @@
-import type { Trail, TrailUnit } from "@/components/trail/types";
-
-const LESSON_XP = 10;
-const CHALLENGE_XP = 25;
-
-function unit(
-    id: string,
-    title: string,
-    description: string,
-    lessons: [string, string, string],
-    challenge: string,
-): TrailUnit {
-    return {
-        id,
-        title,
-        description,
-        lessons: [
-            ...lessons.map((lessonTitle, index) => ({
-                id: `${id}-${index + 1}`,
-                title: lessonTitle,
-                kind: "lesson" as const,
-                xp: LESSON_XP,
-            })),
-            {
-                id: `${id}-desafio`,
-                title: challenge,
-                kind: "challenge" as const,
-                xp: CHALLENGE_XP,
-            },
-        ],
-    };
-}
+import { unit } from "@/components/trail/data/build-unit";
+import type { Trail } from "@/components/trail/types";
 
 export const SQL_TRAIL: Trail = {
     courseId: "sql-basico",

@@ -1,6 +1,7 @@
 "use client";
 
 import { PLAN_LABELS } from "@/components/profile/data/plan-labels";
+import { ProfileAchievements } from "@/components/profile/sections/ProfileAchievements";
 import { ProfileHeader } from "@/components/profile/sections/ProfileHeader";
 import { ProfileLevelCard } from "@/components/profile/sections/ProfileLevelCard";
 import { ProfileMenu } from "@/components/profile/sections/ProfileMenu";
@@ -28,6 +29,9 @@ export function ProfileMain() {
                 <>
                     <ProfileStats user={user} />
                     <ProfileLevelCard user={user} />
+                    <ProfileAchievements
+                        achievements={data?.achievements ?? []}
+                    />
                 </>
             ) : (
                 <p

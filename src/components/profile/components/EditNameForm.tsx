@@ -7,6 +7,7 @@ import {
     type NameFormData,
     nameSchema,
 } from "@/components/profile/schemas/name-schema";
+import { useSoundEffects } from "@/hooks/useSoundEffects";
 import { useUpdateName } from "@/hooks/useUpdateName";
 
 interface EditNameFormProps {
@@ -16,6 +17,7 @@ interface EditNameFormProps {
 
 export function EditNameForm({ initialName, onDone }: EditNameFormProps) {
     const { mutate, isPending, isError } = useUpdateName();
+    const { play } = useSoundEffects();
     const {
         register,
         handleSubmit,
@@ -26,7 +28,13 @@ export function EditNameForm({ initialName, onDone }: EditNameFormProps) {
     });
 
     function onSubmit({ name }: NameFormData) {
-        mutate(name, { onSuccess: onDone });
+        mutate(name, {
+            onSuccess: () => {
+                play("success");
+                onDone();
+            },
+            onError: () => play("error"),
+        });
     }
 
     return (

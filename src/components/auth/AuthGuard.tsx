@@ -9,7 +9,7 @@ import { PreferencesProvider } from "@/providers/PreferencesProvider";
 
 type AuthGuardProps = { children: ReactNode };
 
-export default function AuthGuard({ children }: AuthGuardProps) {
+export function AuthGuard({ children }: AuthGuardProps) {
     const router = useRouter();
     const reduceMotion = useReducedMotion();
 

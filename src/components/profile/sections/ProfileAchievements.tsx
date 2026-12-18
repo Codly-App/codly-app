@@ -1,0 +1,28 @@
+import { AchievementBadge } from "@/components/profile/components/AchievementBadge";
+import type { AchievementStatus } from "@/types/summary";
+
+interface ProfileAchievementsProps {
+    readonly achievements: AchievementStatus[];
+}
+
+export function ProfileAchievements({
+    achievements,
+}: ProfileAchievementsProps) {
+    const unlocked = achievements.filter((item) => item.unlocked).length;
+
+    return (
+        <section className="flex flex-col gap-3">
+            <div className="flex items-center justify-between">
+                <h2 className="text-lg font-semibold text-title">Conquistas</h2>
+                <span className="text-sm text-foreground/70">
+                    {unlocked} de {achievements.length}
+                </span>
+            </div>
+            <ul className="flex flex-col gap-2 md:grid md:grid-cols-2">
+                {achievements.map((item) => (
+                    <AchievementBadge key={item.id} achievement={item} />
+                ))}
+            </ul>
+        </section>
+    );
+}

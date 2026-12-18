@@ -1,4 +1,4 @@
-import AuthGuard from "@/components/auth/AuthGuard";
+import { AuthGuard } from "@/components/auth/AuthGuard";
 import { FriendsMain } from "@/components/friends/FriendsMain";
 
 export default function FriendsPage() {

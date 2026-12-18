@@ -12,8 +12,9 @@ import { AppShell } from "@/components/ui/navigation/AppShell";
 import { useCourses } from "@/hooks/useCourses";
 
 export function CoursesMain() {
-    const { data: courses, isError } = useCourses();
+    const { data, isLoading, isError } = useCourses();
     const [tab, setTab] = useState<CoursesTab>("mine");
+    const courses = data ?? [];
 
     const enrolledCount = courses.filter((course) => course.enrolled).length;
     const options: SegmentedOption<CoursesTab>[] = [
@@ -30,6 +31,11 @@ export function CoursesMain() {
                 value={tab}
                 onChange={setTab}
             />
+            {isLoading && (
+                <output className="block text-sm text-foreground/70">
+                    Carregando seus cursos...
+                </output>
+            )}
             {isError && (
                 <p role="alert" className="text-sm text-danger">
                     Não foi possível atualizar seus cursos.

@@ -1,4 +1,4 @@
-import AuthGuard from "@/components/auth/AuthGuard";
+import { AuthGuard } from "@/components/auth/AuthGuard";
 import { SettingsMain } from "@/components/settings/SettingsMain";
 
 export default function SettingsPage() {

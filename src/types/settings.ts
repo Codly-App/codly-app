@@ -14,6 +14,16 @@ export interface PreferenceSettings {
     reduceMotion: boolean;
 }
 
+export type OnboardingGoal = "career" | "school" | "hobby";
+
+export type OnboardingExperience = "none" | "some" | "experienced";
+
+export interface OnboardingSettings {
+    completed: boolean;
+    goal: OnboardingGoal;
+    experience: OnboardingExperience;
+}
+
 export interface NotificationSettings {
     dailyReminder: boolean;
     achievements: boolean;
@@ -23,6 +33,7 @@ export interface NotificationSettings {
 export interface UserSettings {
     privacy: PrivacySettings;
     preferences: PreferenceSettings;
+    onboarding: OnboardingSettings;
     notifications: NotificationSettings;
 }
 

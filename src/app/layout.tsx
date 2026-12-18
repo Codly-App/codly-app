@@ -20,6 +20,12 @@ export const metadata: Metadata = {
         "Aprenda programação de forma prática e divertida, com lições curtas, desafios, XP e sequência diária.",
     applicationName: "Codly",
     manifest: "/manifest.webmanifest",
+    icons: {
+        icon: [
+            { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+        ],
+        apple: "/icons/apple-touch-icon.png",
+    },
     keywords: [
         "programação",
         "aprender a programar",

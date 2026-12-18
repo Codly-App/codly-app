@@ -1,0 +1,137 @@
+[
+    {
+        "id": "inicio-1",
+        "intro": "JavaScript é uma linguagem de programação que faz as páginas da internet ganharem vida: botões, animações e muito mais. Ela roda no navegador e também em servidores, com o Node.js.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Para que serve o JavaScript?",
+                "options": [
+                    "Dar comportamento e interatividade às páginas",
+                    "Apenas definir as cores da página",
+                    "Guardar dados em planilhas",
+                    "Desenhar o layout com tabelas"
+                ],
+                "explanation": "O JavaScript faz a página reagir ao que a pessoa faz."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a frase sobre onde o JavaScript roda.",
+                "template": "O JavaScript roda no ___ e também no servidor com Node.js.",
+                "blanks": ["navegador"],
+                "extra": ["teclado", "monitor"],
+                "explanation": "O navegador executa o JavaScript das páginas."
+            },
+            {
+                "kind": "order",
+                "prompt": "Coloque os passos na ordem para ver um programa funcionando.",
+                "items": [
+                    "Escrever o código",
+                    "Abrir a página no navegador",
+                    "O navegador executa o código",
+                    "Ver o resultado na tela"
+                ],
+                "explanation": "Primeiro se escreve, depois o navegador executa e mostra o resultado."
+            }
+        ]
+    },
+    {
+        "id": "inicio-2",
+        "intro": "O console é o lugar onde o programa mostra mensagens para você. Use console.log('Oi') para escrever algo nele. Comentários começam com // e o computador os ignora.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "console.log('Oi');",
+                "options": ["Oi", "'Oi'", "console.log", "Nada"],
+                "explanation": "console.log mostra o conteúdo do texto, sem as aspas."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o comentário e a chamada do console.",
+                "template": "___ isto é um comentário\n___.log('Oi');",
+                "blanks": ["//", "console"],
+                "extra": ["#", "print"],
+                "explanation": "// inicia um comentário e console.log escreve no console."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene as linhas para o console mostrar 3.",
+                "items": ["let a = 1;", "let b = 2;", "console.log(a + b);"],
+                "explanation": "As variáveis precisam existir antes de serem somadas."
+            }
+        ]
+    },
+    {
+        "id": "inicio-3",
+        "intro": "Um programa é uma lista de instruções que o computador executa de cima para baixo, uma por vez. Para mostrar uma mensagem, use console.log('Olá!'). Textos ficam entre aspas simples.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "console.log('Olá, ' + 'Ana');",
+                "options": [
+                    "Olá, Ana",
+                    "Olá, + Ana",
+                    "'Olá, ' + 'Ana'",
+                    "Ana Olá,"
+                ],
+                "explanation": "O sinal + junta os dois textos."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para mostrar Olá! no console.",
+                "template": "console.___(___);",
+                "blanks": ["log", "'Olá!'"],
+                "extra": ["print", "Olá!"],
+                "explanation": "console.log recebe o texto entre aspas."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para o console mostrar Início, Meio e Fim, nessa ordem.",
+                "items": [
+                    "console.log('Início');",
+                    "console.log('Meio');",
+                    "console.log('Fim');"
+                ],
+                "explanation": "O computador executa as linhas de cima para baixo."
+            }
+        ]
+    },
+    {
+        "id": "inicio-desafio",
+        "intro": "Hora de juntar console, textos e comentários. Lembre que o computador ignora os comentários e executa o resto em ordem.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "console.log('Olá');\n// console.log('Mundo');\nconsole.log('!');",
+                "options": [
+                    "Olá e depois !",
+                    "Olá, Mundo e !",
+                    "Só Olá",
+                    "Só Mundo"
+                ],
+                "explanation": "A linha com // é comentário e não executa."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o programa que mostra Olá, mundo!",
+                "template": "___ Primeiro programa\nconsole.___('Olá, mundo!');",
+                "blanks": ["//", "log"],
+                "extra": ["#", "print", "write"],
+                "explanation": "// cria o comentário e log escreve no console."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para mostrar Olá, Ana.",
+                "items": [
+                    "// Meu programa",
+                    "let nome = 'Ana';",
+                    "console.log('Olá, ' + nome);"
+                ],
+                "explanation": "A variável nome precisa ser criada antes de ser usada."
+            }
+        ]
+    }
+]
