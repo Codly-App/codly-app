@@ -47,6 +47,29 @@
                 "explanation": "Liste as colunas depois do SELECT, separadas por vírgula."
             },
             {
+                "kind": "match",
+                "prompt": "Ligue cada parte da consulta ao que ela faz.",
+                "pairs": [
+                    {
+                        "left": "SELECT",
+                        "right": "Escolhe as colunas"
+                    },
+                    {
+                        "left": "FROM",
+                        "right": "Diz de qual tabela vêm os dados"
+                    },
+                    {
+                        "left": "*",
+                        "right": "Traz todas as colunas"
+                    },
+                    {
+                        "left": ",",
+                        "right": "Separa uma coluna da outra"
+                    }
+                ],
+                "explanation": "O SELECT escolhe, o FROM aponta a tabela."
+            },
+            {
                 "kind": "code",
                 "prompt": "Complete para trazer nome e cidade:",
                 "template": "SELECT nome, ___ FROM alunos;",
@@ -85,6 +108,18 @@
                 "blanks": ["AS"],
                 "extra": ["IN", "OR"],
                 "explanation": "O AS vem entre a coluna e o apelido."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "SELECT nome AS aluno,",
+                    "       idade AS anos",
+                    "FORM alunos;"
+                ],
+                "bug": 3,
+                "fix": "FROM alunos;",
+                "explanation": "A palavra certa é FROM, que indica a tabela."
             },
             {
                 "kind": "choice",

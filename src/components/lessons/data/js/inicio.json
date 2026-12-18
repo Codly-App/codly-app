@@ -47,6 +47,25 @@
                 "explanation": "console.log mostra o conteúdo do texto, sem as aspas."
             },
             {
+                "kind": "match",
+                "prompt": "Ligue cada item ao que ele é.",
+                "pairs": [
+                    {
+                        "left": "console.log()",
+                        "right": "Mostra uma mensagem no console"
+                    },
+                    {
+                        "left": "// texto",
+                        "right": "Comentário que o computador ignora"
+                    },
+                    {
+                        "left": "'Oi'",
+                        "right": "Texto entre aspas simples"
+                    }
+                ],
+                "explanation": "O console mostra mensagens e o comentário é só para quem lê."
+            },
+            {
                 "kind": "code",
                 "prompt": "Complete o comentário e a chamada do console.",
                 "template": "___ isto é um comentário\n___.log('Oi');",
@@ -85,6 +104,18 @@
                 "blanks": ["log", "'Olá!'"],
                 "extra": ["print", "Olá!"],
                 "explanation": "console.log recebe o texto entre aspas."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "console.log('Olá');",
+                    "console.log('Tudo bem?);",
+                    "console.log('Até mais');"
+                ],
+                "bug": 2,
+                "fix": "console.log('Tudo bem?');",
+                "explanation": "O texto abriu aspas e esqueceu de fechar."
             },
             {
                 "kind": "order",

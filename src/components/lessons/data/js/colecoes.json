@@ -40,6 +40,29 @@
                 "explanation": "push coloca no fim e pop tira o último."
             },
             {
+                "kind": "match",
+                "prompt": "Ligue cada método ao que ele faz.",
+                "pairs": [
+                    {
+                        "left": "push",
+                        "right": "Adiciona no fim do array"
+                    },
+                    {
+                        "left": "pop",
+                        "right": "Remove o último item"
+                    },
+                    {
+                        "left": "map",
+                        "right": "Transforma cada item"
+                    },
+                    {
+                        "left": "filter",
+                        "right": "Escolhe só alguns itens"
+                    }
+                ],
+                "explanation": "Os métodos de array já vêm prontos."
+            },
+            {
                 "kind": "choice",
                 "prompt": "O que aparece no console?",
                 "code": "const n = [1, 2, 3];\nconst d = n.map(x => x * 2);\nconsole.log(d);",
@@ -73,6 +96,20 @@
                 "blanks": ["nota"],
                 "extra": ["nome", "idade"],
                 "explanation": "Usamos o ponto com o nome da chave para trocar o valor."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "const aluno = {",
+                    "  nome: 'Ana',",
+                    "  idade: 20",
+                    "};",
+                    "console.log(aluno[nome]);"
+                ],
+                "bug": 5,
+                "fix": "console.log(aluno.nome);",
+                "explanation": "Para acessar a chave, use o ponto: aluno.nome."
             },
             {
                 "kind": "order",

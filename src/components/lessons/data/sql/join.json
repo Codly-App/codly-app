@@ -47,6 +47,29 @@
                 "explanation": "Linhas sem par em uma das tabelas ficam de fora."
             },
             {
+                "kind": "match",
+                "prompt": "Ligue cada termo ao seu papel.",
+                "pairs": [
+                    {
+                        "left": "INNER JOIN",
+                        "right": "Só linhas com par nas duas tabelas"
+                    },
+                    {
+                        "left": "ON",
+                        "right": "Diz qual coluna liga as tabelas"
+                    },
+                    {
+                        "left": "Chave estrangeira",
+                        "right": "Coluna que aponta para outra tabela"
+                    },
+                    {
+                        "left": "LEFT JOIN",
+                        "right": "Todas as linhas da tabela da esquerda"
+                    }
+                ],
+                "explanation": "O JOIN junta as tabelas e o ON diz como."
+            },
+            {
                 "kind": "code",
                 "prompt": "Complete:",
                 "template": "SELECT alunos.nome FROM alunos ___ JOIN matriculas ___ matriculas.aluno_id = alunos.id;",
@@ -87,6 +110,19 @@
                     "Ele não aparece"
                 ],
                 "explanation": "Sem par, as colunas da outra tabela vêm como NULL."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "SELECT alunos.nome, cursos.titulo",
+                    "FROM alunos",
+                    "LEFT JOIN cursos",
+                    "WHERE alunos.curso_id = cursos.id;"
+                ],
+                "bug": 4,
+                "fix": "ON alunos.curso_id = cursos.id;",
+                "explanation": "O JOIN usa ON para dizer como as tabelas se ligam. Com WHERE, o LEFT JOIN perde o sentido."
             },
             {
                 "kind": "code",

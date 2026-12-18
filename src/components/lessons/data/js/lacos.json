@@ -44,6 +44,29 @@
                 "explanation": "n diminui a cada volta e o laço para quando n chega a 0."
             },
             {
+                "kind": "match",
+                "prompt": "Ligue cada palavra ao que ela faz.",
+                "pairs": [
+                    {
+                        "left": "for",
+                        "right": "Repete um número conhecido de vezes"
+                    },
+                    {
+                        "left": "while",
+                        "right": "Repete enquanto a condição for verdadeira"
+                    },
+                    {
+                        "left": "break",
+                        "right": "Encerra o laço na hora"
+                    },
+                    {
+                        "left": "continue",
+                        "right": "Pula para a próxima volta"
+                    }
+                ],
+                "explanation": "Cada comando controla o laço de um jeito."
+            },
+            {
                 "kind": "code",
                 "prompt": "Complete o laço que aumenta n até 3.",
                 "template": "let n = 0;\n___ (n < 3) {\n  n___;\n}",
@@ -81,6 +104,20 @@
                 "code": "for (let i = 1; i <= 4; i++) {\n  if (i === 2) continue;\n  console.log(i);\n}",
                 "options": ["1, 3, 4", "1, 2, 3, 4", "1", "3, 4"],
                 "explanation": "continue pula só a volta do 2."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Este laço nunca termina. Qual linha causa isso?",
+                "lines": [
+                    "let n = 3;",
+                    "while (n > 0) {",
+                    "  console.log(n);",
+                    "  n++;",
+                    "}"
+                ],
+                "bug": 4,
+                "fix": "  n--;",
+                "explanation": "n aumenta e nunca chega a 0. Precisa diminuir."
             },
             {
                 "kind": "code",

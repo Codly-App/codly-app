@@ -39,6 +39,29 @@
                 "explanation": "=== compara o tipo também, e 5 é número enquanto '5' é texto."
             },
             {
+                "kind": "match",
+                "prompt": "Ligue cada operador ao que ele faz.",
+                "pairs": [
+                    {
+                        "left": "===",
+                        "right": "Igual"
+                    },
+                    {
+                        "left": "!==",
+                        "right": "Diferente"
+                    },
+                    {
+                        "left": ">=",
+                        "right": "Maior ou igual"
+                    },
+                    {
+                        "left": "%",
+                        "right": "Resto da divisão"
+                    }
+                ],
+                "explanation": "Comparações devolvem true ou false."
+            },
+            {
                 "kind": "code",
                 "prompt": "Complete para as duas linhas mostrarem true: maior ou igual a 18 e menor que 20.",
                 "template": "let idade = 18;\nconsole.log(idade ___ 18);\nconsole.log(idade ___ 20);",
@@ -76,6 +99,19 @@
                 "code": "let dia = 2;\nswitch (dia) {\n  case 1:\n    console.log('A');\n    break;\n  case 2:\n    console.log('B');\n    break;\n  default:\n    console.log('C');\n}",
                 "options": ["B", "A", "C", "A e B"],
                 "explanation": "Como dia é 2, o switch executa o case 2 e para no break."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha está errada?",
+                "lines": [
+                    "let nota = 7;",
+                    "if (nota = 6) {",
+                    "  console.log('Aprovado');",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "if (nota >= 6) {",
+                "explanation": "Um só = guarda valor. Para comparar, use === ou >=."
             },
             {
                 "kind": "order",

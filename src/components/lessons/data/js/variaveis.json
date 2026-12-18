@@ -46,6 +46,29 @@
                 "explanation": "Com aspas, o 5 é um texto."
             },
             {
+                "kind": "match",
+                "prompt": "Ligue cada item ao que ele é.",
+                "pairs": [
+                    {
+                        "left": "let",
+                        "right": "Variável que pode mudar"
+                    },
+                    {
+                        "left": "const",
+                        "right": "Variável que não muda"
+                    },
+                    {
+                        "left": "'Ana'",
+                        "right": "Texto (string)"
+                    },
+                    {
+                        "left": "5",
+                        "right": "Número"
+                    }
+                ],
+                "explanation": "Texto leva aspas, número não."
+            },
+            {
                 "kind": "code",
                 "prompt": "Complete para juntar os textos e mostrar Oi, Ana.",
                 "template": "let nome = 'Ana';\nconsole.log('Oi, ' ___ nome);",
@@ -79,6 +102,18 @@
                 "blanks": ["true", "null"],
                 "extra": ["yes", "none"],
                 "explanation": "true e null são valores próprios do JavaScript."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "let nome = 'Ana';",
+                    "let idade == 20;",
+                    "console.log(nome, idade);"
+                ],
+                "bug": 2,
+                "fix": "let idade = 20;",
+                "explanation": "Para guardar um valor use um só =. O == compara."
             },
             {
                 "kind": "choice",
