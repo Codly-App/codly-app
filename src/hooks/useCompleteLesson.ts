@@ -21,21 +21,33 @@ export function useCompleteLesson() {
     const queryClient = useQueryClient();
 
     return useMutation({
-        mutationFn: async ({ courseId, lessonId }: CompleteLessonInput) =>
-            (
-                await api.post<CompleteLessonResult>(
-                    `/me/courses/${courseId}/lessons/${lessonId}/complete`,
-                )
-            ).data,
+        mutationFn: async ({
+            courseId,
+            lessonId,
+        }: CompleteLessonInput): Promise<CompleteLessonResult> => {
+            const { data } = await api.post<Partial<CompleteLessonResult>>(
+                `/me/courses/${courseId}/lessons/${lessonId}/complete`,
+            );
+
+            // A API antiga não devolve algumas partes: completa para não quebrar a tela
+            return {
+                xpEarned: data.xpEarned ?? 0,
+                alreadyDone: data.alreadyDone ?? false,
+                lessonsDone: data.lessonsDone ?? 0,
+                newAchievements: data.newAchievements ?? [],
+            };
+        },
         onSuccess: (result, { courseId }) => {
             // A trilha avança na hora com o valor que a API devolveu
-            queryClient.setQueryData<Course[]>(COURSES_KEY, (courses) =>
-                courses?.map((course) =>
-                    course.id === courseId
-                        ? { ...course, lessonsDone: result.lessonsDone }
-                        : course,
-                ),
-            );
+            if (result.lessonsDone > 0) {
+                queryClient.setQueryData<Course[]>(COURSES_KEY, (courses) =>
+                    courses?.map((course) =>
+                        course.id === courseId
+                            ? { ...course, lessonsDone: result.lessonsDone }
+                            : course,
+                    ),
+                );
+            }
 
             return Promise.all([
                 queryClient.invalidateQueries({ queryKey: COURSES_KEY }),
