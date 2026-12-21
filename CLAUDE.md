@@ -14,7 +14,7 @@ App web (Next.js 16, React 19, TypeScript) empacotado com Capacitor para Android
 
 ## Estrutura de pastas
 
-- `src/app/`: só rotas. Cada `page.tsx` apenas monta o componente principal da tela.
+- `src/app/`: só rotas. Cada `page.tsx` apenas monta o componente principal da tela. As páginas de estado (`error.tsx`, `loading.tsx`, `not-found.tsx`) só montam `ErrorMain`, `LoadingMain` e `NotFoundMain` de `src/components/status/`. O erro mostra só o `digest`, nunca a mensagem, e o carregamento só aparece depois de 250 ms.
 - `src/components/ui/`: componentes compartilhados entre telas, divididos por tipo: `navigation/` (AppShell, BottomNav, SideNav, MenuItem, SubPageLayout), `buttons/` (IconButton, ThemeToggle, Switch, SettingToggle, SegmentedControl, SearchInput, LogoutButton) e `display/` (Avatar, ProgressBar, StatPill, SettingsGroup, EmptyState, CourseIcon, StreakFlame, StreakIcon). Crie uma nova subpasta só quando nenhuma dessas servir.
 - `src/components/<tela>/`: uma pasta por tela (ex.: `courses/`, `lessons/`, `friends/`, `profile/`), com tudo que só essa tela usa: componentes, hooks e chamadas à API.
 - Dentro de `src/components/<tela>/`, só o `XxxMain.tsx` fica na raiz. O resto vai em subpastas:
@@ -60,7 +60,7 @@ App web (Next.js 16, React 19, TypeScript) empacotado com Capacitor para Android
 - Nome do arquivo = nome do componente, em PascalCase e em inglês. Hooks em `useXxx.ts`.
 - Arquivos curtos e focados. Se um arquivo passa de cerca de 100 linhas, divida.
 - Props tipadas com `interface` no próprio arquivo do componente. Sem `any`.
-- Prefira `export function Nome` (exportação nomeada). `export default` só em `page.tsx` e `layout.tsx`. Até o `AuthGuard` é exportação nomeada (`import { AuthGuard }`).
+- Prefira `export function Nome` (exportação nomeada). `export default` só nos arquivos de rota que o Next exige: `page.tsx`, `layout.tsx`, `error.tsx`, `loading.tsx` e `not-found.tsx`. Até o `AuthGuard` é exportação nomeada (`import { AuthGuard }`).
 - Marque `"use client"` apenas nos arquivos que realmente precisam (estado, efeitos, eventos).
 - O React Compiler está ativo: não use `useMemo`, `useCallback` nem `memo` por padrão.
 
@@ -119,7 +119,7 @@ Use apenas classes de cor desta tabela. Classes como `text-muted` só podem ser 
 ## Verificação automática dos padrões
 
 - O teste `tests/conventions.test.mjs` confere estas regras. Rode `npm test` antes de commitar. Ele mostra, para cada erro, o arquivo, a linha e como corrigir.
-- Os hooks de `.githooks/` rodam sozinhos: na `develop` e em outras branches apenas **avisam**, e na `main` **bloqueiam** o commit e o envio. A ação `.github/workflows/padroes.yml` roda em todo Pull Request para a `main`. Não desligue nem contorne uma verificação sem avisar e justificar. `--no-verify` só em emergência, e o erro volta no Pull Request.
+- Os hooks de `.githooks/` rodam sozinhos e **bloqueiam em qualquer branch**: o `pre-commit` roda os padrões, o Biome nos arquivos do commit e o `tsc` (é o `npm run check`), e o `pre-push` roda tudo o que o deploy roda: padrões, Biome, `tsc` e o `next build` (é o `npm run verify`). A ação `.github/workflows/padroes.yml` repete a verificação em todo Pull Request para a `main`. Nunca use `--no-verify`: se o hook falhar, corrija a causa. Antes de dar uma tarefa como pronta, rode `npm run verify`.
 - Se uma regra reclama de algo **legítimo**, registre em `tests/conventions-baseline.json` com o motivo (`exceção: ...` para o que é justificado, `dívida: ...` para o que precisa ser corrigido). Não afrouxe a regra. Quando corrigir uma dívida, tire a linha da lista (o teste exige).
 - Regra nova de padrão entra no `CLAUDE.md` **e** em `tests/conventions.test.mjs`, juntos, para o documento e a verificação não se separarem.
 - Os arquivos de `.githooks/` usam final de linha LF e precisam ser executáveis (`.gitattributes` e `git update-index --chmod=+x`). Com CRLF o hook não reconhece a branch e deixa de bloquear na `main`.

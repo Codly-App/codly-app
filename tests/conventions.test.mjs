@@ -52,7 +52,8 @@ const allFiles = walk(path.join(ROOT, "src")).map(toRel);
 const codeFiles = allFiles.filter((f) => /\.(ts|tsx)$/.test(f));
 const tsxFiles = codeFiles.filter((f) => f.endsWith(".tsx"));
 const componentFiles = tsxFiles.filter((f) => f.startsWith("src/components/"));
-const isPageOrLayout = (f) => /\/(page|layout)\.tsx$/.test(f);
+const isRouteFile = (f) =>
+    /\/(page|layout|error|loading|not-found)\.tsx$/.test(f);
 const baseName = (f) => f.split("/").pop();
 
 function linesMatching(text, regex) {
@@ -136,9 +137,9 @@ const RULES = [
     },
     {
         id: "export-nomeado",
-        title: "export default fora de page.tsx e layout.tsx",
-        hint: "Use export function Nome. export default só em page.tsx e layout.tsx.",
-        files: () => codeFiles.filter((f) => !isPageOrLayout(f)),
+        title: "export default fora dos arquivos de rota do Next",
+        hint: "Use export function Nome. export default só em page, layout, error, loading e not-found (o Next exige).",
+        files: () => codeFiles.filter((f) => !isRouteFile(f)),
         find: ({ clean }) => linesMatching(clean, /^export default\b/),
     },
     {

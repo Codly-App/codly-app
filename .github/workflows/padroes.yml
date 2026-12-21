@@ -1,3 +1,5 @@
+# Roda os padrões do projeto, os tipos e o estilo em todo Pull Request para a main.
+# O build não roda aqui (precisa das variáveis do Firebase): ele roda no hook de envio e na Vercel.
 name: Padrões do projeto
 
 on:
@@ -25,3 +27,5 @@ jobs:
 
       - name: Conferir os tipos
         run: npx tsc --noEmit
+      - name: Conferir o estilo (Biome)
+        run: npm run lint

@@ -1,31 +1,24 @@
 #!/bin/sh
-
-branch=$(git rev-parse --abbrev-ref HEAD)
-
-# Para pular de propósito: SKIP_CHECKS=1 git commit ...
-if [ "$SKIP_CHECKS" = "1" ]; then
-    echo "Verificações puladas (SKIP_CHECKS=1)."
-    exit 0
-fi
+# Antes de cada commit confere os padrões, o estilo dos arquivos do commit e os tipos.
+# Se algo falhar, o commit é bloqueado em qualquer branch: corrija o erro e tente de novo.
 
 echo "Verificando os padrões do projeto..."
-if ! node --test --test-reporter=./tests/reporter.mjs tests/conventions.test.mjs; then
-    if [ "$branch" = "main" ]; then
-        echo ""
-        echo "COMMIT BLOQUEADO: corrija os erros acima e tente de novo."
-        echo "(Só em emergência: git commit --no-verify)"
-        exit 1
-    fi
+node --test --test-reporter=./tests/reporter.mjs tests/conventions.test.mjs || {
     echo ""
-    echo "AVISO: há erros de padrão (acima). Fora da main o commit passa, mas corrija antes do PR."
-fi
+    echo "COMMIT BLOQUEADO: corrija os padrões acima e tente de novo."
+    exit 1
+}
 
-if ! node node_modules/@biomejs/biome/bin/biome check --staged --no-errors-on-unmatched; then
-    if [ "$branch" = "main" ]; then
-        echo ""
-        echo "COMMIT BLOQUEADO: rode npx biome check --write e adicione os arquivos de novo (git add)."
-        exit 1
-    fi
+echo "Verificando o estilo (Biome)..."
+node node_modules/@biomejs/biome/bin/biome check --staged --no-errors-on-unmatched || {
     echo ""
-    echo "AVISO: o Biome encontrou problemas nos arquivos do commit. Fora da main o commit passa."
-fi
+    echo "COMMIT BLOQUEADO: rode npx biome check --write, adicione os arquivos de novo (git add) e tente de novo."
+    exit 1
+}
+
+echo "Conferindo os tipos..."
+node node_modules/typescript/bin/tsc --noEmit || {
+    echo ""
+    echo "COMMIT BLOQUEADO: corrija os erros de tipo acima."
+    exit 1
+}

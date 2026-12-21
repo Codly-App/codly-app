@@ -7,7 +7,9 @@ self.addEventListener("install", (event) => {
     event.waitUntil(
         caches
             .open(CACHE)
-            .then((cache) => cache.addAll([OFFLINE_URL, "/icons/icon-192.png"])),
+            .then((cache) =>
+                cache.addAll([OFFLINE_URL, "/icons/icon-192.png"]),
+            ),
     );
     self.skipWaiting();
 });
@@ -18,7 +20,9 @@ self.addEventListener("activate", (event) => {
             .keys()
             .then((keys) =>
                 Promise.all(
-                    keys.filter((key) => key !== CACHE).map((key) => caches.delete(key)),
+                    keys
+                        .filter((key) => key !== CACHE)
+                        .map((key) => caches.delete(key)),
                 ),
             )
             .then(() => self.clients.claim()),
@@ -33,12 +37,17 @@ self.addEventListener("fetch", (event) => {
 
     // Páginas: sempre da internet, e se não houver, mostra a página offline
     if (request.mode === "navigate") {
-        event.respondWith(fetch(request).catch(() => caches.match(OFFLINE_URL)));
+        event.respondWith(
+            fetch(request).catch(() => caches.match(OFFLINE_URL)),
+        );
         return;
     }
 
     // Arquivos estáticos: guarda na primeira vez e reaproveita depois
-    if (url.pathname.startsWith("/_next/static/") || url.pathname.startsWith("/icons/")) {
+    if (
+        url.pathname.startsWith("/_next/static/") ||
+        url.pathname.startsWith("/icons/")
+    ) {
         event.respondWith(
             caches.open(CACHE).then(async (cache) => {
                 const saved = await cache.match(request);

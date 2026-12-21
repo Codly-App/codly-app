@@ -1,24 +1,31 @@
 #!/bin/sh
+# Antes de enviar para o GitHub roda tudo o que o deploy roda: padrões, estilo, tipos e o build.
+# Se algo falhar, o envio é bloqueado em qualquer branch: corrija o erro e tente de novo.
 
-vai_para_main=0
-while read local_ref local_sha remote_ref remote_sha; do
-    if [ "$remote_ref" = "refs/heads/main" ]; then
-        vai_para_main=1
-    fi
-done
+echo "Verificando os padrões do projeto..."
+node --test --test-reporter=./tests/reporter.mjs tests/conventions.test.mjs || {
+    echo ""
+    echo "ENVIO BLOQUEADO: corrija os padrões acima."
+    exit 1
+}
 
-if [ "$SKIP_CHECKS" = "1" ]; then
-    exit 0
-fi
+echo "Verificando o estilo (Biome)..."
+node node_modules/@biomejs/biome/bin/biome check || {
+    echo ""
+    echo "ENVIO BLOQUEADO: rode npx biome check --write e faça um novo commit."
+    exit 1
+}
 
 echo "Conferindo os tipos..."
-if ! node node_modules/typescript/bin/tsc --noEmit; then
-    if [ "$vai_para_main" -eq 1 ]; then
-        echo ""
-        echo "ENVIO BLOQUEADO: corrija os erros de tipo acima."
-        echo "(Só em emergência: git push --no-verify)"
-        exit 1
-    fi
+node node_modules/typescript/bin/tsc --noEmit || {
     echo ""
-    echo "AVISO: há erros de tipo (acima). O envio para esta branch segue, mas corrija antes do PR."
-fi
+    echo "ENVIO BLOQUEADO: corrija os erros de tipo acima."
+    exit 1
+}
+
+echo "Gerando o build..."
+node node_modules/next/dist/bin/next build || {
+    echo ""
+    echo "ENVIO BLOQUEADO: o build falhou, e o deploy falharia igual."
+    exit 1
+}
