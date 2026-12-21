@@ -140,6 +140,15 @@
                     "1, 2, 4, 3"
                 ],
                 "explanation": "Primeiro o código normal (1 e 4), depois as promises (2) e por último o setTimeout (3)."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Crie uma Promise que resolve com o texto ok e use then para mostrar o valor. Depois do bloco, mostre também a linha fim (ela aparece primeiro, pois a promessa é assíncrona).",
+                "starter": "const p = Promise.resolve(\"ok\");\n",
+                "solution": "const p = Promise.resolve(\"ok\");\np.then((valor) => console.log(valor));\nconsole.log(\"fim\");",
+                "hint": "O then roda depois do código normal terminar, então fim vem antes.",
+                "explanation": "O console.log(\"fim\") roda na hora. O then só executa depois, por isso fim aparece primeiro e ok em seguida."
             }
         ]
     },
@@ -189,6 +198,15 @@
                 "bug": 2,
                 "fix": "p.then(v => console.log('ok', v)).catch(e => console.log(e.message));",
                 "explanation": "Sem catch, a rejeição fica sem tratamento. O catch recebe o erro e o programa segue."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Use Promise.all para esperar as promessas de dobrar 1, 2 e 3 (já criadas abaixo) e mostre a lista de resultados com console.log.",
+                "starter": "const dobrar = (n) => Promise.resolve(n * 2);\nconst tarefas = [dobrar(1), dobrar(2), dobrar(3)];",
+                "solution": "const dobrar = (n) => Promise.resolve(n * 2);\nconst tarefas = [dobrar(1), dobrar(2), dobrar(3)];\nPromise.all(tarefas).then((lista) => console.log(lista));",
+                "hint": "Promise.all recebe a lista de promessas e entrega a lista de valores no then.",
+                "explanation": "Promise.all espera as três e devolve os resultados na mesma ordem: [ 2, 4, 6 ]."
             }
         ]
     }

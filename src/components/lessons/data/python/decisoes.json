@@ -155,6 +155,15 @@
                 "bug": 2,
                 "fix": "if x > 5 and x < 10:",
                 "explanation": "No Python se escreve and, não &&."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Já existem nota = 7 e faltas = 8. Mostre Aprovado se a nota for pelo menos 6 e as faltas forem no máximo 5. Caso contrário, mostre Reprovado.",
+                "starter": "nota = 7\nfaltas = 8\n",
+                "solution": "nota = 7\nfaltas = 8\nif nota >= 6 and faltas <= 5:\n    print('Aprovado')\nelse:\n    print('Reprovado')\n",
+                "hint": "Junte as duas condições com and. O else cuida do outro caso.",
+                "explanation": "A nota 7 passa de 6, mas 8 faltas é mais que 5. Com and, as duas condições precisam ser verdadeiras, então cai no else e aparece Reprovado."
             }
         ]
     },
@@ -225,6 +234,15 @@
                 "bug": 3,
                 "fix": "    print('Positivo')",
                 "explanation": "O bloco do if precisa estar recuado."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Já existe temp = 25. Mostre Frio se for menor que 10, Agradável se for menor que 25, ou Quente nos outros casos. Depois, na linha de baixo, mostre True ou False para a pergunta: temp é par?",
+                "starter": "temp = 25\n",
+                "solution": "temp = 25\nif temp < 10:\n    print('Frio')\nelif temp < 25:\n    print('Agradável')\nelse:\n    print('Quente')\nprint(temp % 2 == 0)\n",
+                "hint": "Use if, elif e else, nessa ordem. Um número é par quando o resto da divisão por 2 é 0.",
+                "explanation": "25 não é menor que 10 nem menor que 25, então cai no else e aparece Quente. O resto de 25 por 2 é 1, então temp % 2 == 0 é False."
             }
         ]
     }

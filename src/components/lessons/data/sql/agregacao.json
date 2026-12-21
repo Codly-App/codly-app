@@ -139,6 +139,16 @@
                     "GROUP BY produto;"
                 ],
                 "explanation": "O GROUP BY vem depois do FROM e do WHERE."
+            },
+            {
+                "kind": "query",
+                "prompt": "Mostre cada cidade e quantos alunos moram nela. Use alunos(id, nome, cidade, idade, indicado_por).",
+                "dataset": "escola",
+                "starter": "SELECT cidade, \nFROM alunos\n",
+                "solution": "SELECT cidade, COUNT(*) FROM alunos GROUP BY cidade;",
+                "ordered": false,
+                "hint": "Use COUNT(*) e agrupe por cidade com GROUP BY.",
+                "explanation": "O GROUP BY cidade cria um grupo para cada cidade e o COUNT(*) conta as linhas de cada grupo: Fortaleza 2, Recife 2, Salvador 1 e Natal 1."
             }
         ]
     },
@@ -176,6 +186,16 @@
                     "HAVING AVG(valor) > 100;"
                 ],
                 "explanation": "O HAVING fica depois do GROUP BY."
+            },
+            {
+                "kind": "query",
+                "prompt": "Mostre o curso_id e a média das notas de cada curso, mas só dos cursos com média maior que 7. Use matriculas(aluno_id, curso_id, nota, data).",
+                "dataset": "escola",
+                "starter": "SELECT curso_id, AVG(nota)\nFROM matriculas\n",
+                "solution": "SELECT curso_id, AVG(nota) FROM matriculas GROUP BY curso_id HAVING AVG(nota) > 7;",
+                "ordered": false,
+                "hint": "Agrupe por curso_id e filtre os grupos com HAVING (o WHERE não enxerga a média).",
+                "explanation": "Primeiro as notas são agrupadas por curso e a média é calculada. Depois o HAVING descarta os grupos com média 7 ou menos. O curso 1 tem média 7,75 e o curso 2 tem 9. O curso 3 (média 6) sai."
             }
         ]
     }

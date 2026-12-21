@@ -171,6 +171,15 @@
                 "bug": 3,
                 "fix": "        break",
                 "explanation": "O break precisa estar recuado dentro do if."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Percorra os números de 1 a 7 com for e range. Mostre cada número, mas pule o 4 e pare o laço quando chegar ao 6.",
+                "starter": "for i in range(1, 8):\n    print(i)\n",
+                "solution": "for i in range(1, 8):\n    if i == 4:\n        continue\n    if i == 6:\n        break\n    print(i)\n",
+                "hint": "continue pula só a volta atual. break encerra o laço inteiro.",
+                "explanation": "O 4 é pulado pelo continue. Quando i chega a 6, o break encerra o laço. Por isso saem 1, 2, 3 e 5."
             }
         ]
     },
@@ -235,6 +244,15 @@
                 "blanks": ["6"],
                 "extra": ["5", "7"],
                 "explanation": "O final do range não entra, por isso 6."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Já existe total = 0. Com for, some os números pares de 1 a 10 em total e mostre o total. Depois, com while, conte de 3 até 1 mostrando cada número e, por fim, mostre Fim. Cada resultado em uma linha.",
+                "starter": "total = 0\n",
+                "solution": "total = 0\nfor i in range(1, 11):\n    if i % 2 == 0:\n        total = total + i\nprint(total)\nn = 3\nwhile n > 0:\n    print(n)\n    n = n - 1\nprint('Fim')\n",
+                "hint": "Para a contagem, comece com n = 3 e diminua 1 a cada volta. Não esqueça que range(1, 11) para antes do 11.",
+                "explanation": "Os pares de 1 a 10 são 2, 4, 6, 8 e 10, que somam 30. O while mostra 3, 2 e 1, porque n diminui até chegar a 0. Depois aparece Fim."
             }
         ]
     }

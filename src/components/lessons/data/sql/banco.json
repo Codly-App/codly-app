@@ -134,6 +134,16 @@
                 "blanks": ["vazia", "repetida"],
                 "extra": ["grande", "maiúscula"],
                 "explanation": "Ela precisa existir e ser única em toda a tabela."
+            },
+            {
+                "kind": "query",
+                "prompt": "A tabela cursos guarda os cursos da escola. Mostre todas as colunas e todas as linhas dela.",
+                "dataset": "escola",
+                "starter": "SELECT \nFROM cursos;",
+                "solution": "SELECT * FROM cursos;",
+                "ordered": false,
+                "hint": "O asterisco (*) significa todas as colunas.",
+                "explanation": "O SELECT * traz todas as colunas e o FROM cursos diz de qual tabela. Vêm os 4 cursos, cada um com id, titulo e preco."
             }
         ]
     },
@@ -162,6 +172,16 @@
                 "blanks": ["alunos", "id"],
                 "extra": ["nome", "idade"],
                 "explanation": "O nome da tabela é alunos e a chave primária é o id."
+            },
+            {
+                "kind": "query",
+                "prompt": "Mostre o id e o titulo de todos os cursos da tabela cursos(id, titulo, preco), nessa ordem.",
+                "dataset": "escola",
+                "starter": "SELECT \nFROM cursos;",
+                "solution": "SELECT id, titulo FROM cursos;",
+                "ordered": false,
+                "hint": "Escreva os nomes das duas colunas separados por vírgula.",
+                "explanation": "Em vez de todas as colunas, pedimos só id e titulo. O preço fica de fora, e as 4 linhas continuam aparecendo."
             }
         ]
     }

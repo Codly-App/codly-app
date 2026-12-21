@@ -1,6 +1,7 @@
-// Regras que o conteúdo de uma lição precisa cumprir: os 5 tipos de exercício e seus campos.
+// Regras que o conteúdo de uma lição precisa cumprir: os 8 tipos de exercício e seus campos.
 // Vale tanto para os arquivos JSON do app quanto para o que chega da API.
 import { z } from "zod";
+import { DATASETS } from "@/components/lessons/data/datasets";
 import type { BugExercise, CodeExercise } from "@/components/lessons/types";
 
 const choiceSchema = z.object({
@@ -75,6 +76,48 @@ const bugSchema = z
         ({ bug, ...rest }): BugExercise => ({ ...rest, bugIndex: bug - 1 }),
     );
 
+const querySchema = z.object({
+    kind: z.literal("query"),
+    prompt: z.string().min(1),
+    dataset: z
+        .string()
+        .refine((name) => name in DATASETS, "Banco de exemplo desconhecido."),
+    starter: z.string().default(""),
+    solution: z.string().min(1),
+    ordered: z.boolean().default(false),
+    hint: z.string().min(1),
+    explanation: z.string().min(1),
+});
+
+const scriptSchema = z.object({
+    kind: z.literal("script"),
+    language: z.enum(["javascript", "python"]),
+    prompt: z.string().min(1),
+    starter: z.string().default(""),
+    solution: z.string().min(1),
+    hint: z.string().min(1),
+    explanation: z.string().min(1),
+});
+
+const pageSchema = z.object({
+    kind: z.literal("page"),
+    prompt: z.string().min(1),
+    starter: z.string().default(""),
+    solution: z.string().min(1),
+    checks: z
+        .array(
+            z.object({
+                label: z.string().min(1),
+                selector: z.string().min(1),
+                property: z.string().min(1).optional(),
+                text: z.boolean().optional(),
+            }),
+        )
+        .min(1),
+    hint: z.string().min(1),
+    explanation: z.string().min(1),
+});
+
 export const lessonSchema = z.object({
     id: z.string().min(1),
     intro: z.string().min(1),
@@ -86,6 +129,9 @@ export const lessonSchema = z.object({
                 orderSchema,
                 matchSchema,
                 bugSchema,
+                querySchema,
+                scriptSchema,
+                pageSchema,
             ]),
         )
         .min(1),

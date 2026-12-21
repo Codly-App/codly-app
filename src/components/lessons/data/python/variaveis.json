@@ -168,6 +168,15 @@
                 "bug": 2,
                 "fix": "area = lado * lado",
                 "explanation": "A multiplicação usa *, não a letra x."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "As variáveis a = 17 e b = 5 já existem. Mostre a divisão inteira de a por b e, na linha de baixo, o resto dessa divisão.",
+                "starter": "a = 17\nb = 5\n",
+                "solution": "a = 17\nb = 5\nprint(a // b)\nprint(a % b)\n",
+                "hint": "Divisão inteira usa // e o resto usa %.",
+                "explanation": "17 // 5 dá 3, porque 5 cabe 3 vezes em 17. Sobram 2, que é o resultado de 17 % 5."
             }
         ]
     },
@@ -235,6 +244,15 @@
                 "bug": 3,
                 "fix": "print(f'Total: {preco * qtd}')",
                 "explanation": "Faltou fechar a chave }."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Já existem preco = 8, quantidade = 3 e total = preco * quantidade. Mostre Total: 24 e, na linha de baixo, Metade: 12.0, usando f-string e o valor de total.",
+                "starter": "preco = 8\nquantidade = 3\ntotal = preco * quantidade\n",
+                "solution": "preco = 8\nquantidade = 3\ntotal = preco * quantidade\nprint(f'Total: {total}')\nprint(f'Metade: {total / 2}')\n",
+                "hint": "Use f'Total: {total}'. Para a metade, divida total por 2 dentro das chaves.",
+                "explanation": "total vale 8 * 3 = 24. A divisão com / sempre dá decimal, por isso 24 / 2 aparece como 12.0."
             }
         ]
     }

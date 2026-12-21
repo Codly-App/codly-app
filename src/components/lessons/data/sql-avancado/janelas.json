@@ -110,6 +110,16 @@
                 "blanks": ["ORDER"],
                 "extra": ["PARTITION", "GROUP", "LEAD"],
                 "explanation": "LAG precisa de uma ordem, definida pelo ORDER BY dentro do OVER."
+            },
+            {
+                "kind": "query",
+                "prompt": "Mostre o aluno_id, a data, a nota e a nota anterior do mesmo aluno (em ordem de data). Na primeira matrícula de cada aluno, a anterior fica vazia. Use matriculas(aluno_id, curso_id, nota, data).",
+                "dataset": "escola",
+                "starter": "SELECT aluno_id, data, nota,\n  \nFROM matriculas;",
+                "solution": "SELECT aluno_id, data, nota, LAG(nota) OVER (PARTITION BY aluno_id ORDER BY data) FROM matriculas;",
+                "ordered": false,
+                "hint": "Use LAG(nota) OVER (PARTITION BY aluno_id ORDER BY data).",
+                "explanation": "O PARTITION BY separa as matrículas de cada aluno e o LAG pega a nota da linha anterior na ordem de data. Só Ana (nota 9 em 10/01 e 7 em 01/03) e Elisa (10 em 03/02 e 9 em 05/03) têm duas matrículas, então só a segunda linha delas tem nota anterior. Nas demais fica vazia (NULL)."
             }
         ]
     },
@@ -144,6 +154,15 @@
                 "bug": 4,
                 "fix": "WHERE pos = 1;",
                 "explanation": "A coluna criada na subconsulta se chama pos, e não posicao. Funções de janela precisam dessa subconsulta para serem filtradas."
+            },
+            {
+                "kind": "query",
+                "prompt": "Mostre aluno_id, nota e a posição da nota no ranking geral (da maior para a menor, com empates na mesma posição), na coluna posicao. Tabela: matriculas(aluno_id, curso_id, nota, data).",
+                "dataset": "escola",
+                "starter": "SELECT aluno_id, nota,\n  \nFROM matriculas;",
+                "solution": "SELECT aluno_id, nota, RANK() OVER (ORDER BY nota DESC) AS posicao FROM matriculas;",
+                "hint": "RANK() OVER (ORDER BY nota DESC) dá a mesma posição às notas iguais e pula as seguintes.",
+                "explanation": "RANK() numera as linhas pela nota em ordem decrescente sem juntar as linhas. As duas notas 9 dividem a posição 2, e a próxima nota recebe a posição 4."
             }
         ]
     }

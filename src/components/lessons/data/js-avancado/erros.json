@@ -143,6 +143,15 @@
                 "blanks": ["string"],
                 "extra": ["text", "String"],
                 "explanation": "typeof devolve 'string' em letras minúsculas."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Crie a função dividir(a, b) que lança um Error com a mensagem Divisão por zero quando b for 0 e, senão, devolve a / b. Chame dividir(10, 2) e mostre o resultado. Depois, dentro de try/catch, chame dividir(5, 0) e mostre a mensagem do erro no catch.",
+                "starter": "function dividir(a, b) {\n}\n",
+                "solution": "function dividir(a, b) {\n    if (b === 0) {\n        throw new Error(\"Divisão por zero\");\n    }\n    return a / b;\n}\nconsole.log(dividir(10, 2));\ntry {\n    dividir(5, 0);\n} catch (e) {\n    console.log(e.message);\n}",
+                "hint": "throw new Error(...) interrompe a função. O catch recebe o erro e a mensagem fica em e.message.",
+                "explanation": "dividir(10, 2) devolve 5. Com b igual a 0 a função lança o erro, o catch o captura e mostra Divisão por zero."
             }
         ]
     },
@@ -198,6 +207,15 @@
                 "bug": 8,
                 "fix": "console.log(loja.nomes());",
                 "explanation": "nomes é um método do objeto loja; sozinho, é um nome que não existe e dá ReferenceError."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Crie a função somar(lista) que lança um Error com a mensagem Lista inválida se o valor recebido não for um array (use Array.isArray). Senão, devolve a soma dos itens. Teste somar([1, 2, 3]) e somar(\"oi\"), mostrando o resultado ou a mensagem do erro (usando try/catch), nessa ordem.",
+                "starter": "function somar(lista) {\n}\n",
+                "solution": "function somar(lista) {\n    if (!Array.isArray(lista)) {\n        throw new Error(\"Lista inválida\");\n    }\n    return lista.reduce((t, n) => t + n, 0);\n}\nfor (const valor of [[1, 2, 3], \"oi\"]) {\n    try {\n        console.log(somar(valor));\n    } catch (e) {\n        console.log(e.message);\n    }\n}",
+                "hint": "Valide primeiro com Array.isArray e lance o erro. Para somar, reduce ajuda.",
+                "explanation": "A primeira chamada soma 1 + 2 + 3 e mostra 6. A segunda recebe um texto, o erro é lançado e o catch mostra Lista inválida."
             }
         ]
     }

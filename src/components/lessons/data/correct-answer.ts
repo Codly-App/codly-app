@@ -10,6 +10,14 @@ export function correctAnswerText(exercise: Exercise): string {
             .map((pair) => `${pair.left} → ${pair.right}`)
             .join(" · ");
     }
+    if (
+        exercise.kind === "query" ||
+        exercise.kind === "script" ||
+        exercise.kind === "page"
+    ) {
+        return exercise.solution;
+    }
+
     if (exercise.kind === "bug") {
         return `linha ${exercise.bugIndex + 1}: ${exercise.fix}`;
     }

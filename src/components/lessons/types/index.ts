@@ -1,4 +1,4 @@
-// Tipos da lição: os cinco tipos de exercício e o conteúdo completo.
+// Tipos da lição: os oito tipos de exercício e o conteúdo completo.
 export interface ChoiceExercise {
     kind: "choice";
     prompt: string;
@@ -45,12 +45,53 @@ export interface BugExercise {
     explanation: string;
 }
 
+export interface QueryExercise {
+    kind: "query";
+    prompt: string;
+    dataset: string;
+    starter: string;
+    solution: string;
+    ordered: boolean;
+    hint: string;
+    explanation: string;
+}
+
+export interface ScriptExercise {
+    kind: "script";
+    language: "javascript" | "python";
+    prompt: string;
+    starter: string;
+    solution: string;
+    hint: string;
+    explanation: string;
+}
+
+export interface PageCheck {
+    label: string;
+    selector: string;
+    property?: string;
+    text?: boolean;
+}
+
+export interface PageExercise {
+    kind: "page";
+    prompt: string;
+    starter: string;
+    solution: string;
+    checks: PageCheck[];
+    hint: string;
+    explanation: string;
+}
+
 export type Exercise =
     | ChoiceExercise
     | CodeExercise
     | OrderExercise
     | MatchExercise
-    | BugExercise;
+    | BugExercise
+    | QueryExercise
+    | ScriptExercise
+    | PageExercise;
 
 export interface LessonContent {
     id: string;

@@ -121,6 +121,15 @@
                 "code": "let x;\nconsole.log(x);",
                 "options": ["undefined", "null", "0", "Erro"],
                 "explanation": "Uma variável sem valor é undefined."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Crie a variável preco com o valor 20 e a variável qtd com o valor 3. Mostre o total (preco vezes qtd).",
+                "starter": "const preco = 20;\n",
+                "solution": "const preco = 20;\nconst qtd = 3;\nconsole.log(preco * qtd);",
+                "hint": "Multiplicar usa o sinal *. Mostre o resultado com console.log.",
+                "explanation": "20 vezes 3 dá 60, e é isso que aparece no console."
             }
         ]
     },
@@ -153,6 +162,15 @@
                     "console.log(nome, pontos);"
                 ],
                 "explanation": "Primeiro criamos as variáveis, depois somamos e mostramos."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Crie a variável let pontos com 10. Some 5 nela, depois mostre pontos. Por fim, mostre o texto Pontos: seguido do valor (ex.: Pontos: 15).",
+                "starter": "let pontos = 10;\n",
+                "solution": "let pontos = 10;\npontos = pontos + 5;\nconsole.log(pontos);\nconsole.log(\"Pontos: \" + pontos);",
+                "hint": "Uma variável let pode receber um novo valor. Depois use + para juntar o texto com o número.",
+                "explanation": "pontos começa com 10 e vira 15 depois da soma. Primeiro aparece 15 e depois Pontos: 15."
             }
         ]
     }

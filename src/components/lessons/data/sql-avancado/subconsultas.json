@@ -122,6 +122,16 @@
                 "code": "SELECT AVG(total) AS media\nFROM (\n  SELECT aluno_id, COUNT(*) AS total\n  FROM matriculas\n  GROUP BY aluno_id\n) AS t;",
                 "options": ["1.6", "2", "1", "8"],
                 "explanation": "A subconsulta no FROM conta as matrículas por aluno (2, 1, 2, 1, 2) e a consulta de fora tira a média: 8 / 5 = 1,6."
+            },
+            {
+                "kind": "query",
+                "prompt": "Mostre o nome dos alunos que têm pelo menos uma matrícula com nota 9 ou mais. Use EXISTS. Tabelas: alunos(id, nome, cidade, idade, indicado_por), cursos(id, titulo, preco) e matriculas(aluno_id, curso_id, nota, data).",
+                "dataset": "escola",
+                "starter": "SELECT nome\nFROM alunos a\nWHERE ",
+                "solution": "SELECT nome FROM alunos a WHERE EXISTS (SELECT 1 FROM matriculas m WHERE m.aluno_id = a.id AND m.nota >= 9);",
+                "ordered": false,
+                "hint": "Dentro do EXISTS, ligue m.aluno_id a a.id e filtre m.nota >= 9.",
+                "explanation": "Para cada aluno, o EXISTS testa se a subconsulta acha alguma matrícula dele com nota >= 9. Só Ana (9) e Elisa (10 e 9) passam."
             }
         ]
     },
@@ -160,6 +170,15 @@
                     "SELECT nome FROM alunos WHERE (SELECT aluno_id FROM matriculas) = 10;"
                 ],
                 "explanation": "A coluna nota fica em matriculas, então a subconsulta devolve os aluno_id com nota 10 e o IN compara com o id do aluno."
+            },
+            {
+                "kind": "query",
+                "prompt": "Escreva uma consulta que mostre o nome dos alunos com idade acima da média de idade de todos. Tabela: alunos(id, nome, cidade, idade, indicado_por).",
+                "dataset": "escola",
+                "starter": "SELECT nome FROM alunos\nWHERE idade > ",
+                "solution": "SELECT nome FROM alunos WHERE idade > (SELECT AVG(idade) FROM alunos);",
+                "hint": "A média vem de uma subconsulta entre parênteses: (SELECT AVG(idade) FROM alunos). Use-a depois do >.",
+                "explanation": "A subconsulta calcula a média de idade (26,5) uma vez, e o WHERE compara a idade de cada aluno com esse valor. Só Diego (30), Elisa (28) e Fabio (35) passam."
             }
         ]
     }

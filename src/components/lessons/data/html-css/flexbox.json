@@ -190,6 +190,36 @@
                 "prompt": "Dois itens com flex: 1 dentro de um container de 400px. Quanto cada um ocupa?",
                 "options": ["200px", "400px", "100px", "300px"],
                 "explanation": "Eles dividem o espaço igualmente."
+            },
+            {
+                "kind": "page",
+                "prompt": "Na .lista, use flexbox: display flex, espaço entre os itens (gap) de 12px e quebra de linha (flex-wrap: wrap). Cada .item deve ter flex: 1.",
+                "starter": "<style>.item { background-color: #f3e8ff; }</style><div class=\"lista\"><div class=\"item\">1</div><div class=\"item\">2</div><div class=\"item\">3</div></div>",
+                "solution": "<style>.item { background-color: #f3e8ff; flex: 1; } .lista { display: flex; gap: 12px; flex-wrap: wrap; }</style><div class=\"lista\"><div class=\"item\">1</div><div class=\"item\">2</div><div class=\"item\">3</div></div>",
+                "checks": [
+                    {
+                        "label": "A .lista usa display flex",
+                        "selector": ".lista",
+                        "property": "display"
+                    },
+                    {
+                        "label": "O gap é de 12px",
+                        "selector": ".lista",
+                        "property": "column-gap"
+                    },
+                    {
+                        "label": "Os itens podem quebrar de linha (wrap)",
+                        "selector": ".lista",
+                        "property": "flex-wrap"
+                    },
+                    {
+                        "label": "Os itens crescem com flex: 1",
+                        "selector": ".item",
+                        "property": "flex-grow"
+                    }
+                ],
+                "hint": "O gap vai no container, e o flex: 1 vai em cada item.",
+                "explanation": "display: flex cria o container, gap separa os itens, flex-wrap: wrap deixa passar para a próxima linha e flex: 1 faz cada item dividir o espaço livre."
             }
         ]
     },
@@ -247,6 +277,41 @@
                 "prompt": "Para o justify-content agir na vertical, qual direção usar?",
                 "options": ["column", "row", "wrap", "reverse"],
                 "explanation": "Em column o eixo principal é vertical."
+            },
+            {
+                "kind": "page",
+                "prompt": "Estilize dentro do <style>: a .barra com display flex, itens nas pontas (justify-content: space-between) e centralizados na vertical (align-items: center); e o .menu com display flex, em coluna (flex-direction: column) e gap de 8px.",
+                "starter": "<style>.barra { background-color: #5b21b6; color: white; padding: 12px; }</style><div class=\"barra\"><span>Codly</span><span>Entrar</span></div><div class=\"menu\"><a>Início</a><a>Cursos</a><a>Perfil</a></div>",
+                "solution": "<style>.barra { background-color: #5b21b6; color: white; padding: 12px; display: flex; justify-content: space-between; align-items: center; } .menu { display: flex; flex-direction: column; gap: 8px; }</style><div class=\"barra\"><span>Codly</span><span>Entrar</span></div><div class=\"menu\"><a>Início</a><a>Cursos</a><a>Perfil</a></div>",
+                "checks": [
+                    {
+                        "label": "A .barra usa space-between",
+                        "selector": ".barra",
+                        "property": "justify-content"
+                    },
+                    {
+                        "label": "A .barra alinha ao centro na vertical",
+                        "selector": ".barra",
+                        "property": "align-items"
+                    },
+                    {
+                        "label": "O .menu usa display flex",
+                        "selector": ".menu",
+                        "property": "display"
+                    },
+                    {
+                        "label": "O .menu está em coluna",
+                        "selector": ".menu",
+                        "property": "flex-direction"
+                    },
+                    {
+                        "label": "O .menu tem gap de 8px",
+                        "selector": ".menu",
+                        "property": "row-gap"
+                    }
+                ],
+                "hint": "justify-content age no eixo principal; em coluna, o eixo principal é vertical.",
+                "explanation": "space-between empurra os itens para as pontas, align-items: center centraliza no outro eixo, column empilha e gap separa os itens."
             }
         ]
     }

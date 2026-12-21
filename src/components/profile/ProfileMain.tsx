@@ -4,6 +4,7 @@
 import { PLAN_LABELS } from "@/components/profile/data/plan-labels";
 import { ProfileAchievements } from "@/components/profile/sections/ProfileAchievements";
 import { ProfileHeader } from "@/components/profile/sections/ProfileHeader";
+import { ProfileLearningGoal } from "@/components/profile/sections/ProfileLearningGoal";
 import { ProfileLevelCard } from "@/components/profile/sections/ProfileLevelCard";
 import { ProfileMenu } from "@/components/profile/sections/ProfileMenu";
 import { ProfileStats } from "@/components/profile/sections/ProfileStats";
@@ -11,12 +12,14 @@ import type { ProfileUser } from "@/components/profile/types";
 import { LogoutButton } from "@/components/ui/buttons/LogoutButton";
 import { AppShell } from "@/components/ui/navigation/AppShell";
 import { useProfile } from "@/hooks/useProfile";
+import { useSettings } from "@/hooks/useSettings";
 import { useSummary } from "@/hooks/useSummary";
 import { getAuthUserInfo } from "@/lib/auth-user";
 
 export function ProfileMain() {
     const { data, isError } = useSummary();
     const { data: profile } = useProfile();
+    const { data: settings, dataUpdatedAt } = useSettings();
     const identity = {
         ...getAuthUserInfo(),
     };
@@ -54,6 +57,10 @@ export function ProfileMain() {
                         ? "Não foi possível carregar seu progresso."
                         : "Carregando seu progresso..."}
                 </p>
+            )}
+
+            {dataUpdatedAt > 0 && settings.onboarding.completed && (
+                <ProfileLearningGoal settings={settings} />
             )}
 
             <ProfileMenu />

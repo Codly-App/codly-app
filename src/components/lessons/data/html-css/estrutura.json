@@ -195,6 +195,31 @@
                 "bug": 1,
                 "fix": "<a href=\"https://codly.app\">Codly</a>",
                 "explanation": "O link usa href. O src é da imagem."
+            },
+            {
+                "kind": "page",
+                "prompt": "Crie na página: um título <h1> com o texto Meu site, um parágrafo <p> com o texto Bem-vindo ao meu site e um link <a> com o texto Visite o Codly (o href pode ser https://codly.app).",
+                "starter": "<h1>Meu site</h1>",
+                "solution": "<h1>Meu site</h1><p>Bem-vindo ao meu site</p><a href=\"https://codly.app\">Visite o Codly</a>",
+                "checks": [
+                    {
+                        "label": "O título h1 existe com o texto certo",
+                        "selector": "h1",
+                        "text": true
+                    },
+                    {
+                        "label": "O parágrafo existe com o texto certo",
+                        "selector": "p",
+                        "text": true
+                    },
+                    {
+                        "label": "O link existe com o texto certo",
+                        "selector": "a",
+                        "text": true
+                    }
+                ],
+                "hint": "O link usa a tag <a>, e o destino vai no atributo href.",
+                "explanation": "O <h1> é o título, o <p> é o parágrafo e o <a href=\"...\"> cria o link. O texto entre as tags é o que aparece na tela."
             }
         ]
     },
@@ -267,6 +292,40 @@
                     }
                 ],
                 "explanation": "Cada necessidade tem sua tag."
+            },
+            {
+                "kind": "page",
+                "prompt": "Monte a página: um <h1> com o texto Receitas; um parágrafo <p> com o texto Bolo de cenoura é fácil. onde a palavra cenoura fica dentro de uma tag <strong>; um link <a> com o texto Ver mais; e uma imagem <img> com src=\"bolo.png\" e alt=\"Bolo de cenoura\".",
+                "starter": "<h1>Receitas</h1><p>Bolo de cenoura é fácil.</p>",
+                "solution": "<h1>Receitas</h1><p>Bolo de <strong>cenoura</strong> é fácil.</p><a href=\"https://codly.app\">Ver mais</a><img src=\"bolo.png\" alt=\"Bolo de cenoura\">",
+                "checks": [
+                    {
+                        "label": "O título h1 existe com o texto certo",
+                        "selector": "h1",
+                        "text": true
+                    },
+                    {
+                        "label": "O parágrafo tem o texto completo",
+                        "selector": "p",
+                        "text": true
+                    },
+                    {
+                        "label": "A palavra cenoura está dentro de <strong>",
+                        "selector": "p strong",
+                        "text": true
+                    },
+                    {
+                        "label": "O link existe com o texto certo",
+                        "selector": "a",
+                        "text": true
+                    },
+                    {
+                        "label": "A imagem existe",
+                        "selector": "img"
+                    }
+                ],
+                "hint": "Coloque <strong> e </strong> só em volta da palavra cenoura, dentro do parágrafo. A <img> não tem tag de fechamento.",
+                "explanation": "O <strong> fica dentro do <p> e destaca só uma palavra. O link usa <a href> e a imagem usa <img> com src e alt, sem tag de fechamento."
             }
         ]
     }

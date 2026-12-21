@@ -123,6 +123,15 @@
                     "console.log(dobro(3));"
                 ],
                 "explanation": "Com chaves, é preciso usar return."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Crie a função dobro que recebe um número e devolve o dobro dele. Mostre dobro(4) e dobro(10), um por linha.",
+                "starter": "function dobro(n) {\n}\n",
+                "solution": "function dobro(n) {\n    return n * 2;\n}\nconsole.log(dobro(4));\nconsole.log(dobro(10));",
+                "hint": "Use return dentro da função para devolver o valor.",
+                "explanation": "dobro(4) devolve 8 e dobro(10) devolve 20. Cada chamada dentro do console.log mostra o valor devolvido."
             }
         ]
     },
@@ -155,6 +164,15 @@
                     "console.log(media(4, 6));"
                 ],
                 "explanation": "(4 + 6) / 2 = 5."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Crie a função saudacao(nome) que devolve o texto Olá, seguido do nome e de !. Mostre saudacao(\"Leo\") e saudacao(\"Bia\"), um por linha.",
+                "starter": "function saudacao(nome) {\n}\n",
+                "solution": "function saudacao(nome) {\n    return \"Olá, \" + nome + \"!\";\n}\nconsole.log(saudacao(\"Leo\"));\nconsole.log(saudacao(\"Bia\"));",
+                "hint": "Junte os textos com + e devolva o resultado com return.",
+                "explanation": "A função monta o texto com o nome recebido. Aparecem Olá, Leo! e depois Olá, Bia!."
             }
         ]
     }

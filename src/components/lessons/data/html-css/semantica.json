@@ -180,6 +180,36 @@
                     "Elas são obrigatórias para o HTML funcionar"
                 ],
                 "explanation": "As tags semânticas descrevem o papel de cada parte da página."
+            },
+            {
+                "kind": "page",
+                "prompt": "Crie uma página com tags semânticas: um <header> com um <h1> de texto Minha loja; um <nav> com um link <a> de texto Início; um <main> com um <p> de texto Bem-vindo!; e um <footer> com o texto Feito com carinho.",
+                "starter": "<header><h1>Minha loja</h1></header><main></main>",
+                "solution": "<header><h1>Minha loja</h1></header><nav><a href=\"https://codly.app\">Início</a></nav><main><p>Bem-vindo!</p></main><footer>Feito com carinho</footer>",
+                "checks": [
+                    {
+                        "label": "O header tem o título h1 certo",
+                        "selector": "header h1",
+                        "text": true
+                    },
+                    {
+                        "label": "O nav tem o link certo",
+                        "selector": "nav a",
+                        "text": true
+                    },
+                    {
+                        "label": "O main tem o parágrafo certo",
+                        "selector": "main p",
+                        "text": true
+                    },
+                    {
+                        "label": "O footer tem o texto certo",
+                        "selector": "footer",
+                        "text": true
+                    }
+                ],
+                "hint": "Cada tag semântica envolve o seu conteúdo: <nav> envolve o link, <main> envolve o parágrafo.",
+                "explanation": "<header>, <nav>, <main> e <footer> dão significado a cada parte da página e guardam o conteúdo de cada área."
             }
         ]
     },
@@ -249,6 +279,41 @@
                     "</form>"
                 ],
                 "explanation": "O formulário envolve o label, o campo e o botão."
+            },
+            {
+                "kind": "page",
+                "prompt": "Crie: um <h2> com o texto Lista de compras; uma lista <ul> com 3 itens <li>, na ordem: Arroz, Feijão, Café; e uma tabela <table> com uma linha de cabeçalho (dois <th>: Item e Qtd) e uma linha de dados (dois <td>: Arroz e 2).",
+                "starter": "<h2>Lista de compras</h2><ul><li>Arroz</li><li>Feijão</li></ul>",
+                "solution": "<h2>Lista de compras</h2><ul><li>Arroz</li><li>Feijão</li><li>Café</li></ul><table><tr><th>Item</th><th>Qtd</th></tr><tr><td>Arroz</td><td>2</td></tr></table>",
+                "checks": [
+                    {
+                        "label": "O título h2 existe com o texto certo",
+                        "selector": "h2",
+                        "text": true
+                    },
+                    {
+                        "label": "O terceiro item da lista é Café",
+                        "selector": "ul li:nth-child(3)",
+                        "text": true
+                    },
+                    {
+                        "label": "A tabela tem o cabeçalho Item",
+                        "selector": "table th",
+                        "text": true
+                    },
+                    {
+                        "label": "A tabela tem a célula Arroz",
+                        "selector": "table td",
+                        "text": true
+                    },
+                    {
+                        "label": "A célula de quantidade é 2",
+                        "selector": "table td:nth-child(2)",
+                        "text": true
+                    }
+                ],
+                "hint": "Cada item da lista é um <li>. Na tabela, <tr> é a linha, <th> é cabeçalho e <td> é dado.",
+                "explanation": "A <ul> agrupa os <li>. A <table> usa <tr> para cada linha, <th> para o cabeçalho e <td> para os dados."
             }
         ]
     }

@@ -148,6 +148,15 @@
                 "bug": 2,
                 "fix": "print(p['idade'])",
                 "explanation": "A chave é 'idade' com i minúsculo."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Já existe pessoa = {'nome': 'Ana', 'idade': 20}. Adicione a chave cidade com o valor 'Rio'. Depois mostre quantos itens o dicionário tem e, na linha de baixo, o valor de cidade.",
+                "starter": "pessoa = {'nome': 'Ana', 'idade': 20}\n",
+                "solution": "pessoa = {'nome': 'Ana', 'idade': 20}\npessoa['cidade'] = 'Rio'\nprint(len(pessoa))\nprint(pessoa['cidade'])\n",
+                "hint": "Para criar uma chave nova, atribua com pessoa['chave'] = valor. len() conta os pares.",
+                "explanation": "Depois de adicionar cidade, o dicionário passa a ter 3 pares: nome, idade e cidade. Ler pessoa['cidade'] devolve Rio."
             }
         ]
     },
@@ -216,6 +225,15 @@
                 "bug": 4,
                 "fix": "    total = total + n",
                 "explanation": "O corpo do for precisa estar recuado."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Já existe notas = [7, 9, 5]. Adicione 10 ao fim e ordene a lista. Mostre a lista e, na linha de baixo, o último item dela. Depois crie alunos = {'Ana': 8}, adicione 'Léo' com valor 6 e mostre o dicionário.",
+                "starter": "notas = [7, 9, 5]\n",
+                "solution": "notas = [7, 9, 5]\nnotas.append(10)\nnotas.sort()\nprint(notas)\nprint(notas[-1])\nalunos = {'Ana': 8}\nalunos['Léo'] = 6\nprint(alunos)\n",
+                "hint": "Use append e sort na lista. A posição -1 é o último item.",
+                "explanation": "Com o 10 no fim e a lista ordenada, ela fica [5, 7, 9, 10]. O último item é 10. O dicionário ganha a chave 'Léo', e aparece {'Ana': 8, 'Léo': 6}."
             }
         ]
     }

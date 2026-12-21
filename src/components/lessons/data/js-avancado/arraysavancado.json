@@ -137,6 +137,15 @@
                     "console.log(notas);"
                 ],
                 "explanation": "b - a coloca os maiores primeiro."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Com precos = [10, 20, 30], use map para criar uma lista com o preço mais 5 e mostre o total dessa nova lista usando reduce.",
+                "starter": "const precos = [10, 20, 30];\n",
+                "solution": "const precos = [10, 20, 30];\nconst novos = precos.map((p) => p + 5);\nconst total = novos.reduce((soma, p) => soma + p, 0);\nconsole.log(total);",
+                "hint": "map devolve uma nova lista. reduce junta tudo em um valor, começando em 0.",
+                "explanation": "map gera [15, 25, 35] e reduce soma esses valores: o total é 75."
             }
         ]
     },
@@ -182,6 +191,15 @@
                 "bug": 4,
                 "fix": "console.log(nomes.length);",
                 "explanation": "length é uma propriedade, não uma função. Com parênteses dá TypeError."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Com idades = [12, 18, 25, 9, 40], pegue só os maiores de idade (18 ou mais), dobre cada idade e mostre a lista final com console.log.",
+                "starter": "const idades = [12, 18, 25, 9, 40];\n",
+                "solution": "const idades = [12, 18, 25, 9, 40];\nconst resultado = idades.filter((i) => i >= 18).map((i) => i * 2);\nconsole.log(resultado);",
+                "hint": "Encadeie filter e depois map no mesmo array.",
+                "explanation": "filter deixa 18, 25 e 40. Depois map dobra cada um e o console mostra [ 36, 50, 80 ]."
             }
         ]
     }

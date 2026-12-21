@@ -150,6 +150,15 @@
                 "code": "const multiplicarPor = n => x => x * n;\nconst triplo = multiplicarPor(3);\nconsole.log(triplo(5));",
                 "options": ["15", "8", "3", "5"],
                 "explanation": "multiplicarPor(3) devolve uma função que lembra n = 3, e ela multiplica 5 por 3."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Crie a função criarContador que devolve uma função. Cada vez que a função devolvida é chamada, ela soma 1 a um contador interno (começa em 0) e devolve o valor. Chame o contador três vezes mostrando o valor.",
+                "starter": "function criarContador() {\n}\n",
+                "solution": "function criarContador() {\n    let c = 0;\n    return () => {\n        c = c + 1;\n        return c;\n    };\n}\nconst contar = criarContador();\nconsole.log(contar());\nconsole.log(contar());\nconsole.log(contar());",
+                "hint": "A variável c fica dentro de criarContador, e a função devolvida continua enxergando ela.",
+                "explanation": "A função interna lembra do c. Cada chamada aumenta o valor e devolve: aparecem 1, 2 e 3."
             }
         ]
     },
@@ -206,6 +215,15 @@
                 "bug": 3,
                 "fix": "  return () => { n = n + 1; return n; };",
                 "explanation": "n + 1 calcula o valor mas não guarda em lugar nenhum. É preciso atribuir de volta a n."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Crie a função multiplicador(x) que devolve uma função que multiplica um número por x. Crie triplo = multiplicador(3) e dobro = multiplicador(2). Mostre triplo(5) e dobro(5), um por linha.",
+                "starter": "function multiplicador(x) {\n}\n",
+                "solution": "function multiplicador(x) {\n    return (n) => n * x;\n}\nconst triplo = multiplicador(3);\nconst dobro = multiplicador(2);\nconsole.log(triplo(5));\nconsole.log(dobro(5));",
+                "hint": "A função devolvida usa o x da função de fora. Cada chamada de multiplicador guarda o seu próprio x.",
+                "explanation": "triplo guarda x = 3 e dobro guarda x = 2. Por isso triplo(5) dá 15 e dobro(5) dá 10."
             }
         ]
     }

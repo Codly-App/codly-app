@@ -124,6 +124,15 @@
                     "}"
                 ],
                 "explanation": "O if abre o bloco, o else vem depois do fechamento."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Com a variável idade igual a 20, mostre Adulto se idade for 18 ou mais, senão mostre Menor.",
+                "starter": "const idade = 20;\n",
+                "solution": "const idade = 20;\nif (idade >= 18) {\n    console.log(\"Adulto\");\n} else {\n    console.log(\"Menor\");\n}",
+                "hint": "Use if com a condição idade >= 18 e um else para o outro caso.",
+                "explanation": "20 é maior ou igual a 18, então a condição é verdadeira e aparece Adulto."
             }
         ]
     },
@@ -155,6 +164,15 @@
                     "else console.log('Boa tarde');"
                 ],
                 "explanation": "Como 15 não é menor que 12, vale o else."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Com nota igual a 7, mostre Ótimo se a nota for 9 ou mais, Bom se for 6 ou mais, e Estude mais nos outros casos.",
+                "starter": "const nota = 7;\n",
+                "solution": "const nota = 7;\nif (nota >= 9) {\n    console.log(\"Ótimo\");\n} else if (nota >= 6) {\n    console.log(\"Bom\");\n} else {\n    console.log(\"Estude mais\");\n}",
+                "hint": "Encadeie if, else if e else, começando pela condição mais exigente.",
+                "explanation": "7 não é maior ou igual a 9, mas é maior ou igual a 6. Por isso entra no else if e aparece Bom."
             }
         ]
     }

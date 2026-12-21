@@ -119,6 +119,16 @@
                 "blanks": ["ROLLBACK"],
                 "extra": ["COMMIT", "SAVE", "UNDO"],
                 "explanation": "ROLLBACK cancela as alterações da transação e deixa os dados como estavam."
+            },
+            {
+                "kind": "query",
+                "prompt": "Inicie uma transação, apague todas as matrículas, desfaça tudo com ROLLBACK e depois conte quantas linhas há em matriculas.",
+                "dataset": "escola",
+                "starter": "BEGIN;\n",
+                "solution": "BEGIN; DELETE FROM matriculas; ROLLBACK; SELECT COUNT(*) FROM matriculas;",
+                "ordered": false,
+                "hint": "Depois do DELETE use ROLLBACK para desfazer, e termine com o SELECT COUNT(*).",
+                "explanation": "O ROLLBACK desfaz o DELETE, então nada foi apagado. O COUNT(*) mostra as 8 matrículas que continuam na tabela."
             }
         ]
     },
@@ -157,6 +167,15 @@
                 "bug": 4,
                 "fix": "COMMIT;",
                 "explanation": "ROLLBACK desfaz as duas alterações. Para confirmar a transferência é preciso COMMIT."
+            },
+            {
+                "kind": "query",
+                "prompt": "Crie um índice chamado idx_cidade na coluna cidade da tabela alunos e, na mesma execução, liste o nome dos alunos que moram em Recife. Termine cada comando com ponto e vírgula.",
+                "dataset": "escola",
+                "starter": "CREATE INDEX ",
+                "solution": "CREATE INDEX idx_cidade ON alunos(cidade); SELECT nome FROM alunos WHERE cidade = 'Recife';",
+                "hint": "A forma é CREATE INDEX nome ON tabela(coluna); e depois um SELECT com WHERE cidade = 'Recife';",
+                "explanation": "O CREATE INDEX cria o índice idx_cidade para buscas por cidade mais rápidas, e o SELECT seguinte usa o filtro de cidade. A saída mostra os alunos de Recife: Bruno e Elisa."
             }
         ]
     }

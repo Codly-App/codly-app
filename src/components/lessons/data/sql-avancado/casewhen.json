@@ -112,6 +112,16 @@
                 "code": "SELECT strftime('%m', '2025-03-05');",
                 "options": ["03", "2025", "05", "03-05"],
                 "explanation": "O formato %m extrai o mês da data como texto de 2 dígitos."
+            },
+            {
+                "kind": "query",
+                "prompt": "Mostre uma única coluna com o nome do aluno em maiúsculas, seguido de ' - ' e da cidade. Exemplo: ANA - Fortaleza. Tabelas: alunos(id, nome, cidade, idade, indicado_por), cursos(id, titulo, preco) e matriculas(aluno_id, curso_id, nota, data).",
+                "dataset": "escola",
+                "starter": "SELECT \nFROM alunos;",
+                "solution": "SELECT UPPER(nome) || ' - ' || cidade FROM alunos;",
+                "ordered": false,
+                "hint": "UPPER(nome) deixa em maiúsculas; || junta os textos.",
+                "explanation": "O UPPER deixa o nome em maiúsculas e o || junta nome, ' - ' e cidade em um só texto. Saem 6 linhas, como ANA - Fortaleza e BRUNO - Recife."
             }
         ]
     },
@@ -156,6 +166,15 @@
                     }
                 ],
                 "explanation": "São as funções de texto mais usadas no dia a dia."
+            },
+            {
+                "kind": "query",
+                "prompt": "Mostre o nome do aluno e uma coluna situacao com Aprovado quando a nota for 7 ou mais, e Recuperação nos outros casos. Use alunos(id, nome, ...) e matriculas(aluno_id, curso_id, nota, data).",
+                "dataset": "escola",
+                "starter": "SELECT a.nome,\n  \nFROM matriculas m\nJOIN alunos a ON a.id = m.aluno_id;",
+                "solution": "SELECT a.nome, CASE WHEN m.nota >= 7 THEN 'Aprovado' ELSE 'Recuperação' END AS situacao FROM matriculas m JOIN alunos a ON a.id = m.aluno_id;",
+                "hint": "Use CASE WHEN m.nota >= 7 THEN ... ELSE ... END AS situacao. Textos ficam entre aspas simples.",
+                "explanation": "O CASE avalia cada linha: se a nota é maior ou igual a 7 devolve Aprovado, senão Recuperação. O JOIN traz o nome do aluno de cada matrícula."
             }
         ]
     }

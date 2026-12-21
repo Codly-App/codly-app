@@ -146,6 +146,41 @@
                 "bug": 2,
                 "fix": "  display: none;",
                 "explanation": "Para esconder um elemento, o valor é none. Não existe display: hidden."
+            },
+            {
+                "kind": "page",
+                "prompt": "Dentro do <style>: faça os elementos .tag ficarem inline-block, com largura 80px, altura 30px e fundo (background-color) #7c3aed; e esconda o elemento .escondido com display none.",
+                "starter": "<style></style><span class=\"tag\">HTML</span><span class=\"tag\">CSS</span><p class=\"escondido\">Segredo</p>",
+                "solution": "<style>.tag { display: inline-block; width: 80px; height: 30px; background-color: #7c3aed; } .escondido { display: none; }</style><span class=\"tag\">HTML</span><span class=\"tag\">CSS</span><p class=\"escondido\">Segredo</p>",
+                "checks": [
+                    {
+                        "label": "A .tag é inline-block",
+                        "selector": ".tag",
+                        "property": "display"
+                    },
+                    {
+                        "label": "A .tag tem 80px de largura",
+                        "selector": ".tag",
+                        "property": "width"
+                    },
+                    {
+                        "label": "A .tag tem 30px de altura",
+                        "selector": ".tag",
+                        "property": "height"
+                    },
+                    {
+                        "label": "A .tag tem o fundo certo",
+                        "selector": ".tag",
+                        "property": "background-color"
+                    },
+                    {
+                        "label": "O .escondido não aparece (display none)",
+                        "selector": ".escondido",
+                        "property": "display"
+                    }
+                ],
+                "hint": "Um <span> ignora width e height, a menos que seja inline-block.",
+                "explanation": "inline-block deixa o span na linha, mas aceita largura e altura. display: none esconde o elemento por completo."
             }
         ]
     },
@@ -186,6 +221,41 @@
                 "bug": 2,
                 "fix": "  margin: 10px 20px 0;",
                 "explanation": "Em 3 valores: cima, lados, baixo. Cima 10, lados 20, baixo 0."
+            },
+            {
+                "kind": "page",
+                "prompt": "Estilize a .card: padding de 16px, borda de 2px sólida (solid) na cor #7c3aed, margin de 10px em cima e embaixo e 20px nos lados (margin: 10px 20px), largura 200px e box-sizing border-box.",
+                "starter": "<style>.card { background-color: #f3e8ff; }</style><div class=\"card\"><h2>Cartão</h2></div>",
+                "solution": "<style>.card { background-color: #f3e8ff; padding: 16px; border: 2px solid #7c3aed; margin: 10px 20px; width: 200px; box-sizing: border-box; }</style><div class=\"card\"><h2>Cartão</h2></div>",
+                "checks": [
+                    {
+                        "label": "O padding é de 16px",
+                        "selector": ".card",
+                        "property": "padding-top"
+                    },
+                    {
+                        "label": "A borda tem 2px",
+                        "selector": ".card",
+                        "property": "border-top-width"
+                    },
+                    {
+                        "label": "A margem de cima é 10px",
+                        "selector": ".card",
+                        "property": "margin-top"
+                    },
+                    {
+                        "label": "A margem do lado é 20px",
+                        "selector": ".card",
+                        "property": "margin-left"
+                    },
+                    {
+                        "label": "O box-sizing é border-box",
+                        "selector": ".card",
+                        "property": "box-sizing"
+                    }
+                ],
+                "hint": "Com 2 valores em margin, o primeiro é cima/baixo e o segundo é esquerda/direita.",
+                "explanation": "padding é o espaço interno, border é a borda e margin é o espaço externo. Com border-box, a largura de 200px já inclui padding e borda."
             }
         ]
     }

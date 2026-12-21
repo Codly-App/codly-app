@@ -182,6 +182,36 @@
                 "bug": 3,
                 "fix": "  grid-template-columns: 1fr 1fr;",
                 "explanation": "A propriedade correta é grid-template-columns."
+            },
+            {
+                "kind": "page",
+                "prompt": "Na .galeria (já tem 300px de largura), crie um grid com display grid, 2 colunas iguais (1fr 1fr) e gap de 10px.",
+                "starter": "<style>.galeria { width: 300px; } .foto { background-color: #f3e8ff; height: 40px; }</style><div class=\"galeria\"><div class=\"foto\">1</div><div class=\"foto\">2</div><div class=\"foto\">3</div><div class=\"foto\">4</div></div>",
+                "solution": "<style>.galeria { width: 300px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .foto { background-color: #f3e8ff; height: 40px; }</style><div class=\"galeria\"><div class=\"foto\">1</div><div class=\"foto\">2</div><div class=\"foto\">3</div><div class=\"foto\">4</div></div>",
+                "checks": [
+                    {
+                        "label": "A .galeria usa display grid",
+                        "selector": ".galeria",
+                        "property": "display"
+                    },
+                    {
+                        "label": "São 2 colunas iguais",
+                        "selector": ".galeria",
+                        "property": "grid-template-columns"
+                    },
+                    {
+                        "label": "O espaço entre colunas é 10px",
+                        "selector": ".galeria",
+                        "property": "column-gap"
+                    },
+                    {
+                        "label": "O espaço entre linhas é 10px",
+                        "selector": ".galeria",
+                        "property": "row-gap"
+                    }
+                ],
+                "hint": "grid-template-columns: 1fr 1fr (ou repeat(2, 1fr)) cria duas colunas iguais.",
+                "explanation": "display: grid cria o grid, grid-template-columns define as colunas e gap separa as células."
             }
         ]
     },
@@ -250,6 +280,41 @@
                     "<meta name=\"responsive\" content=\"on\">"
                 ],
                 "explanation": "A meta viewport informa a largura do dispositivo."
+            },
+            {
+                "kind": "page",
+                "prompt": "Dentro do <style>: a .caixa deve ter largura 50% (da .pagina, que tem 400px), tamanho de fonte 1.5rem e padding 1rem; a .lista deve ser um grid com 2 colunas (1fr 2fr) e gap de 1rem.",
+                "starter": "<style>.pagina { width: 400px; } .caixa { background-color: #f3e8ff; }</style><div class=\"pagina\"><div class=\"caixa\">Olá</div><div class=\"lista\"><div>A</div><div>B</div></div></div>",
+                "solution": "<style>.pagina { width: 400px; } .caixa { background-color: #f3e8ff; width: 50%; font-size: 1.5rem; padding: 1rem; } .lista { display: grid; grid-template-columns: 1fr 2fr; gap: 1rem; }</style><div class=\"pagina\"><div class=\"caixa\">Olá</div><div class=\"lista\"><div>A</div><div>B</div></div></div>",
+                "checks": [
+                    {
+                        "label": "A .caixa tem 50% de largura",
+                        "selector": ".caixa",
+                        "property": "width"
+                    },
+                    {
+                        "label": "A .caixa tem fonte de 1.5rem",
+                        "selector": ".caixa",
+                        "property": "font-size"
+                    },
+                    {
+                        "label": "A .caixa tem padding de 1rem",
+                        "selector": ".caixa",
+                        "property": "padding-top"
+                    },
+                    {
+                        "label": "A .lista tem colunas 1fr 2fr",
+                        "selector": ".lista",
+                        "property": "grid-template-columns"
+                    },
+                    {
+                        "label": "A .lista tem gap de 1rem",
+                        "selector": ".lista",
+                        "property": "column-gap"
+                    }
+                ],
+                "hint": "rem é relativo à fonte do html (16px), % é relativo ao pai e fr divide o espaço livre.",
+                "explanation": "50% de 400px dá 200px, 1.5rem dá 24px e 1rem dá 16px. No grid, 1fr 2fr deixa a segunda coluna com o dobro do espaço livre."
             }
         ]
     }

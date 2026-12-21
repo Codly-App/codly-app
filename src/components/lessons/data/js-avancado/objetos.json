@@ -151,6 +151,15 @@
                 "code": "const qtd = 0;\nconsole.log(qtd ?? 10, qtd || 10);",
                 "options": ["0, 10", "10, 10", "0, 0", "10, 0"],
                 "explanation": "?? só troca null e undefined, então mantém o 0. Já || troca qualquer valor falso, inclusive o 0."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Com o objeto user = { nome: \"Ana\", idade: 30 }, use desestruturação para pegar nome e idade e mostre os dois em uma só linha no formato Ana tem 30 anos.",
+                "starter": "const user = { nome: \"Ana\", idade: 30 };\n",
+                "solution": "const user = { nome: \"Ana\", idade: 30 };\nconst { nome, idade } = user;\nconsole.log(`${nome} tem ${idade} anos`);",
+                "hint": "Escreva const { nome, idade } = user; e depois use um template com crases.",
+                "explanation": "A desestruturação cria as variáveis nome e idade a partir do objeto. O template junta tudo: Ana tem 30 anos."
             }
         ]
     },
@@ -200,6 +209,15 @@
                 "bug": 2,
                 "fix": "const { tema, tamanho = 12 } = config;",
                 "explanation": "tamanho não existe no objeto e vale undefined; chamar toFixed nele dá TypeError. Um valor padrão resolve."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Junte base = { tema: \"claro\", fonte: 14 } com extra = { fonte: 18, ativo: true } usando o operador spread (o segundo vence). Depois mostre as chaves do resultado, na ordem, com Object.keys, e o valor de fonte.",
+                "starter": "const base = { tema: \"claro\", fonte: 14 };\nconst extra = { fonte: 18, ativo: true };\n",
+                "solution": "const base = { tema: \"claro\", fonte: 14 };\nconst extra = { fonte: 18, ativo: true };\nconst config = { ...base, ...extra };\nconsole.log(Object.keys(config));\nconsole.log(config.fonte);",
+                "hint": "Espalhe os dois objetos dentro de um novo, o extra por último.",
+                "explanation": "O objeto final tem tema, fonte e ativo, nessa ordem, e fonte vale 18 porque o segundo objeto vence."
             }
         ]
     }

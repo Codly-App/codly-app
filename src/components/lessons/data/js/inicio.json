@@ -126,6 +126,15 @@
                     "console.log('Fim');"
                 ],
                 "explanation": "O computador executa as linhas de cima para baixo."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Mostre no console, um por linha: o texto Codly e depois o número 2025.",
+                "starter": "const nome = \"Codly\";\nconst ano = 2025;",
+                "solution": "const nome = \"Codly\";\nconst ano = 2025;\nconsole.log(nome);\nconsole.log(ano);",
+                "hint": "Use console.log duas vezes, uma para cada valor.",
+                "explanation": "Cada console.log imprime uma linha. Primeiro vai o texto Codly e depois o número 2025."
             }
         ]
     },
@@ -162,6 +171,15 @@
                     "console.log('Olá, ' + nome);"
                 ],
                 "explanation": "A variável nome precisa ser criada antes de ser usada."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Mostre três linhas: Olá, Ana! na primeira, depois a soma 4 + 6 (o resultado), e por último o texto Fim.",
+                "starter": "const nome = \"Ana\";\n",
+                "solution": "const nome = \"Ana\";\nconsole.log(\"Olá, \" + nome + \"!\");\nconsole.log(4 + 6);\nconsole.log(\"Fim\");",
+                "hint": "Para juntar textos use +. A soma de números dentro do console.log já mostra o resultado.",
+                "explanation": "A primeira linha junta Olá, o nome e o ponto de exclamação. A segunda mostra 10, que é 4 + 6. A terceira mostra Fim."
             }
         ]
     }

@@ -152,6 +152,15 @@
                     "print(resultado)"
                 ],
                 "explanation": "Define a função, chama e mostra o resultado."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Crie a função saudar com um parâmetro nome, com valor padrão 'amigo', que mostra Oi, seguido do nome. Chame saudar() sem argumento e depois saudar('Ana').",
+                "starter": "def saudar(nome='amigo'):\n    print('Oi,', nome)\n",
+                "solution": "def saudar(nome='amigo'):\n    print('Oi,', nome)\nsaudar()\nsaudar('Ana')\n",
+                "hint": "A função já está pronta. Falta chamá-la duas vezes: uma sem nada nos parênteses e outra com 'Ana'.",
+                "explanation": "Sem argumento, nome usa o valor padrão e aparece Oi, amigo. Com 'Ana', o padrão é trocado e aparece Oi, Ana."
             }
         ]
     },
@@ -220,6 +229,15 @@
                 "bug": 4,
                 "fix": "tabuada(2)",
                 "explanation": "Para chamar a função são necessários os parênteses."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Crie a função maior(a, b), que devolve o maior dos dois números. Mostre maior(4, 9), maior(7, 2) e maior(5, 5) * 2, cada um em uma linha.",
+                "starter": "def maior(a, b):\n",
+                "solution": "def maior(a, b):\n    if a > b:\n        return a\n    return b\nprint(maior(4, 9))\nprint(maior(7, 2))\nprint(maior(5, 5) * 2)\n",
+                "hint": "Dentro da função, compare a com b e use return para devolver o maior. Depois, mostre cada chamada com print.",
+                "explanation": "maior(4, 9) devolve 9 e maior(7, 2) devolve 7. Em maior(5, 5), a não é maior que b, então devolve b, que é 5. Multiplicado por 2, dá 10."
             }
         ]
     }

@@ -124,6 +124,16 @@
                 "prompt": "Monte a consulta:",
                 "items": ["SELECT * FROM alunos", "WHERE nome", "LIKE 'M%';"],
                 "explanation": "Primeiro a tabela, depois a coluna e o padrão do LIKE."
+            },
+            {
+                "kind": "query",
+                "prompt": "Mostre o nome dos alunos que moram em uma cidade que começa com a letra F. Use alunos(id, nome, cidade, idade, indicado_por).",
+                "dataset": "escola",
+                "starter": "SELECT nome\nFROM alunos\nWHERE cidade ",
+                "solution": "SELECT nome FROM alunos WHERE cidade LIKE 'F%';",
+                "ordered": false,
+                "hint": "Use LIKE com o padrão 'F%': o % vale por qualquer quantidade de letras.",
+                "explanation": "O padrão 'F%' pega qualquer cidade que começa com F. Só Fortaleza serve, então saem Ana e Carla."
             }
         ]
     },
@@ -161,6 +171,16 @@
                     "AND cidade = 'Natal';"
                 ],
                 "explanation": "O AND liga a segunda condição à primeira."
+            },
+            {
+                "kind": "query",
+                "prompt": "Mostre o nome e a idade dos alunos que moram em Recife ou em Natal e que têm 26 anos ou mais. Use alunos(id, nome, cidade, idade, indicado_por).",
+                "dataset": "escola",
+                "starter": "SELECT nome, idade\nFROM alunos\nWHERE ",
+                "solution": "SELECT nome, idade FROM alunos WHERE cidade IN ('Recife', 'Natal') AND idade >= 26;",
+                "ordered": false,
+                "hint": "Use IN para as duas cidades e AND para juntar com a condição da idade.",
+                "explanation": "O IN filtra por cidade e o AND exige também idade >= 26. Bruno (Recife) tem 25 e fica de fora. Sobram Elisa (28) e Fabio (35)."
             }
         ]
     }

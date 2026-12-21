@@ -127,6 +127,16 @@
                     }
                 ],
                 "explanation": "UNION e UNION ALL empilham resultados; LEFT JOIN e IS NULL ajudam a achar quem não tem par."
+            },
+            {
+                "kind": "query",
+                "prompt": "Mostre o nome de cada aluno que foi indicado por alguém e, ao lado, o nome de quem indicou. Tabelas: alunos(id, nome, cidade, idade, indicado_por), cursos(id, titulo, preco) e matriculas(aluno_id, curso_id, nota, data).",
+                "dataset": "escola",
+                "starter": "SELECT a.nome, i.nome\nFROM alunos a\n",
+                "solution": "SELECT a.nome, i.nome FROM alunos a JOIN alunos i ON a.indicado_por = i.id;",
+                "ordered": false,
+                "hint": "Una alunos com ela mesma, com os apelidos a e i, ligando a.indicado_por a i.id.",
+                "explanation": "Na auto-junção, a é o aluno e i é quem o indicou. Saem: Bruno e Carla (indicados por Ana), Diego (por Bruno) e Elisa (por Carla). Ana e Fabio não foram indicados e ficam de fora."
             }
         ]
     },
@@ -165,6 +175,15 @@
                 "bug": 3,
                 "fix": "JOIN alunos i ON a.indicado_por = i.id;",
                 "explanation": "O ON compara com a.id, o próprio aluno, e ninguém indicou a si mesmo. Tem de comparar com i.id."
+            },
+            {
+                "kind": "query",
+                "prompt": "Mostre o título dos cursos que ainda não têm nenhuma matrícula. Tabelas: cursos(id, titulo, preco) e matriculas(aluno_id, curso_id, nota, data).",
+                "dataset": "escola",
+                "starter": "SELECT c.titulo\nFROM cursos c\n",
+                "solution": "SELECT c.titulo FROM cursos c LEFT JOIN matriculas m ON m.curso_id = c.id WHERE m.curso_id IS NULL;",
+                "hint": "Use LEFT JOIN para manter todos os cursos e depois filtre onde a coluna da matrícula é NULL com IS NULL.",
+                "explanation": "O LEFT JOIN mantém todos os cursos, e nos que não têm matrícula as colunas de matriculas vêm como NULL. O WHERE m.curso_id IS NULL deixa só esses: o curso de Design."
             }
         ]
     }

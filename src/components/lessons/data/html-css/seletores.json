@@ -190,6 +190,31 @@
                 "bug": 4,
                 "fix": "a:hover {",
                 "explanation": "A pseudo-classe usa dois-pontos: a:hover."
+            },
+            {
+                "kind": "page",
+                "prompt": "O parágrafo com id principal deve ficar azul (blue), vencendo as outras regras. Não mude o resto: o parágrafo com id outro deve continuar vermelho. Escreva a regra nova dentro do <style>.",
+                "starter": "<style>p { color: green; } .aviso { color: red; font-weight: bold; }</style><p class=\"aviso\" id=\"principal\">Atenção</p><p class=\"aviso\" id=\"outro\">Cuidado</p>",
+                "solution": "<style>p { color: green; } .aviso { color: red; font-weight: bold; } #principal { color: blue; }</style><p class=\"aviso\" id=\"principal\">Atenção</p><p class=\"aviso\" id=\"outro\">Cuidado</p>",
+                "checks": [
+                    {
+                        "label": "O parágrafo #principal é azul",
+                        "selector": "#principal",
+                        "property": "color"
+                    },
+                    {
+                        "label": "O parágrafo #outro continua vermelho",
+                        "selector": "#outro",
+                        "property": "color"
+                    },
+                    {
+                        "label": "O parágrafo #principal continua em negrito",
+                        "selector": "#principal",
+                        "property": "font-weight"
+                    }
+                ],
+                "hint": "O seletor de id (#principal) é mais específico que o de classe e o de tag.",
+                "explanation": "A regra #principal { color: blue; } tem mais especificidade que .aviso e que p, por isso vence só nesse parágrafo."
             }
         ]
     },
@@ -252,6 +277,41 @@
                 "bug": 2,
                 "fix": "#titulo { font-size: 20px; }",
                 "explanation": "Para escolher um id, use # antes do nome."
+            },
+            {
+                "kind": "page",
+                "prompt": "Estilize a página dentro do <style>: o h1 com cor #7c3aed, tamanho de fonte 32px e texto centralizado; a .card com fundo (background-color) #f3e8ff; e o parágrafo dentro da .card em negrito (bold).",
+                "starter": "<style></style><h1>Codly</h1><div class=\"card\"><p>Aprenda programando</p></div>",
+                "solution": "<style>h1 { color: #7c3aed; font-size: 32px; text-align: center; } .card { background-color: #f3e8ff; } .card p { font-weight: bold; }</style><h1>Codly</h1><div class=\"card\"><p>Aprenda programando</p></div>",
+                "checks": [
+                    {
+                        "label": "O h1 tem a cor #7c3aed",
+                        "selector": "h1",
+                        "property": "color"
+                    },
+                    {
+                        "label": "O h1 tem fonte de 32px",
+                        "selector": "h1",
+                        "property": "font-size"
+                    },
+                    {
+                        "label": "O h1 está centralizado",
+                        "selector": "h1",
+                        "property": "text-align"
+                    },
+                    {
+                        "label": "A .card tem o fundo certo",
+                        "selector": ".card",
+                        "property": "background-color"
+                    },
+                    {
+                        "label": "O parágrafo da .card está em negrito",
+                        "selector": ".card p",
+                        "property": "font-weight"
+                    }
+                ],
+                "hint": "Use .card p para escolher só o parágrafo dentro da .card.",
+                "explanation": "Cada regra escolhe um alvo com um seletor (h1, .card, .card p) e muda as propriedades de cor, tamanho, alinhamento e peso."
             }
         ]
     }

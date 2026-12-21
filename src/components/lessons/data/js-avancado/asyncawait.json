@@ -140,6 +140,15 @@
                     "main();"
                 ],
                 "explanation": "Promise.all com await devolve a lista [1, 2]."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Crie a função async obterNumero que devolve 7. Dentro de outra função async principal, use await para pegar o número e mostre o número vezes 2.",
+                "starter": "async function obterNumero() {\n}\n",
+                "solution": "async function obterNumero() {\n    return 7;\n}\nasync function principal() {\n    const n = await obterNumero();\n    console.log(n * 2);\n}\nprincipal();",
+                "hint": "await pausa a função até a promessa terminar e entrega o valor.",
+                "explanation": "obterNumero devolve 7 dentro de uma promessa. O await entrega o 7 e 7 vezes 2 mostra 14."
             }
         ]
     },
@@ -197,6 +206,15 @@
                     "carregar();"
                 ],
                 "explanation": "O await lança o erro dentro do try e o catch mostra 'falhou'."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "A função falhar rejeita com o erro \"deu ruim\". Dentro de uma função async, chame falhar com await dentro de try/catch e, no catch, mostre Erro: seguido da mensagem (ex.: Erro: deu ruim). Depois mostre Acabou.",
+                "starter": "async function falhar() {\n    throw new Error(\"deu ruim\");\n}",
+                "solution": "async function falhar() {\n    throw new Error(\"deu ruim\");\n}\nasync function principal() {\n    try {\n        await falhar();\n    } catch (e) {\n        console.log(\"Erro: \" + e.message);\n    }\n    console.log(\"Acabou\");\n}\nprincipal();",
+                "hint": "Coloque o await dentro do try. A mensagem do erro fica em e.message.",
+                "explanation": "O await lança o erro e o catch o captura, mostrando Erro: deu ruim. Depois o programa segue normalmente e mostra Acabou."
             }
         ]
     }

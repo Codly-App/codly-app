@@ -129,6 +129,16 @@
                 "prompt": "Se 5 alunos moram em Recife, quantas linhas 'Recife' aparecem com DISTINCT?",
                 "options": ["1", "5", "0", "Depende da idade"],
                 "explanation": "Com DISTINCT, cada valor aparece só uma vez."
+            },
+            {
+                "kind": "query",
+                "prompt": "Mostre as cidades dos alunos sem repetir nenhuma. Use alunos(id, nome, cidade, idade, indicado_por).",
+                "dataset": "escola",
+                "starter": "SELECT \nFROM alunos;",
+                "solution": "SELECT DISTINCT cidade FROM alunos;",
+                "ordered": false,
+                "hint": "Coloque DISTINCT logo depois do SELECT.",
+                "explanation": "O DISTINCT tira as repetições. Fortaleza e Recife aparecem duas vezes na tabela, mas saem uma só: ficam 4 cidades."
             }
         ]
     },
@@ -165,6 +175,16 @@
                     "LIMIT 10;"
                 ],
                 "explanation": "O LIMIT é sempre o último da consulta."
+            },
+            {
+                "kind": "query",
+                "prompt": "Mostre o titulo e o preco dos 3 cursos mais caros, do mais caro para o mais barato. Use cursos(id, titulo, preco).",
+                "dataset": "escola",
+                "starter": "SELECT titulo, preco\nFROM cursos\n",
+                "solution": "SELECT titulo, preco FROM cursos ORDER BY preco DESC LIMIT 3;",
+                "ordered": true,
+                "hint": "Ordene por preco do maior para o menor (DESC) e limite a 3 linhas.",
+                "explanation": "O ORDER BY preco DESC põe o mais caro primeiro e o LIMIT 3 guarda só 3 linhas: JavaScript (150), Python (120) e SQL (100). O Design (90) fica de fora."
             }
         ]
     }

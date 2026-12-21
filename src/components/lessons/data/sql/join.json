@@ -131,6 +131,16 @@
                 "blanks": ["LEFT"],
                 "extra": ["INNER", "ORDER"],
                 "explanation": "LEFT JOIN traz todos os alunos, tenham ou não matrícula."
+            },
+            {
+                "kind": "query",
+                "prompt": "Mostre o titulo de cada curso e a nota de cada matrícula, incluindo os cursos que ninguém cursou. Use cursos(id, titulo, preco) e matriculas(aluno_id, curso_id, nota, data).",
+                "dataset": "escola",
+                "starter": "SELECT cursos.titulo, matriculas.nota\nFROM cursos\n",
+                "solution": "SELECT cursos.titulo, matriculas.nota FROM cursos LEFT JOIN matriculas ON matriculas.curso_id = cursos.id;",
+                "ordered": false,
+                "hint": "Use LEFT JOIN com cursos à esquerda, ligando matriculas.curso_id a cursos.id.",
+                "explanation": "O LEFT JOIN mantém todos os cursos. O Design não tem matrícula, então aparece uma vez com a nota vazia (NULL). Os outros aparecem uma vez por matrícula."
             }
         ]
     },
@@ -168,6 +178,16 @@
                     "GROUP BY cursos.titulo;"
                 ],
                 "explanation": "Junta as tabelas e agrupa por curso para calcular a média de cada um."
+            },
+            {
+                "kind": "query",
+                "prompt": "Mostre o titulo de cada curso e quantas matrículas ele tem, incluindo os cursos com zero matrículas. Use cursos(id, titulo, preco) e matriculas(aluno_id, curso_id, nota, data).",
+                "dataset": "escola",
+                "starter": "SELECT cursos.titulo, COUNT(matriculas.aluno_id)\nFROM cursos\n",
+                "solution": "SELECT cursos.titulo, COUNT(matriculas.aluno_id) FROM cursos LEFT JOIN matriculas ON matriculas.curso_id = cursos.id GROUP BY cursos.titulo;",
+                "ordered": false,
+                "hint": "LEFT JOIN para manter todos os cursos, GROUP BY no titulo, e conte uma coluna de matriculas (não COUNT(*)).",
+                "explanation": "O LEFT JOIN mantém o Design, e o GROUP BY junta as linhas de cada curso. COUNT(matriculas.aluno_id) não conta NULL, então o Design dá 0. Resultado: SQL 4, JavaScript 2, Python 2 e Design 0."
             }
         ]
     }

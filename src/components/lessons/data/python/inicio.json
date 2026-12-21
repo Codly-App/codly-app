@@ -170,6 +170,15 @@
                 "bug": 2,
                 "fix": "print(False)",
                 "explanation": "True e False começam com letra maiúscula."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Use print e type para mostrar o tipo de 42 em uma linha e, na linha de baixo, o tipo de 'Oi'.",
+                "starter": "print(type(42))\n",
+                "solution": "print(type(42))\nprint(type('Oi'))\n",
+                "hint": "Cada print mostra uma linha. Chame type() com o valor dentro dos parênteses.",
+                "explanation": "42 é um número inteiro, então aparece <class 'int'>. 'Oi' é um texto, então aparece <class 'str'>."
             }
         ]
     },
@@ -232,6 +241,15 @@
                 "bug": 3,
                 "fix": "print('Fim')",
                 "explanation": "No Python 3, o print precisa dos parênteses."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Mostre, cada um em uma linha e nesta ordem, o tipo de 3.5, o tipo de True e o tipo de '7'.",
+                "starter": "",
+                "solution": "print(type(3.5))\nprint(type(True))\nprint(type('7'))\n",
+                "hint": "Use três print, um para cada valor. Lembre que '7' está entre aspas.",
+                "explanation": "3.5 é float, True é bool e '7' é str, porque está entre aspas. Saem <class 'float'>, <class 'bool'> e <class 'str'>, uma por linha."
             }
         ]
     }

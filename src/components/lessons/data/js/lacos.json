@@ -126,6 +126,15 @@
                 "blanks": ["continue", "break"],
                 "extra": ["return", "stop"],
                 "explanation": "continue pula a volta e break encerra o laço."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Mostre os números de 1 a 5, um por linha, usando um laço for.",
+                "starter": "",
+                "solution": "for (let i = 1; i <= 5; i++) {\n    console.log(i);\n}",
+                "hint": "O for começa em 1 e continua enquanto i for menor ou igual a 5.",
+                "explanation": "O contador i começa em 1 e sobe de um em um até 5. Cada volta mostra o valor de i."
             }
         ]
     },
@@ -159,6 +168,15 @@
                     "}"
                 ],
                 "explanation": "O contador é criado antes e aumenta dentro do laço."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Some os números de 1 a 10 usando um laço e mostre só o total no fim.",
+                "starter": "let total = 0;\n",
+                "solution": "let total = 0;\nfor (let i = 1; i <= 10; i++) {\n    total = total + i;\n}\nconsole.log(total);",
+                "hint": "Dentro do laço, some o i ao total. Mostre o total só depois que o laço terminar.",
+                "explanation": "O laço soma 1 + 2 + ... + 10. O total final é 55 e ele aparece uma única vez, depois do laço."
             }
         ]
     }

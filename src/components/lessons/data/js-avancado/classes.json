@@ -152,6 +152,15 @@
                     }
                 ],
                 "explanation": "Palavras importantes de classes e módulos."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Crie a classe Pessoa com constructor(nome) e o método apresentar(), que mostra Oi, eu sou seguido do nome. Crie Pessoa com o nome Rui e chame apresentar.",
+                "starter": "class Pessoa {\n}\n",
+                "solution": "class Pessoa {\n    constructor(nome) {\n        this.nome = nome;\n    }\n    apresentar() {\n        console.log(\"Oi, eu sou \" + this.nome);\n    }\n}\nconst rui = new Pessoa(\"Rui\");\nrui.apresentar();",
+                "hint": "O constructor guarda o nome em this.nome. O método usa this.nome.",
+                "explanation": "new Pessoa(\"Rui\") guarda o nome no objeto. Ao chamar apresentar, aparece Oi, eu sou Rui."
             }
         ]
     },
@@ -199,6 +208,15 @@
                 "bug": 5,
                 "fix": "console.log(Util.soma(1, 2));",
                 "explanation": "Métodos static são chamados na classe (Util.soma), não no objeto criado com new."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Faça Gato herdar de Animal (já criada abaixo). Gato deve sobrescrever falar() para mostrar nome seguido de faz miau (ex.: Mia faz miau). Crie um Gato chamado Mia e chame falar.",
+                "starter": "class Animal {\n    constructor(nome) {\n        this.nome = nome;\n    }\n    falar() {\n        console.log(this.nome + \" faz um som\");\n    }\n}",
+                "solution": "class Animal {\n    constructor(nome) {\n        this.nome = nome;\n    }\n    falar() {\n        console.log(this.nome + \" faz um som\");\n    }\n}\nclass Gato extends Animal {\n    falar() {\n        console.log(this.nome + \" faz miau\");\n    }\n}\nnew Gato(\"Mia\").falar();",
+                "hint": "Use extends para herdar. O método com o mesmo nome na classe filha substitui o da mãe.",
+                "explanation": "Gato herda o constructor de Animal, então o nome é guardado. Como falar foi sobrescrito, aparece Mia faz miau."
             }
         ]
     }

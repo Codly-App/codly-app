@@ -127,6 +127,16 @@
                 "code": "SELECT idade AS anos FROM alunos;",
                 "options": ["anos", "idade", "AS", "alunos"],
                 "explanation": "O apelido é o que vem depois do AS."
+            },
+            {
+                "kind": "query",
+                "prompt": "Mostre o nome e a cidade de todos os alunos, dando os apelidos aluno e local às colunas. Use alunos(id, nome, cidade, idade, indicado_por).",
+                "dataset": "escola",
+                "starter": "SELECT nome AS aluno,\nFROM alunos;",
+                "solution": "SELECT nome AS aluno, cidade AS local FROM alunos;",
+                "ordered": false,
+                "hint": "Cada apelido vem depois do AS: nome AS aluno, cidade AS ...",
+                "explanation": "O AS só muda o título da coluna no resultado, a tabela não muda. Saem os 6 alunos, cada um com nome e cidade."
             }
         ]
     },
@@ -166,6 +176,16 @@
                     "alunos;"
                 ],
                 "explanation": "O apelido fica logo depois da coluna, antes do FROM."
+            },
+            {
+                "kind": "query",
+                "prompt": "Mostre o id, o titulo (com apelido curso) e o preco (com apelido valor) de todos os cursos. Use cursos(id, titulo, preco).",
+                "dataset": "escola",
+                "starter": "SELECT id,\nFROM cursos;",
+                "solution": "SELECT id, titulo AS curso, preco AS valor FROM cursos;",
+                "ordered": false,
+                "hint": "Só titulo e preco ganham apelido; o id fica como está.",
+                "explanation": "Pedimos três colunas e renomeamos duas com AS. O resultado tem 4 linhas, uma por curso, com 3 colunas."
             }
         ]
     }

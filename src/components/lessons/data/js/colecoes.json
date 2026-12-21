@@ -121,6 +121,15 @@
                     "};"
                 ],
                 "explanation": "O objeto abre com chave, tem os pares e fecha com chave."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Com a lista frutas = [\"maçã\", \"uva\", \"pera\"], mostre o tamanho da lista e depois o segundo item.",
+                "starter": "const frutas = [\"maçã\", \"uva\", \"pera\"];\n",
+                "solution": "const frutas = [\"maçã\", \"uva\", \"pera\"];\nconsole.log(frutas.length);\nconsole.log(frutas[1]);",
+                "hint": "O tamanho vem de .length e o índice do segundo item é 1, pois a contagem começa em 0.",
+                "explanation": "A lista tem 3 itens, então length mostra 3. O índice 1 é o segundo item, uva."
             }
         ]
     },
@@ -153,6 +162,15 @@
                     "console.log(maiusculos);"
                 ],
                 "explanation": "Primeiro a lista é montada e depois transformada com map."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Com notas = [5, 8, 10, 3, 7], use filter para pegar as notas 7 ou mais e mostre a lista filtrada (com console.log direto) e depois quantas notas ficaram.",
+                "starter": "const notas = [5, 8, 10, 3, 7];\n",
+                "solution": "const notas = [5, 8, 10, 3, 7];\nconst altas = notas.filter((n) => n >= 7);\nconsole.log(altas);\nconsole.log(altas.length);",
+                "hint": "filter recebe uma função que devolve verdadeiro para os itens que ficam.",
+                "explanation": "Ficam 8, 10 e 7, que são as notas de 7 para cima. A lista aparece como [ 8, 10, 7 ] e o tamanho dela é 3."
             }
         ]
     }
