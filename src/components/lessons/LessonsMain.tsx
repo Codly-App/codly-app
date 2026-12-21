@@ -2,12 +2,12 @@
 
 import { useSearchParams } from "next/navigation";
 import { LessonUnavailable } from "@/components/lessons/components/LessonUnavailable";
-import { LESSONS } from "@/components/lessons/data/lessons";
 import { LessonPlayer } from "@/components/lessons/sections/LessonPlayer";
 import { withProgress } from "@/components/trail/data/trail-progress";
 import { TRAILS } from "@/components/trail/data/trails";
 import { SubPageLayout } from "@/components/ui/navigation/SubPageLayout";
 import { useCourses } from "@/hooks/useCourses";
+import { useLessonContent } from "@/hooks/useLessonContent";
 
 export function LessonsMain() {
     const params = useSearchParams();
@@ -17,7 +17,6 @@ export function LessonsMain() {
 
     const course = courses?.find((item) => item.id === courseId);
     const trail = TRAILS[courseId];
-    const content = LESSONS[courseId]?.[lessonId];
     const trailHref = `/trail?course=${courseId}`;
 
     const lesson =
@@ -27,7 +26,13 @@ export function LessonsMain() {
                   .find((item) => item.id === lessonId)
             : undefined;
 
-    if (isLoading) {
+    const { data: content, isLoading: contentLoading } = useLessonContent(
+        courseId,
+        lessonId,
+        Boolean(course?.enrolled && lesson && lesson.status !== "locked"),
+    );
+
+    if (isLoading || contentLoading) {
         return (
             <SubPageLayout title="Lição" backHref="/courses">
                 <output className="block text-sm text-foreground/70">

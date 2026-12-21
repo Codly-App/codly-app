@@ -1,0 +1,188 @@
+[
+    {
+        "id": "arraysavancado-1",
+        "intro": "map cria uma nova lista transformando cada item. filter cria uma nova lista só com os itens que passam em um teste. Nenhum dos dois altera o array original.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "const n = [1, 2, 3, 4];\nconsole.log(n.map(x => x * x));",
+                "options": [
+                    "[1, 4, 9, 16]",
+                    "[2, 4, 6, 8]",
+                    "[1, 2, 3, 4]",
+                    "10"
+                ],
+                "explanation": "map devolve uma nova lista com cada item elevado ao quadrado."
+            },
+            {
+                "kind": "code",
+                "prompt": "Escolha só os maiores de idade.",
+                "template": "const idades = [12, 18, 25, 9];\nconst adultos = idades.___(i => i >= 18);\nconsole.log(adultos);",
+                "blanks": ["filter"],
+                "extra": ["map", "find"],
+                "explanation": "filter mantém só os itens em que o teste dá true."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "const n = [1, 2, 3, 4, 5];\nconst r = n.filter(x => x % 2 === 1).map(x => x * 10);\nconsole.log(r);",
+                "options": [
+                    "[10, 30, 50]",
+                    "[20, 40]",
+                    "[1, 3, 5]",
+                    "[10, 20, 30, 40, 50]"
+                ],
+                "explanation": "filter fica com 1, 3 e 5, e depois map multiplica cada um por 10."
+            }
+        ]
+    },
+    {
+        "id": "arraysavancado-2",
+        "intro": "reduce junta a lista em um único valor, usando um acumulador. find devolve o primeiro item que passa no teste e findIndex devolve a posição dele (ou -1 se nenhum passar).",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "const n = [1, 2, 3, 4];\nconsole.log(n.reduce((soma, x) => soma + x, 0));",
+                "options": ["10", "4", "24", "0"],
+                "explanation": "O acumulador começa em 0 e soma cada item: 1 + 2 + 3 + 4."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada método ao que ele faz.",
+                "pairs": [
+                    {
+                        "left": "reduce",
+                        "right": "Junta a lista em um único valor"
+                    },
+                    {
+                        "left": "find",
+                        "right": "Devolve o primeiro item que passa no teste"
+                    },
+                    {
+                        "left": "findIndex",
+                        "right": "Devolve a posição do primeiro item que passa (ou -1)"
+                    },
+                    {
+                        "left": "map",
+                        "right": "Cria uma lista com cada item transformado"
+                    }
+                ],
+                "explanation": "Cada método de array tem um papel diferente."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Queremos a soma, mas aparece undefined. Qual linha tem o erro?",
+                "lines": [
+                    "const nums = [1, 2, 3];",
+                    "const soma = nums.reduce((acc, n) => { acc + n }, 0);",
+                    "console.log(soma);"
+                ],
+                "bug": 2,
+                "fix": "const soma = nums.reduce((acc, n) => acc + n, 0);",
+                "explanation": "Com chaves, a arrow function precisa de return. Sem ele, o acumulador vira undefined."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "const letras = ['a', 'b', 'c'];\nconsole.log(letras.findIndex(x => x === 'z'));",
+                "options": ["-1", "0", "undefined", "null"],
+                "explanation": "Quando nenhum item passa no teste, findIndex devolve -1."
+            }
+        ]
+    },
+    {
+        "id": "arraysavancado-3",
+        "intro": "some confere se pelo menos um item passa no teste e every confere se todos passam. sort ordena a lista: sem função de comparação ele ordena como texto, então para números use (a, b) => a - b.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "const a = [3, 7, 9];\nconsole.log(a.some(n => n > 8), a.every(n => n > 5));",
+                "options": [
+                    "true, false",
+                    "true, true",
+                    "false, false",
+                    "false, true"
+                ],
+                "explanation": "Existe um número maior que 8 (o 9), mas nem todos são maiores que 5 (o 3 falha)."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "const n = [10, 9, 1];\nn.sort();\nconsole.log(n);",
+                "options": [
+                    "[1, 10, 9]",
+                    "[1, 9, 10]",
+                    "[10, 9, 1]",
+                    "[9, 10, 1]"
+                ],
+                "explanation": "Sem função de comparação, sort compara como texto: '1' vem antes de '10', que vem antes de '9'."
+            },
+            {
+                "kind": "code",
+                "prompt": "Ordene do menor para o maior.",
+                "template": "const n = [10, 9, 1];\nn.sort((a, b) => ___ - ___);\nconsole.log(n);",
+                "blanks": ["a", "b"],
+                "extra": ["0", "n"],
+                "explanation": "a - b ordena de forma crescente."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte o código que ordena as notas da maior para a menor.",
+                "items": [
+                    "const notas = [7, 4, 9];",
+                    "notas.sort((a, b) => b - a);",
+                    "console.log(notas);"
+                ],
+                "explanation": "b - a coloca os maiores primeiro."
+            }
+        ]
+    },
+    {
+        "id": "arraysavancado-desafio",
+        "intro": "Os métodos de array devolvem arrays (ou um valor), então dá para encadear: filter, depois map, depois reduce. Cada passo recebe o resultado do anterior.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é o total que aparece no console?",
+                "code": "const itens = [\n  { nome: 'caneta', preco: 5 },\n  { nome: 'livro', preco: 40 },\n  { nome: 'mochila', preco: 80 },\n];\nconst total = itens\n  .filter(i => i.preco > 10)\n  .map(i => i.preco)\n  .reduce((s, p) => s + p, 0);\nconsole.log(total);",
+                "options": ["120", "125", "45", "80"],
+                "explanation": "filter fica com livro e mochila, map pega 40 e 80, e reduce soma: 120."
+            },
+            {
+                "kind": "code",
+                "prompt": "Fique com as notas de aprovados e multiplique por 10.",
+                "template": "const notas = [4, 8, 6, 9];\nconst r = notas.___(n => n >= 6).___(n => n * 10);\nconsole.log(r);",
+                "blanks": ["filter", "map"],
+                "extra": ["reduce", "find"],
+                "explanation": "Primeiro filter escolhe 8, 6 e 9, depois map multiplica cada um."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte o programa que mostra os nomes dos produtos em estoque.",
+                "items": [
+                    "const produtos = [{ nome: 'A', qtd: 0 }, { nome: 'B', qtd: 3 }];",
+                    "const emEstoque = produtos.filter(p => p.qtd > 0);",
+                    "const nomes = emEstoque.map(p => p.nome);",
+                    "console.log(nomes);"
+                ],
+                "explanation": "Primeiro filtramos, depois transformamos em nomes e só no fim mostramos."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Queremos contar os maiores de idade, mas dá erro. Qual linha tem o erro?",
+                "lines": [
+                    "const pessoas = [{ nome: 'Ana', idade: 20 }, { nome: 'Leo', idade: 15 }];",
+                    "const maiores = pessoas.filter(p => p.idade >= 18);",
+                    "const nomes = maiores.map(p => p.nome);",
+                    "console.log(nomes.length());"
+                ],
+                "bug": 4,
+                "fix": "console.log(nomes.length);",
+                "explanation": "length é uma propriedade, não uma função. Com parênteses dá TypeError."
+            }
+        ]
+    }
+]

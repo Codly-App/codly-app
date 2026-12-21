@@ -1,0 +1,204 @@
+[
+    {
+        "id": "erros-1",
+        "intro": "try/catch evita que um erro derrube o programa: o código do try roda e, se algo lançar um erro, o catch assume. O finally roda sempre no final, com erro ou sem.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "try {\n  console.log('a');\n  JSON.parse('{x');\n  console.log('b');\n} catch (e) {\n  console.log('c');\n} finally {\n  console.log('d');\n}",
+                "options": ["a, c, d", "a, b, d", "a, b, c, d", "a, d"],
+                "explanation": "O erro acontece no JSON.parse, então 'b' é pulado, o catch mostra 'c' e o finally mostra 'd'."
+            },
+            {
+                "kind": "code",
+                "prompt": "Trate o erro e finalize no fim.",
+                "template": "try {\n  JSON.parse('{ruim');\n} ___ (erro) {\n  console.log('inválido');\n} ___ {\n  console.log('fim');\n}",
+                "blanks": ["catch", "finally"],
+                "extra": ["except", "then"],
+                "explanation": "catch trata o erro e finally roda sempre."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte o código que trata o erro de ler uma propriedade de null.",
+                "items": [
+                    "try {",
+                    "  null.nome;",
+                    "} catch (e) {",
+                    "  console.log('erro tratado');",
+                    "}"
+                ],
+                "explanation": "O try roda e, ao dar erro, o catch assume."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O programa quebra com um erro não tratado. Qual linha tem o erro?",
+                "lines": [
+                    "try {",
+                    "  JSON.parse('{ruim');",
+                    "} finally {",
+                    "  console.log('limpando');",
+                    "}",
+                    "console.log('seguiu');"
+                ],
+                "bug": 3,
+                "fix": "} catch (e) { console.log('erro'); } finally {",
+                "explanation": "try só com finally não trata o erro: ele continua subindo e derruba o programa. É o catch que trata."
+            }
+        ]
+    },
+    {
+        "id": "erros-2",
+        "intro": "Com throw você lança um erro de propósito, normalmente com new Error('mensagem'). Os tipos comuns são TypeError (usar um valor do tipo errado), ReferenceError (variável que não existe) e SyntaxError (código ou texto inválido).",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "try {\n  throw new Error('ops');\n} catch (e) {\n  console.log(e.message);\n}",
+                "options": ["ops", "Error", "undefined", "throw"],
+                "explanation": "e.message traz o texto dado ao criar o Error."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada erro ao que o causa.",
+                "pairs": [
+                    {
+                        "left": "TypeError",
+                        "right": "Usar um valor do tipo errado, como null.nome"
+                    },
+                    {
+                        "left": "ReferenceError",
+                        "right": "Usar uma variável que não existe"
+                    },
+                    {
+                        "left": "SyntaxError",
+                        "right": "Código ou JSON escrito de forma inválida"
+                    },
+                    {
+                        "left": "throw new Error(msg)",
+                        "right": "Lança um erro com mensagem"
+                    }
+                ],
+                "explanation": "Saber o tipo do erro ajuda a achar o problema."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "try {\n  console.log(naoExiste);\n} catch (e) {\n  console.log(e.name);\n}",
+                "options": [
+                    "ReferenceError",
+                    "TypeError",
+                    "SyntaxError",
+                    "undefined"
+                ],
+                "explanation": "Usar uma variável que nunca foi criada dá ReferenceError."
+            },
+            {
+                "kind": "code",
+                "prompt": "Lance um erro quando a divisão for por zero.",
+                "template": "function dividir(a, b) {\n  if (b === 0) {\n    ___ new Error('divisão por zero');\n  }\n  return a / b;\n}\ntry { dividir(1, 0); } catch (e) { console.log(e.message); }",
+                "blanks": ["throw"],
+                "extra": ["return", "catch"],
+                "explanation": "throw interrompe a função e envia o erro para o catch."
+            }
+        ]
+    },
+    {
+        "id": "erros-3",
+        "intro": "Valide os dados antes de usar, lançando um erro claro quando algo estiver errado. E escreva código limpo: nomes que explicam o que a coisa faz e funções pequenas que fazem uma coisa só.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "function idade(v) {\n  if (typeof v !== 'number') throw new TypeError('use número');\n  return v;\n}\ntry {\n  idade('10');\n} catch (e) {\n  console.log(e.name + ': ' + e.message);\n}",
+                "options": [
+                    "TypeError: use número",
+                    "10",
+                    "Error: use número",
+                    "use número"
+                ],
+                "explanation": "O texto '10' não é um número, então a função lança TypeError."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o melhor nome para uma função que calcula o total de uma compra?",
+                "options": ["calcularTotal", "f", "fazTudo", "dados2"],
+                "explanation": "Um bom nome diz o que a função faz."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte a função pequena que diz se um número é par.",
+                "items": [
+                    "function ehPar(n) {",
+                    "  return n % 2 === 0;",
+                    "}",
+                    "console.log(ehPar(4));"
+                ],
+                "explanation": "Uma função, uma tarefa e um nome claro."
+            },
+            {
+                "kind": "code",
+                "prompt": "Valide o tipo do nome antes de usar.",
+                "template": "function saudar(nome) {\n  if (typeof nome !== '___') {\n    throw new Error('nome inválido');\n  }\n  return 'Oi, ' + nome;\n}\nconsole.log(saudar('Ana'));",
+                "blanks": ["string"],
+                "extra": ["text", "String"],
+                "explanation": "typeof devolve 'string' em letras minúsculas."
+            }
+        ]
+    },
+    {
+        "id": "erros-desafio",
+        "intro": "Mini projeto: a loja. Aqui juntamos classes, métodos de array, async/await e tratamento de erros em programas pequenos e bem organizados.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "class Carrinho {\n  constructor() { this.itens = []; }\n  adicionar(item) {\n    if (item.preco <= 0) throw new Error('preço inválido');\n    this.itens.push(item);\n  }\n  get total() {\n    return this.itens.reduce((s, i) => s + i.preco, 0);\n  }\n}\nconst c = new Carrinho();\nc.adicionar({ nome: 'A', preco: 10 });\ntry {\n  c.adicionar({ nome: 'B', preco: 0 });\n} catch (e) {\n  console.log(e.message);\n}\nconsole.log(c.total);",
+                "options": [
+                    "preço inválido, 10",
+                    "10",
+                    "preço inválido, 0",
+                    "preço inválido, 20"
+                ],
+                "explanation": "O item B é recusado com um erro tratado, e o total continua 10."
+            },
+            {
+                "kind": "code",
+                "prompt": "Busque os produtos de forma assíncrona e some os preços.",
+                "template": "const buscar = () => Promise.resolve([{ nome: 'A', preco: 10 }, { nome: 'B', preco: 30 }]);\n___ function main() {\n  try {\n    const lista = ___ buscar();\n    const total = lista.___((s, i) => s + i.preco, 0);\n    console.log(total);\n  } catch (e) {\n    console.log('erro');\n  }\n}\nmain();",
+                "blanks": ["async", "await", "reduce"],
+                "extra": ["map", "filter"],
+                "explanation": "async/await espera a lista e reduce soma os preços: 10 + 30."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte uma função que valida e dobra os itens de uma lista.",
+                "items": [
+                    "function dobrarLista(lista) {",
+                    "  if (!Array.isArray(lista)) throw new TypeError('lista inválida');",
+                    "  return lista.map(n => n * 2);",
+                    "}",
+                    "console.log(dobrarLista([1, 2]));"
+                ],
+                "explanation": "Primeiro validamos, depois transformamos com map."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Dá erro ao mostrar os nomes dos produtos. Qual linha tem o erro?",
+                "lines": [
+                    "class Loja {",
+                    "  constructor() { this.produtos = []; }",
+                    "  adicionar(nome, preco) { this.produtos.push({ nome, preco }); }",
+                    "  nomes() { return this.produtos.map(p => p.nome); }",
+                    "}",
+                    "const loja = new Loja();",
+                    "loja.adicionar('Pen', 5);",
+                    "console.log(nomes());"
+                ],
+                "bug": 8,
+                "fix": "console.log(loja.nomes());",
+                "explanation": "nomes é um método do objeto loja; sozinho, é um nome que não existe e dá ReferenceError."
+            }
+        ]
+    }
+]

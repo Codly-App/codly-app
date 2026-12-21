@@ -1,3 +1,5 @@
+// Regras que o conteúdo de uma lição precisa cumprir: os 5 tipos de exercício e seus campos.
+// Vale tanto para os arquivos JSON do app quanto para o que chega da API.
 import { z } from "zod";
 import type { BugExercise, CodeExercise } from "@/components/lessons/types";
 
@@ -74,20 +76,20 @@ const bugSchema = z
         ({ bug, ...rest }): BugExercise => ({ ...rest, bugIndex: bug - 1 }),
     );
 
-export const lessonListSchema = z.array(
-    z.object({
-        id: z.string().min(1),
-        intro: z.string().min(1),
-        exercises: z
-            .array(
-                z.union([
-                    choiceSchema,
-                    codeSchema,
-                    orderSchema,
-                    matchSchema,
-                    bugSchema,
-                ]),
-            )
-            .min(1),
-    }),
-);
+export const lessonSchema = z.object({
+    id: z.string().min(1),
+    intro: z.string().min(1),
+    exercises: z
+        .array(
+            z.union([
+                choiceSchema,
+                codeSchema,
+                orderSchema,
+                matchSchema,
+                bugSchema,
+            ]),
+        )
+        .min(1),
+});
+
+export const lessonListSchema = z.array(lessonSchema);

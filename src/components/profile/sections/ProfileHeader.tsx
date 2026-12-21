@@ -1,3 +1,4 @@
+import { ChangeAvatarButton } from "@/components/profile/components/ChangeAvatarButton";
 import { ProfileName } from "@/components/profile/components/ProfileName";
 import type { ProfileUser } from "@/components/profile/types";
 import { ThemeToggle } from "@/components/ui/buttons/ThemeToggle";
@@ -16,6 +17,7 @@ export function ProfileHeader({ user }: ProfileHeaderProps) {
                 <ThemeToggle />
             </div>
             <Avatar name={user.name} src={user.picture} size="lg" />
+            <ChangeAvatarButton />
             <div className="w-full">
                 <ProfileName />
                 <p className="text-sm text-foreground/70">{user.email}</p>

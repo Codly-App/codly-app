@@ -1,0 +1,206 @@
+[
+    {
+        "id": "objetos-1",
+        "intro": "A desestruturação tira valores de um objeto ou array direto para variáveis: const { nome } = pessoa e const [a, b] = lista. Em objetos vale o nome da chave, em arrays vale a posição.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "const { nome, idade } = { nome: 'Ana', idade: 30 };\nconsole.log(nome, idade);",
+                "options": [
+                    "Ana 30",
+                    "30 Ana",
+                    "undefined undefined",
+                    "nome idade"
+                ],
+                "explanation": "As variáveis recebem os valores das chaves com o mesmo nome."
+            },
+            {
+                "kind": "code",
+                "prompt": "Pegue nome e cidade do objeto.",
+                "template": "const pessoa = { nome: 'Leo', cidade: 'Recife' };\nconst { nome, ___ } = pessoa;\nconsole.log(nome, cidade);",
+                "blanks": ["cidade"],
+                "extra": ["pessoa", "Recife"],
+                "explanation": "O nome dentro das chaves precisa ser igual ao da propriedade."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "const [primeiro, segundo] = ['x', 'y', 'z'];\nconsole.log(segundo);",
+                "options": ["y", "x", "z", "undefined"],
+                "explanation": "Em arrays, a desestruturação segue a ordem: o segundo nome pega o segundo item."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "const { a, b = 5 } = { a: 1 };\nconsole.log(a, b);",
+                "options": ["1 5", "1 undefined", "undefined 5", "1 1"],
+                "explanation": "Como b não existe no objeto, vale o valor padrão 5."
+            }
+        ]
+    },
+    {
+        "id": "objetos-2",
+        "intro": "O spread (...) espalha os itens de um array ou as propriedades de um objeto, e serve para copiar e juntar. O rest (...) faz o contrário: junta o que sobrou em uma lista, nos parâmetros ou na desestruturação.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "const a = [1, 2];\nconst b = [...a, 3];\nconsole.log(b);",
+                "options": ["[1, 2, 3]", "[[1, 2], 3]", "[3, 1, 2]", "[1, 2]"],
+                "explanation": "...a espalha 1 e 2 dentro da nova lista, e depois vem o 3."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada trecho ao que ele faz.",
+                "pairs": [
+                    {
+                        "left": "[...a, 4]",
+                        "right": "Copia a lista e acrescenta o 4"
+                    },
+                    {
+                        "left": "{ ...obj, idade: 20 }",
+                        "right": "Copia o objeto e troca a idade"
+                    },
+                    {
+                        "left": "function f(...nums)",
+                        "right": "Junta os argumentos em uma lista"
+                    },
+                    {
+                        "left": "const [x, ...resto] = lista",
+                        "right": "Guarda os demais itens em resto"
+                    }
+                ],
+                "explanation": "Spread espalha e rest junta."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte uma função que soma qualquer quantidade de números.",
+                "items": [
+                    "function somar(...nums) {",
+                    "  return nums.reduce((s, n) => s + n, 0);",
+                    "}",
+                    "console.log(somar(1, 2, 3));"
+                ],
+                "explanation": "...nums recebe todos os argumentos em um array."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Queremos copiar o objeto e mudar a idade, mas o nome some. Qual linha tem o erro?",
+                "lines": [
+                    "const base = { nome: 'Ana', idade: 20 };",
+                    "const copia = { base, idade: 21 };",
+                    "console.log(copia.nome, copia.idade);"
+                ],
+                "bug": 2,
+                "fix": "const copia = { ...base, idade: 21 };",
+                "explanation": "Sem os três pontos, base vira uma propriedade dentro do novo objeto. É o spread que copia as propriedades."
+            }
+        ]
+    },
+    {
+        "id": "objetos-3",
+        "intro": "Object.keys, Object.values e Object.entries listam as chaves, os valores e os pares [chave, valor] de um objeto. O optional chaining (?.) lê uma propriedade sem dar erro quando o valor é null ou undefined, e ?? usa um valor padrão só nesses casos.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "const o = { a: 1, b: 2 };\nconsole.log(Object.keys(o));",
+                "options": [
+                    "['a', 'b']",
+                    "[1, 2]",
+                    "[['a', 1], ['b', 2]]",
+                    "['a', 'b', 1, 2]"
+                ],
+                "explanation": "Object.keys devolve só os nomes das chaves."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada recurso ao que ele faz.",
+                "pairs": [
+                    {
+                        "left": "Object.keys(o)",
+                        "right": "Lista as chaves do objeto"
+                    },
+                    {
+                        "left": "Object.values(o)",
+                        "right": "Lista os valores do objeto"
+                    },
+                    {
+                        "left": "Object.entries(o)",
+                        "right": "Lista pares [chave, valor]"
+                    },
+                    {
+                        "left": "o?.a",
+                        "right": "Lê a sem erro se o for null"
+                    }
+                ],
+                "explanation": "Esses recursos ajudam a percorrer e ler objetos com segurança."
+            },
+            {
+                "kind": "code",
+                "prompt": "Leia a rua sem dar erro quando não existe endereço.",
+                "template": "const usuario = {};\nconsole.log(usuario.endereco___rua);",
+                "blanks": ["?."],
+                "extra": [".", "??"],
+                "explanation": "Com ?., se endereco for undefined o resultado é undefined, sem erro."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "const qtd = 0;\nconsole.log(qtd ?? 10, qtd || 10);",
+                "options": ["0, 10", "10, 10", "0, 0", "10, 0"],
+                "explanation": "?? só troca null e undefined, então mantém o 0. Já || troca qualquer valor falso, inclusive o 0."
+            }
+        ]
+    },
+    {
+        "id": "objetos-desafio",
+        "intro": "Juntando tudo: desestruture com valores padrão, copie objetos com spread, percorra com Object.entries e leia com segurança usando ?. e ??.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "const preco = { pao: 5, leite: 7 };\nfor (const [item, valor] of Object.entries(preco)) {\n  console.log(item, valor);\n}",
+                "options": [
+                    "pao 5, leite 7",
+                    "pao leite, 5 7",
+                    "0 1",
+                    "[pao, 5], [leite, 7]"
+                ],
+                "explanation": "entries dá pares [chave, valor], que a desestruturação separa em item e valor."
+            },
+            {
+                "kind": "code",
+                "prompt": "Use o tema padrão quando não houver configuração.",
+                "template": "const usuario = { nome: 'Ana', config: null };\nconst tema = usuario.config___tema ___ 'claro';\nconsole.log(tema);",
+                "blanks": ["?.", "??"],
+                "extra": [".", "&&"],
+                "explanation": "?. evita o erro em null e ?? entrega o padrão 'claro'."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte o programa que junta dois objetos; o segundo vence nas chaves repetidas.",
+                "items": [
+                    "const a = { x: 1, y: 2 };",
+                    "const b = { y: 9, z: 3 };",
+                    "const junto = { ...a, ...b };",
+                    "console.log(junto);"
+                ],
+                "explanation": "Quem vem depois no spread sobrescreve o anterior: y fica 9."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Dá erro ao mostrar o tamanho da fonte. Qual linha tem o erro?",
+                "lines": [
+                    "const config = { tema: 'escuro' };",
+                    "const { tema, tamanho } = config;",
+                    "console.log(tema, tamanho.toFixed(1));"
+                ],
+                "bug": 2,
+                "fix": "const { tema, tamanho = 12 } = config;",
+                "explanation": "tamanho não existe no objeto e vale undefined; chamar toFixed nele dá TypeError. Um valor padrão resolve."
+            }
+        ]
+    }
+]

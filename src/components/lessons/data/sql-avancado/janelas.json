@@ -1,0 +1,150 @@
+[
+    {
+        "id": "janelas-1",
+        "intro": "Funções de janela calculam um valor sobre um grupo de linhas sem juntá-las em uma só. Elas usam OVER e mantêm todas as linhas. Usamos as tabelas alunos(id, nome, cidade, idade, indicado_por), cursos(id, titulo, preco) e matriculas(aluno_id, curso_id, nota, data).",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual valor total aparece em cada linha? (As notas são 9, 7, 6, 8, 10, 5, 7 e 9.)",
+                "code": "SELECT aluno_id, nota,\n  SUM(nota) OVER () AS total\nFROM matriculas;",
+                "options": [
+                    "61 em todas as 8 linhas",
+                    "61 em uma linha só",
+                    "7,625 em todas as linhas",
+                    "Dá erro sem GROUP BY"
+                ],
+                "explanation": "SUM com OVER () soma todas as notas e repete o total em cada linha, sem agrupar."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para mostrar a nota e a média geral na mesma linha:",
+                "template": "SELECT nota, ___(nota) OVER () AS media FROM matriculas;",
+                "blanks": ["AVG"],
+                "extra": ["COUNT", "MAX", "PARTITION"],
+                "explanation": "AVG com OVER () calcula a média de todas as linhas e a repete em cada uma."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada função de janela ao que ela devolve.",
+                "pairs": [
+                    {
+                        "left": "ROW_NUMBER",
+                        "right": "Numera as linhas em sequência"
+                    },
+                    {
+                        "left": "RANK",
+                        "right": "Numera com empates e saltos"
+                    },
+                    {
+                        "left": "LAG",
+                        "right": "Valor da linha anterior"
+                    },
+                    {
+                        "left": "LEAD",
+                        "right": "Valor da próxima linha"
+                    }
+                ],
+                "explanation": "ROW_NUMBER e RANK numeram, LAG e LEAD olham as linhas vizinhas."
+            }
+        ]
+    },
+    {
+        "id": "janelas-2",
+        "intro": "ROW_NUMBER numera as linhas em sequência. RANK dá a mesma posição aos empates e pula as seguintes. O ORDER BY dentro do OVER define a ordem.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "As notas em ordem decrescente são 10, 9, 9, 8 e 7. Que posição RANK() dá à nota 8?",
+                "code": "SELECT nota,\n  RANK() OVER (ORDER BY nota DESC) AS pos\nFROM matriculas;",
+                "options": ["4", "3", "2", "5"],
+                "explanation": "As duas notas 9 empatam na posição 2, e a próxima posição é 4. DENSE_RANK daria 3."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a consulta que ranqueia as matrículas da maior para a menor nota:",
+                "items": [
+                    "SELECT aluno_id, nota,",
+                    "RANK() OVER (",
+                    "ORDER BY nota DESC",
+                    ") AS posicao",
+                    "FROM matriculas;"
+                ],
+                "explanation": "A função vem com OVER, e o ORDER BY fica dentro dos parênteses do OVER."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A consulta numera as matrículas por curso, mas dá erro. Encontre a linha.",
+                "lines": [
+                    "SELECT aluno_id,",
+                    "ROW_NUMBER() OVER (PARTITION curso_id ORDER BY nota DESC) AS pos",
+                    "FROM matriculas;"
+                ],
+                "bug": 2,
+                "fix": "ROW_NUMBER() OVER (PARTITION BY curso_id ORDER BY nota DESC) AS pos",
+                "explanation": "A cláusula correta é PARTITION BY. Faltou o BY."
+            }
+        ]
+    },
+    {
+        "id": "janelas-3",
+        "intro": "PARTITION BY divide as linhas em grupos, e a função roda separada em cada um. LAG e LEAD buscam o valor da linha anterior ou da próxima, na ordem do OVER.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual aluno_id recebe pos = 1 no curso 2? (O curso 2 tem Ana com nota 7 e Diego com nota 5.)",
+                "code": "SELECT aluno_id, curso_id, nota,\n  ROW_NUMBER() OVER (\n    PARTITION BY curso_id\n    ORDER BY nota DESC\n  ) AS pos\nFROM matriculas;",
+                "options": ["1", "4", "2", "Os dois"],
+                "explanation": "A numeração recomeça em cada curso. No curso 2 a maior nota é a de Ana (aluno_id 1)."
+            },
+            {
+                "kind": "choice",
+                "prompt": "As notas, em ordem de data, são 9, 6, 5, 7... Qual o valor de anterior na 3ª linha?",
+                "code": "SELECT data, nota,\n  LAG(nota) OVER (ORDER BY data) AS anterior\nFROM matriculas;",
+                "options": ["6", "5", "9", "NULL"],
+                "explanation": "LAG traz a nota da linha anterior. Na 1ª linha seria NULL, na 3ª é a nota da 2ª linha: 6."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para pegar a nota da linha anterior, ordenando por data:",
+                "template": "SELECT nota, LAG(nota) OVER (___ BY data) AS anterior FROM matriculas;",
+                "blanks": ["ORDER"],
+                "extra": ["PARTITION", "GROUP", "LEAD"],
+                "explanation": "LAG precisa de uma ordem, definida pelo ORDER BY dentro do OVER."
+            }
+        ]
+    },
+    {
+        "id": "janelas-desafio",
+        "intro": "Desafio: use PARTITION BY, médias por grupo e filtro por posição.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual valor de media_curso aparece nas matrículas do curso 1? (Notas: 9, 6, 8 e 9.)",
+                "code": "SELECT aluno_id, curso_id, nota,\n  AVG(nota) OVER (PARTITION BY curso_id) AS media_curso\nFROM matriculas;",
+                "options": ["8", "7,625", "9", "4"],
+                "explanation": "AVG com PARTITION BY calcula a média só do curso: (9 + 6 + 8 + 9) / 4 = 8."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para listar a melhor nota de cada curso:",
+                "template": "SELECT * FROM (SELECT aluno_id, curso_id, ROW_NUMBER() OVER (___ BY curso_id ORDER BY nota DESC) AS pos FROM matriculas) WHERE pos = ___;",
+                "blanks": ["PARTITION", "1"],
+                "extra": ["ORDER", "0"],
+                "explanation": "A janela roda por curso, e a posição 1 é a maior nota de cada um."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A consulta tenta pegar a melhor nota, mas dá erro. Encontre a linha.",
+                "lines": [
+                    "SELECT * FROM (",
+                    "SELECT aluno_id, nota, ROW_NUMBER() OVER (ORDER BY nota DESC) AS pos FROM matriculas",
+                    ")",
+                    "WHERE posicao = 1;"
+                ],
+                "bug": 4,
+                "fix": "WHERE pos = 1;",
+                "explanation": "A coluna criada na subconsulta se chama pos, e não posicao. Funções de janela precisam dessa subconsulta para serem filtradas."
+            }
+        ]
+    }
+]

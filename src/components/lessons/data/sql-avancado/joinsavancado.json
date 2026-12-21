@@ -1,0 +1,171 @@
+[
+    {
+        "id": "joinsavancado-1",
+        "intro": "Você pode encadear vários JOIN para juntar três ou mais tabelas, cada um com seu ON. Usamos as tabelas alunos(id, nome, cidade, idade, indicado_por), cursos(id, titulo, preco) e matriculas(aluno_id, curso_id, nota, data).",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Quantas linhas a consulta devolve? (Há 8 matrículas e só 3 têm nota 9 ou mais.)",
+                "code": "SELECT a.nome, c.titulo, m.nota\nFROM alunos a\nJOIN matriculas m ON m.aluno_id = a.id\nJOIN cursos c ON c.id = m.curso_id\nWHERE m.nota >= 9;",
+                "options": [
+                    "3 linhas: Ana (SQL), Carla (Python) e Elisa (SQL)",
+                    "2 linhas: Ana (SQL) e Carla (Python)",
+                    "8 linhas, uma por matrícula",
+                    "Erro: não dá para juntar três tabelas"
+                ],
+                "explanation": "A matrícula liga aluno e curso. Depois do filtro nota >= 9 sobram 3 matrículas."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o segundo JOIN para trazer o título do curso:",
+                "template": "SELECT a.nome, c.titulo FROM alunos a JOIN matriculas m ON m.aluno_id = a.id JOIN ___ c ON c.id = ___;",
+                "blanks": ["cursos", "m.curso_id"],
+                "extra": ["alunos", "m.aluno_id"],
+                "explanation": "O segundo JOIN liga a tabela cursos pela coluna curso_id da matrícula."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a consulta que mostra aluno e curso dos cursos com preço acima de 100:",
+                "items": [
+                    "SELECT a.nome, c.titulo",
+                    "FROM alunos a",
+                    "JOIN matriculas m ON m.aluno_id = a.id",
+                    "JOIN cursos c ON c.id = m.curso_id",
+                    "WHERE c.preco > 100;"
+                ],
+                "explanation": "Primeiro as colunas, depois a tabela inicial, os JOIN em cadeia e por fim o filtro."
+            }
+        ]
+    },
+    {
+        "id": "joinsavancado-2",
+        "intro": "O LEFT JOIN mantém todas as linhas da tabela da esquerda, mesmo sem par. Quando não há par, as colunas da direita vêm NULL, e IS NULL permite achar quem ficou de fora.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que a consulta devolve? (Só Fabio não tem matrícula.)",
+                "code": "SELECT a.nome\nFROM alunos a\nLEFT JOIN matriculas m ON m.aluno_id = a.id\nWHERE m.aluno_id IS NULL;",
+                "options": [
+                    "Fabio",
+                    "Ana, Bruno, Carla, Diego e Elisa",
+                    "Todos os alunos",
+                    "Nenhuma linha"
+                ],
+                "explanation": "Fabio não tem par em matriculas, então m.aluno_id vem NULL só para ele."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A consulta deveria listar os alunos que ninguém indicou (Ana e Fabio), mas nunca devolve nada. Encontre o erro.",
+                "lines": [
+                    "SELECT nome",
+                    "FROM alunos",
+                    "WHERE indicado_por = NULL;"
+                ],
+                "bug": 3,
+                "fix": "WHERE indicado_por IS NULL;",
+                "explanation": "Nenhum valor é igual a NULL, nem o próprio NULL. Para testar ausência use IS NULL."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual curso a consulta devolve?",
+                "code": "SELECT c.titulo\nFROM cursos c\nLEFT JOIN matriculas m ON m.curso_id = c.id\nWHERE m.curso_id IS NULL;",
+                "options": ["Design", "SQL", "Python", "Nenhum curso"],
+                "explanation": "Só Design não tem matrícula, então não acha par e m.curso_id vem NULL."
+            }
+        ]
+    },
+    {
+        "id": "joinsavancado-3",
+        "intro": "Na auto-junção a tabela é ligada a ela mesma, com dois apelidos. A coluna indicado_por guarda o id de quem indicou o aluno. Já UNION junta os resultados de dois SELECT, e UNION ALL mantém as repetições.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Quais pares (aluno, indicador) a consulta devolve?",
+                "code": "SELECT a.nome, i.nome AS indicador\nFROM alunos a\nJOIN alunos i ON a.indicado_por = i.id;",
+                "options": [
+                    "Bruno-Ana, Carla-Ana, Diego-Bruno e Elisa-Carla",
+                    "Ana-Bruno, Ana-Carla, Bruno-Diego e Carla-Elisa",
+                    "Os 6 alunos, com NULL para Ana e Fabio",
+                    "Nenhum par"
+                ],
+                "explanation": "O JOIN comum só mantém quem tem indicado_por. Ana e Fabio não foram indicados e ficam de fora."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a auto-junção dando outro apelido à tabela alunos:",
+                "template": "SELECT a.nome, i.nome FROM alunos a JOIN alunos ___ ON a.indicado_por = i.id;",
+                "blanks": ["i"],
+                "extra": ["a", "id"],
+                "explanation": "O segundo alunos precisa de um apelido diferente de a, e o ON usa esse apelido (i.id)."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quantas linhas esta consulta devolve? (Os alunos têm as cidades SP, RJ, SP, MG, RJ e SP.)",
+                "code": "SELECT cidade FROM alunos\nUNION\nSELECT cidade FROM alunos;",
+                "options": ["3", "6", "12", "2"],
+                "explanation": "UNION remove as repetições: sobram SP, RJ e MG. Com UNION ALL seriam 12 linhas."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada termo ao que ele faz.",
+                "pairs": [
+                    {
+                        "left": "UNION",
+                        "right": "Junta resultados e remove duplicados"
+                    },
+                    {
+                        "left": "UNION ALL",
+                        "right": "Junta resultados e mantém duplicados"
+                    },
+                    {
+                        "left": "LEFT JOIN",
+                        "right": "Mantém todas as linhas da tabela da esquerda"
+                    },
+                    {
+                        "left": "IS NULL",
+                        "right": "Testa se um valor está ausente"
+                    }
+                ],
+                "explanation": "UNION e UNION ALL empilham resultados; LEFT JOIN e IS NULL ajudam a achar quem não tem par."
+            }
+        ]
+    },
+    {
+        "id": "joinsavancado-desafio",
+        "intro": "Desafio: use LEFT JOIN, auto-junção e UNION para achar quem ficou de fora.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual resultado a consulta devolve?",
+                "code": "SELECT c.titulo, COUNT(m.aluno_id) AS total\nFROM cursos c\nLEFT JOIN matriculas m ON m.curso_id = c.id\nGROUP BY c.id;",
+                "options": [
+                    "SQL 4, JavaScript 2, Python 2 e Design 0",
+                    "SQL 4, JavaScript 2 e Python 2",
+                    "SQL 1, JavaScript 1, Python 1 e Design 1",
+                    "Design 0 apenas"
+                ],
+                "explanation": "O LEFT JOIN mantém Design, e COUNT(m.aluno_id) conta só linhas com par, por isso dá 0."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para listar os alunos que não foram indicados por ninguém:",
+                "template": "SELECT a.nome FROM alunos a LEFT JOIN alunos i ON a.indicado_por = i.id WHERE i.id ___ NULL;",
+                "blanks": ["IS"],
+                "extra": ["=", "IN", "LIKE"],
+                "explanation": "Sem indicador, i.id vem NULL, e o teste de NULL usa IS NULL (Ana e Fabio)."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A consulta deveria mostrar cada aluno e quem o indicou, mas não devolve nenhuma linha. Encontre o erro.",
+                "lines": [
+                    "SELECT a.nome, i.nome AS indicador",
+                    "FROM alunos a",
+                    "JOIN alunos i ON a.indicado_por = a.id;"
+                ],
+                "bug": 3,
+                "fix": "JOIN alunos i ON a.indicado_por = i.id;",
+                "explanation": "O ON compara com a.id, o próprio aluno, e ninguém indicou a si mesmo. Tem de comparar com i.id."
+            }
+        ]
+    }
+]

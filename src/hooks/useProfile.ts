@@ -10,9 +10,11 @@ export interface ApiProfile {
     metaDiaria: number;
 }
 
+export const PROFILE_KEY = ["profile"];
+
 export function useProfile() {
     return useQuery({
-        queryKey: ["profile"],
+        queryKey: PROFILE_KEY,
         queryFn: async () => (await api.get<ApiProfile>("/me")).data,
     });
 }

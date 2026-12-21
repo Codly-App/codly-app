@@ -9,12 +9,19 @@ import { ProfileStats } from "@/components/profile/sections/ProfileStats";
 import type { ProfileUser } from "@/components/profile/types";
 import { LogoutButton } from "@/components/ui/buttons/LogoutButton";
 import { AppShell } from "@/components/ui/navigation/AppShell";
+import { useProfile } from "@/hooks/useProfile";
 import { useSummary } from "@/hooks/useSummary";
 import { getAuthUserInfo } from "@/lib/auth-user";
 
 export function ProfileMain() {
     const { data, isError } = useSummary();
-    const identity = getAuthUserInfo();
+    const { data: profile } = useProfile();
+    const identity = {
+        ...getAuthUserInfo(),
+    };
+
+    if (profile?.photoURL) identity.picture = profile.photoURL;
+
     const plan = data ? PLAN_LABELS[data.plan] : undefined;
 
     const user: ProfileUser | null = data

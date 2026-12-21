@@ -1,0 +1,163 @@
+[
+    {
+        "id": "indices-1",
+        "intro": "Um índice é uma estrutura que ajuda o banco a achar linhas mais rápido, como o índice de um livro. Criamos com CREATE INDEX. Usamos as tabelas alunos(id, nome, cidade, idade, indicado_por), cursos(id, titulo, preco) e matriculas(aluno_id, curso_id, nota, data).",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual comando cria um índice na coluna cidade da tabela alunos?",
+                "options": [
+                    "CREATE INDEX idx_alunos_cidade ON alunos(cidade);",
+                    "CREATE INDEX alunos(cidade);",
+                    "INDEX idx_alunos_cidade ON alunos(cidade);",
+                    "CREATE idx_alunos_cidade ON alunos(cidade);"
+                ],
+                "explanation": "A forma é CREATE INDEX nome ON tabela(coluna)."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Um dos comandos dá erro de sintaxe. Encontre a linha.",
+                "lines": [
+                    "CREATE INDEX ON alunos(cidade);",
+                    "SELECT nome FROM alunos WHERE cidade = 'SP';"
+                ],
+                "bug": 1,
+                "fix": "CREATE INDEX idx_alunos_cidade ON alunos(cidade);",
+                "explanation": "O índice precisa de um nome entre CREATE INDEX e ON."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para criar um índice na coluna nome:",
+                "template": "CREATE ___ idx_alunos_nome ___ alunos(nome);",
+                "blanks": ["INDEX", "ON"],
+                "extra": ["TABLE", "FROM"],
+                "explanation": "CREATE INDEX dá o nome do índice, e ON indica a tabela e a coluna."
+            }
+        ]
+    },
+    {
+        "id": "indices-2",
+        "intro": "O índice acelera consultas, mas ocupa espaço e deixa INSERT, UPDATE e DELETE mais lentos. O EXPLAIN mostra o plano de execução: como o banco pretende buscar os dados.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Em qual situação um índice mais ajuda?",
+                "options": [
+                    "Coluna filtrada com frequência no WHERE, em tabela grande",
+                    "Tabela com 10 linhas",
+                    "Coluna que nunca aparece em filtros ou JOIN",
+                    "Tabela só com gravações e quase nenhuma consulta"
+                ],
+                "explanation": "Índice compensa em colunas muito usadas para buscar ou juntar, em tabelas grandes. Nos outros casos só gera custo."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que o EXPLAIN mostra?",
+                "options": [
+                    "O plano de execução da consulta",
+                    "O resultado da consulta",
+                    "O tamanho da tabela",
+                    "Quem criou o índice"
+                ],
+                "explanation": "EXPLAIN não roda a consulta para entregar dados: mostra se o banco usa índice ou lê a tabela toda. O texto exato muda conforme o banco."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada termo ao seu significado.",
+                "pairs": [
+                    {
+                        "left": "Índice",
+                        "right": "Estrutura que acelera buscas"
+                    },
+                    {
+                        "left": "EXPLAIN",
+                        "right": "Mostra o plano de execução"
+                    },
+                    {
+                        "left": "Varredura completa",
+                        "right": "Lê a tabela inteira"
+                    },
+                    {
+                        "left": "Custo de gravação",
+                        "right": "Cada INSERT ou UPDATE também atualiza os índices"
+                    }
+                ],
+                "explanation": "O índice troca mais custo nas gravações por buscas mais rápidas."
+            }
+        ]
+    },
+    {
+        "id": "indices-3",
+        "intro": "PRIMARY KEY identifica cada linha, UNIQUE impede valores repetidos e FOREIGN KEY liga uma coluna à chave de outra tabela. Uma transação agrupa comandos: BEGIN começa, COMMIT confirma e ROLLBACK desfaz.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que UNIQUE garante numa coluna?",
+                "options": [
+                    "Que não haja valores repetidos",
+                    "Que o valor nunca seja NULL",
+                    "Que a coluna seja a primeira da tabela",
+                    "Que a coluna tenha um índice de texto"
+                ],
+                "explanation": "UNIQUE impede dois registros com o mesmo valor naquela coluna."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a transferência de 50 reais da conta 1 para a conta 2 (tabela contas):",
+                "items": [
+                    "BEGIN;",
+                    "UPDATE contas SET saldo = saldo - 50 WHERE id = 1;",
+                    "UPDATE contas SET saldo = saldo + 50 WHERE id = 2;",
+                    "COMMIT;"
+                ],
+                "explanation": "A transação começa, faz as duas alterações e só então confirma, para nunca sobrar dinheiro sumido."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para desfazer tudo o que foi feito na transação:",
+                "template": "BEGIN; DELETE FROM matriculas; ___;",
+                "blanks": ["ROLLBACK"],
+                "extra": ["COMMIT", "SAVE", "UNDO"],
+                "explanation": "ROLLBACK cancela as alterações da transação e deixa os dados como estavam."
+            }
+        ]
+    },
+    {
+        "id": "indices-desafio",
+        "intro": "Desafio: boas práticas, chaves estrangeiras e transações juntas.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual consulta segue melhor as boas práticas para listar os nomes dos alunos de SP?",
+                "options": [
+                    "SELECT nome FROM alunos WHERE cidade = 'SP';",
+                    "SELECT * FROM alunos;",
+                    "SELECT * FROM alunos WHERE cidade = 'SP';",
+                    "SELECT nome FROM alunos;"
+                ],
+                "explanation": "Peça só as colunas necessárias, evitando SELECT *, e filtre no WHERE para o banco trazer menos linhas."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para garantir que aluno_id só aceite ids que existem em alunos:",
+                "template": "CREATE TABLE matriculas (aluno_id INTEGER, curso_id INTEGER, nota INTEGER, FOREIGN KEY (aluno_id) ___ alunos(id));",
+                "blanks": ["REFERENCES"],
+                "extra": ["INDEX", "UNIQUE", "PRIMARY"],
+                "explanation": "REFERENCES liga a chave estrangeira à chave da outra tabela."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A transferência deveria ser confirmada, mas o final a desfaz. Encontre a linha.",
+                "lines": [
+                    "BEGIN;",
+                    "UPDATE contas SET saldo = saldo - 50 WHERE id = 1;",
+                    "UPDATE contas SET saldo = saldo + 50 WHERE id = 2;",
+                    "ROLLBACK;"
+                ],
+                "bug": 4,
+                "fix": "COMMIT;",
+                "explanation": "ROLLBACK desfaz as duas alterações. Para confirmar a transferência é preciso COMMIT."
+            }
+        ]
+    }
+]

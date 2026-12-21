@@ -1,10 +1,6 @@
-import { AuthGuard } from "@/components/auth/AuthGuard";
-import { HomeMain } from "@/components/home/HomeMain";
+// Rota principal /: mostra a apresentação do Codly para quem não está logado e o app para quem está.
+import { RootMain } from "@/components/root/RootMain";
 
 export default function Home() {
-    return (
-        <AuthGuard>
-            <HomeMain />
-        </AuthGuard>
-    );
+    return <RootMain />;
 }

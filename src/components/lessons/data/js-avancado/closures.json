@@ -1,0 +1,212 @@
+[
+    {
+        "id": "closures-1",
+        "intro": "O escopo define onde uma variável pode ser usada. var vale na função inteira, enquanto let e const valem só no bloco {} onde foram criadas. Fora desse lugar, a variável não existe.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "if (true) {\n  var a = 1;\n  let b = 2;\n}\nconsole.log(a);",
+                "options": ["1", "2", "undefined", "ReferenceError"],
+                "explanation": "var ignora o bloco do if e continua visível; let ficaria presa dentro do bloco."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "function f() {\n  let x = 5;\n}\nf();\ntry {\n  console.log(x);\n} catch (e) {\n  console.log(e.name);\n}",
+                "options": ["ReferenceError", "5", "undefined", "TypeError"],
+                "explanation": "x existe só dentro de f. Fora dela, usar x dá ReferenceError."
+            },
+            {
+                "kind": "code",
+                "prompt": "Crie a variável dentro do laço.",
+                "template": "for (let i = 0; i < 2; i++) {\n  ___ dobro = i * 2;\n  console.log(dobro);\n}",
+                "blanks": ["const"],
+                "extra": ["return", "import"],
+                "explanation": "const e let criam variáveis de bloco, que existem só dentro do laço."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada palavra à sua característica.",
+                "pairs": [
+                    {
+                        "left": "var",
+                        "right": "Escopo de função"
+                    },
+                    {
+                        "left": "let",
+                        "right": "Escopo de bloco e pode ser reatribuída"
+                    },
+                    {
+                        "left": "const",
+                        "right": "Escopo de bloco e não pode ser reatribuída"
+                    },
+                    {
+                        "left": "Escopo global",
+                        "right": "Visível em todo o programa"
+                    }
+                ],
+                "explanation": "Escolher bem a palavra evita variáveis vazando para fora."
+            }
+        ]
+    },
+    {
+        "id": "closures-2",
+        "intro": "Uma closure é uma função que lembra as variáveis do lugar onde foi criada, mesmo depois de esse lugar terminar. É assim que uma função pode devolver outra função que guarda um valor.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "function criar() {\n  let n = 0;\n  return () => ++n;\n}\nconst c = criar();\nc();\nc();\nconsole.log(c());",
+                "options": ["3", "1", "0", "undefined"],
+                "explanation": "A função devolvida lembra n e aumenta a cada chamada: 1, 2, 3."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte um contador e mostre o valor da segunda chamada.",
+                "items": [
+                    "function contador() {",
+                    "  let total = 0;",
+                    "  return () => ++total;",
+                    "}",
+                    "const c = contador();",
+                    "c();",
+                    "console.log(c());"
+                ],
+                "explanation": "total fica guardado na closure e sobe a cada chamada."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Era para mostrar 0 1 2, mas aparece 3 3 3. Qual linha tem o erro?",
+                "lines": [
+                    "const funcs = [];",
+                    "for (var i = 0; i < 3; i++) {",
+                    "  funcs.push(() => i);",
+                    "}",
+                    "console.log(funcs[0](), funcs[1](), funcs[2]());"
+                ],
+                "bug": 2,
+                "fix": "for (let i = 0; i < 3; i++) {",
+                "explanation": "Com var existe um único i para o laço todo. Com let cada volta tem o seu i, e cada closure lembra o dela."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que é uma closure?",
+                "options": [
+                    "Uma função que lembra as variáveis do lugar onde foi criada",
+                    "Uma função sem nome",
+                    "Um bloco if dentro de uma função",
+                    "Uma variável declarada com const"
+                ],
+                "explanation": "A closure é a função junto com as variáveis que ela guardou do escopo de origem."
+            }
+        ]
+    },
+    {
+        "id": "closures-3",
+        "intro": "Callback é uma função passada para outra função, que a chama quando precisar. Funções de ordem superior são as que recebem ou devolvem funções, como map e filter.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "function repetir(n, fn) {\n  for (let i = 0; i < n; i++) fn(i);\n}\nrepetir(3, i => console.log(i));",
+                "options": ["0, 1, 2", "1, 2, 3", "3", "0, 1, 2, 3"],
+                "explanation": "repetir chama o callback três vezes, com i valendo 0, 1 e 2."
+            },
+            {
+                "kind": "code",
+                "prompt": "Chame a função recebida por parâmetro.",
+                "template": "function aplicar(valor, fn) {\n  return ___(valor);\n}\nconsole.log(aplicar(4, x => x * 2));",
+                "blanks": ["fn"],
+                "extra": ["valor", "x"],
+                "explanation": "fn é a função recebida; chamá-la com valor dá o resultado."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada termo ao seu significado.",
+                "pairs": [
+                    {
+                        "left": "Callback",
+                        "right": "Função passada para outra função"
+                    },
+                    {
+                        "left": "Função de ordem superior",
+                        "right": "Recebe ou devolve outra função"
+                    },
+                    {
+                        "left": "map",
+                        "right": "Exemplo que recebe um callback"
+                    },
+                    {
+                        "left": "return () => ...",
+                        "right": "Função que devolve outra função"
+                    }
+                ],
+                "explanation": "Esses termos descrevem funções que trabalham com outras funções."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "const multiplicarPor = n => x => x * n;\nconst triplo = multiplicarPor(3);\nconsole.log(triplo(5));",
+                "options": ["15", "8", "3", "5"],
+                "explanation": "multiplicarPor(3) devolve uma função que lembra n = 3, e ela multiplica 5 por 3."
+            }
+        ]
+    },
+    {
+        "id": "closures-desafio",
+        "intro": "Closures permitem esconder dados: a variável fica dentro da função e só as funções devolvidas conseguem mexer nela. É um jeito de criar valores privados.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "function conta() {\n  let saldo = 100;\n  return {\n    sacar: v => (saldo -= v),\n    ver: () => saldo,\n  };\n}\nconst c = conta();\nc.sacar(30);\nconsole.log(c.ver(), c.saldo);",
+                "options": [
+                    "70, undefined",
+                    "70, 70",
+                    "100, undefined",
+                    "undefined, 70"
+                ],
+                "explanation": "saldo é privado na closure: ver() enxerga 70, mas c.saldo não existe."
+            },
+            {
+                "kind": "code",
+                "prompt": "Crie uma função que soma um valor fixo.",
+                "template": "function criarSomador(base) {\n  return n => base ___ n;\n}\nconst mais10 = criarSomador(10);\nconsole.log(mais10(5));",
+                "blanks": ["+"],
+                "extra": ["-", "*"],
+                "explanation": "A função devolvida lembra base e soma o n recebido."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte uma fila que devolve o tamanho a cada item adicionado.",
+                "items": [
+                    "function criarFila() {",
+                    "  const itens = [];",
+                    "  return x => { itens.push(x); return itens.length; };",
+                    "}",
+                    "const add = criarFila();",
+                    "add('a');",
+                    "console.log(add('b'));"
+                ],
+                "explanation": "itens fica guardado na closure e cresce a cada chamada."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O contador deveria mostrar 2, mas mostra 0. Qual linha tem o erro?",
+                "lines": [
+                    "function criarContador() {",
+                    "  let n = 0;",
+                    "  return () => { n + 1; return n; };",
+                    "}",
+                    "const c = criarContador();",
+                    "c();",
+                    "console.log(c());"
+                ],
+                "bug": 3,
+                "fix": "  return () => { n = n + 1; return n; };",
+                "explanation": "n + 1 calcula o valor mas não guarda em lugar nenhum. É preciso atribuir de volta a n."
+            }
+        ]
+    }
+]

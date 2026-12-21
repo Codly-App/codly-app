@@ -1,0 +1,205 @@
+[
+    {
+        "id": "classes-1",
+        "intro": "Uma class é um molde para criar objetos. O constructor roda ao criar o objeto com new e guarda os dados em this, e os métodos são as funções da classe.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "class Pessoa {\n  constructor(nome) { this.nome = nome; }\n  oi() { return 'Oi, ' + this.nome; }\n}\nconst p = new Pessoa('Ana');\nconsole.log(p.oi());",
+                "options": ["Oi, Ana", "Oi, undefined", "Oi, nome", "Pessoa"],
+                "explanation": "this.nome guarda o nome recebido no constructor, e o método usa esse valor."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a classe com constructor e this.",
+                "template": "class Carro {\n  ___(marca) {\n    ___.marca = marca;\n  }\n}\nconst c = new Carro('Fiat');\nconsole.log(c.marca);",
+                "blanks": ["constructor", "this"],
+                "extra": ["init", "self"],
+                "explanation": "constructor prepara o objeto e this é o objeto que está sendo criado."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte a classe Gato e use o método falar.",
+                "items": [
+                    "class Gato {",
+                    "  falar() { return 'miau'; }",
+                    "}",
+                    "const g = new Gato();",
+                    "console.log(g.falar());"
+                ],
+                "explanation": "Primeiro a classe, depois criamos o objeto com new e chamamos o método."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que a palavra new faz?",
+                "options": [
+                    "Cria um novo objeto a partir da classe",
+                    "Apaga a classe",
+                    "Copia uma função",
+                    "Declara uma constante"
+                ],
+                "explanation": "new chama o constructor e devolve um objeto novo."
+            }
+        ]
+    },
+    {
+        "id": "classes-2",
+        "intro": "Com extends uma classe herda tudo de outra, a classe pai. No constructor da classe filha é obrigatório chamar super(...) antes de usar this, para o pai montar a parte dele.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "class Animal {\n  falar() { return 'som'; }\n}\nclass Cao extends Animal {\n  falar() { return 'au'; }\n}\nconsole.log(new Cao().falar());",
+                "options": ["au", "som", "undefined", "Animal"],
+                "explanation": "A filha pode substituir o método herdado pelo seu."
+            },
+            {
+                "kind": "code",
+                "prompt": "Faça Cao herdar de Animal e chame o constructor do pai.",
+                "template": "class Animal {\n  constructor(nome) { this.nome = nome; }\n}\nclass Cao ___ Animal {\n  constructor(nome) {\n    ___(nome);\n  }\n}\nconsole.log(new Cao('Rex').nome);",
+                "blanks": ["extends", "super"],
+                "extra": ["implements", "parent"],
+                "explanation": "extends cria a herança e super(nome) chama o constructor do pai."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Dá erro ao criar o cachorro. Qual linha tem o erro?",
+                "lines": [
+                    "class Animal { constructor(nome) { this.nome = nome; } }",
+                    "class Cao extends Animal {",
+                    "  constructor(nome) {",
+                    "    this.nome = nome;",
+                    "  }",
+                    "}",
+                    "console.log(new Cao('Rex').nome);"
+                ],
+                "bug": 4,
+                "fix": "    super(nome);",
+                "explanation": "Em uma classe filha, é preciso chamar super() antes de usar this. Sem isso, dá ReferenceError."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada palavra ao seu papel.",
+                "pairs": [
+                    {
+                        "left": "extends",
+                        "right": "Faz uma classe herdar de outra"
+                    },
+                    {
+                        "left": "super(...)",
+                        "right": "Chama o constructor da classe pai"
+                    },
+                    {
+                        "left": "this",
+                        "right": "O objeto atual"
+                    },
+                    {
+                        "left": "new",
+                        "right": "Cria uma instância da classe"
+                    }
+                ],
+                "explanation": "São as palavras-chave básicas de classes."
+            }
+        ]
+    },
+    {
+        "id": "classes-3",
+        "intro": "Um getter (get) cria uma propriedade calculada, lida sem parênteses. Métodos static pertencem à classe e não ao objeto. E os módulos ES dividem o código em arquivos: export disponibiliza algo e import traz de outro arquivo.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "class Retangulo {\n  constructor(l, a) { this.l = l; this.a = a; }\n  get area() { return this.l * this.a; }\n}\nconsole.log(new Retangulo(2, 3).area);",
+                "options": ["6", "5", "undefined", "area"],
+                "explanation": "O getter é lido como propriedade: .area, sem parênteses."
+            },
+            {
+                "kind": "code",
+                "prompt": "Crie um método que pertence à classe.",
+                "template": "class Util {\n  ___ dobro(n) { return n * 2; }\n}\nconsole.log(Util.dobro(4));",
+                "blanks": ["static"],
+                "extra": ["get", "new"],
+                "explanation": "static permite chamar Util.dobro sem criar um objeto."
+            },
+            {
+                "kind": "code",
+                "prompt": "Exporte a função e importe em outro arquivo.",
+                "template": "// util.js\n___ function somar(a, b) { return a + b; }\n\n// app.js\n___ { somar } from './util.js';",
+                "blanks": ["export", "import"],
+                "extra": ["require", "module"],
+                "explanation": "Com módulos ES, export disponibiliza e import traz de outro arquivo."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada palavra ao que ela faz.",
+                "pairs": [
+                    {
+                        "left": "export",
+                        "right": "Disponibiliza algo para outros arquivos"
+                    },
+                    {
+                        "left": "import",
+                        "right": "Traz algo de outro arquivo"
+                    },
+                    {
+                        "left": "export default",
+                        "right": "Exporta o valor principal do arquivo"
+                    },
+                    {
+                        "left": "get",
+                        "right": "Cria uma propriedade calculada"
+                    }
+                ],
+                "explanation": "Palavras importantes de classes e módulos."
+            }
+        ]
+    },
+    {
+        "id": "classes-desafio",
+        "intro": "Juntando tudo: classes com herança, getters e static. Lembre que static e getters não se usam do mesmo jeito: static é chamado na classe, e o getter, no objeto.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "class Conta {\n  static total = 0;\n  constructor() { Conta.total++; }\n}\nnew Conta();\nnew Conta();\nconsole.log(Conta.total);",
+                "options": ["2", "0", "1", "undefined"],
+                "explanation": "O campo static é da classe e cada new soma 1, então são 2 contas."
+            },
+            {
+                "kind": "code",
+                "prompt": "Faça Poupanca herdar de Conta e calcule o rendimento.",
+                "template": "class Conta {\n  constructor(saldo) { this.saldo = saldo; }\n}\nclass Poupanca ___ Conta {\n  constructor(saldo) {\n    ___(saldo);\n    this.taxa = 0.1;\n  }\n  get rendimento() { return this.saldo * this.taxa; }\n}\nconsole.log(new Poupanca(100).rendimento);",
+                "blanks": ["extends", "super"],
+                "extra": ["new", "this"],
+                "explanation": "extends herda saldo do pai e o getter calcula 100 × 0,1."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte a classe com getter e use-a.",
+                "items": [
+                    "class Ponto {",
+                    "  constructor(x) { this.x = x; }",
+                    "  get dobro() { return this.x * 2; }",
+                    "}",
+                    "console.log(new Ponto(4).dobro);"
+                ],
+                "explanation": "O getter é lido como propriedade e devolve 8."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Dá erro ao chamar o método estático. Qual linha tem o erro?",
+                "lines": [
+                    "class Util {",
+                    "  static soma(a, b) { return a + b; }",
+                    "}",
+                    "const u = new Util();",
+                    "console.log(u.soma(1, 2));"
+                ],
+                "bug": 5,
+                "fix": "console.log(Util.soma(1, 2));",
+                "explanation": "Métodos static são chamados na classe (Util.soma), não no objeto criado com new."
+            }
+        ]
+    }
+]

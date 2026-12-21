@@ -1,0 +1,162 @@
+[
+    {
+        "id": "casewhen-1",
+        "intro": "CASE WHEN escolhe um valor conforme condições, como um if dentro do SQL. Ele termina sempre com END. Usamos as tabelas alunos(id, nome, cidade, idade, indicado_por), cursos(id, titulo, preco) e matriculas(aluno_id, curso_id, nota, data).",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Que nível Bruno (25 anos) recebe?",
+                "code": "SELECT nome,\n  CASE\n    WHEN idade >= 30 THEN 'senior'\n    WHEN idade >= 25 THEN 'pleno'\n    ELSE 'junior'\n  END AS nivel\nFROM alunos;",
+                "options": ["pleno", "senior", "junior", "NULL"],
+                "explanation": "As condições são testadas em ordem: 25 não é >= 30, mas é >= 25, então vale pleno."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para marcar a nota como aprovado ou reprovado:",
+                "template": "SELECT nota, CASE WHEN nota >= 7 THEN 'aprovado' ___ 'reprovado' ___ AS status FROM matriculas;",
+                "blanks": ["ELSE", "END"],
+                "extra": ["WHEN", "THEN", "CASE"],
+                "explanation": "ELSE define o valor quando nenhuma condição vale, e END fecha o CASE."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a consulta que classifica alunos em senior ou junior:",
+                "items": [
+                    "SELECT nome,",
+                    "CASE WHEN idade >= 30 THEN 'senior'",
+                    "ELSE 'junior'",
+                    "END AS nivel",
+                    "FROM alunos;"
+                ],
+                "explanation": "O CASE vai de CASE WHEN até END, e o apelido nivel vem depois do END."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Esta consulta dá erro de sintaxe. Encontre a linha.",
+                "lines": [
+                    "SELECT aluno_id,",
+                    "CASE WHEN nota >= 7 THEN 'aprovado' ELSE 'reprovado'",
+                    "FROM matriculas;"
+                ],
+                "bug": 2,
+                "fix": "CASE WHEN nota >= 7 THEN 'aprovado' ELSE 'reprovado' END",
+                "explanation": "Todo CASE precisa terminar com END, e aqui ele não foi fechado."
+            }
+        ]
+    },
+    {
+        "id": "casewhen-2",
+        "intro": "COALESCE devolve o primeiro valor que não for NULL. NULLIF devolve NULL quando os dois valores são iguais, o que ajuda a evitar divisão por zero.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual valor aparece em ind para Ana, que não foi indicada (indicado_por é NULL)?",
+                "code": "SELECT nome,\n  COALESCE(indicado_por, 0) AS ind\nFROM alunos;",
+                "options": ["0", "NULL", "1", "Dá erro"],
+                "explanation": "COALESCE troca o NULL pelo valor seguinte, aqui 0."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada recurso ao que ele faz.",
+                "pairs": [
+                    {
+                        "left": "COALESCE",
+                        "right": "Devolve o primeiro valor que não é NULL"
+                    },
+                    {
+                        "left": "NULLIF(a, b)",
+                        "right": "Devolve NULL se a e b forem iguais"
+                    },
+                    {
+                        "left": "IS NULL",
+                        "right": "Testa se o valor está ausente"
+                    },
+                    {
+                        "left": "CASE",
+                        "right": "Escolhe um valor conforme condições"
+                    }
+                ],
+                "explanation": "COALESCE preenche NULL, NULLIF cria NULL, IS NULL testa e CASE decide."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual o resultado desta consulta?",
+                "code": "SELECT 10 / NULLIF(0, 0);",
+                "options": ["NULL", "0", "10", "Erro de divisão por zero"],
+                "explanation": "NULLIF(0, 0) vira NULL e dividir por NULL dá NULL, em vez de erro."
+            }
+        ]
+    },
+    {
+        "id": "casewhen-3",
+        "intro": "O SQL tem funções para tratar texto, como UPPER, LOWER, LENGTH, SUBSTR e a concatenação com ||. Para datas, as funções mudam conforme o banco: aqui usamos strftime, do SQLite.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que a consulta devolve?",
+                "code": "SELECT SUBSTR('Programacao', 1, 4);",
+                "options": ["Prog", "Pro", "rogr", "Progr"],
+                "explanation": "SUBSTR(texto, início, tamanho) pega 4 caracteres a partir da posição 1."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para juntar nome e cidade em um só texto (ex.: Ana - SP):",
+                "template": "SELECT nome ___ ' - ' || cidade AS rotulo FROM alunos;",
+                "blanks": ["||"],
+                "extra": ["+", "&", "AND"],
+                "explanation": "O operador || concatena textos no SQLite e em vários outros bancos."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que strftime devolve aqui? (No SQLite. Outros bancos têm outras funções, como EXTRACT.)",
+                "code": "SELECT strftime('%m', '2025-03-05');",
+                "options": ["03", "2025", "05", "03-05"],
+                "explanation": "O formato %m extrai o mês da data como texto de 2 dígitos."
+            }
+        ]
+    },
+    {
+        "id": "casewhen-desafio",
+        "intro": "Desafio: junte CASE com agregações e funções de texto.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual o resultado? (As notas são 9, 7, 6, 8, 10, 5, 7 e 9.)",
+                "code": "SELECT COUNT(CASE WHEN nota >= 7 THEN 1 END)\nFROM matriculas;",
+                "options": ["6", "8", "2", "7"],
+                "explanation": "O CASE devolve 1 para nota >= 7 e NULL para as outras, e COUNT ignora NULL: 6 notas."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para contar quantos alunos moram em SP:",
+                "template": "SELECT SUM(CASE WHEN cidade = 'SP' ___ 1 ELSE 0 ___) FROM alunos;",
+                "blanks": ["THEN", "END"],
+                "extra": ["WHEN", "ELSE", "AS"],
+                "explanation": "Cada aluno de SP vale 1 e os outros 0, então a soma dá 3."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada função de texto ao que ela faz.",
+                "pairs": [
+                    {
+                        "left": "UPPER",
+                        "right": "Converte para maiúsculas"
+                    },
+                    {
+                        "left": "LOWER",
+                        "right": "Converte para minúsculas"
+                    },
+                    {
+                        "left": "LENGTH",
+                        "right": "Conta os caracteres"
+                    },
+                    {
+                        "left": "SUBSTR",
+                        "right": "Extrai um pedaço do texto"
+                    }
+                ],
+                "explanation": "São as funções de texto mais usadas no dia a dia."
+            }
+        ]
+    }
+]

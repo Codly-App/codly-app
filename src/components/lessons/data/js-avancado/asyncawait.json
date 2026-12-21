@@ -1,0 +1,203 @@
+[
+    {
+        "id": "asyncawait-1",
+        "intro": "Uma função async sempre devolve uma Promise. Dentro dela, await pausa a função até a Promise terminar e entrega o valor, deixando o código parecido com o síncrono.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "async function f() {\n  return 5;\n}\nconsole.log(f() instanceof Promise);",
+                "options": ["true", "false", "5", "undefined"],
+                "explanation": "Toda função async devolve uma Promise, mesmo retornando um número."
+            },
+            {
+                "kind": "code",
+                "prompt": "Espere a Promise com await dentro de uma função async.",
+                "template": "const esperar = () => new Promise(r => setTimeout(() => r('pronto'), 10));\n___ function rodar() {\n  const msg = ___ esperar();\n  console.log(msg);\n}\nrodar();",
+                "blanks": ["async", "await"],
+                "extra": ["defer", "then"],
+                "explanation": "await só funciona dentro de uma função marcada com async."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte uma função async que mostra o valor de uma Promise.",
+                "items": [
+                    "async function ola() {",
+                    "  const v = await Promise.resolve('oi');",
+                    "  console.log(v);",
+                    "}",
+                    "ola();"
+                ],
+                "explanation": "await entrega o valor 'oi' e o console.log o mostra."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "async function a() {\n  console.log(1);\n  await null;\n  console.log(2);\n}\na();\nconsole.log(3);",
+                "options": ["1, 3, 2", "1, 2, 3", "3, 1, 2", "2, 1, 3"],
+                "explanation": "A função roda até o await, devolve o controle, e o 2 só aparece depois do código normal."
+            }
+        ]
+    },
+    {
+        "id": "asyncawait-2",
+        "intro": "Para tratar erros com await use try/catch, como em código normal. Para buscar dados na internet usamos fetch, que devolve uma Promise com a resposta, e depois resposta.json() converte o corpo em objeto. Aqui vamos simular a resposta com Promises.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "async function f() {\n  try {\n    await Promise.reject(new Error('x'));\n  } catch (e) {\n    console.log('erro', e.message);\n  } finally {\n    console.log('fim');\n  }\n}\nf();",
+                "options": ["erro x, fim", "fim", "erro x", "fim, erro x"],
+                "explanation": "O await lança o erro, o catch o trata e o finally roda no fim."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada recurso ao que ele faz.",
+                "pairs": [
+                    {
+                        "left": "fetch(url)",
+                        "right": "Pede dados e devolve uma Promise com a resposta"
+                    },
+                    {
+                        "left": "resposta.json()",
+                        "right": "Converte o corpo da resposta em objeto"
+                    },
+                    {
+                        "left": "resposta.ok",
+                        "right": "Indica se o status foi de sucesso"
+                    },
+                    {
+                        "left": "try/catch",
+                        "right": "Trata o erro de um await que falhou"
+                    }
+                ],
+                "explanation": "É o caminho típico de buscar dados em uma API."
+            },
+            {
+                "kind": "code",
+                "prompt": "Leia o JSON de uma resposta simulada.",
+                "template": "const falsoFetch = () => Promise.resolve({ ok: true, json: () => Promise.resolve({ nome: 'Ana' }) });\nasync function carregar() {\n  const resp = await falsoFetch();\n  const dados = ___ resp.___();\n  console.log(dados.nome);\n}\ncarregar();",
+                "blanks": ["await", "json"],
+                "extra": ["then", "text"],
+                "explanation": "json() também devolve uma Promise, então precisa de await."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Deveria mostrar Ana, mas aparece undefined. Qual linha tem o erro?",
+                "lines": [
+                    "const buscar = () => Promise.resolve({ nome: 'Ana' });",
+                    "async function mostrar() {",
+                    "  const usuario = buscar();",
+                    "  console.log(usuario.nome);",
+                    "}",
+                    "mostrar();"
+                ],
+                "bug": 3,
+                "fix": "  const usuario = await buscar();",
+                "explanation": "Sem await, usuario é a Promise e não o objeto, então não tem nome."
+            }
+        ]
+    },
+    {
+        "id": "asyncawait-3",
+        "intro": "Dois await seguidos esperam um depois do outro. Com Promise.all as tarefas começam juntas e você espera todas ao mesmo tempo, o que costuma ser bem mais rápido.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "const t = (v, ms) => new Promise(r => setTimeout(() => r(v), ms));\nasync function main() {\n  const [a, b] = await Promise.all([t('A', 20), t('B', 10)]);\n  console.log(a, b);\n}\nmain();",
+                "options": ["A B", "B A", "A", "B"],
+                "explanation": "Promise.all mantém a ordem da lista original, mesmo que B termine antes."
+            },
+            {
+                "kind": "code",
+                "prompt": "Espere as duas tarefas em paralelo.",
+                "template": "const dobro = n => Promise.resolve(n * 2);\nasync function main() {\n  const [x, y] = await Promise.___([dobro(1), dobro(2)]);\n  console.log(x + y);\n}\nmain();",
+                "blanks": ["all"],
+                "extra": ["race", "any"],
+                "explanation": "Promise.all devolve a lista com os dois resultados: 2 e 4."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Por que usar Promise.all em vez de dois await seguidos?",
+                "options": [
+                    "As duas tarefas rodam ao mesmo tempo e termina mais rápido",
+                    "Porque await não funciona duas vezes",
+                    "Porque Promise.all ignora os erros",
+                    "Porque assim a função deixa de ser async"
+                ],
+                "explanation": "Com Promise.all o tempo total é o da tarefa mais demorada, e não a soma delas."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte o programa que espera duas tarefas e mostra a lista.",
+                "items": [
+                    "const t = (v) => new Promise(r => setTimeout(() => r(v), 10));",
+                    "async function main() {",
+                    "  const lista = await Promise.all([t(1), t(2)]);",
+                    "  console.log(lista);",
+                    "}",
+                    "main();"
+                ],
+                "explanation": "Promise.all com await devolve a lista [1, 2]."
+            }
+        ]
+    },
+    {
+        "id": "asyncawait-desafio",
+        "intro": "Num painel real você busca várias coisas, trata falhas com try/catch e junta tudo. Lembre: await é o que faz o erro de uma Promise cair no catch.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "async function main() {\n  console.log('a');\n  await Promise.resolve();\n  console.log('b');\n}\nmain();\nconsole.log('c');\nsetTimeout(() => console.log('d'), 0);",
+                "options": [
+                    "a, c, b, d",
+                    "a, b, c, d",
+                    "c, a, b, d",
+                    "a, c, d, b"
+                ],
+                "explanation": "Roda 'a', pausa no await, segue com 'c', depois voltam 'b' (promise) e 'd' (timeout)."
+            },
+            {
+                "kind": "code",
+                "prompt": "Busque o usuário e os pedidos ao mesmo tempo.",
+                "template": "const usuario = () => Promise.resolve('Ana');\nconst pedidos = () => Promise.resolve(3);\n___ function painel() {\n  const [nome, qtd] = await Promise.___([usuario(), pedidos()]);\n  console.log(nome + ' tem ' + qtd + ' pedidos');\n}\npainel();",
+                "blanks": ["async", "all"],
+                "extra": ["await", "race"],
+                "explanation": "async habilita o await, e all espera as duas tarefas juntas."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O erro não cai no catch e o programa quebra. Qual linha tem o erro?",
+                "lines": [
+                    "const falha = () => Promise.reject(new Error('sem rede'));",
+                    "async function carregar() {",
+                    "  try {",
+                    "    const dado = falha();",
+                    "    console.log(dado);",
+                    "  } catch (e) {",
+                    "    console.log('erro:', e.message);",
+                    "  }",
+                    "}",
+                    "carregar();"
+                ],
+                "bug": 4,
+                "fix": "    const dado = await falha();",
+                "explanation": "Sem await, a rejeição acontece fora do try/catch. Com await o erro é lançado ali dentro e o catch o trata."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte uma função async que trata uma falha.",
+                "items": [
+                    "async function carregar() {",
+                    "  try { await Promise.reject(new Error('x')); }",
+                    "  catch (e) { console.log('falhou'); }",
+                    "}",
+                    "carregar();"
+                ],
+                "explanation": "O await lança o erro dentro do try e o catch mostra 'falhou'."
+            }
+        ]
+    }
+]

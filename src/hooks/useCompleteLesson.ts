@@ -3,6 +3,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { Course } from "@/components/courses/types";
 import { COURSES_KEY } from "@/hooks/useCourses";
+import { HISTORY_KEY } from "@/hooks/useHistory";
 import { SUMMARY_KEY } from "@/hooks/useSummary";
 import { api } from "@/lib/api";
 import type { Achievement } from "@/types/summary";
@@ -76,6 +77,7 @@ export function useCompleteLesson() {
                 queryClient.invalidateQueries({ queryKey: COURSES_KEY }),
                 queryClient.invalidateQueries({ queryKey: SUMMARY_KEY }),
                 queryClient.invalidateQueries({ queryKey: ["ranking"] }),
+                queryClient.invalidateQueries({ queryKey: HISTORY_KEY }),
                 queryClient.invalidateQueries({ queryKey: ["friends"] }),
             ]);
         },

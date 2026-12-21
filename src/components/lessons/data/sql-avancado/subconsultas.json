@@ -1,0 +1,166 @@
+[
+    {
+        "id": "subconsultas-1",
+        "intro": "Uma subconsulta é um SELECT dentro de outro. No WHERE, ela pode devolver um único valor, como a média, para você comparar. Usamos as tabelas alunos(id, nome, cidade, idade, indicado_por), cursos(id, titulo, preco) e matriculas(aluno_id, curso_id, nota, data).",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "As idades dos alunos são 20, 25, 30, 22, 28 e 35 (média 26,67). Quem a consulta devolve?",
+                "code": "SELECT nome FROM alunos\nWHERE idade > (SELECT AVG(idade) FROM alunos);",
+                "options": [
+                    "Carla, Elisa e Fabio",
+                    "Ana, Bruno e Diego",
+                    "Somente Fabio",
+                    "Todos os alunos"
+                ],
+                "explanation": "A subconsulta calcula a média e o WHERE mantém quem tem idade maior que ela: 30, 28 e 35."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para listar o curso mais caro:",
+                "template": "SELECT titulo FROM cursos WHERE preco = (SELECT ___(preco) FROM cursos);",
+                "blanks": ["MAX"],
+                "extra": ["MIN", "SUM", "COUNT"],
+                "explanation": "MAX devolve o maior preço, e o WHERE traz o curso com esse preço."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Uma linha impede a consulta de rodar. Encontre-a.",
+                "lines": [
+                    "SELECT nome",
+                    "FROM alunos",
+                    "WHERE idade > AVG(idade);"
+                ],
+                "bug": 3,
+                "fix": "WHERE idade > (SELECT AVG(idade) FROM alunos);",
+                "explanation": "Funções de agregação não podem ficar direto no WHERE. Calcule a média numa subconsulta entre parênteses."
+            }
+        ]
+    },
+    {
+        "id": "subconsultas-2",
+        "intro": "Quando a subconsulta devolve vários valores, use IN para testar se um valor está na lista, ou NOT IN para testar se não está.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Quem a consulta devolve? (O curso 1 tem matrículas de Ana, Bruno, Carla e Elisa.)",
+                "code": "SELECT nome FROM alunos\nWHERE id IN (\n  SELECT aluno_id FROM matriculas\n  WHERE curso_id = 1\n);",
+                "options": [
+                    "Ana, Bruno, Carla e Elisa",
+                    "Somente Ana",
+                    "Diego e Fabio",
+                    "Todos os alunos"
+                ],
+                "explanation": "A subconsulta devolve os aluno_id matriculados no curso 1, e o IN mantém só esses alunos."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para listar os alunos sem nenhuma matrícula:",
+                "items": [
+                    "SELECT nome",
+                    "FROM alunos",
+                    "WHERE id NOT IN",
+                    "(SELECT aluno_id FROM matriculas);"
+                ],
+                "explanation": "A subconsulta devolve quem tem matrícula e o NOT IN deixa só quem não está nessa lista (Fabio)."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para listar os cursos que tiveram nota acima de 8:",
+                "template": "SELECT titulo FROM cursos WHERE id ___ (SELECT curso_id FROM matriculas WHERE nota > 8);",
+                "blanks": ["IN"],
+                "extra": ["=", "NOT IN", "LIKE"],
+                "explanation": "Várias matrículas podem ter nota acima de 8, então a subconsulta devolve uma lista e pede IN (SQL e Python)."
+            }
+        ]
+    },
+    {
+        "id": "subconsultas-3",
+        "intro": "EXISTS testa se a subconsulta devolveu pelo menos uma linha. Já uma subconsulta no FROM funciona como uma tabela temporária e precisa de apelido.",
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada operador ao que ele testa.",
+                "pairs": [
+                    {
+                        "left": "IN",
+                        "right": "O valor está na lista devolvida"
+                    },
+                    {
+                        "left": "NOT IN",
+                        "right": "O valor não está na lista"
+                    },
+                    {
+                        "left": "EXISTS",
+                        "right": "A subconsulta devolveu ao menos uma linha"
+                    },
+                    {
+                        "left": "NOT EXISTS",
+                        "right": "A subconsulta não devolveu nenhuma linha"
+                    }
+                ],
+                "explanation": "IN e NOT IN comparam um valor com uma lista. EXISTS e NOT EXISTS só olham se há linhas."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual curso a consulta devolve? (SQL, JavaScript e Python têm matrículas; Design não.)",
+                "code": "SELECT titulo FROM cursos c\nWHERE NOT EXISTS (\n  SELECT 1 FROM matriculas m\n  WHERE m.curso_id = c.id\n);",
+                "options": ["Design", "SQL", "JavaScript", "Nenhum curso"],
+                "explanation": "NOT EXISTS mantém o curso para o qual a subconsulta não achou nenhuma matrícula."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para listar só os cursos que têm alguma matrícula:",
+                "template": "SELECT titulo FROM cursos c WHERE ___ (SELECT 1 FROM matriculas m WHERE m.curso_id = c.id);",
+                "blanks": ["EXISTS"],
+                "extra": ["NOT EXISTS", "IN"],
+                "explanation": "EXISTS mantém o curso quando a subconsulta devolve alguma linha."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o valor de media? (Os alunos 1, 3 e 5 têm 2 matrículas; os alunos 2 e 4 têm 1.)",
+                "code": "SELECT AVG(total) AS media\nFROM (\n  SELECT aluno_id, COUNT(*) AS total\n  FROM matriculas\n  GROUP BY aluno_id\n) AS t;",
+                "options": ["1.6", "2", "1", "8"],
+                "explanation": "A subconsulta no FROM conta as matrículas por aluno (2, 1, 2, 1, 2) e a consulta de fora tira a média: 8 / 5 = 1,6."
+            }
+        ]
+    },
+    {
+        "id": "subconsultas-desafio",
+        "intro": "Hora de juntar tudo: subconsulta no FROM com apelido, IN dentro do WHERE e leitura do resultado.",
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete para listar as médias por aluno acima de 7, usando uma tabela derivada com apelido:",
+                "template": "SELECT * FROM (SELECT aluno_id, AVG(nota) AS media FROM matriculas GROUP BY aluno_id) ___ t WHERE media > 7;",
+                "blanks": ["AS"],
+                "extra": ["ON", "IN", "BY"],
+                "explanation": "A subconsulta no FROM vira a tabela t, e o WHERE da consulta de fora filtra a coluna media (alunos 1, 3 e 5)."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para listar quem tirou 9 ou mais em alguma matrícula:",
+                "items": [
+                    "SELECT nome",
+                    "FROM alunos",
+                    "WHERE id IN (",
+                    "SELECT aluno_id FROM matriculas",
+                    "WHERE nota >= 9",
+                    ");"
+                ],
+                "explanation": "A subconsulta pega os aluno_id com nota 9 ou mais e a consulta de fora mostra os nomes (Ana, Carla e Elisa)."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual consulta lista os alunos que tiraram 10 em algum curso?",
+                "options": [
+                    "SELECT nome FROM alunos WHERE id IN (SELECT aluno_id FROM matriculas WHERE nota = 10);",
+                    "SELECT nome FROM alunos WHERE nota = 10;",
+                    "SELECT nome FROM alunos WHERE id IN (SELECT nota FROM matriculas WHERE nota = 10);",
+                    "SELECT nome FROM alunos WHERE (SELECT aluno_id FROM matriculas) = 10;"
+                ],
+                "explanation": "A coluna nota fica em matriculas, então a subconsulta devolve os aluno_id com nota 10 e o IN compara com o id do aluno."
+            }
+        ]
+    }
+]
