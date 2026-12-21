@@ -1,15 +1,18 @@
+// Tela do ranking. Deixa escolher entre amigos ou geral e entre a semana ou o total.
+// Busca a lista na API e mostra quem mais ganhou XP.
 "use client";
 
 import { useState } from "react";
 import { RankList } from "@/components/rank/sections/RankList";
-import type { RankingScope } from "@/components/rank/types";
+import type { RankingPeriod, RankingScope } from "@/components/rank/types";
 import { SegmentedControl } from "@/components/ui/buttons/SegmentedControl";
 import { AppShell } from "@/components/ui/navigation/AppShell";
 import { useRanking } from "@/hooks/useRanking";
 
 export function RankMain() {
     const [scope, setScope] = useState<RankingScope>("friends");
-    const { data, isLoading, isError } = useRanking(scope);
+    const [period, setPeriod] = useState<RankingPeriod>("week");
+    const { data, isLoading, isError } = useRanking(scope, period);
 
     return (
         <AppShell>
@@ -17,8 +20,9 @@ export function RankMain() {
                 <header className="space-y-2">
                     <h1 className="text-2xl font-bold text-title">Ranking</h1>
                     <p className="text-sm text-foreground/70">
-                        Veja quem mais ganhou XP. Só aparece quem deixou o
-                        ranking ligado nas configurações de privacidade.
+                        Veja quem mais ganhou XP. O ranking da semana zera toda
+                        segunda-feira. Só aparece quem deixou o ranking ligado
+                        nas configurações de privacidade.
                     </p>
                 </header>
 
@@ -29,6 +33,16 @@ export function RankMain() {
                     options={[
                         { value: "friends", label: "Amigos" },
                         { value: "all", label: "Geral" },
+                    ]}
+                />
+
+                <SegmentedControl
+                    label="Período do ranking"
+                    value={period}
+                    onChange={setPeriod}
+                    options={[
+                        { value: "week", label: "Esta semana" },
+                        { value: "total", label: "Sempre" },
                     ]}
                 />
 

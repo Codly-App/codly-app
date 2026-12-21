@@ -1,5 +1,8 @@
+// Ações de amizade: enviar, aceitar, recusar e desfazer.
+// Depois de cada ação, atualiza amigos, busca, ranking e conquistas.
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { FRIENDS_KEY } from "@/hooks/useFriends";
+import { SUMMARY_KEY } from "@/hooks/useSummary";
 import { USER_SEARCH_KEY } from "@/hooks/useUserSearch";
 import { api } from "@/lib/api";
 
@@ -32,6 +35,7 @@ export function useFriendActions() {
                 queryClient.invalidateQueries({ queryKey: FRIENDS_KEY }),
                 queryClient.invalidateQueries({ queryKey: [USER_SEARCH_KEY] }),
                 queryClient.invalidateQueries({ queryKey: ["ranking"] }),
+                queryClient.invalidateQueries({ queryKey: SUMMARY_KEY }),
             ]),
     });
 }

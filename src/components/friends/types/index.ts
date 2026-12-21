@@ -1,3 +1,5 @@
+// Define o formato dos dados da tela de amigos: pessoa, amigo, pedidos e resultado da busca.
+// São só descrições do que a API devolve, sem lógica.
 export type Relation = "none" | "friend" | "sent" | "received";
 
 export interface PublicUser {
@@ -6,14 +8,14 @@ export interface PublicUser {
     avatarUrl: string | null;
 }
 
-/** Resultado da busca: com o vínculo que já existe entre vocês. */
 export interface SearchUser extends PublicUser {
     relation: Relation;
 }
 
-/** Amigo: online, curso atual e sequência vêm vazios (null) se ele escondeu. */
 export interface Friend extends PublicUser {
     xp: number;
+    level: number;
+    weeklyXp: number;
     online: boolean | null;
     currentCourse: string | null;
     streak: number | null;

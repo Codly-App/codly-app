@@ -1,3 +1,5 @@
+// Conduz a lição do começo ao fim: introdução, exercícios um a um e resultado.
+// Ao terminar, envia para a API os acertos para ela calcular o XP.
 "use client";
 
 import { useState } from "react";
@@ -30,7 +32,6 @@ export function LessonPlayer({
     const runner = useLessonRunner(total);
     const complete = useCompleteLesson();
     const { play } = useSoundEffects();
-    // Lição já feita antes: o aluno só pratica e não chama a API nem ganha XP
     const [practice] = useState(lesson.status === "done");
 
     const next = complete.data
@@ -38,7 +39,12 @@ export function LessonPlayer({
         : null;
 
     function save() {
-        complete.mutate({ courseId, lessonId: lesson.id });
+        complete.mutate({
+            courseId,
+            lessonId: lesson.id,
+            hits: runner.hits,
+            total,
+        });
     }
 
     function finish() {

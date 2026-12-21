@@ -1,5 +1,9 @@
+// Tela final da lição: mostra os acertos, o XP ganho, o nível novo e as conquistas.
+// Também tem os botões para a próxima lição e para voltar à trilha.
 import Link from "next/link";
 import { FiAward } from "react-icons/fi";
+import { NewAchievements } from "@/components/lessons/components/NewAchievements";
+import { XpBreakdown } from "@/components/lessons/components/XpBreakdown";
 import type { CompleteLessonResult } from "@/hooks/useCompleteLesson";
 
 interface LessonResultProps {
@@ -57,23 +61,16 @@ export function LessonResult({
                     +{result.xpEarned} XP
                 </p>
             )}
+            {!repeated && result && (
+                <XpBreakdown breakdown={result.breakdown} />
+            )}
+            {!repeated && result?.leveledUp && (
+                <p className="rounded-2xl bg-selection p-3 text-sm font-semibold text-title">
+                    Você subiu para o nível {result.level}!
+                </p>
+            )}
             {!repeated && result && result.newAchievements.length > 0 && (
-                <ul className="flex w-full flex-col gap-2">
-                    {result.newAchievements.map((item) => (
-                        <li
-                            key={item.id}
-                            className="flex items-center gap-2 rounded-2xl bg-selection p-3 text-left text-sm text-title"
-                        >
-                            <FiAward
-                                aria-hidden
-                                className="shrink-0 text-primary"
-                            />
-                            <span>
-                                <strong>Nova conquista:</strong> {item.title}
-                            </span>
-                        </li>
-                    ))}
-                </ul>
+                <NewAchievements items={result.newAchievements} />
             )}
             {isError && (
                 <div className="flex flex-col items-center gap-2">

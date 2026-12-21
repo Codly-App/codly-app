@@ -1,3 +1,5 @@
+// Cartão de um amigo na lista: mostra foto, nome, nível, XP e o que ele deixou visível.
+// Tem o botão para desfazer a amizade, com confirmação antes de remover.
 "use client";
 
 import { useState } from "react";
@@ -14,7 +16,9 @@ export function FriendCard({ friend }: FriendCardProps) {
     const { mutate, isPending } = useFriendActions();
 
     const details = [
+        `Nível ${friend.level}`,
         `${friend.xp} XP`,
+        `${friend.weeklyXp} XP na semana`,
         friend.streak !== null && `${friend.streak} dias seguidos`,
         friend.currentCourse && `Estudando ${friend.currentCourse}`,
     ].filter(Boolean);

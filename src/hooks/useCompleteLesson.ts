@@ -1,3 +1,5 @@
+// Avisa a API que o aluno concluiu uma lição, enviando os acertos.
+// Depois atualiza a trilha, o resumo, o ranking e os amigos com o XP novo.
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { Course } from "@/components/courses/types";
 import { COURSES_KEY } from "@/hooks/useCourses";
@@ -8,6 +10,14 @@ import type { Achievement } from "@/types/summary";
 interface CompleteLessonInput {
     courseId: string;
     lessonId: string;
+    hits: number;
+    total: number;
+}
+
+export interface XpBreakdown {
+    base: number;
+    accuracy: number;
+    dailyGoal: number;
 }
 
 export interface CompleteLessonResult {
@@ -15,6 +25,10 @@ export interface CompleteLessonResult {
     alreadyDone: boolean;
     lessonsDone: number;
     newAchievements: Achievement[];
+    breakdown: XpBreakdown;
+    level: number;
+    leveledUp: boolean;
+    dailyGoalReached: boolean;
 }
 
 export function useCompleteLesson() {
@@ -24,21 +38,30 @@ export function useCompleteLesson() {
         mutationFn: async ({
             courseId,
             lessonId,
+            hits,
+            total,
         }: CompleteLessonInput): Promise<CompleteLessonResult> => {
             const { data } = await api.post<Partial<CompleteLessonResult>>(
                 `/me/courses/${courseId}/lessons/${lessonId}/complete`,
+                { hits, total },
             );
 
-            // A API antiga não devolve algumas partes: completa para não quebrar a tela
             return {
                 xpEarned: data.xpEarned ?? 0,
                 alreadyDone: data.alreadyDone ?? false,
                 lessonsDone: data.lessonsDone ?? 0,
                 newAchievements: data.newAchievements ?? [],
+                breakdown: data.breakdown ?? {
+                    base: data.xpEarned ?? 0,
+                    accuracy: 0,
+                    dailyGoal: 0,
+                },
+                level: data.level ?? 0,
+                leveledUp: data.leveledUp ?? false,
+                dailyGoalReached: data.dailyGoalReached ?? false,
             };
         },
         onSuccess: (result, { courseId }) => {
-            // A trilha avança na hora com o valor que a API devolveu
             if (result.lessonsDone > 0) {
                 queryClient.setQueryData<Course[]>(COURSES_KEY, (courses) =>
                     courses?.map((course) =>
@@ -52,6 +75,8 @@ export function useCompleteLesson() {
             return Promise.all([
                 queryClient.invalidateQueries({ queryKey: COURSES_KEY }),
                 queryClient.invalidateQueries({ queryKey: SUMMARY_KEY }),
+                queryClient.invalidateQueries({ queryKey: ["ranking"] }),
+                queryClient.invalidateQueries({ queryKey: ["friends"] }),
             ]);
         },
     });

@@ -1,10 +1,15 @@
+// Define o formato do ranking: cada pessoa da lista, o período e o tipo de ranking.
+// São só descrições do que a API devolve.
 export type RankingScope = "friends" | "all";
+
+export type RankingPeriod = "week" | "total";
 
 export interface RankingEntry {
     uid: string;
     name: string;
     avatarUrl: string | null;
     xp: number;
+    totalXp: number;
     rank: number;
     level: number;
     isMe: boolean;
@@ -12,7 +17,7 @@ export interface RankingEntry {
 
 export interface Ranking {
     scope: RankingScope;
+    period: RankingPeriod;
     entries: RankingEntry[];
-    /** A posição do próprio aluno (pode estar fora da lista, no ranking geral). */
     me: RankingEntry | null;
 }
