@@ -1,3 +1,4 @@
+// Campo de busca com ícone de lupa e botão para limpar o texto.
 import { FiSearch, FiX } from "react-icons/fi";
 
 interface SearchInputProps {

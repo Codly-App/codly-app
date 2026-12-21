@@ -1,3 +1,4 @@
+// Página de apresentação do app: topo, vantagens, cursos e rodapé.
 import { LandingCourses } from "@/components/landing/sections/LandingCourses";
 import { LandingFeatures } from "@/components/landing/sections/LandingFeatures";
 import { LandingHero } from "@/components/landing/sections/LandingHero";

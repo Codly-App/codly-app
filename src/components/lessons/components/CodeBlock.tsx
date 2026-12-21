@@ -1,3 +1,4 @@
+// Caixa que mostra um trecho de código com fonte de código.
 import type { ReactNode } from "react";
 
 interface CodeBlockProps {

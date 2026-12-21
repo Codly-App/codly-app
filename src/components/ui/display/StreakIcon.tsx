@@ -1,3 +1,4 @@
+// Ícone da sequência diária: chama nas sequências longas e raio nas curtas.
 import { FiZap } from "react-icons/fi";
 import { StreakFlame } from "@/components/ui/display/StreakFlame";
 

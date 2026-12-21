@@ -1,3 +1,4 @@
+// Escolhe qual tipo de exercício mostrar: múltipla escolha, lacunas, ordem, pares ou bug.
 import { BugQuestion } from "@/components/lessons/components/BugQuestion";
 import { ChoiceQuestion } from "@/components/lessons/components/ChoiceQuestion";
 import { CodeQuestion } from "@/components/lessons/components/CodeQuestion";

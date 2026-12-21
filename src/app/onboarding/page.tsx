@@ -1,3 +1,4 @@
+// Rota /onboarding: abre a tela do primeiro acesso.
 import { AuthGuard } from "@/components/auth/AuthGuard";
 import { OnboardingMain } from "@/components/onboarding/OnboardingMain";
 

@@ -1,3 +1,4 @@
+// Botão "Continuar com Google" da tela de login.
 import { FcGoogle } from "react-icons/fc";
 
 interface GoogleButtonProps {

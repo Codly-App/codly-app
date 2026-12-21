@@ -1,3 +1,4 @@
+// Bloco da página de apresentação que lista os cursos para começar.
 import Link from "next/link";
 import { COURSES } from "@/components/landing/data/features";
 

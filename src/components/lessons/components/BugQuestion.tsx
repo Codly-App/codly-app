@@ -1,3 +1,4 @@
+// Exercício de caça ao bug: a pessoa toca na linha do código que tem o erro.
 "use client";
 
 import clsx from "clsx";

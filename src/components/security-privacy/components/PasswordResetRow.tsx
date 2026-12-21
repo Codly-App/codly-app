@@ -1,3 +1,4 @@
+// Linha para pedir por e-mail o link de troca de senha.
 "use client";
 
 import { sendPasswordResetEmail } from "firebase/auth";

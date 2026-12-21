@@ -1,3 +1,4 @@
+// Busca na API o resumo do aluno: XP, nível, sequência e meta do dia.
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 import type { UserSummary } from "@/types/summary";

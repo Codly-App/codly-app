@@ -1,3 +1,4 @@
+// Pega o nome, e-mail e foto da pessoa que está logada.
 import { auth } from "@/lib/firebase";
 
 export interface AuthUserInfo {

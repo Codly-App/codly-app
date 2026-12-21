@@ -1,3 +1,4 @@
+// Confere os dados do cadastro (nome, telefone e senha) e devolve a mensagem de erro, se houver.
 import type { EmailAuthValues } from "@/components/login/types";
 
 export function validateRegister(values: EmailAuthValues): string | null {

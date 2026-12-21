@@ -1,0 +1,241 @@
+[
+    {
+        "id": "lacos-1",
+        "intro": "O for repete um bloco para cada valor. range(3) gera 0, 1 e 2: começa em 0 e para antes do número final. Também dá para escolher o início: range(2, 5) gera 2, 3 e 4.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "for i in range(3):\n    print(i)",
+                "options": ["0, 1 e 2", "1, 2 e 3", "0, 1, 2 e 3", "1 e 2"],
+                "explanation": "range(3) começa em 0 e não inclui o 3."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "for i in range(2, 5):\n    print(i)",
+                "options": ["2, 3 e 4", "2, 3, 4 e 5", "3, 4 e 5", "2 e 5"],
+                "explanation": "Começa em 2 e para antes do 5."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o laço para repetir 3 vezes.",
+                "template": "for i ___ ___(3):\n    print('Oi')",
+                "blanks": ["in", "range"],
+                "extra": ["of", "while"],
+                "explanation": "for i in range(3) repete 3 vezes."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada range aos números que ele gera.",
+                "pairs": [
+                    {
+                        "left": "range(3)",
+                        "right": "0, 1, 2"
+                    },
+                    {
+                        "left": "range(1, 4)",
+                        "right": "1, 2, 3"
+                    },
+                    {
+                        "left": "range(0, 10, 5)",
+                        "right": "0, 5"
+                    },
+                    {
+                        "left": "range(1, 6, 2)",
+                        "right": "1, 3, 5"
+                    }
+                ],
+                "explanation": "O último número nunca entra, e o terceiro valor é o passo."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": ["for i in range(3)", "    print(i)"],
+                "bug": 1,
+                "fix": "for i in range(3):",
+                "explanation": "Faltou o dois-pontos no fim do for."
+            }
+        ]
+    },
+    {
+        "id": "lacos-2",
+        "intro": "O while repete enquanto a condição for verdadeira. Dentro do bloco, mude alguma variável, senão o laço nunca termina.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "n = 1\nwhile n <= 3:\n    print(n)\n    n = n + 1",
+                "options": ["1, 2 e 3", "1, 2, 3 e 4", "0, 1 e 2", "2 e 3"],
+                "explanation": "Repete enquanto n for no máximo 3."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que acontece com este programa?",
+                "code": "n = 1\nwhile n > 0:\n    n = n + 1",
+                "options": [
+                    "Roda para sempre",
+                    "Mostra 1",
+                    "Para quando n chega a 10",
+                    "Dá erro"
+                ],
+                "explanation": "n só aumenta, então n > 0 nunca fica falso."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para contar de 3 até 1.",
+                "template": "n = 3\nwhile n ___ 0:\n    print(n)\n    n = n - 1",
+                "blanks": [">"],
+                "extra": ["<", "=="],
+                "explanation": "Enquanto n for maior que 0, o laço continua."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene as linhas para mostrar 3 no fim.",
+                "items": ["n = 0", "while n < 3:", "    n = n + 1", "print(n)"],
+                "explanation": "O print está fora do laço e roda depois que n chega a 3."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": ["x = 3", "While x > 0:", "    x = x - 1"],
+                "bug": 2,
+                "fix": "while x > 0:",
+                "explanation": "No Python tudo é minúsculo: while."
+            }
+        ]
+    },
+    {
+        "id": "lacos-3",
+        "intro": "break sai do laço na hora. continue pula o resto da volta e vai para a próxima.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "for i in range(5):\n    if i == 3:\n        break\n    print(i)",
+                "options": [
+                    "0, 1 e 2",
+                    "0, 1, 2 e 3",
+                    "3 e 4",
+                    "0, 1, 2, 3 e 4"
+                ],
+                "explanation": "Quando i vale 3 o laço termina antes do print."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "for i in range(4):\n    if i == 2:\n        continue\n    print(i)",
+                "options": ["0, 1 e 3", "0 e 1", "0, 1, 2 e 3", "2"],
+                "explanation": "Quando i vale 2 pula o print, mas o laço segue."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada palavra ao seu efeito.",
+                "pairs": [
+                    {
+                        "left": "break",
+                        "right": "Sai do laço"
+                    },
+                    {
+                        "left": "continue",
+                        "right": "Pula para a próxima volta"
+                    },
+                    {
+                        "left": "for",
+                        "right": "Repete para cada valor"
+                    },
+                    {
+                        "left": "while",
+                        "right": "Repete enquanto a condição for verdadeira"
+                    }
+                ],
+                "explanation": "Cada palavra controla o laço de um jeito."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para parar no 2, mostrando só 0 e 1.",
+                "template": "for i in range(10):\n    if i == 2:\n        ___\n    print(i)",
+                "blanks": ["break"],
+                "extra": ["continue", "pass"],
+                "explanation": "break encerra o laço."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "for i in range(5):",
+                    "    if i == 2:",
+                    "    break",
+                    "    print(i)"
+                ],
+                "bug": 3,
+                "fix": "        break",
+                "explanation": "O break precisa estar recuado dentro do if."
+            }
+        ]
+    },
+    {
+        "id": "lacos-desafio",
+        "intro": "Hora de juntar for, range, while, break e continue.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "total = 0\nfor i in range(1, 4):\n    total = total + i\nprint(total)",
+                "options": ["6", "10", "3", "4"],
+                "explanation": "1 + 2 + 3 = 6, e o print está fora do laço."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene as linhas para mostrar 6.",
+                "items": [
+                    "soma = 0",
+                    "for i in range(3):",
+                    "    soma = soma + 2",
+                    "print(soma)"
+                ],
+                "explanation": "Soma 2 três vezes, dando 6."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada range aos números que ele gera.",
+                "pairs": [
+                    {
+                        "left": "range(2)",
+                        "right": "0, 1"
+                    },
+                    {
+                        "left": "range(1, 3)",
+                        "right": "1, 2"
+                    },
+                    {
+                        "left": "range(0, 6, 2)",
+                        "right": "0, 2, 4"
+                    }
+                ],
+                "explanation": "O número final não entra."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "contador = 1",
+                    "while contador <= 3:",
+                    "    print(contador)",
+                    "contador = contador + 1"
+                ],
+                "bug": 4,
+                "fix": "    contador = contador + 1",
+                "explanation": "Sem o recuo, o contador nunca muda e o laço não termina."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para mostrar de 1 a 5.",
+                "template": "for numero in range(1, ___):\n    print(numero)",
+                "blanks": ["6"],
+                "extra": ["5", "7"],
+                "explanation": "O final do range não entra, por isso 6."
+            }
+        ]
+    }
+]

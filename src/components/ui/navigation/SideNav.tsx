@@ -1,3 +1,4 @@
+// Menu lateral que aparece nas telas maiores.
 "use client";
 
 import clsx from "clsx";

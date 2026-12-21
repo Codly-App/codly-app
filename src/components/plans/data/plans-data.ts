@@ -1,3 +1,4 @@
+// Lista dos planos (gratuito e Pro) com preço e vantagens de cada um.
 import type { SummaryPlan } from "@/types/summary";
 
 export interface PlanInfo {

@@ -1,3 +1,4 @@
+// Protege as telas: só deixa entrar quem está logado e aplica as preferências.
 "use client";
 
 import { onAuthStateChanged, type User } from "firebase/auth";

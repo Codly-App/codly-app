@@ -1,0 +1,273 @@
+[
+    {
+        "id": "estrutura-1",
+        "intro": "HTML é feito de tags entre < >. Uma tag de abertura (<p>) e uma de fechamento (</p>, com barra) envolvem o conteúdo e formam um elemento. <h1> a <h6> são títulos (h1 é o maior e mais importante), <p> é parágrafo, <strong> marca texto importante, <em> marca ênfase e <br> quebra a linha.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual tag cria um parágrafo?",
+                "options": ["<p>", "<para>", "<text>", "<pg>"],
+                "explanation": "A tag <p> (de paragraph) cria um parágrafo."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada tag ao que ela faz.",
+                "pairs": [
+                    {
+                        "left": "<h1>",
+                        "right": "Título principal"
+                    },
+                    {
+                        "left": "<p>",
+                        "right": "Parágrafo"
+                    },
+                    {
+                        "left": "<strong>",
+                        "right": "Texto importante"
+                    },
+                    {
+                        "left": "<br>",
+                        "right": "Quebra de linha"
+                    }
+                ],
+                "explanation": "Cada tag tem uma função específica no texto."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete as tags: texto importante e quebra de linha.",
+                "template": "<p>Isto é <___>muito</strong> importante.<___>Fim</p>",
+                "blanks": ["strong", "br"],
+                "extra": ["em", "hr"],
+                "explanation": "<strong> precisa fechar com </strong>, e <br> não tem tag de fechamento."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem a tag de fechamento errada?",
+                "lines": ["<h1>Meu site</h2>", "<p>Olá, seja bem-vindo!</p>"],
+                "bug": 1,
+                "fix": "<h1>Meu site</h1>",
+                "explanation": "A tag aberta com <h1> precisa fechar com </h1>."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o título de maior importância?",
+                "options": ["<h1>", "<h6>", "<h0>", "<title>"],
+                "explanation": "<h1> é o nível mais alto de título, e <h6> é o mais baixo."
+            }
+        ]
+    },
+    {
+        "id": "estrutura-2",
+        "intro": "Todo documento HTML segue uma estrutura: <!DOCTYPE html> avisa que é HTML5, <html> envolve tudo, <head> guarda informações da página (como <title> e <meta>) e <body> guarda o que aparece na tela. O atributo lang diz o idioma e charset define os acentos corretos.",
+        "exercises": [
+            {
+                "kind": "order",
+                "prompt": "Coloque as linhas na ordem de um documento HTML.",
+                "items": [
+                    "<!DOCTYPE html>",
+                    "<html>",
+                    "<head>",
+                    "<title>Meu site</title>",
+                    "</head>",
+                    "<body>",
+                    "</body>",
+                    "</html>"
+                ],
+                "explanation": "Primeiro o doctype, depois html, head e body, fechando na ordem inversa."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Onde fica o conteúdo visível da página?",
+                "options": ["<body>", "<head>", "<title>", "<meta>"],
+                "explanation": "O que o usuário vê na tela fica dentro do <body>."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada parte ao seu papel.",
+                "pairs": [
+                    {
+                        "left": "<head>",
+                        "right": "Informações da página"
+                    },
+                    {
+                        "left": "<body>",
+                        "right": "Conteúdo visível"
+                    },
+                    {
+                        "left": "<title>",
+                        "right": "Texto na aba do navegador"
+                    },
+                    {
+                        "left": "<!DOCTYPE html>",
+                        "right": "Avisa que é HTML5"
+                    }
+                ],
+                "explanation": "head é para informações e body é para o que aparece."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o idioma e a codificação de caracteres.",
+                "template": "<html lang=\"___\">\n<head>\n  <meta charset=\"___\">",
+                "blanks": ["pt-BR", "UTF-8"],
+                "extra": ["utf", "html"],
+                "explanation": "lang=\"pt-BR\" indica português do Brasil e UTF-8 mostra acentos corretamente."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem uma tag escrita errada?",
+                "lines": [
+                    "<html>",
+                    "<head>",
+                    "  <titel>Meu site</titel>",
+                    "</head>",
+                    "</html>"
+                ],
+                "bug": 3,
+                "fix": "  <title>Meu site</title>",
+                "explanation": "A tag certa é <title>, e não <titel>."
+            }
+        ]
+    },
+    {
+        "id": "estrutura-3",
+        "intro": "O link usa a tag <a> com o atributo href, que guarda o destino. A imagem usa <img> com src (o caminho do arquivo) e alt (texto que descreve a imagem). <img> não tem tag de fechamento. Para abrir um link em outra aba, use target=\"_blank\".",
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete as tags do link e da imagem.",
+                "template": "<a ___=\"https://codly.app\">Visite</a>\n<img ___=\"foto.png\" ___=\"Minha foto\">",
+                "blanks": ["href", "src", "alt"],
+                "extra": ["link", "url"],
+                "explanation": "href é o destino do link, src é o arquivo da imagem e alt é o texto alternativo."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Para que serve o atributo alt de uma imagem?",
+                "options": [
+                    "Descrever a imagem para leitores de tela e quando ela não carrega",
+                    "Mudar o tamanho da imagem",
+                    "Dizer onde está o arquivo",
+                    "Criar um link na imagem"
+                ],
+                "explanation": "O alt descreve a imagem para quem não pode vê-la."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual linha de imagem está escrita corretamente?",
+                "options": [
+                    "<img src=\"a.png\" alt=\"Gato\">",
+                    "<img>a.png</img>",
+                    "<image src=\"a.png\">",
+                    "<img href=\"a.png\">"
+                ],
+                "explanation": "<img> usa o atributo src e não tem tag de fechamento."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada atributo ao que ele faz.",
+                "pairs": [
+                    {
+                        "left": "href",
+                        "right": "Destino do link"
+                    },
+                    {
+                        "left": "src",
+                        "right": "Caminho da imagem"
+                    },
+                    {
+                        "left": "alt",
+                        "right": "Texto alternativo"
+                    },
+                    {
+                        "left": "target=\"_blank\"",
+                        "right": "Abre em nova aba"
+                    }
+                ],
+                "explanation": "Atributos ficam dentro da tag de abertura."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o atributo errado no link?",
+                "lines": [
+                    "<a src=\"https://codly.app\">Codly</a>",
+                    "<img src=\"gato.png\" alt=\"Gato\">"
+                ],
+                "bug": 1,
+                "fix": "<a href=\"https://codly.app\">Codly</a>",
+                "explanation": "O link usa href. O src é da imagem."
+            }
+        ]
+    },
+    {
+        "id": "estrutura-desafio",
+        "intro": "Hora de juntar tudo: estrutura do documento, títulos, parágrafos, links e imagens.",
+        "exercises": [
+            {
+                "kind": "order",
+                "prompt": "Monte a página na ordem certa.",
+                "items": [
+                    "<!DOCTYPE html>",
+                    "<html lang=\"pt-BR\">",
+                    "<head>",
+                    "<meta charset=\"UTF-8\">",
+                    "<title>Meu site</title>",
+                    "</head>",
+                    "<body>",
+                    "<h1>Olá</h1>",
+                    "</body>",
+                    "</html>"
+                ],
+                "explanation": "O head vem antes do body e tudo fica dentro de <html>."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o corpo da página.",
+                "template": "<body>\n  <h1>Meu blog</h1>\n  <___ ___=\"/sobre\">Sobre</a>\n  <___ src=\"eu.png\" alt=\"Eu\">\n</body>",
+                "blanks": ["a", "href", "img"],
+                "extra": ["link", "src"],
+                "explanation": "O link é <a href> e a imagem é <img>."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem uma tag sem fechar direito?",
+                "lines": [
+                    "<body>",
+                    "  <p>Veja <a href=\"/fotos\">as fotos</p>",
+                    "</body>"
+                ],
+                "bug": 2,
+                "fix": "  <p>Veja <a href=\"/fotos\">as fotos</a></p>",
+                "explanation": "O <a> precisa fechar com </a> antes de fechar o <p>."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual deve ser a primeira linha de um documento HTML5?",
+                "options": ["<!DOCTYPE html>", "<html>", "<head>", "<body>"],
+                "explanation": "O doctype vem sempre primeiro."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada necessidade à tag.",
+                "pairs": [
+                    {
+                        "left": "Link",
+                        "right": "<a>"
+                    },
+                    {
+                        "left": "Imagem",
+                        "right": "<img>"
+                    },
+                    {
+                        "left": "Parágrafo",
+                        "right": "<p>"
+                    },
+                    {
+                        "left": "Título principal",
+                        "right": "<h1>"
+                    }
+                ],
+                "explanation": "Cada necessidade tem sua tag."
+            }
+        ]
+    }
+]

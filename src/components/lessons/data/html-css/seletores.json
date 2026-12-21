@@ -1,0 +1,258 @@
+[
+    {
+        "id": "seletores-1",
+        "intro": "CSS dá estilo ao HTML. Uma regra tem seletor e declarações: p { color: red; }. O seletor de tag usa o nome da tag (p), o de classe usa ponto (.destaque, ligado a class=\"destaque\") e o de id usa cerquilha (#topo, ligado a id=\"topo\"). Uma vírgula (h1, h2) aplica a mesma regra a vários seletores. Para ligar o CSS, use <link rel=\"stylesheet\" href=\"style.css\"> no head.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual seletor escolhe todos os elementos com class=\"destaque\"?",
+                "options": [".destaque", "#destaque", "destaque", "*destaque"],
+                "explanation": "Classes usam ponto antes do nome."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual seletor escolhe o elemento com id=\"topo\"?",
+                "options": ["#topo", ".topo", "topo", "@topo"],
+                "explanation": "Ids usam cerquilha (#)."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a regra de CSS.",
+                "template": "___ {\n  ___: blue;\n}",
+                "blanks": ["p", "color"],
+                "extra": ["text", "font"],
+                "explanation": "O seletor p escolhe parágrafos e color muda a cor do texto."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada seletor ao que ele escolhe.",
+                "pairs": [
+                    {
+                        "left": "p",
+                        "right": "Todos os parágrafos"
+                    },
+                    {
+                        "left": ".card",
+                        "right": "Elementos com class=\"card\""
+                    },
+                    {
+                        "left": "#menu",
+                        "right": "O elemento com id=\"menu\""
+                    },
+                    {
+                        "left": "h1, h2",
+                        "right": "Os h1 e os h2"
+                    }
+                ],
+                "explanation": "Cada tipo de seletor tem sua sintaxe."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem um erro de sintaxe no CSS?",
+                "lines": ["p {", "  color: red", "  font-size: 18px;", "}"],
+                "bug": 2,
+                "fix": "  color: red;",
+                "explanation": "Cada declaração termina com ponto e vírgula."
+            }
+        ]
+    },
+    {
+        "id": "seletores-2",
+        "intro": "Cores: nomes (red), hexadecimal (#7c3aed) e rgb(124, 58, 237). color muda a cor do texto e background-color a do fundo. Texto: font-size (tamanho), font-family (fonte), font-weight (peso; bold é negrito), text-align (center, left, right) e line-height (altura da linha).",
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada propriedade ao que ela muda.",
+                "pairs": [
+                    {
+                        "left": "color",
+                        "right": "Cor do texto"
+                    },
+                    {
+                        "left": "background-color",
+                        "right": "Cor do fundo"
+                    },
+                    {
+                        "left": "font-size",
+                        "right": "Tamanho da letra"
+                    },
+                    {
+                        "left": "text-align",
+                        "right": "Alinhamento do texto"
+                    }
+                ],
+                "explanation": "Cada propriedade controla um aspecto."
+            },
+            {
+                "kind": "code",
+                "prompt": "Deixe o texto centralizado, em negrito e com fundo preto.",
+                "template": "h1 {\n  text-align: ___;\n  font-weight: ___;\n  background-color: ___;\n}",
+                "blanks": ["center", "bold", "black"],
+                "extra": ["middle", "strong", "dark"],
+                "explanation": "center centraliza, bold deixa em negrito e black é uma cor."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual destas é uma cor hexadecimal válida?",
+                "options": ["#ff0000", "ff0000#", "#ff000", "#gg0000"],
+                "explanation": "Hex começa com # e tem 3 ou 6 dígitos de 0-9 e a-f."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte a regra de CSS na ordem certa.",
+                "items": ["h1 {", "  color: red;", "  font-size: 32px;", "}"],
+                "explanation": "A regra abre com a chave, tem as declarações e fecha com a chave."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o nome da propriedade errado?",
+                "lines": [
+                    "p {",
+                    "  font-color: red;",
+                    "  font-size: 16px;",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "  color: red;",
+                "explanation": "A propriedade que muda a cor do texto é color."
+            }
+        ]
+    },
+    {
+        "id": "seletores-3",
+        "intro": "Quando duas regras mudam a mesma propriedade, vence a mais específica: id vence classe e classe vence tag. Se a especificidade for igual, vence a que vem por último no arquivo. Seletor descendente (nav a) escolhe elementos dentro de outros. A pseudo-classe :hover vale quando o mouse está em cima.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual cor terá o <p class=\"aviso\">?",
+                "code": "p { color: blue; }\n.aviso { color: red; }",
+                "options": ["Vermelho", "Azul", "Preto", "Nenhuma cor"],
+                "explanation": "A classe é mais específica que a tag, então vence."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual resultado para <p id=\"x\" class=\"y\">?",
+                "code": "#x { color: green; }\n.y { color: red; }",
+                "options": [
+                    "Verde",
+                    "Vermelho",
+                    "Preto",
+                    "Depende do navegador"
+                ],
+                "explanation": "O id é mais específico que a classe."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Duas regras com a mesma especificidade: qual vence?",
+                "code": "p { color: red; }\np { color: blue; }",
+                "options": [
+                    "A última, azul",
+                    "A primeira, vermelha",
+                    "Nenhuma",
+                    "As duas, misturadas"
+                ],
+                "explanation": "Com a mesma especificidade, vence a regra mais abaixo."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada seletor ao que ele escolhe.",
+                "pairs": [
+                    {
+                        "left": "nav a",
+                        "right": "Links dentro de um nav"
+                    },
+                    {
+                        "left": "a:hover",
+                        "right": "Link com o mouse em cima"
+                    },
+                    {
+                        "left": "ul li",
+                        "right": "Itens dentro de uma lista"
+                    },
+                    {
+                        "left": "p, h1",
+                        "right": "Parágrafos e h1"
+                    }
+                ],
+                "explanation": "O espaço é descendente e a vírgula separa seletores."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha escreve a pseudo-classe de mouse em cima de forma errada?",
+                "lines": [
+                    "a {",
+                    "  color: blue;",
+                    "}",
+                    "a-hover {",
+                    "  color: red;",
+                    "}"
+                ],
+                "bug": 4,
+                "fix": "a:hover {",
+                "explanation": "A pseudo-classe usa dois-pontos: a:hover."
+            }
+        ]
+    },
+    {
+        "id": "seletores-desafio",
+        "intro": "Seletores, cores, texto e a cascata juntos.",
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Estilize o botão: uma classe, a cor do texto e o hover.",
+                "template": "___btn {\n  ___: white;\n}\n.btn___ {\n  background-color: purple;\n}",
+                "blanks": [".", "color", ":hover"],
+                "extra": ["#", "text", "::hover"],
+                "explanation": "A classe usa ponto, color muda a cor e :hover é a pseudo-classe."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual cor o <h1 class=\"titulo\"> terá?",
+                "code": "h1 { color: red; }\n.titulo { color: blue; }\nh1 { color: green; }",
+                "options": ["Azul", "Verde", "Vermelho", "Preto"],
+                "explanation": "A classe é mais específica que as regras de tag, mesmo a verde ser a última."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada propriedade ao valor correto.",
+                "pairs": [
+                    {
+                        "left": "font-weight",
+                        "right": "bold"
+                    },
+                    {
+                        "left": "text-align",
+                        "right": "center"
+                    },
+                    {
+                        "left": "font-family",
+                        "right": "Arial, sans-serif"
+                    },
+                    {
+                        "left": "background-color",
+                        "right": "#fff"
+                    }
+                ],
+                "explanation": "Cada propriedade aceita certos valores."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte a ligação do CSS no HTML na ordem certa.",
+                "items": [
+                    "<head>",
+                    "<link rel=\"stylesheet\" href=\"style.css\">",
+                    "</head>"
+                ],
+                "explanation": "O link do CSS vai dentro do head."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha escolhe o id de forma errada? (O HTML é <h1 id=\"titulo\">.)",
+                "lines": ["h1 { color: red; }", "titulo { font-size: 20px; }"],
+                "bug": 2,
+                "fix": "#titulo { font-size: 20px; }",
+                "explanation": "Para escolher um id, use # antes do nome."
+            }
+        ]
+    }
+]

@@ -1,3 +1,4 @@
+// Formulário para trocar o nome, com validação do texto.
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";

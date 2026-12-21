@@ -1,3 +1,4 @@
+// Bloco com todas as conquistas da pessoa.
 import { AchievementBadge } from "@/components/profile/components/AchievementBadge";
 import type { AchievementStatus } from "@/types/summary";
 

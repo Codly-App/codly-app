@@ -1,3 +1,4 @@
+// Cabeçalho do perfil: foto, nome, e-mail e troca de tema.
 import { ChangeAvatarButton } from "@/components/profile/components/ChangeAvatarButton";
 import { ProfileName } from "@/components/profile/components/ProfileName";
 import type { ProfileUser } from "@/components/profile/types";

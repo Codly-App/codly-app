@@ -1,3 +1,4 @@
+// Tela de amigos: junta o cabeçalho, a busca, os pedidos e a lista de amigos.
 "use client";
 
 import { useState } from "react";

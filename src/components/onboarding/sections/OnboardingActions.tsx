@@ -1,3 +1,4 @@
+// Botões de voltar, continuar e concluir do primeiro acesso, com a mensagem de erro.
 interface OnboardingActionsProps {
     readonly step: number;
     readonly isLast: boolean;

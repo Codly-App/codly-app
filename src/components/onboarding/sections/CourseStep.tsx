@@ -1,3 +1,5 @@
+// Passo do primeiro acesso em que a pessoa escolhe o curso para começar.
+// Mostra só os cursos que ela já pode iniciar.
 import type { Course } from "@/components/courses/types";
 import { OptionCard } from "@/components/onboarding/components/OptionCard";
 
@@ -8,7 +10,6 @@ interface CourseStepProps {
 }
 
 export function CourseStep({ courses, value, onChange }: CourseStepProps) {
-    // Só os cursos que o aluno pode começar agora
     const available = courses.filter(
         (course) => course.enrolled || !course.lockReason,
     );

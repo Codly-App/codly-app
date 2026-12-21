@@ -1,0 +1,251 @@
+[
+    {
+        "id": "lacos-1",
+        "intro": "O for repete um bloco. Ele tem três partes separadas por ponto e vírgula: início (int i = 0), condição (i < 3) e passo (i++). O i++ soma 1 ao i a cada volta.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "for (int i = 0; i < 3; i++) {\n    System.out.print(i);\n}",
+                "options": ["012", "123", "0123", "321"],
+                "explanation": "O i vale 0, 1 e 2. Quando chega em 3 a condição falha."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "int soma = 0;\nfor (int i = 1; i <= 4; i++) {\n    soma += i;\n}\nSystem.out.println(soma);",
+                "options": ["10", "6", "4", "15"],
+                "explanation": "1 + 2 + 3 + 4 = 10."
+            },
+            {
+                "kind": "code",
+                "prompt": "Mostre os números de 1 até 5.",
+                "template": "for (int i = 1; i ___ 5; i___) {\n    System.out.println(i);\n}",
+                "blanks": ["<=", "++"],
+                "extra": ["<", "--"],
+                "explanation": "Com <= o 5 também entra, e ++ avança o contador."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte o programa na ordem certa.",
+                "items": [
+                    "System.out.println(\"Início\");",
+                    "for (int i = 0; i < 2; i++) {",
+                    "    System.out.println(\"Oi\");",
+                    "}",
+                    "System.out.println(\"Fim\");"
+                ],
+                "explanation": "O laço roda entre o Início e o Fim."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Uma linha deste programa não compila. Qual é?",
+                "lines": [
+                    "public class Main {",
+                    "    public static void main(String[] args) {",
+                    "        for (int i = 0, i < 3, i++) {",
+                    "            System.out.println(i);",
+                    "        }",
+                    "    }",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "        for (int i = 0; i < 3; i++) {",
+                "explanation": "As três partes do for são separadas por ponto e vírgula, não por vírgula."
+            }
+        ]
+    },
+    {
+        "id": "lacos-2",
+        "intro": "O while repete enquanto a condição for verdadeira, e a condição é testada antes de cada volta. O do-while executa o bloco primeiro e só depois testa, então roda pelo menos uma vez. O do-while termina com ponto e vírgula.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "int n = 3;\nwhile (n > 0) {\n    System.out.print(n);\n    n--;\n}",
+                "options": ["321", "123", "210", "3"],
+                "explanation": "O n vale 3, 2 e 1. Quando chega em 0 o laço para."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quantas vezes aparece Oi?",
+                "code": "int n = 5;\ndo {\n    System.out.println(\"Oi\");\n} while (n < 0);",
+                "options": [
+                    "Uma vez",
+                    "Nenhuma",
+                    "Cinco vezes",
+                    "Infinitas vezes"
+                ],
+                "explanation": "O do-while executa o bloco antes de testar. Depois a condição já é falsa."
+            },
+            {
+                "kind": "code",
+                "prompt": "Mostre 1, 2 e 3 com while.",
+                "template": "int n = 1;\n___ (n <= 3) {\n    System.out.print(n);\n    n___;\n}",
+                "blanks": ["while", "++"],
+                "extra": ["for", "--"],
+                "explanation": "Sem o n++ o laço nunca terminaria."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada laço ao seu comportamento.",
+                "pairs": [
+                    {
+                        "left": "for",
+                        "right": "Repete um número conhecido de vezes"
+                    },
+                    {
+                        "left": "while",
+                        "right": "Repete enquanto a condição for verdadeira"
+                    },
+                    {
+                        "left": "do-while",
+                        "right": "Executa pelo menos uma vez"
+                    },
+                    {
+                        "left": "i++",
+                        "right": "Soma 1 ao i"
+                    }
+                ],
+                "explanation": "Cada laço combina com um tipo de situação."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Uma linha deste programa não compila. Qual é?",
+                "lines": [
+                    "public class Main {",
+                    "    public static void main(String[] args) {",
+                    "        int i = 0;",
+                    "        do {",
+                    "            System.out.println(i);",
+                    "            i++;",
+                    "        } while (i < 3)",
+                    "    }",
+                    "}"
+                ],
+                "bug": 7,
+                "fix": "        } while (i < 3);",
+                "explanation": "O do-while termina com ponto e vírgula depois da condição."
+            }
+        ]
+    },
+    {
+        "id": "lacos-3",
+        "intro": "O break sai do laço na hora. O continue pula o resto da volta atual e vai para a próxima. Um laço while (true) só termina com break.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "for (int i = 1; i <= 5; i++) {\n    if (i == 3) {\n        break;\n    }\n    System.out.print(i);\n}",
+                "options": ["12", "1245", "123", "12345"],
+                "explanation": "Quando i vale 3 o break encerra o laço antes de mostrar."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "for (int i = 1; i <= 5; i++) {\n    if (i == 3) {\n        continue;\n    }\n    System.out.print(i);\n}",
+                "options": ["1245", "12", "12345", "45"],
+                "explanation": "O continue pula só o 3 e o laço segue até o 5."
+            },
+            {
+                "kind": "code",
+                "prompt": "Pule o número 2. O resultado mostrado é 1345.",
+                "template": "for (int i = 1; i <= 5; i++) {\n    if (i == 2) {\n        ___;\n    }\n    System.out.print(i);\n}",
+                "blanks": ["continue"],
+                "extra": ["break", "stop"],
+                "explanation": "continue pula a volta atual. O break pararia tudo."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada item ao que ele faz.",
+                "pairs": [
+                    {
+                        "left": "break",
+                        "right": "Sai do laço"
+                    },
+                    {
+                        "left": "continue",
+                        "right": "Pula para a próxima volta"
+                    },
+                    {
+                        "left": "i--",
+                        "right": "Diminui 1 de i"
+                    },
+                    {
+                        "left": "while (true)",
+                        "right": "Laço que só para com break"
+                    }
+                ],
+                "explanation": "break e continue controlam o laço por dentro."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte a soma de 1 a 3 na ordem certa.",
+                "items": [
+                    "int soma = 0;",
+                    "for (int i = 1; i <= 3; i++) {",
+                    "    soma += i;",
+                    "}",
+                    "System.out.println(soma);"
+                ],
+                "explanation": "A soma começa em 0 antes do laço e é mostrada depois dele."
+            }
+        ]
+    },
+    {
+        "id": "lacos-desafio",
+        "intro": "Desafio de laços: laços dentro de laços, condições que nunca são verdadeiras, continue e contadores. Tracejem as voltas uma a uma.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "for (int i = 1; i <= 2; i++) {\n    for (int j = 1; j <= 2; j++) {\n        System.out.print(i * j + \" \");\n    }\n}",
+                "options": ["1 2 2 4", "1 2 3 4", "1 1 2 2", "2 4"],
+                "explanation": "Os pares (i, j) são (1,1), (1,2), (2,1) e (2,2). Os produtos são 1, 2, 2 e 4."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "int i = 10;\nwhile (i < 5) {\n    i++;\n}\nSystem.out.println(i);",
+                "options": ["10", "5", "0", "Loop infinito"],
+                "explanation": "A condição já começa falsa, então o laço não roda e o i continua 10."
+            },
+            {
+                "kind": "code",
+                "prompt": "Some só os números ímpares de 1 a 5. O resultado é 9.",
+                "template": "int soma = 0;\nfor (int i = 1; i <= 5; i++) {\n    if (i % 2 == 0) {\n        ___;\n    }\n    soma += i;\n}\nSystem.out.println(soma);",
+                "blanks": ["continue"],
+                "extra": ["break", "return"],
+                "explanation": "Os pares são pulados e fica 1 + 3 + 5 = 9."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Este laço nunca termina. Qual linha corrigir?",
+                "lines": [
+                    "public class Main {",
+                    "    public static void main(String[] args) {",
+                    "        for (int i = 0; i < 3; i--) {",
+                    "            System.out.println(i);",
+                    "        }",
+                    "    }",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "        for (int i = 0; i < 3; i++) {",
+                "explanation": "O i-- diminui o contador e a condição nunca fica falsa. O certo é i++."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte a contagem regressiva na ordem certa.",
+                "items": [
+                    "int n = 3;",
+                    "while (n > 0) {",
+                    "    System.out.println(n);",
+                    "    n--;",
+                    "}"
+                ],
+                "explanation": "O n começa em 3 e diminui a cada volta até chegar em 0."
+            }
+        ]
+    }
+]

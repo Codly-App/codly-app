@@ -1,3 +1,4 @@
+// Resumo do topo da trilha, com o progresso geral do curso.
 import type { ProgressUnit } from "@/components/trail/types";
 import { ProgressBar } from "@/components/ui/display/ProgressBar";
 

@@ -1,0 +1,291 @@
+[
+    {
+        "id": "inicio-1",
+        "intro": "Todo programa Java vive dentro de uma classe. O Java começa a executar pelo método main, que sempre se escreve como public static void main(String[] args). O código fica entre chaves { } e cada comando termina com ponto e vírgula.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Por onde um programa Java começa a executar?",
+                "options": [
+                    "Pelo método public static void main(String[] args)",
+                    "Pelo método public void start()",
+                    "Pela primeira linha do arquivo",
+                    "Pelo método static int run()"
+                ],
+                "explanation": "O Java sempre procura o método main para iniciar o programa."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a classe do arquivo Main.java.",
+                "template": "public class ___ {\n    public static ___ main(String[] args) {\n    }\n}",
+                "blanks": ["Main", "void"],
+                "extra": ["int", "Programa"],
+                "explanation": "A classe tem o mesmo nome do arquivo (Main) e o main não devolve nada (void)."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte o programa na ordem certa.",
+                "items": [
+                    "public class Main {",
+                    "    public static void main(String[] args) {",
+                    "        System.out.println(\"Olá\");",
+                    "    }",
+                    "}"
+                ],
+                "explanation": "A classe abre primeiro, depois o main, depois o comando, e as chaves fecham na ordem inversa."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Uma linha deste programa não compila. Qual é?",
+                "lines": [
+                    "public class Main {",
+                    "    public static void main(String[] args) {",
+                    "        System.out.println(\"Olá\")",
+                    "    }",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "        System.out.println(\"Olá\");",
+                "explanation": "Faltou o ponto e vírgula no fim do comando."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada símbolo ao seu papel.",
+                "pairs": [
+                    {
+                        "left": "class",
+                        "right": "Define uma classe"
+                    },
+                    {
+                        "left": "main",
+                        "right": "Método onde o programa começa"
+                    },
+                    {
+                        "left": "{ }",
+                        "right": "Delimitam um bloco de código"
+                    },
+                    {
+                        "left": ";",
+                        "right": "Termina um comando"
+                    }
+                ],
+                "explanation": "Cada peça tem uma função fixa na estrutura do programa."
+            }
+        ]
+    },
+    {
+        "id": "inicio-2",
+        "intro": "System.out.println mostra um texto na tela e pula para a próxima linha. System.out.print mostra sem pular linha. Textos ficam entre aspas duplas. Números e contas não precisam de aspas.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "System.out.print(\"A\");\nSystem.out.print(\"B\");",
+                "options": [
+                    "AB",
+                    "A B",
+                    "A e depois B em linhas separadas",
+                    "Erro de compilação"
+                ],
+                "explanation": "print não pula linha, então as letras saem coladas."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "System.out.println(2 + 3);",
+                "options": ["5", "23", "2 + 3", "Erro de compilação"],
+                "explanation": "Sem aspas, o Java faz a conta e mostra 5."
+            },
+            {
+                "kind": "code",
+                "prompt": "Mostre Oi e pule para a próxima linha.",
+                "template": "System.___.___(\"Oi\");",
+                "blanks": ["out", "println"],
+                "extra": ["in", "write"],
+                "explanation": "System.out.println mostra o texto e pula a linha."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Uma linha deste programa não compila. Qual é?",
+                "lines": [
+                    "public class Main {",
+                    "    public static void main(String[] args) {",
+                    "        system.out.println(\"Oi\");",
+                    "    }",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "        System.out.println(\"Oi\");",
+                "explanation": "System começa com S maiúsculo: o Java diferencia maiúsculas de minúsculas."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada comando ao que ele faz.",
+                "pairs": [
+                    {
+                        "left": "System.out.println",
+                        "right": "Mostra e pula linha"
+                    },
+                    {
+                        "left": "System.out.print",
+                        "right": "Mostra sem pular linha"
+                    },
+                    {
+                        "left": "\"texto\"",
+                        "right": "Texto entre aspas duplas"
+                    },
+                    {
+                        "left": "2 + 3",
+                        "right": "Conta que vira 5"
+                    }
+                ],
+                "explanation": "println e print são parecidos, só muda o pulo de linha."
+            }
+        ]
+    },
+    {
+        "id": "inicio-3",
+        "intro": "Java é compilado: o javac transforma o arquivo Main.java em Main.class, e o comando java executa esse resultado. Uma classe pública precisa estar em um arquivo com o mesmo nome dela.",
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada item ao seu papel.",
+                "pairs": [
+                    {
+                        "left": "javac Main.java",
+                        "right": "Compila e gera Main.class"
+                    },
+                    {
+                        "left": "java Main",
+                        "right": "Executa o programa"
+                    },
+                    {
+                        "left": "Main.java",
+                        "right": "Arquivo com o código-fonte"
+                    },
+                    {
+                        "left": "Main.class",
+                        "right": "Arquivo compilado"
+                    }
+                ],
+                "explanation": "Primeiro se compila com javac, depois se executa com java."
+            },
+            {
+                "kind": "order",
+                "prompt": "Coloque os passos na ordem certa.",
+                "items": [
+                    "Escrever o código em Main.java",
+                    "Compilar com javac Main.java",
+                    "O Java gera o arquivo Main.class",
+                    "Executar com java Main"
+                ],
+                "explanation": "Código, compilação, arquivo gerado e só então a execução."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual comando executa o programa Main já compilado?",
+                "options": [
+                    "java Main",
+                    "javac Main.java",
+                    "compile Main",
+                    "run Main.class"
+                ],
+                "explanation": "O comando java executa; o javac apenas compila."
+            },
+            {
+                "kind": "code",
+                "prompt": "Compile e depois execute o programa.",
+                "template": "___ Main.java\n___ Main",
+                "blanks": ["javac", "java"],
+                "extra": ["run", "compile"],
+                "explanation": "javac compila o código e java executa o resultado."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Em qual arquivo deve ficar a classe pública Cafe?",
+                "options": [
+                    "Cafe.java",
+                    "cafe.java",
+                    "Main.java",
+                    "Cafe.class"
+                ],
+                "explanation": "O nome do arquivo é igual ao da classe, com a mesma grafia, mais .java."
+            }
+        ]
+    },
+    {
+        "id": "inicio-desafio",
+        "intro": "Hora de juntar tudo: estrutura do programa, print e println, e o ciclo de compilar e executar. Leia cada código com atenção, linha por linha.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "System.out.print(\"Java \");\nSystem.out.println(\"é \");\nSystem.out.println(\"legal\");",
+                "options": [
+                    "Duas linhas: Java é e legal",
+                    "Uma linha: Java é legal",
+                    "Três linhas: Java, é e legal",
+                    "Erro de compilação"
+                ],
+                "explanation": "O print mantém a mesma linha, o primeiro println termina a linha e o segundo escreve a próxima."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Uma linha deste programa não compila. Qual é?",
+                "lines": [
+                    "public class Main {",
+                    "    public static void main(String[] args) {",
+                    "        System.out.println('Fim');",
+                    "    }",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "        System.out.println(\"Fim\");",
+                "explanation": "Aspas simples são só para um caractere. Textos usam aspas duplas."
+            },
+            {
+                "kind": "code",
+                "prompt": "Escreva a primeira linha sem pular a linha e a segunda pulando.",
+                "template": "System.out.___(\"Linha 1\");\nSystem.out.___(\"Linha 2\");",
+                "blanks": ["print", "println"],
+                "extra": ["printf", "write"],
+                "explanation": "print não pula a linha e println pula."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada item ao seu papel.",
+                "pairs": [
+                    {
+                        "left": "println",
+                        "right": "Mostra e pula linha"
+                    },
+                    {
+                        "left": "print",
+                        "right": "Mostra sem pular linha"
+                    },
+                    {
+                        "left": "javac",
+                        "right": "Compila o código"
+                    },
+                    {
+                        "left": "java",
+                        "right": "Executa o programa"
+                    }
+                ],
+                "explanation": "Dois comandos de texto e duas ferramentas do terminal."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte o programa Ola.java na ordem certa.",
+                "items": [
+                    "public class Ola {",
+                    "    public static void main(String[] args) {",
+                    "        System.out.println(\"Ola\");",
+                    "    }",
+                    "}"
+                ],
+                "explanation": "A classe Ola fica em Ola.java e o main fica dentro dela."
+            }
+        ]
+    }
+]

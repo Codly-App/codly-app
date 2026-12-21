@@ -1,3 +1,5 @@
+// Guarda as escolhas do primeiro acesso e salva tudo no final.
+// Controla o passo atual e a navegação entre os passos.
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useCourses } from "@/hooks/useCourses";
@@ -13,7 +15,6 @@ import type {
 export const ONBOARDING_STEPS = 4;
 const COURSE_STEP = 2;
 
-/** Guarda as escolhas do primeiro acesso e salva tudo no final. */
 export function useOnboardingFlow() {
     const router = useRouter();
     const { data: courses = [], isLoading } = useCourses();

@@ -1,3 +1,4 @@
+// Linha do ranking: posição, foto, nome e XP de uma pessoa.
 import clsx from "clsx";
 import type { RankingEntry } from "@/components/rank/types";
 import { Avatar } from "@/components/ui/display/Avatar";

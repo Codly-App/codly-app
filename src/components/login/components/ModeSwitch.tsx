@@ -1,3 +1,4 @@
+// Alternador entre "Entrar" e "Criar conta" na tela de login.
 import clsx from "clsx";
 import type { AuthMode } from "@/components/login/types";
 

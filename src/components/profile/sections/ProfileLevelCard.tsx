@@ -1,3 +1,4 @@
+// Cartão com o nível da pessoa e o quanto falta para o próximo.
 import type { ProfileUser } from "@/components/profile/types";
 import { ProgressBar } from "@/components/ui/display/ProgressBar";
 

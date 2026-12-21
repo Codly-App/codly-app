@@ -1,3 +1,4 @@
+// Bloco com os interruptores do que a pessoa quer mostrar aos outros.
 "use client";
 
 import { PRIVACY_OPTIONS } from "@/components/security-privacy/data/privacy-options";

@@ -1,3 +1,4 @@
+// Cartão da meta diária, com a barra do quanto já foi feito hoje.
 import { ProgressBar } from "@/components/ui/display/ProgressBar";
 import type { DailyGoal } from "@/types/summary";
 

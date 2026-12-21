@@ -1,3 +1,4 @@
+// Tela de perfil: junta cabeçalho, nível, números, conquistas e menu.
 "use client";
 
 import { PLAN_LABELS } from "@/components/profile/data/plan-labels";

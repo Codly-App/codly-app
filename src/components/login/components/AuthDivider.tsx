@@ -1,3 +1,4 @@
+// Linha divisória "ou continue com e-mail" entre o Google e o formulário.
 export function AuthDivider() {
     return (
         <div className="my-6 flex items-center gap-4">

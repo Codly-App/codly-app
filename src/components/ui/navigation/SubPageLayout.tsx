@@ -1,3 +1,4 @@
+// Moldura das telas internas, com título e botão de voltar.
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { FiArrowLeft } from "react-icons/fi";

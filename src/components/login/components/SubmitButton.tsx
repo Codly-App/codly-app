@@ -1,3 +1,4 @@
+// Botão de enviar o formulário de login ou de cadastro.
 import { FiArrowRight } from "react-icons/fi";
 
 interface SubmitButtonProps {

@@ -1,3 +1,4 @@
+// Balão "Começar" em cima da lição atual, parado se a pessoa pediu menos movimento.
 "use client";
 
 import { motion } from "framer-motion";

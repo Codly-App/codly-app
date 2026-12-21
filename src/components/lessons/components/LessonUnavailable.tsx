@@ -1,3 +1,4 @@
+// Aviso mostrado quando a lição não pode ser aberta, com um link para voltar.
 import Link from "next/link";
 import { FiBookOpen } from "react-icons/fi";
 import { EmptyState } from "@/components/ui/display/EmptyState";

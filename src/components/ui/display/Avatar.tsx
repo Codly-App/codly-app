@@ -1,3 +1,4 @@
+// Foto redonda do usuário, ou a inicial do nome quando não há foto.
 import clsx from "clsx";
 import Image from "next/image";
 

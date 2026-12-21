@@ -1,0 +1,257 @@
+[
+    {
+        "id": "variaveis-1",
+        "intro": "Uma variável guarda um valor e tem um tipo. Os principais tipos primitivos são int (inteiro), double (número com vírgula, escrito com ponto), boolean (true ou false) e char (um caractere entre aspas simples). Divisão entre dois int dá um int.",
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada tipo ao que ele guarda.",
+                "pairs": [
+                    {
+                        "left": "int",
+                        "right": "Número inteiro"
+                    },
+                    {
+                        "left": "double",
+                        "right": "Número com casas decimais"
+                    },
+                    {
+                        "left": "boolean",
+                        "right": "true ou false"
+                    },
+                    {
+                        "left": "char",
+                        "right": "Um único caractere"
+                    }
+                ],
+                "explanation": "Cada tipo primitivo guarda um tipo de dado."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual tipo é o mais adequado para guardar 3.14?",
+                "options": ["double", "int", "boolean", "char"],
+                "explanation": "Números com casas decimais usam double."
+            },
+            {
+                "kind": "code",
+                "prompt": "Declare a idade e o preço com os tipos certos.",
+                "template": "___ idade = 20;\n___ preco = 9.5;",
+                "blanks": ["int", "double"],
+                "extra": ["String", "boolean"],
+                "explanation": "20 é inteiro (int) e 9.5 tem casas decimais (double)."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Uma linha deste programa não compila. Qual é?",
+                "lines": [
+                    "public class Main {",
+                    "    public static void main(String[] args) {",
+                    "        int idade = 3.5;",
+                    "        System.out.println(idade);",
+                    "    }",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "        double idade = 3.5;",
+                "explanation": "Um int não guarda casas decimais. O tipo certo é double."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "int a = 10;\nint b = 4;\nSystem.out.println(a / b);",
+                "options": ["2", "2.5", "3", "2.0"],
+                "explanation": "Dividir int por int dá int: 10 / 4 = 2, sem casas decimais."
+            }
+        ]
+    },
+    {
+        "id": "variaveis-2",
+        "intro": "String guarda textos e começa com S maiúsculo. Use + para juntar textos, length() para o tamanho e toUpperCase() para maiúsculas. Para ler o que a pessoa digita, usa-se Scanner: nextLine() lê um texto e nextInt() lê um inteiro.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "String s = \"Java\";\nSystem.out.println(s.length());",
+                "options": ["4", "3", "5", "Java"],
+                "explanation": "length() conta os caracteres: J, a, v, a."
+            },
+            {
+                "kind": "code",
+                "prompt": "Deixe o texto em maiúsculas (JAVA).",
+                "template": "String s = \"java\";\nSystem.out.println(s.___());",
+                "blanks": ["toUpperCase"],
+                "extra": ["upper", "toUpper"],
+                "explanation": "toUpperCase devolve o texto com todas as letras maiúsculas."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte a leitura do nome digitado, na ordem certa.",
+                "items": [
+                    "import java.util.Scanner;",
+                    "Scanner sc = new Scanner(System.in);",
+                    "String nome = sc.nextLine();",
+                    "System.out.println(nome);"
+                ],
+                "explanation": "Importa a classe, cria o Scanner, lê o texto e só então mostra."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Uma linha deste programa não compila. Qual é?",
+                "lines": [
+                    "public class Main {",
+                    "    public static void main(String[] args) {",
+                    "        string nome = \"Ana\";",
+                    "        System.out.println(nome);",
+                    "    }",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "        String nome = \"Ana\";",
+                "explanation": "O tipo se chama String, com S maiúsculo."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada método ao que ele faz.",
+                "pairs": [
+                    {
+                        "left": "length()",
+                        "right": "Quantidade de caracteres"
+                    },
+                    {
+                        "left": "toUpperCase()",
+                        "right": "Texto em maiúsculas"
+                    },
+                    {
+                        "left": "charAt(0)",
+                        "right": "Primeiro caractere"
+                    },
+                    {
+                        "left": "equals()",
+                        "right": "Compara o conteúdo de Strings"
+                    }
+                ],
+                "explanation": "Métodos de String ajudam a trabalhar com texto."
+            }
+        ]
+    },
+    {
+        "id": "variaveis-3",
+        "intro": "Operadores: + soma, - subtrai, * multiplica, / divide e % dá o resto da divisão. Com dois int, a divisão joga fora as casas decimais. Para converter um tipo em outro usa-se cast, como (int) 9.8, que vira 9. Declarar a mesma variável duas vezes no mesmo bloco dá erro.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "System.out.println(7 / 2);",
+                "options": ["3", "3.5", "4", "3.0"],
+                "explanation": "Os dois números são int, então 7 / 2 dá 3."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "System.out.println(7 % 3);",
+                "options": ["1", "2", "0", "2.33"],
+                "explanation": "7 dividido por 3 dá 2 e sobra 1. O % mostra o resto."
+            },
+            {
+                "kind": "code",
+                "prompt": "Converta o double para int. O resultado mostrado é 9.",
+                "template": "double d = 9.8;\nint n = (___) d;\nSystem.out.println(n);",
+                "blanks": ["int"],
+                "extra": ["double", "String"],
+                "explanation": "O cast para int corta as casas decimais: 9.8 vira 9."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada operador ao que ele faz.",
+                "pairs": [
+                    {
+                        "left": "+",
+                        "right": "Soma"
+                    },
+                    {
+                        "left": "%",
+                        "right": "Resto da divisão"
+                    },
+                    {
+                        "left": "/",
+                        "right": "Divisão"
+                    },
+                    {
+                        "left": "++",
+                        "right": "Soma 1 ao valor"
+                    }
+                ],
+                "explanation": "Esses são os operadores mais usados."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Uma linha deste programa não compila. Qual é?",
+                "lines": [
+                    "public class Main {",
+                    "    public static void main(String[] args) {",
+                    "        int x = 5;",
+                    "        int x = 8;",
+                    "        System.out.println(x);",
+                    "    }",
+                    "}"
+                ],
+                "bug": 4,
+                "fix": "        x = 8;",
+                "explanation": "A variável x já foi declarada. Para mudar o valor, basta x = 8;."
+            }
+        ]
+    },
+    {
+        "id": "variaveis-desafio",
+        "intro": "Desafio de variáveis: divisão de inteiros, char com número, Scanner e a ordem das linhas. Cuidado com as pegadinhas.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "int a = 5;\nint b = 2;\ndouble r = a / b;\nSystem.out.println(r);",
+                "options": ["2.0", "2.5", "2", "3.0"],
+                "explanation": "A divisão acontece primeiro entre int e dá 2. Depois o 2 vira double: 2.0."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "char c = 'A';\nSystem.out.println(c + 1);",
+                "options": ["66", "B", "A1", "65"],
+                "explanation": "Somar um char com um int dá int. O código de 'A' é 65, então o resultado é 66."
+            },
+            {
+                "kind": "code",
+                "prompt": "Leia um número inteiro digitado.",
+                "template": "Scanner sc = new ___(System.in);\nint idade = sc.___();",
+                "blanks": ["Scanner", "nextInt"],
+                "extra": ["Input", "nextLine"],
+                "explanation": "nextInt lê um int. O nextLine devolve String e não caberia em int."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte a soma de dois números na ordem certa.",
+                "items": [
+                    "int a = 6;",
+                    "int b = 4;",
+                    "int soma = a + b;",
+                    "System.out.println(soma);"
+                ],
+                "explanation": "As variáveis precisam existir antes de serem usadas."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O programa deveria mostrar Total: 5, mas mostra Total: 23. Qual linha corrigir?",
+                "lines": [
+                    "public class Main {",
+                    "    public static void main(String[] args) {",
+                    "        System.out.println(\"Total: \" + 2 + 3);",
+                    "    }",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "        System.out.println(\"Total: \" + (2 + 3));",
+                "explanation": "Com texto antes, o + junta em vez de somar. Os parênteses fazem a soma primeiro."
+            }
+        ]
+    }
+]

@@ -1,3 +1,4 @@
+// Liga ou desliga o lembrete diário conforme a configuração do usuário.
 import { useEffect } from "react";
 import { useSettings } from "@/hooks/useSettings";
 import { syncStudyReminder } from "@/lib/study-reminder";

@@ -1,3 +1,4 @@
+// Bloco para explorar cursos: campo de busca e a lista do catálogo.
 "use client";
 
 import { useState } from "react";

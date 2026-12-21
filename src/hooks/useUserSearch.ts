@@ -1,10 +1,10 @@
+// Busca pessoas pelo nome ou código, só com 2 letras ou mais.
 import { useQuery } from "@tanstack/react-query";
 import type { SearchUser } from "@/components/friends/types";
 import { api } from "@/lib/api";
 
 export const USER_SEARCH_KEY = "user-search";
 
-/** Busca pessoas pelo nome ou código. Só busca com 2 letras ou mais. */
 export function useUserSearch(term: string) {
     const query = term.trim();
 

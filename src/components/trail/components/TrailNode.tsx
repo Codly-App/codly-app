@@ -1,3 +1,4 @@
+// Bolinha de uma lição na trilha: feita, atual ou bloqueada.
 import clsx from "clsx";
 import Link from "next/link";
 import type { IconType } from "react-icons";

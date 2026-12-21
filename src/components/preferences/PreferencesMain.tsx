@@ -1,3 +1,4 @@
+// Tela de preferências: junta aparência, meta diária e experiência.
 import { AppearanceSection } from "@/components/preferences/sections/AppearanceSection";
 import { DailyGoalSection } from "@/components/preferences/sections/DailyGoalSection";
 import { ExperienceSection } from "@/components/preferences/sections/ExperienceSection";

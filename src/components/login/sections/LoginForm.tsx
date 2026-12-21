@@ -1,3 +1,4 @@
+// Formulário de login: guarda o que a pessoa digitou e liga os botões às ações de entrar.
 "use client";
 
 import { useState } from "react";

@@ -1,3 +1,4 @@
+// Rota /ranking: abre a tela de ranking.
 import { AuthGuard } from "@/components/auth/AuthGuard";
 import { RankMain } from "@/components/rank/RankMain";
 

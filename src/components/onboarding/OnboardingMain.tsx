@@ -1,3 +1,4 @@
+// Tela do primeiro acesso: passo a passo para escolher objetivo, curso e meta.
 "use client";
 
 import {

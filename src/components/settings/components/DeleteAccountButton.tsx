@@ -1,3 +1,4 @@
+// Botão de apagar a conta, com uma confirmação antes de apagar de vez.
 "use client";
 
 import { signOut } from "firebase/auth";

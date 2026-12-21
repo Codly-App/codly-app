@@ -1,9 +1,9 @@
+// Registra o service worker, que ajuda o app a funcionar sem internet.
 "use client";
 
 import { Capacitor } from "@capacitor/core";
 import { useEffect } from "react";
 
-/** Registra o service worker (só em produção e no navegador, nunca no app nativo). */
 export function ServiceWorkerRegister() {
     useEffect(() => {
         if (

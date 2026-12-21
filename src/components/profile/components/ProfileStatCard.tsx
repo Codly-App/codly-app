@@ -1,3 +1,4 @@
+// Cartão pequeno com um número do perfil, como XP ou sequência.
 import type { ReactNode } from "react";
 
 interface ProfileStatCardProps {

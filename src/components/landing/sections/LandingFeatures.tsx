@@ -1,3 +1,4 @@
+// Bloco da página de apresentação que lista as vantagens do app.
 import { FEATURES } from "@/components/landing/data/features";
 
 export function LandingFeatures() {

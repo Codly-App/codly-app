@@ -1,3 +1,4 @@
+// Tela de login: um cartão centralizado com o formulário.
 import { LoginForm } from "@/components/login/sections/LoginForm";
 
 export function LoginMain() {

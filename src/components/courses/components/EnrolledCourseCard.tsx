@@ -1,3 +1,4 @@
+// Cartão de um curso que a pessoa já está fazendo, com o botão de remover.
 import Link from "next/link";
 import { RemoveCourseButton } from "@/components/courses/components/RemoveCourseButton";
 import type { Course } from "@/components/courses/types";

@@ -1,3 +1,4 @@
+// Seletor com várias opções lado a lado, onde só uma fica marcada.
 import clsx from "clsx";
 
 export interface SegmentedOption<T extends string | number> {

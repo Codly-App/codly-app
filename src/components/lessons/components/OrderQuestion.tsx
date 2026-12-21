@@ -1,3 +1,4 @@
+// Exercício de colocar os itens na ordem certa.
 "use client";
 
 import { useState } from "react";
@@ -14,7 +15,6 @@ export function OrderQuestion({
     locked,
     onChange,
 }: ExerciseProps<OrderExercise>) {
-    // Embaralha de novo se, por azar, já saiu na ordem certa
     const [bank] = useState<BankItem[]>(() =>
         shuffleUntil(
             exercise.items.map((label, position) => ({

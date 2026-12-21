@@ -1,3 +1,4 @@
+// Painel que diz se a resposta está certa ou errada e explica o motivo.
 import clsx from "clsx";
 import { FiCheckCircle, FiXCircle } from "react-icons/fi";
 

@@ -1,3 +1,4 @@
+// Barra que mostra o quanto de algo já foi feito.
 "use client";
 
 import clsx from "clsx";

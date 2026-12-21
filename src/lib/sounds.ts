@@ -1,3 +1,4 @@
+// Toca os sons curtos do app, como o de acerto e o de erro.
 export type SoundName = "toggle" | "success" | "error" | "complete";
 
 interface Tone {
@@ -33,7 +34,6 @@ export function playSound(name: SoundName) {
 
     context ??= new window.AudioContext();
 
-    // Navegadores só liberam o áudio depois de um toque do usuário
     if (context.state === "suspended") void context.resume();
 
     const now = context.currentTime;

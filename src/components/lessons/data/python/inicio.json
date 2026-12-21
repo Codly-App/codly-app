@@ -1,0 +1,238 @@
+[
+    {
+        "id": "inicio-1",
+        "intro": "Python é uma linguagem de programação fácil de ler. Para mostrar algo na tela, use print(). Textos ficam entre aspas, como print('Olá!'). O programa roda de cima para baixo, uma linha por vez.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "print('Olá')",
+                "options": ["Olá", "'Olá'", "print('Olá')", "Dá erro"],
+                "explanation": "print mostra o texto sem as aspas."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "print('a', 'b')",
+                "options": ["a b", "ab", "a, b", "'a' 'b'"],
+                "explanation": "Com vírgula, o print separa os valores com um espaço."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para mostrar Bom dia.",
+                "template": "___('Bom dia')",
+                "blanks": ["print"],
+                "extra": ["echo", "console.log"],
+                "explanation": "A função que mostra algo na tela é o print."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene as linhas para aparecer Primeiro, Segundo e Terceiro, nessa ordem.",
+                "items": [
+                    "print('Primeiro')",
+                    "print('Segundo')",
+                    "print('Terceiro')"
+                ],
+                "explanation": "O Python executa as linhas de cima para baixo."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": ["print('Oi')", "print('Tudo bem?)", "print('Tchau')"],
+                "bug": 2,
+                "fix": "print('Tudo bem?')",
+                "explanation": "O texto abriu aspas e esqueceu de fechar."
+            }
+        ]
+    },
+    {
+        "id": "inicio-2",
+        "intro": "Comentários são notas para quem lê o código. Tudo que vem depois de # na linha é ignorado pelo Python. Eles não aparecem na tela.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "# mostra oi\nprint('Oi')",
+                "options": ["Oi", "# mostra oi", "mostra oi", "Dá erro"],
+                "explanation": "A linha com # é ignorada, só o print roda."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "print('A')  # print('B')\nprint('C')",
+                "options": ["A e depois C", "A, B e C", "Só A", "Dá erro"],
+                "explanation": "Depois do # a linha vira comentário, então o print('B') não roda."
+            },
+            {
+                "kind": "code",
+                "prompt": "Transforme a primeira linha em comentário.",
+                "template": "___ isto é um comentário\nprint('Oi')",
+                "blanks": ["#"],
+                "extra": ["//", "--"],
+                "explanation": "No Python o comentário começa com #."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada trecho ao seu papel.",
+                "pairs": [
+                    {
+                        "left": "# nota",
+                        "right": "Comentário que o Python ignora"
+                    },
+                    {
+                        "left": "print('Oi')",
+                        "right": "Mostra Oi na tela"
+                    },
+                    {
+                        "left": "'Oi'",
+                        "right": "Um texto (string)"
+                    },
+                    {
+                        "left": "42",
+                        "right": "Um número inteiro"
+                    }
+                ],
+                "explanation": "Cada trecho tem um papel diferente no programa."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": ["// mostra o nome", "print('Ana')"],
+                "bug": 1,
+                "fix": "# mostra o nome",
+                "explanation": "Comentário em Python começa com #, não com //."
+            }
+        ]
+    },
+    {
+        "id": "inicio-3",
+        "intro": "Todo valor tem um tipo. Os principais são int (inteiro, como 42), float (decimal, como 3.14), str (texto, como 'Oi') e bool (True ou False). A função type() mostra o tipo.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "print(type(5))",
+                "options": [
+                    "<class 'int'>",
+                    "<class 'float'>",
+                    "<class 'str'>",
+                    "<class 'bool'>"
+                ],
+                "explanation": "5 é um número inteiro, então o tipo é int."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "print(type('10'))",
+                "options": [
+                    "<class 'str'>",
+                    "<class 'int'>",
+                    "<class 'float'>",
+                    "<class 'bool'>"
+                ],
+                "explanation": "Tudo entre aspas é texto, mesmo que pareça número."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para mostrar o tipo float.",
+                "template": "print(type(___))",
+                "blanks": ["2.5"],
+                "extra": ["'2.5'", "2"],
+                "explanation": "Número com ponto decimal é float."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada valor ao seu tipo.",
+                "pairs": [
+                    {
+                        "left": "42",
+                        "right": "int (inteiro)"
+                    },
+                    {
+                        "left": "3.14",
+                        "right": "float (decimal)"
+                    },
+                    {
+                        "left": "'Oi'",
+                        "right": "str (texto)"
+                    },
+                    {
+                        "left": "True",
+                        "right": "bool (verdadeiro ou falso)"
+                    }
+                ],
+                "explanation": "Cada valor pertence a um tipo."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": ["print(True)", "print(false)"],
+                "bug": 2,
+                "fix": "print(False)",
+                "explanation": "True e False começam com letra maiúscula."
+            }
+        ]
+    },
+    {
+        "id": "inicio-desafio",
+        "intro": "Hora de juntar tudo: print, comentários e tipos de valores.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "print('2 + 3')",
+                "options": ["2 + 3", "5", "'2 + 3'", "Dá erro"],
+                "explanation": "Entre aspas é texto, então o Python não faz a conta."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para aparecer Olá! e depois <class 'int'>, com o comentário no topo.",
+                "items": ["# saudação", "print('Olá!')", "print(type(1))"],
+                "explanation": "O comentário não aparece e as outras linhas rodam em ordem."
+            },
+            {
+                "kind": "code",
+                "prompt": "Comente a primeira linha e mostre o tipo de um inteiro.",
+                "template": "___ mostra o tipo\nprint(type(___))",
+                "blanks": ["#", "18"],
+                "extra": ["//", "1.5"],
+                "explanation": "# cria o comentário e 18 é um int."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada comando ao que ele mostra.",
+                "pairs": [
+                    {
+                        "left": "print(type(1))",
+                        "right": "<class 'int'>"
+                    },
+                    {
+                        "left": "print(type(1.0))",
+                        "right": "<class 'float'>"
+                    },
+                    {
+                        "left": "print(type('1'))",
+                        "right": "<class 'str'>"
+                    },
+                    {
+                        "left": "print(type(True))",
+                        "right": "<class 'bool'>"
+                    }
+                ],
+                "explanation": "O tipo depende de como o valor é escrito."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "# programa",
+                    "print('Meu primeiro programa')",
+                    "print 'Fim'"
+                ],
+                "bug": 3,
+                "fix": "print('Fim')",
+                "explanation": "No Python 3, o print precisa dos parênteses."
+            }
+        ]
+    }
+]

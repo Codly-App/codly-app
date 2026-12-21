@@ -1,3 +1,4 @@
+// Configura o Firebase, que o app usa só para o login.
 import { getApp, getApps, initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 

@@ -1,3 +1,4 @@
+// Lista dos cursos ativos na tela inicial, ou aviso quando não há nenhum.
 import Link from "next/link";
 import { FiBookOpen } from "react-icons/fi";
 import { CourseCard } from "@/components/home/components/CourseCard";

@@ -1,3 +1,4 @@
+// Bloco com os cursos que a pessoa está fazendo, ou aviso quando não tem nenhum.
 import { FiBookOpen } from "react-icons/fi";
 import { EnrolledCourseCard } from "@/components/courses/components/EnrolledCourseCard";
 import type { Course } from "@/components/courses/types";

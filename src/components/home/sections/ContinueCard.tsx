@@ -1,3 +1,4 @@
+// Cartão para continuar a próxima lição do curso em andamento.
 import Link from "next/link";
 import { FiPlay } from "react-icons/fi";
 import { getNextLesson } from "@/components/trail/data/trail-progress";

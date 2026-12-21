@@ -1,3 +1,4 @@
+// Medalha de uma conquista, mostrada colorida ou bloqueada.
 import clsx from "clsx";
 import { FiAward, FiLock } from "react-icons/fi";
 import type { AchievementStatus } from "@/types/summary";

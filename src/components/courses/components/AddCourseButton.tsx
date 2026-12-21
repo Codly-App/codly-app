@@ -1,3 +1,4 @@
+// Botão para adicionar um curso. A API decide se a pessoa pode.
 "use client";
 
 import { FiPlus } from "react-icons/fi";

@@ -1,0 +1,226 @@
+[
+    {
+        "id": "funcoes-1",
+        "intro": "Uma função é um bloco de código com nome. Você cria com def nome(): e o bloco recuado. Ela só roda quando é chamada, escrevendo nome().",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "def oi():\n    print('Oi!')\noi()\noi()",
+                "options": ["Oi! duas vezes", "Oi! uma vez", "Nada", "Dá erro"],
+                "explanation": "Cada chamada executa a função."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "def oi():\n    print('Oi!')",
+                "options": ["Nada", "Oi!", "Dá erro", "None"],
+                "explanation": "A função foi criada, mas ninguém a chamou."
+            },
+            {
+                "kind": "code",
+                "prompt": "Crie a função e chame.",
+                "template": "___ saudar():\n    print('Olá')\nsaudar___",
+                "blanks": ["def", "()"],
+                "extra": ["function", "fun"],
+                "explanation": "def cria a função e os parênteses chamam."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene as linhas para criar e chamar a função.",
+                "items": ["def tchau():", "    print('Tchau')", "tchau()"],
+                "explanation": "Primeiro se define, depois se chama."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": ["def oi()", "    print('Oi')", "oi()"],
+                "bug": 1,
+                "fix": "def oi():",
+                "explanation": "Faltou o dois-pontos depois do def."
+            }
+        ]
+    },
+    {
+        "id": "funcoes-2",
+        "intro": "Parâmetros são valores que a função recebe: def soma(a, b). Com return a função devolve um resultado, que você pode guardar ou mostrar.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "def dobro(n):\n    return n * 2\nprint(dobro(4))",
+                "options": ["8", "4", "2", "None"],
+                "explanation": "dobro(4) devolve 8."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "def soma(a, b):\n    return a + b\nprint(soma(2, 3))",
+                "options": ["5", "23", "6", "None"],
+                "explanation": "soma devolve 2 + 3."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para a função devolver o quadrado.",
+                "template": "def quadrado(n):\n    ___ n * n\nprint(quadrado(3))",
+                "blanks": ["return"],
+                "extra": ["print", "yield"],
+                "explanation": "return devolve o valor para quem chamou."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada termo ao seu significado.",
+                "pairs": [
+                    {
+                        "left": "def",
+                        "right": "Cria a função"
+                    },
+                    {
+                        "left": "parâmetro",
+                        "right": "Valor que a função recebe"
+                    },
+                    {
+                        "left": "return",
+                        "right": "Devolve um resultado"
+                    },
+                    {
+                        "left": "soma(1, 2)",
+                        "right": "Chamada da função"
+                    }
+                ],
+                "explanation": "São as peças de uma função."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A função deveria devolver a soma. Qual linha tem o erro?",
+                "lines": [
+                    "def soma(a, b):",
+                    "    resultado = a + b",
+                    "print(soma(1, 2))"
+                ],
+                "bug": 2,
+                "fix": "    return a + b",
+                "explanation": "Sem return a função devolve None."
+            }
+        ]
+    },
+    {
+        "id": "funcoes-3",
+        "intro": "Variáveis criadas dentro de uma função só existem lá dentro (escopo local). Uma função pode ler variáveis de fora, e um parâmetro pode ter valor padrão: def f(nome='amigo').",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que acontece?",
+                "code": "def f():\n    x = 5\nf()\nprint(x)",
+                "options": [
+                    "Dá erro, x não existe fora da função",
+                    "5",
+                    "None",
+                    "0"
+                ],
+                "explanation": "x é local: só existe dentro de f."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "x = 10\ndef f():\n    print(x)\nf()",
+                "options": ["10", "None", "Dá erro", "0"],
+                "explanation": "A função consegue ler a variável de fora."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "x = 1\ndef f():\n    x = 2\nf()\nprint(x)",
+                "options": ["1", "2", "3", "None"],
+                "explanation": "O x dentro da função é outra variável, e o de fora continua 1."
+            },
+            {
+                "kind": "code",
+                "prompt": "Dê o valor padrão amigo ao parâmetro.",
+                "template": "def saudar(nome ___ 'amigo'):\n    print('Oi,', nome)",
+                "blanks": ["="],
+                "extra": ["==", ":"],
+                "explanation": "O valor padrão usa =."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene as linhas para mostrar 9.",
+                "items": [
+                    "def area(lado):",
+                    "    return lado * lado",
+                    "resultado = area(3)",
+                    "print(resultado)"
+                ],
+                "explanation": "Define a função, chama e mostra o resultado."
+            }
+        ]
+    },
+    {
+        "id": "funcoes-desafio",
+        "intro": "Hora de juntar def, parâmetros, return e escopo.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "def cubo(n):\n    return n * n * n\nprint(cubo(2) + 1)",
+                "options": ["9", "8", "7", "6"],
+                "explanation": "cubo(2) é 8 e depois soma 1."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a função para mostrar 5.0.",
+                "template": "___ media(a, b):\n    return (a + b) ___ 2\nprint(media(4, 6))",
+                "blanks": ["def", "/"],
+                "extra": ["//", "function"],
+                "explanation": "(4 + 6) / 2 dá 5.0."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene as linhas para mostrar 10.",
+                "items": [
+                    "def dobro(n):",
+                    "    return n * 2",
+                    "x = dobro(5)",
+                    "print(x)"
+                ],
+                "explanation": "Define, chama com 5 e mostra."
+            },
+            {
+                "kind": "match",
+                "prompt": "Considere def f(n): return n + 1. Ligue cada chamada ao resultado.",
+                "pairs": [
+                    {
+                        "left": "f(1)",
+                        "right": "2"
+                    },
+                    {
+                        "left": "f(5)",
+                        "right": "6"
+                    },
+                    {
+                        "left": "f(f(1))",
+                        "right": "3"
+                    },
+                    {
+                        "left": "f(10)",
+                        "right": "11"
+                    }
+                ],
+                "explanation": "f soma 1 ao valor recebido."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "def tabuada(n):",
+                    "    for i in range(1, 4):",
+                    "        print(n * i)",
+                    "tabuada 2"
+                ],
+                "bug": 4,
+                "fix": "tabuada(2)",
+                "explanation": "Para chamar a função são necessários os parênteses."
+            }
+        ]
+    }
+]

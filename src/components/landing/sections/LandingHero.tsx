@@ -1,3 +1,4 @@
+// Topo da página de apresentação, com a logo, o título e os botões.
 import Image from "next/image";
 import Link from "next/link";
 

@@ -1,3 +1,4 @@
+// Regras para validar o nome digitado no formulário.
 import { z } from "zod";
 
 export const nameSchema = z.object({

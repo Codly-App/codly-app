@@ -1,0 +1,256 @@
+[
+    {
+        "id": "responsivo-1",
+        "intro": "Design responsivo faz a página se adaptar a qualquer tela. No head, a meta viewport (<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">) faz o celular usar a largura real da tela. Media queries aplicam estilos só em certas condições: @media (min-width: 768px) { ... } vale quando a tela tem 768px ou mais. Mobile first significa escrever primeiro o CSS do celular e usar min-width para telas maiores.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Quando vale @media (min-width: 768px)?",
+                "options": [
+                    "Quando a tela tem 768px de largura ou mais",
+                    "Quando a tela tem 768px de largura ou menos",
+                    "Só quando a tela tem exatamente 768px",
+                    "Só em celulares"
+                ],
+                "explanation": "min-width vale a partir da largura indicada."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quando vale @media (max-width: 600px)?",
+                "options": [
+                    "Quando a tela tem 600px de largura ou menos",
+                    "Quando a tela tem 600px de largura ou mais",
+                    "Só em computadores",
+                    "Quando a tela está na vertical"
+                ],
+                "explanation": "max-width vale até a largura indicada."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a media query para telas de 768px ou mais.",
+                "template": "___ (min-width: ___) {\n  .menu { display: flex; }\n}",
+                "blanks": ["@media", "768px"],
+                "extra": ["@screen", "min"],
+                "explanation": "@media abre a media query e 768px é o ponto de quebra."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada conceito ao seu significado.",
+                "pairs": [
+                    {
+                        "left": "Mobile first",
+                        "right": "Começar pelo CSS do celular"
+                    },
+                    {
+                        "left": "min-width",
+                        "right": "Vale a partir dessa largura"
+                    },
+                    {
+                        "left": "max-width",
+                        "right": "Vale até essa largura"
+                    },
+                    {
+                        "left": "viewport",
+                        "right": "Largura da tela do dispositivo"
+                    }
+                ],
+                "explanation": "Mobile first costuma usar min-width."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha escreve a media query de forma errada?",
+                "lines": [
+                    "@media min-width: 768px {",
+                    "  .card { width: 50%; }",
+                    "}"
+                ],
+                "bug": 1,
+                "fix": "@media (min-width: 768px) {",
+                "explanation": "A condição precisa ficar entre parênteses."
+            }
+        ]
+    },
+    {
+        "id": "responsivo-2",
+        "intro": "Unidades: px é fixa. % é relativa ao elemento pai. rem é relativa ao tamanho da fonte do html (padrão 16px, então 2rem = 32px). em é relativa ao tamanho da fonte do próprio elemento. vw é 1% da largura da tela (50vw em uma tela de 1000px = 500px) e vh é 1% da altura. Para uma imagem nunca passar da tela, use max-width: 100%.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Com o tamanho padrão de fonte do html (16px), quantos pixels tem 2rem?",
+                "options": ["32px", "2px", "16px", "8px"],
+                "explanation": "2 × 16px = 32px."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Em uma tela de 1000px de largura, quanto vale 50vw?",
+                "options": ["500px", "50px", "1000px", "50%"],
+                "explanation": "1vw é 1% da largura da tela, então 50vw é metade dela."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Um elemento com width: 50% dentro de um pai de 400px tem quanto de largura?",
+                "options": ["200px", "50px", "400px", "800px"],
+                "explanation": "A porcentagem é calculada sobre o tamanho do pai."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada unidade ao que ela mede.",
+                "pairs": [
+                    {
+                        "left": "rem",
+                        "right": "Fonte do html"
+                    },
+                    {
+                        "left": "%",
+                        "right": "Tamanho do elemento pai"
+                    },
+                    {
+                        "left": "vw",
+                        "right": "Largura da tela"
+                    },
+                    {
+                        "left": "vh",
+                        "right": "Altura da tela"
+                    }
+                ],
+                "explanation": "Cada unidade tem uma referência diferente."
+            },
+            {
+                "kind": "code",
+                "prompt": "Faça a imagem nunca passar da largura do pai.",
+                "template": "img {\n  ___: 100%;\n  height: ___;\n}",
+                "blanks": ["max-width", "auto"],
+                "extra": ["min-width", "100%"],
+                "explanation": "max-width: 100% limita a largura e height: auto mantém a proporção."
+            }
+        ]
+    },
+    {
+        "id": "responsivo-3",
+        "intro": "CSS Grid organiza em linhas e colunas. display: grid cria o grid; grid-template-columns define as colunas; fr é uma fração do espaço livre (1fr 2fr: a segunda coluna é duas vezes maior); repeat(3, 1fr) cria 3 colunas iguais; gap cria o espaço entre as células.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual declaração cria 3 colunas de largura igual?",
+                "options": [
+                    "grid-template-columns: repeat(3, 1fr);",
+                    "grid-columns: 3;",
+                    "display: grid(3);",
+                    "columns: grid 3;"
+                ],
+                "explanation": "repeat(3, 1fr) repete 3 colunas de 1fr."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Em grid-template-columns: 1fr 2fr, a segunda coluna é:",
+                "options": [
+                    "Duas vezes maior que a primeira",
+                    "Duas vezes menor que a primeira",
+                    "Igual à primeira",
+                    "Fixa em 2px"
+                ],
+                "explanation": "2fr recebe o dobro do espaço de 1fr."
+            },
+            {
+                "kind": "code",
+                "prompt": "Crie um grid de 2 colunas iguais com 16px de espaço.",
+                "template": ".galeria {\n  ___: grid;\n  grid-template-columns: ___(2, 1fr);\n  ___: 16px;\n}",
+                "blanks": ["display", "repeat", "gap"],
+                "extra": ["flex", "columns"],
+                "explanation": "display: grid ativa o grid, repeat repete colunas e gap cria o espaço."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte o CSS mobile first na ordem certa.",
+                "items": [
+                    "body { font-size: 1rem; }",
+                    "@media (min-width: 768px) {",
+                    "  body { font-size: 1.25rem; }",
+                    "}"
+                ],
+                "explanation": "Primeiro o estilo do celular e depois a media query para telas maiores."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem a propriedade errada para criar colunas no grid?",
+                "lines": [
+                    ".grade {",
+                    "  display: grid;",
+                    "  grid-columns: 1fr 1fr;",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "  grid-template-columns: 1fr 1fr;",
+                "explanation": "A propriedade correta é grid-template-columns."
+            }
+        ]
+    },
+    {
+        "id": "responsivo-desafio",
+        "intro": "Media queries, unidades e grid juntos: uma página mobile first.",
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Mobile first: uma coluna no celular e 3 colunas a partir de 768px.",
+                "template": ".lista {\n  display: grid;\n  grid-template-columns: 1fr;\n}\n@media (___-width: 768px) {\n  .lista {\n    grid-template-columns: ___(3, 1fr);\n  }\n}",
+                "blanks": ["min", "repeat"],
+                "extra": ["max", "fr"],
+                "explanation": "min-width aplica a partir de 768px e repeat(3, 1fr) cria 3 colunas."
+            },
+            {
+                "kind": "choice",
+                "prompt": "1.5rem com o tamanho padrão do html (16px) equivale a:",
+                "options": ["24px", "1.5px", "16px", "30px"],
+                "explanation": "1,5 × 16px = 24px."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada necessidade ao CSS.",
+                "pairs": [
+                    {
+                        "left": "Duas colunas iguais",
+                        "right": "grid-template-columns: repeat(2, 1fr);"
+                    },
+                    {
+                        "left": "Espaço entre as células",
+                        "right": "gap: 16px;"
+                    },
+                    {
+                        "left": "Tela com 768px ou mais",
+                        "right": "@media (min-width: 768px)"
+                    },
+                    {
+                        "left": "Metade da largura da tela",
+                        "right": "width: 50vw;"
+                    }
+                ],
+                "explanation": "Cada necessidade tem sua propriedade."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha usa uma unidade que não existe?",
+                "lines": [
+                    ".caixa {",
+                    "  width: 50%;",
+                    "  padding: 2rem;",
+                    "  margin: 10pxs;",
+                    "}"
+                ],
+                "bug": 4,
+                "fix": "  margin: 10px;",
+                "explanation": "A unidade correta é px, e não pxs."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual meta tag faz o celular usar a largura real da tela?",
+                "options": [
+                    "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+                    "<meta charset=\"UTF-8\">",
+                    "<meta name=\"mobile\" content=\"true\">",
+                    "<meta name=\"responsive\" content=\"on\">"
+                ],
+                "explanation": "A meta viewport informa a largura do dispositivo."
+            }
+        ]
+    }
+]

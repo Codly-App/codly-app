@@ -1,3 +1,4 @@
+// Salva as configurações pela API, mostrando a mudança na hora.
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { SETTINGS_KEY } from "@/hooks/useSettings";
 import { SUMMARY_KEY } from "@/hooks/useSummary";

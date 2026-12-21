@@ -1,3 +1,4 @@
+// Tela inicial: junta o cabeçalho, a meta do dia, o cartão de continuar e os cursos.
 "use client";
 
 import { ContinueCard } from "@/components/home/sections/ContinueCard";

@@ -1,3 +1,4 @@
+// Reúne os arquivos de lição por unidade e entrega o conteúdo de cada lição pelo id.
 import colecoes from "@/components/lessons/data/js/colecoes.json";
 import decisoes from "@/components/lessons/data/js/decisoes.json";
 import funcoes from "@/components/lessons/data/js/funcoes.json";
@@ -19,7 +20,6 @@ function byId(units: unknown[]): Record<string, LessonContent> {
     return Object.fromEntries(lessons.map((item) => [item.id, item]));
 }
 
-/** Conteúdo das lições: curso → id da lição (o mesmo id da trilha). */
 export const LESSONS: Record<
     string,
     Record<string, LessonContent> | undefined

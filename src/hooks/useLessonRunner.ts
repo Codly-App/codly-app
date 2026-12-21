@@ -1,7 +1,7 @@
+// Controla o passo atual da lição e a contagem de acertos.
 import { useState } from "react";
 import type { LessonPhase } from "@/components/lessons/types";
 
-/** Controla em que passo da lição o aluno está e quantos acertos ele teve. */
 export function useLessonRunner(total: number) {
     const [phase, setPhase] = useState<LessonPhase>("intro");
     const [index, setIndex] = useState(0);

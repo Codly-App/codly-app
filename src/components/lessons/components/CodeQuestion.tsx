@@ -1,3 +1,4 @@
+// Exercício de completar as lacunas do código escolhendo as palavras certas.
 "use client";
 
 import { useState } from "react";
@@ -23,7 +24,6 @@ export function CodeQuestion({
             })),
         ),
     );
-    // Cada lacuna guarda o id da palavra escolhida (ou null se está vazia)
     const [slots, setSlots] = useState<(string | null)[]>(() =>
         exercise.blanks.map(() => null),
     );

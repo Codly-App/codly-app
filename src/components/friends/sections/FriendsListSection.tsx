@@ -1,3 +1,4 @@
+// Bloco com a lista de amigos, ou aviso quando ainda não há nenhum.
 import { FiUsers } from "react-icons/fi";
 import { FriendCard } from "@/components/friends/components/FriendCard";
 import type { Friend } from "@/components/friends/types";

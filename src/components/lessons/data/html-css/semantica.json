@@ -1,0 +1,255 @@
+[
+    {
+        "id": "semantica-1",
+        "intro": "Listas usam <ul> (sem ordem, com marcadores) ou <ol> (numerada). Cada item fica em um <li>. Tabelas usam <table>, com <tr> para cada linha, <th> para células de cabeçalho e <td> para células de dados.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual tag cria uma lista numerada?",
+                "options": ["<ol>", "<ul>", "<li>", "<nl>"],
+                "explanation": "<ol> é a lista ordenada (numerada) e <ul> é a lista sem ordem."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a lista com dois itens.",
+                "template": "<___>\n  <___>Pão</li>\n  <li>Leite</li>\n</ul>",
+                "blanks": ["ul", "li"],
+                "extra": ["ol", "tr"],
+                "explanation": "A lista <ul> guarda itens <li>."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada tag ao seu papel.",
+                "pairs": [
+                    {
+                        "left": "<li>",
+                        "right": "Item de uma lista"
+                    },
+                    {
+                        "left": "<tr>",
+                        "right": "Linha da tabela"
+                    },
+                    {
+                        "left": "<th>",
+                        "right": "Célula de cabeçalho"
+                    },
+                    {
+                        "left": "<td>",
+                        "right": "Célula de dados"
+                    }
+                ],
+                "explanation": "Tabelas são montadas linha por linha."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte uma tabela com uma linha, na ordem certa.",
+                "items": [
+                    "<table>",
+                    "<tr>",
+                    "<td>Ana</td>",
+                    "<td>10</td>",
+                    "</tr>",
+                    "</table>"
+                ],
+                "explanation": "As células ficam dentro da linha, e a linha dentro da tabela."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha está no lugar errado na lista?",
+                "lines": ["<ul>", "  <li>Maçã</li>", "  <td>Uva</td>", "</ul>"],
+                "bug": 3,
+                "fix": "  <li>Uva</li>",
+                "explanation": "Itens de lista usam <li>. <td> é para tabelas."
+            }
+        ]
+    },
+    {
+        "id": "semantica-2",
+        "intro": "Formulários usam <form>. Dentro dele, <label> descreve o campo e <input> recebe dados; o atributo type define o tipo (text, email, password, checkbox, radio, submit). O for do label deve ser igual ao id do input. placeholder mostra uma dica, <textarea> é para textos longos, <select> com <option> cria uma lista de escolha e <button> envia o formulário.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual atributo define se o <input> é de texto, e-mail ou senha?",
+                "options": ["type", "name", "value", "kind"],
+                "explanation": "O atributo type escolhe o tipo do campo."
+            },
+            {
+                "kind": "code",
+                "prompt": "Ligue o label ao campo e defina o tipo.",
+                "template": "<label ___=\"email\">E-mail</label>\n<input ___=\"email\" id=\"email\">",
+                "blanks": ["for", "type"],
+                "extra": ["id", "name"],
+                "explanation": "O for do label tem o mesmo valor do id do input, e type=\"email\" cria um campo de e-mail."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada tag ao que ela faz.",
+                "pairs": [
+                    {
+                        "left": "<textarea>",
+                        "right": "Texto longo"
+                    },
+                    {
+                        "left": "<select>",
+                        "right": "Lista de escolha"
+                    },
+                    {
+                        "left": "<button>",
+                        "right": "Botão"
+                    },
+                    {
+                        "left": "<label>",
+                        "right": "Rótulo de um campo"
+                    }
+                ],
+                "explanation": "Cada tag de formulário tem um papel."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual atributo mostra uma dica cinza dentro do campo vazio?",
+                "options": ["placeholder", "hint", "label", "title-text"],
+                "explanation": "O placeholder some quando a pessoa começa a digitar."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o tipo de campo errado para uma senha escondida?",
+                "lines": [
+                    "<label for=\"senha\">Senha</label>",
+                    "<input type=\"text\" id=\"senha\">"
+                ],
+                "bug": 2,
+                "fix": "<input type=\"password\" id=\"senha\">",
+                "explanation": "type=\"password\" esconde os caracteres digitados."
+            }
+        ]
+    },
+    {
+        "id": "semantica-3",
+        "intro": "Tags semânticas dão significado à estrutura da página, em vez de usar só <div>: <header> (topo), <nav> (menu de links), <main> (conteúdo principal, um por página), <section> (seção), <article> (conteúdo independente), <aside> (conteúdo lateral) e <footer> (rodapé). Elas ajudam leitores de tela e buscadores.",
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada tag semântica ao seu uso.",
+                "pairs": [
+                    {
+                        "left": "<header>",
+                        "right": "Topo da página"
+                    },
+                    {
+                        "left": "<nav>",
+                        "right": "Menu de navegação"
+                    },
+                    {
+                        "left": "<main>",
+                        "right": "Conteúdo principal"
+                    },
+                    {
+                        "left": "<footer>",
+                        "right": "Rodapé"
+                    }
+                ],
+                "explanation": "Cada tag indica o papel do bloco na página."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual tag semântica é indicada para o rodapé da página?",
+                "options": ["<footer>", "<bottom>", "<end>", "<foot>"],
+                "explanation": "<footer> é o rodapé."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a estrutura da página.",
+                "template": "<___>Logo</header>\n<___>\n  <a href=\"/\">Início</a>\n</nav>\n<main>Conteúdo</main>",
+                "blanks": ["header", "nav"],
+                "extra": ["footer", "aside"],
+                "explanation": "header é o topo e nav guarda os links de navegação."
+            },
+            {
+                "kind": "order",
+                "prompt": "Coloque as partes na ordem comum de uma página.",
+                "items": ["<header>", "<nav>", "<main>", "<footer>"],
+                "explanation": "Topo, menu, conteúdo e rodapé."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Por que usar tags semânticas em vez de só <div>?",
+                "options": [
+                    "Elas dão significado e ajudam leitores de tela e buscadores",
+                    "Elas deixam a página mais rápida",
+                    "Elas mudam as cores automaticamente",
+                    "Elas são obrigatórias para o HTML funcionar"
+                ],
+                "explanation": "As tags semânticas descrevem o papel de cada parte da página."
+            }
+        ]
+    },
+    {
+        "id": "semantica-desafio",
+        "intro": "Juntando tudo: listas, tabelas, formulários e tags semânticas.",
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete a tabela de notas.",
+                "template": "<table>\n  <___>\n    <___>Nome</th>\n    <th>Nota</th>\n  </tr>\n  <tr>\n    <td>Ana</td>\n    <___>9</td>\n  </tr>\n</table>",
+                "blanks": ["tr", "th", "td"],
+                "extra": ["li", "ul"],
+                "explanation": "A linha é <tr>, o cabeçalho é <th> e o dado é <td>."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem a tag de campo escrita errada?",
+                "lines": [
+                    "<form>",
+                    "  <label for=\"nome\">Nome</label>",
+                    "  <imput type=\"text\" id=\"nome\">",
+                    "  <button>Enviar</button>",
+                    "</form>"
+                ],
+                "bug": 3,
+                "fix": "  <input type=\"text\" id=\"nome\">",
+                "explanation": "A tag correta é <input>."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o conteúdo à tag mais adequada.",
+                "pairs": [
+                    {
+                        "left": "Menu de links",
+                        "right": "<nav>"
+                    },
+                    {
+                        "left": "Texto de um post de blog",
+                        "right": "<article>"
+                    },
+                    {
+                        "left": "Barra lateral",
+                        "right": "<aside>"
+                    },
+                    {
+                        "left": "Lista de compras com marcadores",
+                        "right": "<ul>"
+                    }
+                ],
+                "explanation": "Escolher a tag certa deixa a página mais clara."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quantos elementos <main> uma página deve ter?",
+                "options": ["Um", "Dois", "Quantos quiser", "Nenhum"],
+                "explanation": "A página deve ter apenas um <main>, com o conteúdo principal."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte um formulário simples na ordem certa.",
+                "items": [
+                    "<form>",
+                    "<label for=\"email\">E-mail</label>",
+                    "<input type=\"email\" id=\"email\">",
+                    "<button>Enviar</button>",
+                    "</form>"
+                ],
+                "explanation": "O formulário envolve o label, o campo e o botão."
+            }
+        ]
+    }
+]

@@ -1,3 +1,4 @@
+// Busca na API a lista de cursos do usuário.
 import { useQuery } from "@tanstack/react-query";
 import type { Course } from "@/components/courses/types";
 import { api } from "@/lib/api";

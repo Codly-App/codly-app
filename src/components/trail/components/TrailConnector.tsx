@@ -1,3 +1,4 @@
+// Linha que liga uma lição à próxima na trilha.
 import clsx from "clsx";
 
 interface TrailConnectorProps {

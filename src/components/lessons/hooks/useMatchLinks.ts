@@ -1,13 +1,12 @@
+// Guarda as ligações do exercício de ligar pares e diz se tudo está certo.
 import { useState } from "react";
 import type { ExerciseResult } from "@/components/lessons/types";
 
-/** Controla as ligações entre perguntas (esquerda) e respostas (direita). */
 export function useMatchLinks(
     total: number,
     locked: boolean,
     onChange: (result: ExerciseResult) => void,
 ) {
-    // links: índice da pergunta → id da resposta ligada a ela
     const [links, setLinks] = useState<Record<number, string>>({});
     const [active, setActive] = useState<number | null>(null);
 

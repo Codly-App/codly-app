@@ -1,0 +1,241 @@
+[
+    {
+        "id": "variaveis-1",
+        "intro": "Uma variável guarda um valor com um nome. Você cria com =, como idade = 20. Depois pode usar o nome no lugar do valor, e trocar o valor quando quiser.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "x = 5\nx = 8\nprint(x)",
+                "options": ["8", "5", "13", "x"],
+                "explanation": "O segundo valor substitui o primeiro."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para guardar o nome Ana.",
+                "template": "nome ___ 'Ana'\nprint(nome)",
+                "blanks": ["="],
+                "extra": ["==", "=>"],
+                "explanation": "Um único = guarda um valor na variável."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada linha ao que ela faz.",
+                "pairs": [
+                    {
+                        "left": "x = 3",
+                        "right": "Guarda o 3 em x"
+                    },
+                    {
+                        "left": "print(x)",
+                        "right": "Mostra o valor de x"
+                    },
+                    {
+                        "left": "x = x + 1",
+                        "right": "Soma 1 ao valor de x"
+                    },
+                    {
+                        "left": "type(x)",
+                        "right": "Diz o tipo de x"
+                    }
+                ],
+                "explanation": "Variáveis podem ser lidas e atualizadas."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene as linhas para mostrar 15.",
+                "items": ["preco = 10", "preco = preco + 5", "print(preco)"],
+                "explanation": "A variável precisa existir antes de ser somada e mostrada."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": ["nome = 'Ana'", "print(Nome)"],
+                "bug": 2,
+                "fix": "print(nome)",
+                "explanation": "Maiúscula e minúscula são diferentes: Nome não é nome."
+            }
+        ]
+    },
+    {
+        "id": "variaveis-2",
+        "intro": "input() pede um texto para a pessoa, e o resultado é sempre str. Para fazer conta, converta com int() ou float(). Para montar frases, use f-string: f'Olá, {nome}!' troca {nome} pelo valor.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Se a pessoa digitar 5, o que aparece na tela?",
+                "code": "x = input()\nprint(type(x))",
+                "options": [
+                    "<class 'str'>",
+                    "<class 'int'>",
+                    "<class 'float'>",
+                    "5"
+                ],
+                "explanation": "input sempre devolve texto, mesmo que a pessoa digite um número."
+            },
+            {
+                "kind": "code",
+                "prompt": "Converta o que a pessoa digitar para inteiro.",
+                "template": "idade = ___(input('Idade: '))",
+                "blanks": ["int"],
+                "extra": ["str", "print"],
+                "explanation": "int() transforma o texto em número inteiro."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "nome = 'Ana'\nprint(f'Olá, {nome}!')",
+                "options": [
+                    "Olá, Ana!",
+                    "Olá, {nome}!",
+                    "Olá, nome!",
+                    "Dá erro"
+                ],
+                "explanation": "Na f-string, o que está entre chaves é trocado pelo valor."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": ["nome = 'Ana'", "print('Olá, {nome}')"],
+                "bug": 2,
+                "fix": "print(f'Olá, {nome}')",
+                "explanation": "Sem o f antes das aspas, as chaves aparecem como texto."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para perguntar o nome e cumprimentar.",
+                "items": [
+                    "nome = input('Seu nome: ')",
+                    "print(f'Olá, {nome}!')"
+                ],
+                "explanation": "Primeiro se lê o nome, depois se usa."
+            }
+        ]
+    },
+    {
+        "id": "variaveis-3",
+        "intro": "Operadores fazem contas: + soma, - subtrai, * multiplica, / divide (sempre dá decimal), // divide e mantém só a parte inteira, % dá o resto e ** é potência.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "print(7 / 2)",
+                "options": ["3.5", "3", "4", "3.0"],
+                "explanation": "A barra / sempre dá um decimal."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "print(10 / 5)",
+                "options": ["2.0", "2", "5", "0.5"],
+                "explanation": "Mesmo quando a divisão é exata, / devolve float."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada operador ao que ele faz.",
+                "pairs": [
+                    {
+                        "left": "//",
+                        "right": "Divisão inteira"
+                    },
+                    {
+                        "left": "%",
+                        "right": "Resto da divisão"
+                    },
+                    {
+                        "left": "**",
+                        "right": "Potência"
+                    },
+                    {
+                        "left": "/",
+                        "right": "Divisão com decimal"
+                    }
+                ],
+                "explanation": "Cada operador tem uma função."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para mostrar o resto da divisão de 10 por 3, que é 1.",
+                "template": "print(10 ___ 3)",
+                "blanks": ["%"],
+                "extra": ["//", "/"],
+                "explanation": "% devolve o resto: 10 dividido por 3 sobra 1."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": ["lado = 4", "area = lado x lado", "print(area)"],
+                "bug": 2,
+                "fix": "area = lado * lado",
+                "explanation": "A multiplicação usa *, não a letra x."
+            }
+        ]
+    },
+    {
+        "id": "variaveis-desafio",
+        "intro": "Hora de juntar variáveis, input, f-strings e operadores.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "a = 3\nb = 4\nprint(a * b + 1)",
+                "options": ["13", "15", "12", "7"],
+                "explanation": "Primeiro 3 * 4 = 12, depois + 1 dá 13."
+            },
+            {
+                "kind": "code",
+                "prompt": "Peça o nome e cumprimente com f-string.",
+                "template": "nome = ___('Nome: ')\nprint(___'Olá, {nome}!')",
+                "blanks": ["input", "f"],
+                "extra": ["print", "int", "str"],
+                "explanation": "input lê o texto e o f antes das aspas ativa as chaves."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene as linhas para mostrar 30.",
+                "items": [
+                    "total = 10",
+                    "total = total + 5",
+                    "total = total * 2",
+                    "print(total)"
+                ],
+                "explanation": "Primeiro 10, depois 15 e depois 30."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada conta ao resultado.",
+                "pairs": [
+                    {
+                        "left": "10 // 3",
+                        "right": "3"
+                    },
+                    {
+                        "left": "10 % 3",
+                        "right": "1"
+                    },
+                    {
+                        "left": "2 ** 4",
+                        "right": "16"
+                    },
+                    {
+                        "left": "10 / 4",
+                        "right": "2.5"
+                    }
+                ],
+                "explanation": "Cada operador dá um resultado diferente."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "preco = 20",
+                    "qtd = 3",
+                    "print(f'Total: {preco * qtd')"
+                ],
+                "bug": 3,
+                "fix": "print(f'Total: {preco * qtd}')",
+                "explanation": "Faltou fechar a chave }."
+            }
+        ]
+    }
+]

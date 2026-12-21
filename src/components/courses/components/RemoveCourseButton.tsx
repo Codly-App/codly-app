@@ -1,3 +1,4 @@
+// Botão de remover curso. Pede confirmação e avisa que o progresso é mantido.
 "use client";
 
 import { useState } from "react";

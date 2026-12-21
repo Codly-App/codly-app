@@ -1,3 +1,4 @@
+// Trilha do curso de SQL do zero, com as unidades e lições.
 import { unit } from "@/components/trail/data/build-unit";
 import type { Trail } from "@/components/trail/types";
 

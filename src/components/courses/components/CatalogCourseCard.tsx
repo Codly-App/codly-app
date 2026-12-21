@@ -1,3 +1,4 @@
+// Cartão de um curso do catálogo, com o botão de adicionar ou o motivo de estar bloqueado.
 import Link from "next/link";
 import { FiLock } from "react-icons/fi";
 import { AddCourseButton } from "@/components/courses/components/AddCourseButton";

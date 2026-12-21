@@ -1,3 +1,4 @@
+// Bloco de busca de pessoas para adicionar como amigas.
 "use client";
 
 import { useState } from "react";

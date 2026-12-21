@@ -1,0 +1,222 @@
+[
+    {
+        "id": "colecoes-1",
+        "intro": "Uma lista guarda vários valores entre colchetes: ['maçã', 'uva']. Cada item tem uma posição que começa em 0. Posição -1 é o último. len() conta os itens e append() adiciona no fim.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "frutas = ['maçã', 'uva', 'pera']\nprint(frutas[1])",
+                "options": ["uva", "maçã", "pera", "Dá erro"],
+                "explanation": "A posição 1 é o segundo item."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "n = [1, 2, 3]\nprint(n[-1])",
+                "options": ["3", "1", "2", "Dá erro"],
+                "explanation": "-1 é o último item."
+            },
+            {
+                "kind": "code",
+                "prompt": "Adicione rosa no fim da lista.",
+                "template": "cores = ['azul', 'verde']\ncores.___('rosa')\nprint(len(cores))",
+                "blanks": ["append"],
+                "extra": ["add", "push"],
+                "explanation": "append adiciona no fim, e a lista passa a ter 3 itens."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": ["lista = [1, 2, 3]", "print(lista[3])"],
+                "bug": 2,
+                "fix": "print(lista[2])",
+                "explanation": "Com 3 itens as posições vão de 0 a 2."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene as linhas para mostrar [1, 2, 3].",
+                "items": ["nums = [1, 2]", "nums.append(3)", "print(nums)"],
+                "explanation": "Cria a lista, adiciona o 3 e mostra."
+            }
+        ]
+    },
+    {
+        "id": "colecoes-2",
+        "intro": "Listas têm métodos prontos: append adiciona no fim, pop remove o último, sort ordena e len conta. Dá para percorrer a lista com for.",
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada método ao que ele faz.",
+                "pairs": [
+                    {
+                        "left": "append",
+                        "right": "Adiciona no fim"
+                    },
+                    {
+                        "left": "pop",
+                        "right": "Remove o último item"
+                    },
+                    {
+                        "left": "len",
+                        "right": "Conta os itens"
+                    },
+                    {
+                        "left": "sort",
+                        "right": "Ordena a lista"
+                    }
+                ],
+                "explanation": "São os métodos mais comuns."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "n = [3, 1, 2]\nn.sort()\nprint(n)",
+                "options": ["[1, 2, 3]", "[3, 1, 2]", "[3, 2, 1]", "None"],
+                "explanation": "sort ordena a própria lista do menor para o maior."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "n = [1, 2, 3]\nn.pop()\nprint(n)",
+                "options": ["[1, 2]", "[2, 3]", "[1, 2, 3]", "3"],
+                "explanation": "pop remove o último item."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para somar os itens.",
+                "template": "total = 0\nfor n in [1, 2, 3]:\n    total = total + ___\nprint(total)",
+                "blanks": ["n"],
+                "extra": ["1", "total"],
+                "explanation": "Soma cada item, dando 6."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": ["n = [1, 2]", "n.append(3", "print(n)"],
+                "bug": 2,
+                "fix": "n.append(3)",
+                "explanation": "Faltou fechar o parêntese."
+            }
+        ]
+    },
+    {
+        "id": "colecoes-3",
+        "intro": "Tupla é como uma lista que não muda: (1, 2, 3). Dicionário guarda pares chave e valor: {'nome': 'Ana'}. Você lê o valor pela chave: pessoa['nome'].",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "t = (1, 2, 3)\nprint(t[0])",
+                "options": ["1", "3", "(1, 2, 3)", "Dá erro"],
+                "explanation": "A tupla também começa em 0."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "pessoa = {'nome': 'Ana', 'idade': 20}\nprint(pessoa['nome'])",
+                "options": ["Ana", "nome", "20", "Dá erro"],
+                "explanation": "Pela chave 'nome' se chega ao valor Ana."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que acontece?",
+                "code": "t = (1, 2)\nt[0] = 5",
+                "options": [
+                    "Dá erro, tuplas não mudam",
+                    "t vira (5, 2)",
+                    "t vira (5,)",
+                    "Nada acontece"
+                ],
+                "explanation": "Tupla é imutável."
+            },
+            {
+                "kind": "code",
+                "prompt": "Adicione a chave idade ao dicionário.",
+                "template": "p = {'nome': 'Ana'}\np['idade'] ___ 20\nprint(len(p))",
+                "blanks": ["="],
+                "extra": ["==", ":"],
+                "explanation": "Atribuir a uma chave nova a cria, e o dicionário passa a ter 2 itens."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "p = {'nome': 'Ana', 'idade': 20}",
+                    "print(p['Idade'])"
+                ],
+                "bug": 2,
+                "fix": "print(p['idade'])",
+                "explanation": "A chave é 'idade' com i minúsculo."
+            }
+        ]
+    },
+    {
+        "id": "colecoes-desafio",
+        "intro": "Hora de juntar listas, tuplas e dicionários.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "d = {'a': 1, 'b': 2}\nprint(d['a'] + d['b'])",
+                "options": ["3", "12", "a + b", "Dá erro"],
+                "explanation": "1 + 2 dá 3."
+            },
+            {
+                "kind": "code",
+                "prompt": "Mostre a nota da Ana, que é 8.",
+                "template": "alunos = {'Ana': 8, 'Léo': 6}\nprint(alunos[___])",
+                "blanks": ["'Ana'"],
+                "extra": ["'Léo'", "8"],
+                "explanation": "A chave é o texto 'Ana', com aspas."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene as linhas para mostrar 3.",
+                "items": [
+                    "notas = [7, 9]",
+                    "notas.append(8)",
+                    "print(len(notas))"
+                ],
+                "explanation": "A lista fica com 3 notas."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada estrutura ao seu tipo.",
+                "pairs": [
+                    {
+                        "left": "[1, 2]",
+                        "right": "Lista, que pode mudar"
+                    },
+                    {
+                        "left": "(1, 2)",
+                        "right": "Tupla, que não muda"
+                    },
+                    {
+                        "left": "{'a': 1}",
+                        "right": "Dicionário, com chave e valor"
+                    },
+                    {
+                        "left": "len(x)",
+                        "right": "Quantidade de itens"
+                    }
+                ],
+                "explanation": "Cada estrutura serve para uma coisa."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "notas = [8, 6, 7]",
+                    "total = 0",
+                    "for n in notas:",
+                    "total = total + n",
+                    "print(total)"
+                ],
+                "bug": 4,
+                "fix": "    total = total + n",
+                "explanation": "O corpo do for precisa estar recuado."
+            }
+        ]
+    }
+]

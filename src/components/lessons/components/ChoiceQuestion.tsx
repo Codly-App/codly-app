@@ -1,3 +1,4 @@
+// Exercício de múltipla escolha, com as opções embaralhadas e marcadas de A a E.
 "use client";
 
 import clsx from "clsx";
@@ -10,7 +11,6 @@ import type {
 } from "@/components/lessons/types";
 import { shuffle } from "@/lib/shuffle";
 
-// A resposta certa é sempre a primeira opção do conteúdo
 const CORRECT_ID = "option-0";
 const LETTERS = "ABCDE";
 

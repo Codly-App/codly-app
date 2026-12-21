@@ -1,3 +1,4 @@
+// Tela de lição: acha a lição pelo endereço e mostra o player ou um aviso de indisponível.
 "use client";
 
 import { useSearchParams } from "next/navigation";

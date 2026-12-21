@@ -1,3 +1,4 @@
+// Bloco com os números do perfil: XP, sequência e conquistas.
 import { FiAward, FiStar } from "react-icons/fi";
 import { ProfileStatCard } from "@/components/profile/components/ProfileStatCard";
 import type { ProfileUser } from "@/components/profile/types";

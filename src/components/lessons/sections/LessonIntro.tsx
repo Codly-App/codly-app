@@ -1,3 +1,4 @@
+// Texto de abertura da lição, com o total de exercícios, o XP e o botão de começar.
 import { FiPlay } from "react-icons/fi";
 
 interface LessonIntroProps {

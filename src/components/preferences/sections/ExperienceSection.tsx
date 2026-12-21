@@ -1,3 +1,4 @@
+// Bloco com os interruptores de som, animações e outras opções de uso.
 "use client";
 
 import { EXPERIENCE_OPTIONS } from "@/components/preferences/data/experience-options";

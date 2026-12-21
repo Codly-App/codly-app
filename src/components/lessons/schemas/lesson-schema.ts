@@ -66,7 +66,6 @@ const bugSchema = z
         kind: z.literal("bug"),
         prompt: z.string().min(1),
         lines: z.array(z.string().min(1)).min(2),
-        /** Número da linha com erro, contando a partir de 1. */
         bug: z.number().int().min(1),
         fix: z.string().min(1),
         explanation: z.string().min(1),

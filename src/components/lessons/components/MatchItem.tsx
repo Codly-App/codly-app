@@ -1,3 +1,4 @@
+// Um item da coluna do exercício de ligar pares, com o destaque de ligado, certo ou errado.
 import clsx from "clsx";
 
 interface MatchItemProps {
@@ -6,7 +7,6 @@ interface MatchItemProps {
     readonly mono?: boolean;
     readonly active?: boolean;
     readonly linked?: boolean;
-    /** Depois de verificar: true = ligação certa, false = errada. */
     readonly ok?: boolean;
     readonly disabled: boolean;
     readonly onClick: () => void;

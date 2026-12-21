@@ -1,3 +1,4 @@
+// Agenda ou cancela o lembrete diário de estudo no celular.
 import { Capacitor } from "@capacitor/core";
 import { LocalNotifications } from "@capacitor/local-notifications";
 
@@ -20,7 +21,6 @@ async function schedule() {
     });
 }
 
-/** Liga ou desliga o lembrete. Não pede permissão: só agenda se ela já foi dada. */
 export async function syncStudyReminder(enabled: boolean) {
     if (!Capacitor.isNativePlatform()) return;
 
@@ -36,7 +36,6 @@ export async function syncStudyReminder(enabled: boolean) {
     if (display === "granted") await schedule();
 }
 
-/** Pede a permissão (quando o usuário liga a opção) e agenda se ele aceitar. */
 export async function askStudyReminderPermission() {
     if (!Capacitor.isNativePlatform()) return;
 

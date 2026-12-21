@@ -1,0 +1,277 @@
+[
+    {
+        "id": "metodos-1",
+        "intro": "Um método é um bloco de código com nome. Ele pode receber parâmetros e devolver um valor com return. O tipo antes do nome diz o que ele devolve; void significa que não devolve nada. Aqui usamos static para chamar o método direto do main.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "public class Main {\n    static int dobro(int x) {\n        return x * 2;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(dobro(4));\n    }\n}",
+                "options": ["8", "4", "2", "dobro"],
+                "explanation": "dobro(4) devolve 4 * 2 = 8."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o método que soma dois números.",
+                "template": "static ___ soma(int a, int b) {\n    ___ a + b;\n}",
+                "blanks": ["int", "return"],
+                "extra": ["void", "print"],
+                "explanation": "O método devolve um int, e o return entrega o resultado."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Uma linha deste programa não compila. Qual é?",
+                "lines": [
+                    "public class Main {",
+                    "    static void dobro(int x) {",
+                    "        return x * 2;",
+                    "    }",
+                    "    public static void main(String[] args) {",
+                    "        System.out.println(dobro(4));",
+                    "    }",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "    static int dobro(int x) {",
+                "explanation": "Um método void não devolve valor. Para devolver um número o tipo deve ser int."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada termo ao seu significado.",
+                "pairs": [
+                    {
+                        "left": "void",
+                        "right": "Método que não devolve valor"
+                    },
+                    {
+                        "left": "return",
+                        "right": "Devolve um valor ao chamador"
+                    },
+                    {
+                        "left": "parâmetro",
+                        "right": "Valor que o método recebe"
+                    },
+                    {
+                        "left": "static",
+                        "right": "Permite chamar sem criar objeto"
+                    }
+                ],
+                "explanation": "Esses termos aparecem em quase todo método."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte o método na ordem certa.",
+                "items": [
+                    "static void ola() {",
+                    "    System.out.println(\"Olá\");",
+                    "}"
+                ],
+                "explanation": "A assinatura abre o bloco, o comando fica dentro e a chave fecha."
+            }
+        ]
+    },
+    {
+        "id": "metodos-2",
+        "intro": "Sobrecarga é ter métodos com o mesmo nome e parâmetros diferentes (outro tipo ou outra quantidade). O Java escolhe qual usar pelos argumentos da chamada. O argumento passado precisa ter o tipo que o parâmetro pede.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "static int soma(int a, int b) {\n    return a + b;\n}\nstatic double soma(double a, double b) {\n    return a + b;\n}\n\nSystem.out.println(soma(2, 3));\nSystem.out.println(soma(1.5, 2.5));",
+                "options": [
+                    "5 e 4.0",
+                    "5 e 4",
+                    "5.0 e 4.0",
+                    "Erro de compilação"
+                ],
+                "explanation": "Com int o Java usa a primeira versão e dá 5. Com double usa a segunda e dá 4.0."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que é sobrecarga de métodos?",
+                "options": [
+                    "Mesmo nome com parâmetros diferentes",
+                    "Um método chamando a si mesmo",
+                    "Um método com muito código",
+                    "Dois métodos iguais em tudo"
+                ],
+                "explanation": "Sobrecarga é reaproveitar o nome com assinaturas diferentes."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o método que cumprimenta alguém.",
+                "template": "static ___ saudar(___ nome) {\n    System.out.println(\"Oi, \" + nome);\n}",
+                "blanks": ["void", "String"],
+                "extra": ["int", "return"],
+                "explanation": "Ele só mostra um texto (void) e recebe um texto (String)."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Uma linha deste programa não compila. Qual é?",
+                "lines": [
+                    "public class Main {",
+                    "    static int triplo(int x) {",
+                    "        return x * 3;",
+                    "    }",
+                    "    public static void main(String[] args) {",
+                    "        System.out.println(triplo(\"4\"));",
+                    "    }",
+                    "}"
+                ],
+                "bug": 6,
+                "fix": "        System.out.println(triplo(4));",
+                "explanation": "O parâmetro é int e a chamada passou um texto."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada termo ao seu significado.",
+                "pairs": [
+                    {
+                        "left": "assinatura",
+                        "right": "Nome e parâmetros do método"
+                    },
+                    {
+                        "left": "sobrecarga",
+                        "right": "Mesmo nome, parâmetros diferentes"
+                    },
+                    {
+                        "left": "argumento",
+                        "right": "Valor passado na chamada"
+                    },
+                    {
+                        "left": "main",
+                        "right": "Início do programa"
+                    }
+                ],
+                "explanation": "Vocabulário básico dos métodos."
+            }
+        ]
+    },
+    {
+        "id": "metodos-3",
+        "intro": "Um array guarda vários valores do mesmo tipo e tem tamanho fixo. O tamanho vem de length, sem parênteses, e a contagem começa em 0. O ArrayList (de java.util) é uma lista que cresce: add adiciona, get pega pela posição e size diz o tamanho. Em listas se usa Integer em vez de int.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "int[] n = {10, 20, 30};\nSystem.out.println(n[1]);",
+                "options": ["20", "10", "30", "Erro de compilação"],
+                "explanation": "A posição 1 é o segundo item, porque a contagem começa em 0."
+            },
+            {
+                "kind": "code",
+                "prompt": "Crie uma lista, adicione um nome e mostre o tamanho.",
+                "template": "ArrayList<String> nomes = new ___<>();\nnomes.___(\"Ana\");\nSystem.out.println(nomes.___());",
+                "blanks": ["ArrayList", "add", "size"],
+                "extra": ["Array", "length", "push"],
+                "explanation": "A lista é um ArrayList, add inclui o item e size diz quantos existem."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte o programa na ordem certa.",
+                "items": [
+                    "ArrayList<Integer> lista = new ArrayList<>();",
+                    "lista.add(5);",
+                    "lista.add(7);",
+                    "System.out.println(lista.get(1));"
+                ],
+                "explanation": "A lista é criada, recebe 5 e 7 e o get(1) devolve o 7."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Uma linha deste programa não compila. Qual é?",
+                "lines": [
+                    "public class Main {",
+                    "    public static void main(String[] args) {",
+                    "        int[] n = {1, 2, 3};",
+                    "        System.out.println(n.length());",
+                    "    }",
+                    "}"
+                ],
+                "bug": 4,
+                "fix": "        System.out.println(n.length);",
+                "explanation": "Em arrays o tamanho é length, sem parênteses."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada item ao seu significado.",
+                "pairs": [
+                    {
+                        "left": "int[]",
+                        "right": "Array de inteiros"
+                    },
+                    {
+                        "left": "length",
+                        "right": "Tamanho do array"
+                    },
+                    {
+                        "left": "add()",
+                        "right": "Adiciona ao ArrayList"
+                    },
+                    {
+                        "left": "size()",
+                        "right": "Tamanho do ArrayList"
+                    }
+                ],
+                "explanation": "Arrays e ArrayList usam nomes diferentes para tamanho."
+            }
+        ]
+    },
+    {
+        "id": "metodos-desafio",
+        "intro": "Desafio de métodos e coleções: chamadas aninhadas, for-each (for (int x : lista) percorre cada item), return e ArrayList.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "static int soma(int a, int b) {\n    return a + b;\n}\n\nint r = soma(2, soma(3, 4));\nSystem.out.println(r);",
+                "options": ["9", "5", "7", "10"],
+                "explanation": "Primeiro soma(3, 4) dá 7 e depois soma(2, 7) dá 9."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "int[] n = {1, 2, 3};\nint s = 0;\nfor (int x : n) {\n    s += x;\n}\nSystem.out.println(s);",
+                "options": ["6", "3", "123", "0"],
+                "explanation": "O for-each passa por cada item e soma: 1 + 2 + 3 = 6."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o método que devolve o maior de dois números.",
+                "template": "static ___ maior(int a, int b) {\n    if (a > b) {\n        return a;\n    }\n    ___ b;\n}",
+                "blanks": ["int", "return"],
+                "extra": ["void", "else"],
+                "explanation": "O método devolve int e, se a não for maior, devolve b."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Uma linha deste programa não compila. Qual é?",
+                "lines": [
+                    "public class Main {",
+                    "    public static void main(String[] args) {",
+                    "        ArrayList<int> lista = new ArrayList<>();",
+                    "        lista.add(1);",
+                    "        System.out.println(lista.size());",
+                    "    }",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "        ArrayList<Integer> lista = new ArrayList<>();",
+                "explanation": "Listas não aceitam tipos primitivos. Use Integer no lugar de int."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte a soma das notas na ordem certa.",
+                "items": [
+                    "int[] notas = {7, 9, 8};",
+                    "int soma = 0;",
+                    "for (int n : notas) {",
+                    "    soma += n;",
+                    "}",
+                    "System.out.println(soma);"
+                ],
+                "explanation": "O array e o acumulador vêm antes do laço, e o resultado vem depois."
+            }
+        ]
+    }
+]

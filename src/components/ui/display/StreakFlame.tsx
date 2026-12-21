@@ -1,3 +1,4 @@
+// Chama animada que representa a sequência diária.
 "use client";
 
 import { motion } from "framer-motion";

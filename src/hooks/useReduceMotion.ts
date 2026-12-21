@@ -1,3 +1,4 @@
+// Diz se as animações devem ser reduzidas, pelo sistema ou pela preferência.
 import { useReducedMotion } from "framer-motion";
 import { useSettings } from "@/hooks/useSettings";
 

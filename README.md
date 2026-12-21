@@ -299,7 +299,7 @@ codly-app/
 
 | Arquivo | Para que serve |
 | --- | --- |
-| `package.json` | Lista as bibliotecas do projeto e os comandos: `npm run dev` (servidor local), `npm run build` (gera o app), `npm run lint` (confere o código com o Biome), `npm run format` (formata o código), `npm run typecheck` (confere os tipos), `npm run check` (lint e tipos, o que o hook de commit roda), `npm test` (verifica os padrões do projeto), `npm run verify` (check, testes e build, o que o hook de envio e o deploy rodam) e `prepare` (liga os hooks do Git sozinho no `npm install`). |
+| `package.json` | Lista as bibliotecas do projeto e os comandos: `npm run dev` (servidor local), `npm run build` (gera o app), `npm run lint` (confere o código com o Biome), `npm run format` (formata o código), `npm run typecheck` (confere os tipos), `npm run check` (lint e tipos, o que o hook de commit roda), `npm test` (verifica os padrões do projeto), `npm run verify` (check, testes e build, o que o hook de envio e o deploy rodam) e `npm run test:e2e` (testes de ponta a ponta com Playwright: rode `npm run build` antes; precisa do Edge instalado, ou `npx playwright install chromium` e `CI=1`) e `prepare` (liga os hooks do Git sozinho no `npm install`). |
 | `package-lock.json` | Trava a versão exata de cada biblioteca instalada, para todo mundo e o deploy usarem as mesmas. Não edite à mão. |
 | `next.config.ts` | Configuração do Next.js. Hoje liga o **React Compiler** (`reactCompiler`), que otimiza os componentes sozinho (por isso não usamos `useMemo` nem `useCallback`), e registra o loader do **Tailwind** no Turbopack (`@tailwindcss/turbopack`) para processar os `.css`. O `allowedDevOrigins` libera a rede local (`192.168.1.*`) para abrir o servidor de desenvolvimento pelo celular, e o `images.unoptimized` é necessário para a exportação estática. |
 | `capacitor.config.ts` | Configuração do Capacitor, que embute o app web em um aplicativo Android e iOS: `appId` `br.app.codly` (o identificador nas lojas, que não muda depois de publicar), nome `Codly`, `webDir: "out"` (a pasta gerada pelo `npm run build`) e `androidScheme: "https"` (o app Android abre em `https://localhost`, origem liberada no CORS da API). |
@@ -503,3 +503,9 @@ Para informações institucionais, oportunidades de parceria ou assuntos relacio
 Feito com tecnologia, dedicação e capivaras.
 
 </div>
+
+
+## Variáveis opcionais
+
+- `NEXT_PUBLIC_SENTRY_DSN`: liga o monitoramento de erros (Sentry). Sem ela nada é enviado.
+- `E2E_EMAIL` e `E2E_PASSWORD`: conta de teste para o fluxo logado de `tests/e2e/lesson.spec.ts`.

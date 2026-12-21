@@ -1,0 +1,266 @@
+[
+    {
+        "id": "decisoes-1",
+        "intro": "O if executa um bloco só quando a condição é verdadeira, e o else roda quando ela é falsa. A condição fica entre parênteses. Comparações: > maior, < menor, >= maior ou igual, <= menor ou igual, == igual e != diferente.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "int n = 5;\nif (n > 3) {\n    System.out.println(\"grande\");\n} else {\n    System.out.println(\"pequeno\");\n}",
+                "options": ["grande", "pequeno", "grande e pequeno", "Nada"],
+                "explanation": "5 é maior que 3, então roda o bloco do if."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a decisão de aprovação.",
+                "template": "int nota = 8;\n___ (nota >= 7) {\n    System.out.println(\"Passou\");\n} ___ {\n    System.out.println(\"Reprovou\");\n}",
+                "blanks": ["if", "else"],
+                "extra": ["when", "then"],
+                "explanation": "if testa a condição e else cobre o resto."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Uma linha deste programa não compila. Qual é?",
+                "lines": [
+                    "public class Main {",
+                    "    public static void main(String[] args) {",
+                    "        int idade = 18;",
+                    "        if idade >= 18 {",
+                    "            System.out.println(\"Adulto\");",
+                    "        }",
+                    "    }",
+                    "}"
+                ],
+                "bug": 4,
+                "fix": "        if (idade >= 18) {",
+                "explanation": "No Java a condição do if sempre fica entre parênteses."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte a decisão na ordem certa.",
+                "items": [
+                    "int x = 10;",
+                    "if (x > 5) {",
+                    "    System.out.println(\"maior\");",
+                    "}"
+                ],
+                "explanation": "Declara a variável, abre o if, mostra o texto e fecha o bloco."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada operador ao seu significado.",
+                "pairs": [
+                    {
+                        "left": ">",
+                        "right": "Maior que"
+                    },
+                    {
+                        "left": "<=",
+                        "right": "Menor ou igual"
+                    },
+                    {
+                        "left": "==",
+                        "right": "Igual a"
+                    },
+                    {
+                        "left": "!=",
+                        "right": "Diferente de"
+                    }
+                ],
+                "explanation": "São os operadores de comparação."
+            }
+        ]
+    },
+    {
+        "id": "decisoes-2",
+        "intro": "O switch escolhe entre vários casos. Cada case termina com break; sem o break o Java continua executando os casos seguintes. O default roda quando nenhum caso bate. Atenção: = atribui um valor e == compara.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "int dia = 2;\nswitch (dia) {\n    case 1:\n        System.out.println(\"Seg\");\n        break;\n    case 2:\n        System.out.println(\"Ter\");\n        break;\n    default:\n        System.out.println(\"Outro\");\n}",
+                "options": ["Ter", "Seg", "Outro", "Seg e Ter"],
+                "explanation": "O valor 2 cai no case 2, e o break sai do switch."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "int n = 1;\nswitch (n) {\n    case 1:\n        System.out.print(\"A\");\n    case 2:\n        System.out.print(\"B\");\n        break;\n    default:\n        System.out.print(\"C\");\n}",
+                "options": ["AB", "A", "B", "ABC"],
+                "explanation": "O case 1 não tem break, então segue para o case 2 e só para ali."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o switch.",
+                "template": "switch (cor) {\n    ___ \"azul\":\n        System.out.println(\"Frio\");\n        ___;\n    ___:\n        System.out.println(\"Outra\");\n}",
+                "blanks": ["case", "break", "default"],
+                "extra": ["if", "else"],
+                "explanation": "case escolhe o valor, break sai e default cobre o resto."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada palavra ao seu papel.",
+                "pairs": [
+                    {
+                        "left": "switch",
+                        "right": "Escolhe entre vários casos"
+                    },
+                    {
+                        "left": "case",
+                        "right": "Um valor possível"
+                    },
+                    {
+                        "left": "break",
+                        "right": "Sai do switch"
+                    },
+                    {
+                        "left": "default",
+                        "right": "Roda se nenhum caso bater"
+                    }
+                ],
+                "explanation": "Essas palavras montam o switch."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Uma linha deste programa não compila. Qual é?",
+                "lines": [
+                    "public class Main {",
+                    "    public static void main(String[] args) {",
+                    "        int x = 3;",
+                    "        if (x = 3) {",
+                    "            System.out.println(\"três\");",
+                    "        }",
+                    "    }",
+                    "}"
+                ],
+                "bug": 4,
+                "fix": "        if (x == 3) {",
+                "explanation": "Um único = atribui. Para comparar use ==."
+            }
+        ]
+    },
+    {
+        "id": "decisoes-3",
+        "intro": "Operadores lógicos juntam condições: && (E) só é verdadeiro se as duas forem; || (OU) é verdadeiro se pelo menos uma for; ! inverte o resultado. O resultado de uma condição é um boolean: true ou false.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "System.out.println((5 > 3) && (2 > 4));",
+                "options": ["false", "true", "5", "Erro de compilação"],
+                "explanation": "5 > 3 é verdadeiro, mas 2 > 4 é falso. Com && o resultado é false."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "System.out.println(!(3 == 3));",
+                "options": ["false", "true", "3", "Erro de compilação"],
+                "explanation": "3 == 3 é true e o ! inverte para false."
+            },
+            {
+                "kind": "code",
+                "prompt": "Só dirige quem tem 18 anos ou mais E tem carteira.",
+                "template": "if (idade >= 18 ___ temCarteira) {",
+                "blanks": ["&&"],
+                "extra": ["||", "!"],
+                "explanation": "O E (&&) exige as duas condições."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada operador ao seu significado.",
+                "pairs": [
+                    {
+                        "left": "&&",
+                        "right": "E: as duas verdadeiras"
+                    },
+                    {
+                        "left": "||",
+                        "right": "OU: basta uma verdadeira"
+                    },
+                    {
+                        "left": "!",
+                        "right": "Inverte true e false"
+                    },
+                    {
+                        "left": "==",
+                        "right": "Compara igualdade"
+                    }
+                ],
+                "explanation": "Esses operadores montam condições mais completas."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte a decisão com else na ordem certa.",
+                "items": [
+                    "int nota = 6;",
+                    "if (nota >= 7) {",
+                    "    System.out.println(\"Aprovado\");",
+                    "} else {",
+                    "    System.out.println(\"Recuperação\");",
+                    "}"
+                ],
+                "explanation": "O else vem logo depois do fechamento do bloco do if."
+            }
+        ]
+    },
+    {
+        "id": "decisoes-desafio",
+        "intro": "Desafio de decisões: else if, condições combinadas, equals para textos e switch. Tracejem cada código com calma.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "int n = 15;\nif (n > 10) {\n    System.out.println(\"A\");\n} else if (n > 5) {\n    System.out.println(\"B\");\n} else {\n    System.out.println(\"C\");\n}",
+                "options": ["A", "B", "C", "A e B"],
+                "explanation": "A primeira condição verdadeira vence e as outras são ignoradas."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "int x = 4;\nif (x % 2 == 0 && x > 5) {\n    System.out.println(\"sim\");\n} else {\n    System.out.println(\"não\");\n}",
+                "options": ["não", "sim", "sim e não", "Erro de compilação"],
+                "explanation": "4 é par, mas 4 > 5 é falso. Com && a condição toda fica falsa."
+            },
+            {
+                "kind": "code",
+                "prompt": "Compare o conteúdo de dois textos.",
+                "template": "String a = \"oi\";\nif (a.___(\"oi\")) {\n    System.out.println(\"igual\");\n}",
+                "blanks": ["equals"],
+                "extra": ["compare", "equal"],
+                "explanation": "Textos (String) se comparam com equals."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Uma linha deste programa não compila. Qual é?",
+                "lines": [
+                    "public class Main {",
+                    "    public static void main(String[] args) {",
+                    "        int hora = 10;",
+                    "        if (hora < 12) {",
+                    "            System.out.println(\"Bom dia\");",
+                    "        } else (hora < 18) {",
+                    "            System.out.println(\"Boa tarde\");",
+                    "        }",
+                    "    }",
+                    "}"
+                ],
+                "bug": 6,
+                "fix": "        } else if (hora < 18) {",
+                "explanation": "Para uma nova condição depois do else é preciso escrever else if."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte o switch na ordem certa.",
+                "items": [
+                    "int dia = 1;",
+                    "switch (dia) {",
+                    "    case 1:",
+                    "        System.out.println(\"Um\");",
+                    "        break;",
+                    "}"
+                ],
+                "explanation": "O switch abre, o case vem dentro dele, e o break fecha o caso."
+            }
+        ]
+    }
+]

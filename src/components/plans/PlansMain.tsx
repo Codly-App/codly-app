@@ -1,3 +1,4 @@
+// Tela de planos: mostra o plano gratuito e o Pro lado a lado.
 "use client";
 
 import { PlanCard } from "@/components/plans/components/PlanCard";

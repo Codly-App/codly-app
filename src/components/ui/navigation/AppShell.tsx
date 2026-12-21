@@ -1,3 +1,4 @@
+// Moldura das telas com menu: barra lateral no computador e barra inferior no celular.
 import type { ReactNode } from "react";
 import { BottomNav } from "@/components/ui/navigation/BottomNav";
 import { SideNav } from "@/components/ui/navigation/SideNav";

@@ -1,3 +1,4 @@
+// Bloco de uma unidade da trilha, com seu banner e suas lições.
 import { TrailConnector } from "@/components/trail/components/TrailConnector";
 import { TrailNode } from "@/components/trail/components/TrailNode";
 import { UnitBanner } from "@/components/trail/components/UnitBanner";

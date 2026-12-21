@@ -1,0 +1,192 @@
+[
+    {
+        "id": "caixa-1",
+        "intro": "Todo elemento é uma caixa com quatro camadas, de dentro para fora: conteúdo (content), espaço interno (padding), borda (border) e espaço externo (margin). O padding fica dentro da borda e a margin fica fora dela. A borda usa três valores: espessura, estilo e cor, como border: 2px solid black.",
+        "exercises": [
+            {
+                "kind": "order",
+                "prompt": "Coloque as camadas da caixa na ordem, de dentro para fora.",
+                "items": ["content", "padding", "border", "margin"],
+                "explanation": "O conteúdo fica no centro, cercado por padding, borda e margin."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual propriedade cria espaço entre o conteúdo e a borda?",
+                "options": ["padding", "margin", "gap", "spacing"],
+                "explanation": "padding é o espaço interno."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual propriedade cria espaço do lado de fora da borda, afastando outros elementos?",
+                "options": ["margin", "padding", "border", "outline-width"],
+                "explanation": "margin é o espaço externo."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a borda: 2px, linha contínua e cor preta.",
+                "template": "div {\n  border: 2px ___ ___;\n}",
+                "blanks": ["solid", "black"],
+                "extra": ["round", "thick"],
+                "explanation": "A borda usa espessura, estilo (solid) e cor."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o valor de espaçamento errado?",
+                "lines": ["div {", "  padding: 10px;", "  margin: 10;", "}"],
+                "bug": 3,
+                "fix": "  margin: 10px;",
+                "explanation": "Valores diferentes de 0 precisam de unidade, como px."
+            }
+        ]
+    },
+    {
+        "id": "caixa-2",
+        "intro": "No atalho de 4 valores, a ordem é cima, direita, baixo, esquerda (sentido horário): margin: 10px 20px 30px 40px. Com 2 valores, o primeiro é cima e baixo e o segundo é esquerda e direita. Com 1 valor, vale para os 4 lados. Por padrão (content-box), width mede só o conteúdo; padding e borda somam à largura total. Com box-sizing: border-box, width já inclui padding e borda.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Em margin: 10px 20px 30px 40px, qual é a margem da esquerda?",
+                "options": ["40px", "10px", "20px", "30px"],
+                "explanation": "A ordem é cima, direita, baixo, esquerda: a esquerda é o quarto valor."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Em padding: 10px 20px, qual é o espaço em cima e embaixo?",
+                "options": ["10px", "20px", "30px", "0"],
+                "explanation": "Com 2 valores, o primeiro é cima e baixo e o segundo é esquerda e direita."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Largura total de uma caixa com width 200px, padding 20px e border 5px (content-box, todos os lados)?",
+                "options": ["250px", "200px", "225px", "240px"],
+                "explanation": "200 + 20 × 2 + 5 × 2 = 250px."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Com box-sizing: border-box e width: 200px, qual é a largura total?",
+                "options": ["200px", "240px", "250px", "220px"],
+                "explanation": "No border-box, a largura já inclui padding e borda."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada atalho ao que ele significa.",
+                "pairs": [
+                    {
+                        "left": "margin: 8px",
+                        "right": "8px nos 4 lados"
+                    },
+                    {
+                        "left": "margin: 8px 16px",
+                        "right": "8px em cima e embaixo, 16px nos lados"
+                    },
+                    {
+                        "left": "margin: 1px 2px 3px 4px",
+                        "right": "Cima 1, direita 2, baixo 3, esquerda 4"
+                    },
+                    {
+                        "left": "margin: 0 auto",
+                        "right": "Sem margem vertical, centraliza na horizontal"
+                    }
+                ],
+                "explanation": "Os atalhos seguem a ordem do sentido horário."
+            }
+        ]
+    },
+    {
+        "id": "caixa-3",
+        "intro": "A propriedade display define como o elemento se comporta. block ocupa a linha toda e aceita width e height (como div e p). inline fica na linha do texto e ignora width e height (como span e a). inline-block fica na linha, mas aceita width e height. none esconde o elemento e ele não ocupa espaço. Para centralizar um bloco com largura definida, use margin: 0 auto.",
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada valor de display ao seu comportamento.",
+                "pairs": [
+                    {
+                        "left": "block",
+                        "right": "Ocupa a linha toda"
+                    },
+                    {
+                        "left": "inline",
+                        "right": "Fica no meio do texto"
+                    },
+                    {
+                        "left": "inline-block",
+                        "right": "Na linha, mas aceita width e height"
+                    },
+                    {
+                        "left": "none",
+                        "right": "Esconde e não ocupa espaço"
+                    }
+                ],
+                "explanation": "Cada valor muda como o elemento ocupa o espaço."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o display padrão de uma <div>?",
+                "options": ["block", "inline", "inline-block", "none"],
+                "explanation": "A div é um elemento de bloco."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o display padrão de um <span>?",
+                "options": ["inline", "block", "flex", "none"],
+                "explanation": "O span é inline por padrão."
+            },
+            {
+                "kind": "code",
+                "prompt": "Centralize a caixa na horizontal e esconda a outra.",
+                "template": ".caixa {\n  width: 300px;\n  margin: ___;\n}\n.oculta {\n  display: ___;\n}",
+                "blanks": ["0 auto", "none"],
+                "extra": ["auto 0", "hidden"],
+                "explanation": "margin: 0 auto centraliza um bloco com largura, e display: none esconde o elemento."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem um valor de display que não existe?",
+                "lines": ["div {", "  display: hidden;", "}"],
+                "bug": 2,
+                "fix": "  display: none;",
+                "explanation": "Para esconder um elemento, o valor é none. Não existe display: hidden."
+            }
+        ]
+    },
+    {
+        "id": "caixa-desafio",
+        "intro": "Modelo de caixa completo: padding, margin, borda, tamanho e display.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Em padding: 5px 10px 15px 20px, qual é o espaço embaixo?",
+                "options": ["15px", "5px", "10px", "20px"],
+                "explanation": "Cima 5, direita 10, baixo 15, esquerda 20."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Largura total: width 100px, padding 10px, border 2px, content-box (todos os lados)?",
+                "options": ["124px", "100px", "112px", "120px"],
+                "explanation": "100 + 10 × 2 + 2 × 2 = 124px."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o cartão: bordas arredondadas, tamanho e centralização.",
+                "template": ".card {\n  ___: 8px;\n  box-sizing: ___;\n  margin: 0 ___;\n}",
+                "blanks": ["border-radius", "border-box", "auto"],
+                "extra": ["radius", "content-box", "center"],
+                "explanation": "border-radius arredonda os cantos, border-box inclui padding e borda na largura e auto centraliza."
+            },
+            {
+                "kind": "order",
+                "prompt": "Coloque as camadas da caixa na ordem, de fora para dentro.",
+                "items": ["margin", "border", "padding", "content"],
+                "explanation": "De fora para dentro: margin, border, padding e content."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Esta margem deveria ser 10px em cima, 20px nos lados e 0 embaixo. Qual linha está errada?",
+                "lines": ["div {", "  margin: 20px 10px 0;", "}"],
+                "bug": 2,
+                "fix": "  margin: 10px 20px 0;",
+                "explanation": "Em 3 valores: cima, lados, baixo. Cima 10, lados 20, baixo 0."
+            }
+        ]
+    }
+]

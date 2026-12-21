@@ -1,3 +1,4 @@
+// Menu do perfil com os atalhos para as outras telas e o botão de sair.
 import {
     FiClock,
     FiSettings,

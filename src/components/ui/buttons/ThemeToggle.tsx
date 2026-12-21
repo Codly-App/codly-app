@@ -1,3 +1,4 @@
+// Botão que alterna entre o tema claro e o escuro.
 "use client";
 
 import { useTheme } from "next-themes";

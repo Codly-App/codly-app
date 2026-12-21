@@ -1,3 +1,4 @@
+// Passo do primeiro acesso com uma lista de opções para escolher uma.
 import { OptionCard } from "@/components/onboarding/components/OptionCard";
 import type { OnboardingOption } from "@/components/onboarding/data/options";
 

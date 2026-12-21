@@ -1,3 +1,4 @@
+// Ações de login e cadastro: e-mail e senha, Google e recuperação de senha.
 import { FirebaseError } from "firebase/app";
 import {
     createUserWithEmailAndPassword,
@@ -18,7 +19,6 @@ import { auth } from "@/lib/firebase";
 const googleProvider = new GoogleAuthProvider();
 googleProvider.setCustomParameters({ prompt: "select_account" });
 
-// O usuário fechou a janela do Google: não é erro
 const SILENT_ERRORS = [
     "auth/popup-closed-by-user",
     "auth/cancelled-popup-request",
@@ -95,9 +95,6 @@ export function useAuthActions() {
                         "Não foi possível enviar o e-mail de verificação.",
                     );
                 }
-
-                // A API deve registrar o perfil e o telefone.
-                // Integrar ao endpoint de cadastro do codly-api.
             } else {
                 await signInWithEmailAndPassword(auth, email, values.password);
             }

@@ -1,3 +1,4 @@
+// Bloco "Notificações" das configurações, com os interruptores de avisos.
 "use client";
 
 import { NOTIFICATION_OPTIONS } from "@/components/settings/data/notification-options";

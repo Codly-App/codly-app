@@ -1,3 +1,4 @@
+// Campos do formulário de login e de cadastro por e-mail.
 "use client";
 
 import { FiMail, FiPhone, FiUser } from "react-icons/fi";

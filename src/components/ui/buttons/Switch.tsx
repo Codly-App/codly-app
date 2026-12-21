@@ -1,3 +1,4 @@
+// Interruptor de ligar e desligar.
 import clsx from "clsx";
 
 interface SwitchProps {

@@ -1,3 +1,4 @@
+// Cartão de um plano, com preço, vantagens e o botão de assinar desligado.
 import clsx from "clsx";
 import { FiCheck } from "react-icons/fi";
 import type { PlanInfo } from "@/components/plans/data/plans-data";

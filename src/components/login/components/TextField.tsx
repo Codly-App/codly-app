@@ -1,3 +1,4 @@
+// Campo de texto com ícone e rótulo usado no formulário de login.
 import type { ReactNode } from "react";
 
 const INPUT_CLASS =

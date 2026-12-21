@@ -1,3 +1,4 @@
+// Linha de configuração com título, descrição e um interruptor.
 import { Switch } from "@/components/ui/buttons/Switch";
 
 interface SettingToggleProps {

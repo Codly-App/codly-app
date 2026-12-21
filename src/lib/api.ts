@@ -1,3 +1,4 @@
+// Conexão com a API do Codly, enviando o token de login em cada pedido.
 import axios from "axios";
 import { auth } from "@/lib/firebase";
 

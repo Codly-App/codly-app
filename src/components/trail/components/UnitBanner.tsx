@@ -1,3 +1,4 @@
+// Faixa com o título e o andamento de uma unidade da trilha.
 import clsx from "clsx";
 import type { ProgressUnit } from "@/components/trail/types";
 

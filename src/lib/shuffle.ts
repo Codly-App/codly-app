@@ -1,3 +1,4 @@
+// Funções para embaralhar listas, usadas nas opções dos exercícios.
 export function shuffle<T>(list: readonly T[]): T[] {
     const copy = [...list];
 
@@ -9,7 +10,6 @@ export function shuffle<T>(list: readonly T[]): T[] {
     return copy;
 }
 
-/** Embaralha de novo (até 10 vezes) enquanto o resultado não for aceito. */
 export function shuffleUntil<T>(
     list: readonly T[],
     isRejected: (shuffled: T[]) => boolean,

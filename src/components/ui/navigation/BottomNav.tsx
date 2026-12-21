@@ -1,3 +1,4 @@
+// Barra de navegação que fica embaixo da tela no celular.
 "use client";
 
 import clsx from "clsx";

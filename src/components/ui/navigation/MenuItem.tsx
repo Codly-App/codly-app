@@ -1,3 +1,4 @@
+// Um item do menu lateral, com ícone e nome.
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { FiChevronRight } from "react-icons/fi";

@@ -1,3 +1,4 @@
+// Um exercício da lição, com o botão de verificar e o painel de resposta.
 "use client";
 
 import { useState } from "react";

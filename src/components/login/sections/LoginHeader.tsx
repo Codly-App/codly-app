@@ -1,3 +1,4 @@
+// Cabeçalho da tela de login, com a logo e o título de boas-vindas.
 interface LoginHeaderProps {
     mode: "login" | "register";
 }

@@ -1,3 +1,4 @@
+// Formato dos dados da trilha: lições, unidades e status de cada lição.
 export type LessonKind = "lesson" | "challenge";
 
 export type LessonStatus = "done" | "current" | "locked";

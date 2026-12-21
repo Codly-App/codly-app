@@ -1,3 +1,4 @@
+// Botão redondo só com um ícone, usado para ações rápidas.
 import type { ReactNode } from "react";
 
 interface IconButtonProps {

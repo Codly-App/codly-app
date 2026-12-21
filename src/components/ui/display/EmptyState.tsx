@@ -1,3 +1,4 @@
+// Aviso mostrado quando uma lista está vazia.
 import type { ReactNode } from "react";
 
 interface EmptyStateProps {

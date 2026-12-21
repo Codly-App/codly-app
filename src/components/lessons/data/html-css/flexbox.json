@@ -1,0 +1,253 @@
+[
+    {
+        "id": "flexbox-1",
+        "intro": "Flexbox organiza itens em uma linha ou coluna. O elemento pai (container) recebe display: flex e os filhos diretos viram itens flex. flex-direction define a direção: row (padrão, da esquerda para a direita) ou column (de cima para baixo). Existem também row-reverse e column-reverse.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual declaração transforma um elemento em container flex?",
+                "options": [
+                    "display: flex;",
+                    "flex: container;",
+                    "position: flex;",
+                    "flex-box: on;"
+                ],
+                "explanation": "Basta display: flex no elemento pai."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o valor padrão de flex-direction?",
+                "options": ["row", "column", "row-reverse", "wrap"],
+                "explanation": "Por padrão os itens ficam em linha (row)."
+            },
+            {
+                "kind": "code",
+                "prompt": "Coloque os itens em coluna.",
+                "template": ".menu {\n  ___: flex;\n  flex-direction: ___;\n}",
+                "blanks": ["display", "column"],
+                "extra": ["flex", "vertical"],
+                "explanation": "display: flex ativa o flexbox e column empilha os itens."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada valor de flex-direction à direção.",
+                "pairs": [
+                    {
+                        "left": "row",
+                        "right": "Esquerda para a direita"
+                    },
+                    {
+                        "left": "column",
+                        "right": "De cima para baixo"
+                    },
+                    {
+                        "left": "row-reverse",
+                        "right": "Direita para a esquerda"
+                    },
+                    {
+                        "left": "column-reverse",
+                        "right": "De baixo para cima"
+                    }
+                ],
+                "explanation": "Cada valor define o eixo principal."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem a propriedade errada para ativar o flexbox?",
+                "lines": [
+                    ".linha {",
+                    "  display: flexbox;",
+                    "  flex-direction: row;",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "  display: flex;",
+                "explanation": "O valor correto é flex, e não flexbox."
+            }
+        ]
+    },
+    {
+        "id": "flexbox-2",
+        "intro": "justify-content alinha os itens no eixo principal (em row, na horizontal) e align-items alinha no eixo transversal (em row, na vertical). Valores: flex-start (padrão de justify-content), center, flex-end e space-between (primeiro item no início, último no fim e espaço igual entre os outros). Em flex-direction: column os eixos se invertem: justify-content passa a agir na vertical.",
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada propriedade à sua função (com flex-direction: row).",
+                "pairs": [
+                    {
+                        "left": "justify-content",
+                        "right": "Eixo horizontal"
+                    },
+                    {
+                        "left": "align-items",
+                        "right": "Eixo vertical"
+                    },
+                    {
+                        "left": "flex-direction",
+                        "right": "Direção dos itens"
+                    },
+                    {
+                        "left": "gap",
+                        "right": "Espaço entre itens"
+                    }
+                ],
+                "explanation": "No row, o eixo principal é horizontal."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual valor de justify-content empurra o primeiro item para o início e o último para o fim, com espaço igual entre eles?",
+                "options": ["space-between", "center", "flex-end", "stretch"],
+                "explanation": "space-between distribui o espaço entre os itens."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Em flex-direction: column, o que o justify-content alinha?",
+                "options": [
+                    "Os itens na vertical",
+                    "Os itens na horizontal",
+                    "Só o texto",
+                    "Nada"
+                ],
+                "explanation": "Em column o eixo principal é vertical."
+            },
+            {
+                "kind": "code",
+                "prompt": "Centralize os itens nos dois eixos.",
+                "template": ".caixa {\n  display: flex;\n  ___: center;\n  ___: center;\n}",
+                "blanks": ["justify-content", "align-items"],
+                "extra": ["text-align", "align-content"],
+                "explanation": "justify-content centraliza no eixo principal e align-items no outro."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha usa um valor que não existe em justify-content?",
+                "lines": [
+                    ".barra {",
+                    "  display: flex;",
+                    "  justify-content: middle;",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "  justify-content: center;",
+                "explanation": "Para centralizar, o valor é center. Não existe middle."
+            }
+        ]
+    },
+    {
+        "id": "flexbox-3",
+        "intro": "gap cria espaço entre os itens, sem margin. flex-wrap: wrap permite que os itens passem para a próxima linha quando não cabem; o padrão é nowrap (tudo em uma linha só). Em um item, flex: 1 faz ele crescer e dividir o espaço livre igualmente com os outros itens que também têm flex: 1.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é o valor padrão de flex-wrap?",
+                "options": ["nowrap", "wrap", "wrap-reverse", "auto"],
+                "explanation": "Por padrão, os itens ficam em uma linha só (nowrap)."
+            },
+            {
+                "kind": "code",
+                "prompt": "Permita quebrar linha e crie 16px de espaço entre os itens.",
+                "template": ".cards {\n  display: flex;\n  flex-wrap: ___;\n  ___: 16px;\n}",
+                "blanks": ["wrap", "gap"],
+                "extra": ["break", "space"],
+                "explanation": "wrap deixa os itens quebrarem linha e gap cria o espaçamento."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada propriedade ao efeito.",
+                "pairs": [
+                    {
+                        "left": "gap",
+                        "right": "Espaço entre os itens"
+                    },
+                    {
+                        "left": "flex-wrap: wrap",
+                        "right": "Itens passam para a linha de baixo"
+                    },
+                    {
+                        "left": "flex: 1",
+                        "right": "Item cresce e divide o espaço"
+                    },
+                    {
+                        "left": "flex-direction",
+                        "right": "Direção dos itens"
+                    }
+                ],
+                "explanation": "Cada propriedade ajusta o layout."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte o HTML de um container com dois itens, na ordem certa.",
+                "items": [
+                    "<div class=\"menu\">",
+                    "<a>Início</a>",
+                    "<a>Sobre</a>",
+                    "</div>"
+                ],
+                "explanation": "Os itens ficam dentro do container, que abre primeiro e fecha por último."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Dois itens com flex: 1 dentro de um container de 400px. Quanto cada um ocupa?",
+                "options": ["200px", "400px", "100px", "300px"],
+                "explanation": "Eles dividem o espaço igualmente."
+            }
+        ]
+    },
+    {
+        "id": "flexbox-desafio",
+        "intro": "Flexbox completo: direção, alinhamento, gap e wrap.",
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Monte uma barra de menu: itens em linha, afastados nas pontas e centralizados na vertical.",
+                "template": ".barra {\n  display: flex;\n  justify-content: ___;\n  ___: center;\n}",
+                "blanks": ["space-between", "align-items"],
+                "extra": ["justify-items", "space-around"],
+                "explanation": "space-between afasta os itens e align-items centraliza na vertical."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o valor padrão de align-items?",
+                "options": ["stretch", "center", "flex-start", "baseline"],
+                "explanation": "Por padrão os itens esticam para ocupar a altura do container."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem um erro de sintaxe?",
+                "lines": [".linha {", "  display: flex;", "  gap = 10px;", "}"],
+                "bug": 3,
+                "fix": "  gap: 10px;",
+                "explanation": "Declarações usam dois-pontos, e não igual."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o que você quer ao CSS.",
+                "pairs": [
+                    {
+                        "left": "Itens no centro nos dois eixos",
+                        "right": "justify-content: center; align-items: center;"
+                    },
+                    {
+                        "left": "Itens empilhados",
+                        "right": "flex-direction: column;"
+                    },
+                    {
+                        "left": "Quebrar para a próxima linha",
+                        "right": "flex-wrap: wrap;"
+                    },
+                    {
+                        "left": "Espaço entre os itens",
+                        "right": "gap: 12px;"
+                    }
+                ],
+                "explanation": "Combine as propriedades do flexbox."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Para o justify-content agir na vertical, qual direção usar?",
+                "options": ["column", "row", "wrap", "reverse"],
+                "explanation": "Em column o eixo principal é vertical."
+            }
+        ]
+    }
+]

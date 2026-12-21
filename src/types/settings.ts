@@ -1,3 +1,4 @@
+// Tipos das configurações do usuário: privacidade, preferências e notificações.
 export type DailyGoalXp = 20 | 50 | 100;
 
 export interface PrivacySettings {

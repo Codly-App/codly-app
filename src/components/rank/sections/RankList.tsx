@@ -1,3 +1,4 @@
+// Lista do ranking, ou aviso quando ninguém aparece ainda.
 import { FiAward } from "react-icons/fi";
 import { RankRow } from "@/components/rank/components/RankRow";
 import type { Ranking } from "@/components/rank/types";

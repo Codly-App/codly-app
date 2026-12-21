@@ -1,3 +1,4 @@
+// Botão pequeno com uma palavra, usado nos exercícios de lacunas e de ordenar.
 import clsx from "clsx";
 
 interface ChipProps {

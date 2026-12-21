@@ -1,3 +1,4 @@
+// Botão de sair da conta. Desloga e leva para a tela de login.
 "use client";
 
 import clsx from "clsx";

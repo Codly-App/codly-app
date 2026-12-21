@@ -1,3 +1,4 @@
+// Busca na API o nome e a foto do usuário.
 import { useQuery } from "@tanstack/react-query";
 import { api } from "@/lib/api";
 

@@ -1,3 +1,4 @@
+// Bloco onde a pessoa escolhe o tema: claro, escuro ou do sistema.
 "use client";
 
 import { useTheme } from "next-themes";

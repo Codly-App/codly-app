@@ -1,3 +1,4 @@
+// Botão que instala o app no aparelho; só aparece quando a instalação é possível.
 "use client";
 
 import { FiDownload } from "react-icons/fi";

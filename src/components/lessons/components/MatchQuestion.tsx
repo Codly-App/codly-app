@@ -1,3 +1,4 @@
+// Exercício de ligar pares: a pessoa liga cada pergunta à sua resposta.
 "use client";
 
 import { useState } from "react";
@@ -15,7 +16,6 @@ export function MatchQuestion({
     locked,
     onChange,
 }: ExerciseProps<MatchExercise>) {
-    // O id de cada resposta é o da sua pergunta: ligar certo = mesmo número
     const [answers] = useState<BankItem[]>(() =>
         shuffle(
             exercise.pairs.map((pair, position) => ({

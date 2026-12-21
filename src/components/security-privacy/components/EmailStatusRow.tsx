@@ -1,3 +1,4 @@
+// Linha que mostra o e-mail da conta e se ele já foi verificado.
 "use client";
 
 import clsx from "clsx";

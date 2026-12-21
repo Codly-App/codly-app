@@ -1,3 +1,4 @@
+// Tela da trilha de um curso: mostra as unidades e as lições em ordem.
 "use client";
 
 import { useSearchParams } from "next/navigation";

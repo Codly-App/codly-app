@@ -1,3 +1,4 @@
+// Bloco com os pedidos de amizade, ou aviso quando não há pedidos.
 import { FiInbox } from "react-icons/fi";
 import { RequestCard } from "@/components/friends/components/RequestCard";
 import type { PublicUser } from "@/components/friends/types";

@@ -1,3 +1,4 @@
+// Estrutura base de todas as páginas: fontes, tema e informações do app.
 import type { Metadata, Viewport } from "next";
 import { Poppins } from "next/font/google";
 import type { ReactNode } from "react";

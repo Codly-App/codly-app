@@ -1,6 +1,6 @@
+// Transforma um erro da API em uma mensagem simples para o usuário.
 import { isAxiosError } from "axios";
 
-/** Mensagem da API (ou, sem conexão, um aviso de internet) para mostrar ao usuário. */
 export function apiErrorMessage(error: unknown, fallback: string): string {
     if (!isAxiosError<{ message?: string }>(error)) return fallback;
 

@@ -1,3 +1,4 @@
+// Bloco onde a pessoa escolhe quantos XP quer ganhar por dia.
 "use client";
 
 import { GOAL_OPTIONS } from "@/components/preferences/data/goal-options";

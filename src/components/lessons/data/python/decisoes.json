@@ -1,0 +1,231 @@
+[
+    {
+        "id": "decisoes-1",
+        "intro": "Com if o programa decide o que fazer. Depois da condição vem dois-pontos, e o bloco fica recuado (4 espaços). O else roda quando a condição é falsa.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "idade = 20\nif idade >= 18:\n    print('Adulto')\nelse:\n    print('Menor')",
+                "options": ["Adulto", "Menor", "Adulto e Menor", "Nada"],
+                "explanation": "20 é maior ou igual a 18, então roda o bloco do if."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a linha do if.",
+                "template": "nota = 7\nif nota >= 6___\n    print('Passou')",
+                "blanks": [":"],
+                "extra": [";", "{"],
+                "explanation": "O if termina com dois-pontos."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene as linhas para formar um if completo.",
+                "items": ["x = 5", "if x > 3:", "    print('Maior')"],
+                "explanation": "A variável vem primeiro, depois o if e o bloco recuado."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": ["n = 4", "if n > 2", "    print('Grande')"],
+                "bug": 2,
+                "fix": "if n > 2:",
+                "explanation": "Faltou o dois-pontos no fim do if."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "x = 1\nif x > 5:\n    print('A')\nprint('B')",
+                "options": ["B", "A", "A e B", "Nada"],
+                "explanation": "O print('B') não está recuado, então roda sempre. O 'A' não roda porque 1 não é maior que 5."
+            }
+        ]
+    },
+    {
+        "id": "decisoes-2",
+        "intro": "Comparações dão True ou False: == (igual), != (diferente), >, <, >=, <=. Cuidado: = guarda valor e == compara. Use elif para testar outra condição.",
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada operador ao seu significado.",
+                "pairs": [
+                    {
+                        "left": "==",
+                        "right": "É igual a"
+                    },
+                    {
+                        "left": "!=",
+                        "right": "É diferente de"
+                    },
+                    {
+                        "left": ">=",
+                        "right": "Maior ou igual a"
+                    },
+                    {
+                        "left": "<",
+                        "right": "Menor que"
+                    }
+                ],
+                "explanation": "Cada operador compara de um jeito."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "print('a' == 'A')",
+                "options": ["False", "True", "a", "Dá erro"],
+                "explanation": "Maiúscula e minúscula são diferentes."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "n = 5\nif n > 10:\n    print('A')\nelif n > 3:\n    print('B')\nelse:\n    print('C')",
+                "options": ["B", "A", "C", "B e C"],
+                "explanation": "5 não é maior que 10, mas é maior que 3, então roda o elif."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete com a palavra do segundo teste.",
+                "template": "x = 10\nif x < 5:\n    print('baixo')\n___ x < 20:\n    print('médio')",
+                "blanks": ["elif"],
+                "extra": ["else", "elseif"],
+                "explanation": "elif testa outra condição quando a primeira falhou."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": ["x = 7", "if x = 7:", "    print('Sete')"],
+                "bug": 2,
+                "fix": "if x == 7:",
+                "explanation": "Para comparar se usa ==. O = é só para guardar valor."
+            }
+        ]
+    },
+    {
+        "id": "decisoes-3",
+        "intro": "and exige que os dois lados sejam verdadeiros, or aceita que só um seja e not inverte o valor. Eles combinam condições.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "idade = 15\nprint(idade > 10 and idade < 18)",
+                "options": ["True", "False", "15", "Dá erro"],
+                "explanation": "15 é maior que 10 e menor que 18, então os dois lados são verdadeiros."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada palavra ao seu efeito.",
+                "pairs": [
+                    {
+                        "left": "and",
+                        "right": "Os dois lados precisam ser verdadeiros"
+                    },
+                    {
+                        "left": "or",
+                        "right": "Basta um lado ser verdadeiro"
+                    },
+                    {
+                        "left": "not",
+                        "right": "Inverte True e False"
+                    }
+                ],
+                "explanation": "São os três operadores lógicos."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para testar se x está entre 1 e 10.",
+                "template": "x = 5\nif x > 1 ___ x < 10:\n    print('Entre 1 e 10')",
+                "blanks": ["and"],
+                "extra": ["or", "not"],
+                "explanation": "As duas condições precisam valer, então use and."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene as linhas para passear quando não estiver chovendo.",
+                "items": [
+                    "chovendo = False",
+                    "if not chovendo:",
+                    "    print('Vamos passear')"
+                ],
+                "explanation": "not False vira True, então o bloco roda."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": ["x = 8", "if x > 5 && x < 10:", "    print('ok')"],
+                "bug": 2,
+                "fix": "if x > 5 and x < 10:",
+                "explanation": "No Python se escreve and, não &&."
+            }
+        ]
+    },
+    {
+        "id": "decisoes-desafio",
+        "intro": "Hora de juntar if, elif, else e os operadores lógicos.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "x = 15\nif x % 2 == 0:\n    print('par')\nelse:\n    print('ímpar')",
+                "options": ["ímpar", "par", "15", "Nada"],
+                "explanation": "15 dividido por 2 deixa resto 1, então o teste é falso."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a escada de decisões.",
+                "template": "nota = 8\nif nota >= 9:\n    print('A')\n___ nota >= 7:\n    print('B')\n___:\n    print('C')",
+                "blanks": ["elif", "else"],
+                "extra": ["if", "elseif"],
+                "explanation": "Depois do if vem elif e no fim o else, sem condição."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene as linhas do programa.",
+                "items": [
+                    "nota = 7",
+                    "if nota >= 6:",
+                    "    print('Passou')",
+                    "else:",
+                    "    print('Reprovou')"
+                ],
+                "explanation": "O else vem depois do bloco do if."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada palavra ao seu papel.",
+                "pairs": [
+                    {
+                        "left": "if",
+                        "right": "Testa a primeira condição"
+                    },
+                    {
+                        "left": "elif",
+                        "right": "Testa outra se a anterior falhou"
+                    },
+                    {
+                        "left": "else",
+                        "right": "Roda se nenhuma deu certo"
+                    },
+                    {
+                        "left": "not",
+                        "right": "Inverte True e False"
+                    }
+                ],
+                "explanation": "Cada palavra tem seu papel na decisão."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "n = int(input('Número: '))",
+                    "if n > 0:",
+                    "print('Positivo')",
+                    "else:",
+                    "    print('Zero ou negativo')"
+                ],
+                "bug": 3,
+                "fix": "    print('Positivo')",
+                "explanation": "O bloco do if precisa estar recuado."
+            }
+        ]
+    }
+]

@@ -1,3 +1,4 @@
+// Cartão de um curso na tela inicial, com o ícone e a barra de progresso.
 import { CourseIcon } from "@/components/ui/display/CourseIcon";
 import { ProgressBar } from "@/components/ui/display/ProgressBar";
 import type { SummaryCourse } from "@/types/summary";

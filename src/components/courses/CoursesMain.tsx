@@ -1,3 +1,4 @@
+// Tela de cursos: junta a lista dos meus cursos e a busca para explorar novos cursos.
 "use client";
 
 import { useState } from "react";

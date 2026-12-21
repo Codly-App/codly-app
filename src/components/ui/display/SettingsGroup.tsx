@@ -1,3 +1,4 @@
+// Bloco que agrupa várias configurações sob um título.
 import type { ReactNode } from "react";
 
 interface SettingsGroupProps {

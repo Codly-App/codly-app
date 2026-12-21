@@ -1,10 +1,10 @@
+// Controla o botão de instalar o app pelo navegador.
 import { useEffect, useState } from "react";
 
 interface InstallPromptEvent extends Event {
     prompt: () => Promise<void>;
 }
 
-/** Controla o botão "Instalar app" (o navegador avisa quando dá para instalar). */
 export function useInstallPrompt() {
     const [promptEvent, setPromptEvent] = useState<InstallPromptEvent | null>(
         null,

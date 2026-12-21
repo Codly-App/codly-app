@@ -1,3 +1,4 @@
+// Campo de senha com o botão de mostrar e ocultar.
 "use client";
 
 import { useState } from "react";
@@ -14,7 +15,6 @@ interface PasswordFieldProps {
     readonly minLength?: number;
 }
 
-/** Campo de senha com o botão de mostrar e ocultar. */
 export function PasswordField({
     id,
     label,

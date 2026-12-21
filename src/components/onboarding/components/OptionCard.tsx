@@ -1,3 +1,4 @@
+// Cartão de uma opção do primeiro acesso, que pode estar marcado ou não.
 import clsx from "clsx";
 
 interface OptionCardProps {

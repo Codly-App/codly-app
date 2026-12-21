@@ -1,3 +1,4 @@
+// Ativa ou remove um curso do usuário pela API.
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { Course } from "@/components/courses/types";
 import { COURSES_KEY } from "@/hooks/useCourses";

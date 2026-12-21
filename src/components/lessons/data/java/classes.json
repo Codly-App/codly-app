@@ -1,0 +1,266 @@
+[
+    {
+        "id": "classes-1",
+        "intro": "Uma classe é um molde e um objeto é uma coisa criada a partir dele com new. Atributos são as variáveis do objeto. O construtor tem o mesmo nome da classe, não tem tipo de retorno e prepara o objeto. A palavra this é o próprio objeto.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "class Pessoa {\n    String nome;\n}\n\nPessoa p = new Pessoa();\np.nome = \"Ana\";\nSystem.out.println(p.nome);",
+                "options": ["Ana", "nome", "null", "Erro de compilação"],
+                "explanation": "O objeto p guarda o nome Ana no atributo nome."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o construtor.",
+                "template": "class Carro {\n    String cor;\n\n    Carro(___ cor) {\n        ___.cor = cor;\n    }\n}",
+                "blanks": ["String", "this"],
+                "extra": ["int", "super"],
+                "explanation": "O parâmetro é um texto, e this.cor é o atributo do objeto."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O construtor da classe Carro tem um erro. Qual linha?",
+                "lines": [
+                    "class Carro {",
+                    "    String cor;",
+                    "    void Carro(String cor) {",
+                    "        this.cor = cor;",
+                    "    }",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "    Carro(String cor) {",
+                "explanation": "Construtor não tem tipo de retorno. Com void vira um método comum."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada termo ao seu significado.",
+                "pairs": [
+                    {
+                        "left": "class",
+                        "right": "Molde para criar objetos"
+                    },
+                    {
+                        "left": "new",
+                        "right": "Cria um objeto"
+                    },
+                    {
+                        "left": "this",
+                        "right": "O próprio objeto"
+                    },
+                    {
+                        "left": "atributo",
+                        "right": "Variável que pertence ao objeto"
+                    }
+                ],
+                "explanation": "Esses quatro termos aparecem em toda classe."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte o uso do objeto na ordem certa.",
+                "items": [
+                    "Carro c = new Carro();",
+                    "c.cor = \"Azul\";",
+                    "System.out.println(c.cor);"
+                ],
+                "explanation": "Cria o objeto, guarda a cor e só então mostra."
+            }
+        ]
+    },
+    {
+        "id": "classes-2",
+        "intro": "Encapsulamento é proteger os dados da classe. O atributo fica private (só a própria classe acessa) e se expõe por métodos públicos: o getter lê (getNome) e o setter altera (setNome), podendo validar o valor antes.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "class Pessoa {\n    private int idade;\n    public void setIdade(int idade) {\n        if (idade >= 0) {\n            this.idade = idade;\n        }\n    }\n    public int getIdade() {\n        return idade;\n    }\n}\n\nPessoa p = new Pessoa();\np.setIdade(20);\np.setIdade(-5);\nSystem.out.println(p.getIdade());",
+                "options": ["20", "-5", "0", "Erro de compilação"],
+                "explanation": "O valor -5 é recusado pela validação, então a idade continua 20."
+            },
+            {
+                "kind": "code",
+                "prompt": "Proteja o atributo e crie o getter.",
+                "template": "class Conta {\n    ___ double saldo;\n\n    public double ___() {\n        return saldo;\n    }\n}",
+                "blanks": ["private", "getSaldo"],
+                "extra": ["public", "setSaldo"],
+                "explanation": "O atributo fica private e o getter público devolve o valor."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O setter não está guardando o valor. Qual linha corrigir?",
+                "lines": [
+                    "class Pessoa {",
+                    "    private String nome;",
+                    "    public void setNome(String nome) {",
+                    "        nome = nome;",
+                    "    }",
+                    "}"
+                ],
+                "bug": 4,
+                "fix": "        this.nome = nome;",
+                "explanation": "Sem this, o parâmetro recebe o próprio valor. this.nome é o atributo."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada termo ao seu significado.",
+                "pairs": [
+                    {
+                        "left": "private",
+                        "right": "Só a própria classe acessa"
+                    },
+                    {
+                        "left": "public",
+                        "right": "Qualquer classe acessa"
+                    },
+                    {
+                        "left": "getter",
+                        "right": "Lê o valor do atributo"
+                    },
+                    {
+                        "left": "setter",
+                        "right": "Altera o valor do atributo"
+                    }
+                ],
+                "explanation": "Encapsulamento combina private com getters e setters."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte a classe com getter na ordem certa.",
+                "items": [
+                    "class Pessoa {",
+                    "    private String nome;",
+                    "    public String getNome() {",
+                    "        return nome;",
+                    "    }",
+                    "}"
+                ],
+                "explanation": "O atributo vem primeiro e o getter fica dentro da classe."
+            }
+        ]
+    },
+    {
+        "id": "classes-3",
+        "intro": "Herança permite que uma classe aproveite outra com extends. A subclasse recebe os atributos e métodos da classe pai e pode substituir um método (@Override). A palavra super se refere à classe pai.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "class Animal {\n    void som() {\n        System.out.println(\"...\");\n    }\n}\nclass Cao extends Animal {\n    void som() {\n        System.out.println(\"Au\");\n    }\n}\n\nCao c = new Cao();\nc.som();",
+                "options": ["Au", "...", "Au e ...", "Erro de compilação"],
+                "explanation": "Cao substituiu o método som, então roda a versão dele."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "class Animal {\n    void comer() {\n        System.out.println(\"comendo\");\n    }\n}\nclass Gato extends Animal {\n}\n\nGato g = new Gato();\ng.comer();",
+                "options": ["comendo", "Nada", "Gato", "Erro de compilação"],
+                "explanation": "Gato herda o método comer de Animal."
+            },
+            {
+                "kind": "code",
+                "prompt": "Faça Cao herdar de Animal e chamar o construtor do pai.",
+                "template": "class Animal {\n}\n\nclass Cao ___ Animal {\n    Cao() {\n        ___();\n    }\n}",
+                "blanks": ["extends", "super"],
+                "extra": ["implements", "this"],
+                "explanation": "extends cria a herança e super() chama o construtor do pai."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada termo ao seu significado.",
+                "pairs": [
+                    {
+                        "left": "extends",
+                        "right": "Herda de outra classe"
+                    },
+                    {
+                        "left": "super",
+                        "right": "Refere à classe pai"
+                    },
+                    {
+                        "left": "@Override",
+                        "right": "Marca método que substitui o do pai"
+                    },
+                    {
+                        "left": "subclasse",
+                        "right": "Classe que herda"
+                    }
+                ],
+                "explanation": "Vocabulário da herança."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Uma linha deste código não compila. Qual é?",
+                "lines": [
+                    "class Animal {",
+                    "}",
+                    "class Cao extend Animal {",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "class Cao extends Animal {",
+                "explanation": "A palavra certa é extends, com s no final."
+            }
+        ]
+    },
+    {
+        "id": "classes-desafio",
+        "intro": "Desafio final: construtor, método que usa atributos, super.metodo(), encapsulamento e ordem de criação de objetos.",
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "class Retangulo {\n    int largura;\n    int altura;\n    Retangulo(int largura, int altura) {\n        this.largura = largura;\n        this.altura = altura;\n    }\n    int area() {\n        return largura * altura;\n    }\n}\n\nRetangulo r = new Retangulo(3, 4);\nSystem.out.println(r.area());",
+                "options": ["12", "7", "34", "0"],
+                "explanation": "largura vale 3 e altura vale 4, e a área é 3 * 4 = 12."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "class A {\n    String nome() {\n        return \"A\";\n    }\n}\nclass B extends A {\n    String nome() {\n        return \"B\" + super.nome();\n    }\n}\n\nSystem.out.println(new B().nome());",
+                "options": ["BA", "B", "A", "AB"],
+                "explanation": "super.nome() devolve A e o B vem antes dele: BA."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a classe com construtor e getter.",
+                "template": "class Pessoa {\n    private String nome;\n\n    public Pessoa(String nome) {\n        ___.nome = nome;\n    }\n\n    public String ___() {\n        return nome;\n    }\n}",
+                "blanks": ["this", "getNome"],
+                "extra": ["super", "setNome"],
+                "explanation": "this.nome é o atributo e getNome devolve o valor."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Uma linha deste programa não compila. Qual é?",
+                "lines": [
+                    "class Conta {",
+                    "    private double saldo;",
+                    "    public void setSaldo(double saldo) {",
+                    "        this.saldo = saldo;",
+                    "    }",
+                    "}",
+                    "public class Main {",
+                    "    public static void main(String[] args) {",
+                    "        Conta c = new Conta();",
+                    "        c.saldo = 50;",
+                    "    }",
+                    "}"
+                ],
+                "bug": 10,
+                "fix": "        c.setSaldo(50);",
+                "explanation": "saldo é private e não pode ser acessado de fora da classe. Use o setter."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte o uso do objeto na ordem certa.",
+                "items": [
+                    "Pessoa p = new Pessoa(\"Ana\");",
+                    "p.setIdade(30);",
+                    "System.out.println(p.getIdade());"
+                ],
+                "explanation": "O objeto é criado, recebe a idade e depois a idade é lida."
+            }
+        ]
+    }
+]

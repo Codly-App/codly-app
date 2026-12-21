@@ -1,3 +1,4 @@
+// Cartão de uma pessoa achada na busca, com o botão de pedir amizade.
 "use client";
 
 import { FiCheck, FiUserPlus } from "react-icons/fi";

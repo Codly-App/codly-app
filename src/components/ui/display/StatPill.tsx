@@ -1,3 +1,4 @@
+// Pequena etiqueta com um ícone e um número, como o XP.
 import type { ReactNode } from "react";
 
 interface StatPillProps {

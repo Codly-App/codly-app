@@ -1,3 +1,4 @@
+// Calcula o andamento da trilha e qual é a próxima lição a partir das lições feitas.
 import { TRAILS } from "@/components/trail/data/trails";
 import type {
     LessonStatus,

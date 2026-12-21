@@ -1,3 +1,4 @@
+// Cabeçalho da tela de amigos, com o título e uma explicação curta.
 export function FriendsHeader() {
     return (
         <header className="space-y-2">

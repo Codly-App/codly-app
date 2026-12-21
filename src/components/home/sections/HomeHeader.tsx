@@ -1,3 +1,4 @@
+// Cabeçalho da tela inicial: saudação, sequência e XP da pessoa.
 "use client";
 
 import { FiBell, FiStar } from "react-icons/fi";

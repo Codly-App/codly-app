@@ -1,3 +1,4 @@
+// Rota /landing: abre a página de apresentação do Codly.
 import type { Metadata } from "next";
 import { LandingMain } from "@/components/landing/LandingMain";
 

@@ -1,3 +1,4 @@
+// Mostra a mensagem de erro ou de aviso do formulário de login.
 interface FormMessagesProps {
     readonly error: string;
     readonly notice: string;

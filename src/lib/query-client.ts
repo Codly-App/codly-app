@@ -1,3 +1,4 @@
+// Configuração padrão do React Query, que busca e guarda os dados da API.
 import { QueryClient } from "@tanstack/react-query";
 
 export function makeQueryClient() {

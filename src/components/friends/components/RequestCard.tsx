@@ -1,3 +1,4 @@
+// Cartão de um pedido de amizade, enviado ou recebido, com as ações possíveis.
 "use client";
 
 import type { PublicUser } from "@/components/friends/types";
@@ -6,7 +7,6 @@ import { useFriendActions } from "@/hooks/useFriendActions";
 
 interface RequestCardProps {
     readonly user: PublicUser;
-    /** "received": a pessoa pediu para ser sua amiga. "sent": você pediu. */
     readonly kind: "received" | "sent";
 }
 
