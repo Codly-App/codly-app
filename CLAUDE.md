@@ -134,4 +134,4 @@ Use apenas classes de cor desta tabela. Classes como `text-muted` só podem ser 
 ## Logo e ícones
 
 - A logo oficial é `public/icons/logo.svg` (esfera roxa com o "C" da fonte Fredoka, convertido em curvas e concêntrico com a esfera). Use sempre esse arquivo ou os PNGs gerados a partir dele em `public/icons/` (`logo.png`, `icon-192.png`, `icon-512.png`, `icon-maskable-512.png` e `apple-touch-icon.png`). Não redesenhe o "C" nem troque a fonte à mão.
-- O favicon fica em `src/app/favicon.ico` e o Next.js o usa sozinho. Se a logo mudar, gere de novo o SVG, os PNGs e o favicon juntos.
+- O favicon fica em `src/app/favicon.ico` e o Next.js o usa sozinho. Se a logo mudar, gere de novo o SVG, os PNGs e o favicon juntos. Os ícones e telas de abertura do Android e do iPhone saem de `node scripts/generate-app-icons.mjs`.
