@@ -34,16 +34,18 @@ export function useOnboardingFlow() {
         setError("");
 
         try {
-            const chosen = courses.find((course) => course.id === courseId);
-
-            if (courseId && !chosen?.enrolled) {
-                await enroll.mutateAsync({ courseId, enrolled: true });
-            }
-
             await settings.mutateAsync({
                 onboarding: { completed: true, goal, experience },
                 preferences: { dailyGoalXp: dailyGoal },
             });
+
+            const chosen = courses.find((course) => course.id === courseId);
+
+            if (courseId && !chosen?.enrolled) {
+                await enroll
+                    .mutateAsync({ courseId, enrolled: true })
+                    .catch(() => undefined);
+            }
 
             router.replace("/");
         } catch (err) {

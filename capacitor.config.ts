@@ -1,3 +1,4 @@
+// Configuração do Capacitor, que transforma o app em aplicativo de Android e iPhone.
 import type { CapacitorConfig } from "@capacitor/cli";
 
 const config: CapacitorConfig = {
@@ -9,6 +10,30 @@ const config: CapacitorConfig = {
     server: {
         // O app Android abre em https://localhost (a API libera essa origem no CORS)
         androidScheme: "https",
+    },
+    plugins: {
+        // O plugin só abre a tela do Google; quem termina o login é o Firebase do app
+        FirebaseAuthentication: {
+            skipNativeAuth: true,
+            providers: ["google.com"],
+        },
+        FirebaseMessaging: {
+            presentationOptions: ["alert", "badge", "sound"],
+        },
+    },
+    experimental: {
+        ios: {
+            spm: {
+                swiftToolsVersion: "6.1",
+                packageTraits: {
+                    "@capacitor-firebase/authentication": ["Google"],
+                },
+                packageOptions: {
+                    "@capacitor-firebase/authentication": { symlink: true },
+                    "@capacitor-firebase/messaging": { symlink: true },
+                },
+            },
+        },
     },
 };
 

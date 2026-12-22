@@ -2,11 +2,9 @@
 import { FirebaseError } from "firebase/app";
 import {
     createUserWithEmailAndPassword,
-    GoogleAuthProvider,
     sendEmailVerification,
     sendPasswordResetEmail,
     signInWithEmailAndPassword,
-    signInWithPopup,
     updateProfile,
 } from "firebase/auth";
 import { useRouter } from "next/navigation";
@@ -15,9 +13,7 @@ import { getErrorMessage } from "@/components/login/data/auth-errors";
 import { validateRegister } from "@/components/login/schemas/register-validation";
 import type { AuthMode, EmailAuthValues } from "@/components/login/types";
 import { auth } from "@/lib/firebase";
-
-const googleProvider = new GoogleAuthProvider();
-googleProvider.setCustomParameters({ prompt: "select_account" });
+import { signInWithGoogle } from "@/lib/google-login";
 
 const SILENT_ERRORS = [
     "auth/popup-closed-by-user",
@@ -57,7 +53,7 @@ export function useAuthActions() {
         clearMessages();
 
         await run(async () => {
-            await signInWithPopup(auth, googleProvider);
+            await signInWithGoogle();
             router.replace("/");
         });
     }

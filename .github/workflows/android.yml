@@ -1,0 +1,64 @@
+# Gera o app Android no GitHub: APK para instalar no celular e AAB para a Play Store.
+# Roda a cada envio para a develop ou pelo botão "Run workflow". Os arquivos ficam em "Artifacts".
+name: App Android
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [develop]
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    env:
+      ENV_FILE: ${{ secrets.ENV_FILE }}
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Conferir o que precisa estar cadastrado
+        run: |
+          missing=0
+          for name in ENV_FILE ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD; do
+            if [ -z "${!name}" ]; then echo "::error::Falta o segredo $name"; missing=1; fi
+          done
+          if [ ! -f android/app/google-services.json ]; then
+            echo "::error::Falta o arquivo android/app/google-services.json"; missing=1
+          fi
+          exit $missing
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Criar o arquivo de variáveis
+        run: printf '%s\n' "$ENV_FILE" > .env
+
+      - name: Montar o app
+        run: npm run cap:android
+
+      - name: Gerar o APK e o AAB assinados
+        working-directory: android
+        run: |
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/codly.p12"
+          ANDROID_KEYSTORE_PATH="$RUNNER_TEMP/codly.p12" bash ./gradlew assembleRelease bundleRelease
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: codly-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: codly-aab-play-store
+          path: android/app/build/outputs/bundle/release/app-release.aab

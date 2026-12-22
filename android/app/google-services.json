@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "426505334472",
+    "project_id": "codly-app-cd5ae",
+    "storage_bucket": "codly-app-cd5ae.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:426505334472:android:ea7c51af3ab58800a6fffd",
+        "android_client_info": {
+          "package_name": "br.app.codly"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "426505334472-cdlupt1oek7ckfhcdjtsva8v0v87o5cb.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC3qXDvQ45Pd9PaZRT-mQh9XF-ARZR5oqc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "426505334472-cdlupt1oek7ckfhcdjtsva8v0v87o5cb.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

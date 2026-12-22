@@ -1,6 +1,12 @@
 // Configura o Firebase, que o app usa só para o login.
+// No celular o login fica guardado no IndexedDB, porque o jeito da web trava dentro do app.
+import { Capacitor } from "@capacitor/core";
 import { getApp, getApps, initializeApp } from "firebase/app";
-import { getAuth } from "firebase/auth";
+import {
+    getAuth,
+    indexedDBLocalPersistence,
+    initializeAuth,
+} from "firebase/auth";
 
 const firebaseConfig = {
     apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -11,6 +17,10 @@ const firebaseConfig = {
     appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
-const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+const alreadyStarted = getApps().length > 0;
+const app = alreadyStarted ? getApp() : initializeApp(firebaseConfig);
 
-export const auth = getAuth(app);
+export const auth =
+    Capacitor.isNativePlatform() && !alreadyStarted
+        ? initializeAuth(app, { persistence: indexedDBLocalPersistence })
+        : getAuth(app);

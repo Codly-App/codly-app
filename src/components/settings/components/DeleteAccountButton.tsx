@@ -1,12 +1,11 @@
 // Botão de apagar a conta, com uma confirmação antes de apagar de vez.
 "use client";
 
-import { signOut } from "firebase/auth";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { FiTrash2 } from "react-icons/fi";
 import { api } from "@/lib/api";
-import { auth } from "@/lib/firebase";
+import { signOutUser } from "@/lib/sign-out";
 
 export function DeleteAccountButton() {
     const router = useRouter();
@@ -19,7 +18,7 @@ export function DeleteAccountButton() {
         setFailed(false);
         try {
             await api.delete("/me");
-            await signOut(auth);
+            await signOutUser();
             router.replace("/login");
         } catch {
             setFailed(true);

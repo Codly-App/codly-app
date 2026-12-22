@@ -2,10 +2,9 @@
 "use client";
 
 import clsx from "clsx";
-import { signOut } from "firebase/auth";
 import { useRouter } from "next/navigation";
 import { FiLogOut } from "react-icons/fi";
-import { auth } from "@/lib/firebase";
+import { signOutUser } from "@/lib/sign-out";
 
 interface LogoutButtonProps {
     readonly variant?: "card" | "nav";
@@ -20,7 +19,7 @@ export function LogoutButton({
     const isNav = variant === "nav";
 
     async function handleLogout() {
-        await signOut(auth);
+        await signOutUser();
         router.replace("/login");
     }
 

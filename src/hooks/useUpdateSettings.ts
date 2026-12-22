@@ -22,7 +22,14 @@ export function useUpdateSettings() {
 
     return useMutation({
         mutationFn: async (patch: SettingsPatch) => {
-            await api.patch("/me/settings", patch);
+            const { data } = await api.patch<UserSettings>(
+                "/me/settings",
+                patch,
+            );
+
+            if (patch.onboarding?.completed && !data?.onboarding?.completed) {
+                throw new Error("A API não confirmou a gravação.");
+            }
         },
         onMutate: async (patch) => {
             await queryClient.cancelQueries({ queryKey: SETTINGS_KEY });

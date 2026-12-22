@@ -1,25 +1,41 @@
 // Cadastra o aparelho do celular na API para receber notificações (conquistas e atividade de amigos).
 // Só funciona no app nativo; na web não faz nada. A API é quem decide e envia cada notificação.
+
 import { Capacitor } from "@capacitor/core";
-import { PushNotifications } from "@capacitor/push-notifications";
+import { FirebaseMessaging } from "@capacitor-firebase/messaging";
 import { api } from "@/lib/api";
+
+const device: { token: string | null } = { token: null };
+
+async function saveToken(token: string) {
+    device.token = token;
+    await api.post("/me/push-token", {
+        token,
+        platform: Capacitor.getPlatform(),
+    });
+}
 
 export async function registerPush() {
     if (!Capacitor.isNativePlatform()) return;
 
-    const platform = Capacitor.getPlatform();
+    const { receive } = await FirebaseMessaging.requestPermissions();
 
-    if (platform !== "android" && platform !== "ios") return;
+    if (receive !== "granted") return;
 
-    const permission = await PushNotifications.requestPermissions();
-
-    if (permission.receive !== "granted") return;
-
-    await PushNotifications.removeAllListeners();
-    await PushNotifications.addListener("registration", ({ value }) => {
-        api.post("/me/push-token", { token: value, platform }).catch(
-            () => undefined,
-        );
+    await FirebaseMessaging.removeAllListeners();
+    await FirebaseMessaging.addListener("tokenReceived", ({ token }) => {
+        saveToken(token).catch(() => undefined);
     });
-    await PushNotifications.register();
+
+    const { token } = await FirebaseMessaging.getToken();
+
+    await saveToken(token);
+}
+
+export async function unregisterPush() {
+    if (!device.token) return;
+
+    await FirebaseMessaging.removeAllListeners();
+    await api.delete("/me/push-token", { data: { token: device.token } });
+    device.token = null;
 }
