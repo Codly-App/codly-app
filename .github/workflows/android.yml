@@ -1,11 +1,11 @@
 # Gera o app Android no GitHub: APK para instalar no celular e AAB para a Play Store.
-# Roda a cada envio para a develop ou pelo botão "Run workflow". Os arquivos ficam em "Artifacts".
+# Roda a cada envio para a main ou develop, ou pelo botão "Run workflow". Os arquivos ficam em "Artifacts".
 name: App Android
 
 on:
   workflow_dispatch:
   push:
-    branches: [develop]
+    branches: [main, develop]
 
 jobs:
   android:
