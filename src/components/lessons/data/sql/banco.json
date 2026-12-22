@@ -2,6 +2,21 @@
     {
         "id": "banco-1",
         "intro": "Um banco de dados é como um grande armário de arquivos: guarda informações organizadas para você encontrar e mudar tudo depois, de forma rápida. A linguagem que usamos para conversar com ele se chama SQL.",
+        "theory": [
+            {
+                "title": "O que é um banco de dados",
+                "text": "É um lugar organizado para guardar informações: os alunos de uma escola, os produtos de uma loja, as mensagens de um aplicativo. Diferente de um caderno ou de uma planilha solta, ele permite procurar, mudar e cruzar milhares de dados muito rápido."
+            },
+            {
+                "title": "O que é SQL",
+                "text": "SQL é a linguagem usada para conversar com o banco. Você escreve um pedido, chamado de consulta, o banco procura os dados e devolve a resposta.\n\nNeste curso usamos o banco de uma escola. Veja a resposta para o pedido: mostre os cursos.",
+                "query": "SELECT titulo, preco FROM cursos;"
+            },
+            {
+                "title": "Como um pedido funciona",
+                "text": "O caminho é sempre o mesmo:\n1. Você escreve a consulta.\n2. O banco lê e entende o pedido.\n3. Ele busca os dados.\n4. Devolve o resultado em forma de tabela.\n\nO comando termina com ponto e vírgula (;)."
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -40,6 +55,21 @@
     {
         "id": "banco-2",
         "intro": "Os dados ficam em tabelas. Cada coluna é um tipo de informação (como nome) e cada linha é um registro completo (como um aluno).",
+        "theory": [
+            {
+                "title": "Tudo fica em tabelas",
+                "text": "Uma tabela guarda dados sobre um assunto. Na escola temos a tabela alunos, a tabela cursos e a tabela matriculas, que diz quem se inscreveu em quê."
+            },
+            {
+                "title": "Colunas e linhas",
+                "text": "Cada coluna é um tipo de informação (nome, cidade, idade). Cada linha é um registro completo, ou seja, um aluno inteiro. Na tabela abaixo há 6 linhas, uma para cada aluno.",
+                "query": "SELECT id, nome, cidade, idade FROM alunos;"
+            },
+            {
+                "title": "Não confunda",
+                "text": "O banco é o conjunto todo. A tabela é uma parte do banco. A coluna desce (um tipo de dado) e a linha atravessa (um registro)."
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -90,6 +120,21 @@
     {
         "id": "banco-3",
         "intro": "A chave primária é a coluna que identifica cada linha de forma única, como o CPF de uma pessoa. Ela nunca se repete e nunca fica vazia.",
+        "theory": [
+            {
+                "title": "Chave primária",
+                "text": "É a coluna que identifica cada linha sem confusão. Duas pessoas podem ter o mesmo nome, mas cada uma recebe um número próprio, o id. Como o CPF: nunca se repete e nunca fica vazio."
+            },
+            {
+                "title": "Como se cria uma tabela",
+                "text": "O comando CREATE TABLE diz o nome da tabela e, entre parênteses, as colunas com o tipo de cada uma, separadas por vírgula. INTEGER guarda números inteiros e TEXT guarda textos.",
+                "code": "CREATE TABLE alunos (\n  id INTEGER PRIMARY KEY,\n  nome TEXT,\n  idade INTEGER\n);"
+            },
+            {
+                "title": "Cuidado com a vírgula",
+                "text": "Falta de vírgula entre duas colunas é o erro mais comum. Há vírgula depois de cada coluna, menos da última."
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -150,6 +195,17 @@
     {
         "id": "banco-desafio",
         "intro": "Hora do desafio! Leia o esquema da tabela e responda as perguntas. O esquema é só a lista das colunas.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "Banco de dados guarda informações em tabelas. Colunas são os tipos de informação, linhas são os registros, e a chave primária (quase sempre id) identifica cada linha."
+            },
+            {
+                "title": "Lendo um esquema",
+                "text": "O esquema é o resumo de uma tabela: o nome dela e, entre parênteses, as colunas. Assim, cursos(id, titulo, preco) tem 3 colunas, e id é a chave.\n\nPara ver tudo que há na tabela, usa-se o asterisco.",
+                "query": "SELECT * FROM cursos;"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",

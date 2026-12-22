@@ -2,6 +2,22 @@
     {
         "id": "where-1",
         "intro": "O WHERE filtra as linhas. Você compara com =, >, <, >= e <=, e usa <> para diferente. Texto vai entre aspas simples, como 'Recife'.",
+        "theory": [
+            {
+                "title": "Filtrando linhas",
+                "text": "O SELECT escolhe as colunas. O WHERE escolhe as linhas: só entram as que passam na condição. Ele vem depois do FROM."
+            },
+            {
+                "title": "Comparações",
+                "text": "Use = (igual), <> (diferente), > (maior), < (menor), >= (maior ou igual) e <= (menor ou igual). Aqui só entram os alunos com mais de 24 anos.",
+                "query": "SELECT nome, idade FROM alunos WHERE idade > 24;"
+            },
+            {
+                "title": "Texto entre aspas",
+                "text": "Textos vão entre aspas simples. Números não levam aspas.",
+                "query": "SELECT nome, cidade FROM alunos WHERE cidade = 'Recife';"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -33,6 +49,22 @@
     {
         "id": "where-2",
         "intro": "O AND exige que as duas condições sejam verdadeiras. O OR basta que uma seja. O NOT inverte a condição.",
+        "theory": [
+            {
+                "title": "AND, OR e NOT",
+                "text": "AND exige que as duas condições sejam verdadeiras. OR aceita que só uma seja. NOT inverte a condição."
+            },
+            {
+                "title": "AND",
+                "text": "Quem é de Fortaleza e, ao mesmo tempo, tem mais de 20 anos.",
+                "query": "SELECT nome, cidade, idade FROM alunos WHERE cidade = 'Fortaleza' AND idade > 20;"
+            },
+            {
+                "title": "OR",
+                "text": "Quem é de Recife ou de Natal. Repare que o nome da coluna se repete em cada condição: cidade = 'Recife' OR cidade = 'Natal'.",
+                "query": "SELECT nome, cidade FROM alunos WHERE cidade = 'Recife' OR cidade = 'Natal';"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -87,6 +119,22 @@
     {
         "id": "where-3",
         "intro": "O LIKE busca por um padrão: o símbolo % vale por qualquer quantidade de letras. O IN confere se o valor está em uma lista.",
+        "theory": [
+            {
+                "title": "LIKE: busca por padrão",
+                "text": "O símbolo % vale por qualquer quantidade de letras. 'A%' começa com A, '%a' termina com a e '%an%' tem an em qualquer lugar.",
+                "query": "SELECT nome FROM alunos WHERE nome LIKE '%a';"
+            },
+            {
+                "title": "IN: lista de valores",
+                "text": "O IN confere se o valor está em uma lista. É um jeito curto de escrever vários OR.",
+                "query": "SELECT nome, cidade FROM alunos WHERE cidade IN ('Recife', 'Natal');"
+            },
+            {
+                "title": "Cuidado",
+                "text": "Os itens do IN ficam entre parênteses e separados por vírgula: ('Recife', 'Natal'). Sem a vírgula dá erro."
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -140,6 +188,17 @@
     {
         "id": "where-desafio",
         "intro": "Desafio: combine WHERE, AND, LIKE e IN para achar o registro certo.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "WHERE filtra as linhas. Combine condições com AND e OR, procure padrões com LIKE e use IN para listas."
+            },
+            {
+                "title": "Tudo junto",
+                "text": "Alunos de Recife ou Natal com 26 anos ou mais.",
+                "query": "SELECT nome, idade FROM alunos WHERE cidade IN ('Recife', 'Natal') AND idade >= 26;"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",

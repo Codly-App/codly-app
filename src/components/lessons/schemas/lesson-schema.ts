@@ -118,9 +118,17 @@ const pageSchema = z.object({
     explanation: z.string().min(1),
 });
 
+const theoryPageSchema = z.object({
+    title: z.string().min(1),
+    text: z.string().min(1),
+    code: z.string().min(1).optional(),
+    query: z.string().min(1).optional(),
+});
+
 export const lessonSchema = z.object({
     id: z.string().min(1),
     intro: z.string().min(1),
+    theory: z.array(theoryPageSchema).min(1).optional(),
     exercises: z
         .array(
             z.union([

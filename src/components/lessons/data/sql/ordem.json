@@ -2,6 +2,22 @@
     {
         "id": "ordem-1",
         "intro": "O ORDER BY ordena o resultado. Por padrão vai do menor para o maior (ASC). Use DESC para ir do maior para o menor.",
+        "theory": [
+            {
+                "title": "Ordenando o resultado",
+                "text": "O ORDER BY diz por qual coluna ordenar. Ele vem no fim, depois do FROM e do WHERE."
+            },
+            {
+                "title": "Crescente",
+                "text": "Sem dizer nada, a ordem vai do menor para o maior (ASC). Em textos, de A a Z.",
+                "query": "SELECT nome, idade FROM alunos ORDER BY idade;"
+            },
+            {
+                "title": "Decrescente",
+                "text": "Com DESC, vai do maior para o menor.",
+                "query": "SELECT nome, idade FROM alunos ORDER BY idade DESC;"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -33,6 +49,22 @@
     {
         "id": "ordem-2",
         "intro": "O LIMIT define quantas linhas voltam. O OFFSET pula linhas do começo. Juntos servem para dividir o resultado em páginas.",
+        "theory": [
+            {
+                "title": "LIMIT",
+                "text": "Define quantas linhas voltam, no máximo. Junto com ORDER BY, serve para pegar os primeiros de uma lista.",
+                "query": "SELECT nome, idade FROM alunos ORDER BY idade DESC LIMIT 3;"
+            },
+            {
+                "title": "OFFSET",
+                "text": "Pula linhas do começo. LIMIT 3 OFFSET 3 pula as três primeiras e traz a 4ª, a 5ª e a 6ª. É assim que se fazem páginas.",
+                "query": "SELECT nome, idade FROM alunos ORDER BY idade DESC LIMIT 3 OFFSET 3;"
+            },
+            {
+                "title": "A ordem das partes",
+                "text": "Sempre assim: SELECT, FROM, WHERE, ORDER BY, LIMIT, OFFSET."
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -92,6 +124,21 @@
     {
         "id": "ordem-3",
         "intro": "O DISTINCT tira as repetições do resultado. SELECT DISTINCT cidade FROM alunos; mostra cada cidade uma só vez.",
+        "theory": [
+            {
+                "title": "Sem repetir",
+                "text": "O DISTINCT, logo depois do SELECT, tira as linhas repetidas do resultado."
+            },
+            {
+                "title": "Compare",
+                "text": "Sem DISTINCT, Fortaleza e Recife apareceriam duas vezes. Com ele, cada cidade aparece uma só.",
+                "query": "SELECT DISTINCT cidade FROM alunos;"
+            },
+            {
+                "title": "Cuidado",
+                "text": "Para ordenar é ORDER BY, com as duas palavras. Só ORDER dá erro."
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -145,6 +192,17 @@
     {
         "id": "ordem-desafio",
         "intro": "Desafio: use ORDER BY e LIMIT para montar um top 10.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "ORDER BY ordena (DESC inverte), LIMIT corta a quantidade, OFFSET pula e DISTINCT tira repetidos."
+            },
+            {
+                "title": "Um ranking",
+                "text": "Os 3 cursos mais caros, do maior preço para o menor. Um top 10 segue a mesma ideia, com LIMIT 10.",
+                "query": "SELECT titulo, preco FROM cursos ORDER BY preco DESC LIMIT 3;"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",

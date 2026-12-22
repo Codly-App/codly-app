@@ -2,6 +2,21 @@
     {
         "id": "select-1",
         "intro": "O SELECT pede dados e o FROM diz de qual tabela eles vêm. O asterisco (*) significa todas as colunas. Exemplo: SELECT * FROM alunos;",
+        "theory": [
+            {
+                "title": "SELECT e FROM",
+                "text": "Toda consulta que busca dados responde a duas perguntas: o que você quer ver (SELECT) e de qual tabela (FROM)."
+            },
+            {
+                "title": "O asterisco",
+                "text": "O * significa todas as colunas. Leia assim: selecione tudo da tabela alunos.",
+                "query": "SELECT * FROM alunos;"
+            },
+            {
+                "title": "A ordem importa",
+                "text": "Primeiro SELECT, depois FROM. Escrever FROM antes, ou esquecer o nome da tabela, dá erro. Maiúsculas nos comandos são um costume que facilita a leitura."
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -34,6 +49,21 @@
     {
         "id": "select-2",
         "intro": "Em vez do *, escreva os nomes das colunas separados por vírgula. Assim você traz só o que precisa.",
+        "theory": [
+            {
+                "title": "Escolhendo colunas",
+                "text": "Em vez do *, escreva os nomes das colunas que você quer, separados por vírgula."
+            },
+            {
+                "title": "Exemplo",
+                "text": "Só o nome e a cidade de cada aluno. As colunas aparecem na ordem em que você escreveu.",
+                "query": "SELECT nome, cidade FROM alunos;"
+            },
+            {
+                "title": "Cuidado",
+                "text": "Vírgula só entre as colunas. SELECT nome, cidade, FROM alunos; dá erro por causa da vírgula antes do FROM."
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -88,6 +118,21 @@
     {
         "id": "select-3",
         "intro": "O AS dá um apelido a uma coluna no resultado, sem mudar a tabela. Exemplo: SELECT nome AS aluno FROM alunos;",
+        "theory": [
+            {
+                "title": "Apelidos com AS",
+                "text": "O AS dá outro nome a uma coluna no resultado. Serve para deixar a resposta mais clara. A tabela continua igual."
+            },
+            {
+                "title": "Exemplo",
+                "text": "Os cabeçalhos passam a ser aluno e anos.",
+                "query": "SELECT nome AS aluno, idade AS anos FROM alunos;"
+            },
+            {
+                "title": "Cuidado",
+                "text": "O apelido vem logo depois da coluna, antes da vírgula seguinte. E confira a escrita: FORM no lugar de FROM é um erro muito comum."
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -143,6 +188,17 @@
     {
         "id": "select-desafio",
         "intro": "Desafio: use o que você aprendeu sobre SELECT, colunas e apelidos.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "SELECT escolhe as colunas, FROM indica a tabela, * traz todas e AS dá um apelido."
+            },
+            {
+                "title": "Tudo junto",
+                "text": "Três colunas, duas delas com apelido.",
+                "query": "SELECT id, titulo AS curso, preco AS valor FROM cursos;"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",

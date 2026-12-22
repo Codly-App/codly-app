@@ -3,8 +3,9 @@
 "use client";
 
 import { useState } from "react";
+import { TheoryDialog } from "@/components/lessons/components/TheoryDialog";
 import { ExerciseStep } from "@/components/lessons/sections/ExerciseStep";
-import { LessonIntro } from "@/components/lessons/sections/LessonIntro";
+import { LessonOpening } from "@/components/lessons/sections/LessonOpening";
 import { LessonResult } from "@/components/lessons/sections/LessonResult";
 import type { LessonContent } from "@/components/lessons/types";
 import { getNextLesson } from "@/components/trail/data/trail-progress";
@@ -34,6 +35,8 @@ export function LessonPlayer({
     const { play } = useSoundEffects();
     const [practice] = useState(lesson.status === "done");
 
+    const { theory } = content;
+
     const next = complete.data
         ? getNextLesson(courseId, complete.data.lessonsDone)
         : null;
@@ -62,16 +65,18 @@ export function LessonPlayer({
                     label="Progresso da lição"
                 />
                 {runner.phase === "exercise" && (
-                    <p className="text-xs font-medium text-foreground/70">
-                        Exercício {runner.index + 1} de {total}
-                    </p>
+                    <div className="flex items-center justify-between">
+                        <p className="text-xs font-medium text-foreground/70">
+                            Exercício {runner.index + 1} de {total}
+                        </p>
+                        {theory && <TheoryDialog pages={theory} />}
+                    </div>
                 )}
             </div>
 
             {runner.phase === "intro" && (
-                <LessonIntro
-                    intro={content.intro}
-                    total={total}
+                <LessonOpening
+                    content={content}
                     xp={lesson.xp}
                     onStart={runner.start}
                 />

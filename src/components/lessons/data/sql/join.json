@@ -2,6 +2,21 @@
     {
         "id": "join-1",
         "intro": "Dados relacionados ficam em tabelas separadas, ligadas por uma chave estrangeira: uma coluna que guarda o id de outra tabela. Em matriculas, a coluna aluno_id aponta para o id de alunos.",
+        "theory": [
+            {
+                "title": "Dados em várias tabelas",
+                "text": "Para não repetir informação, cada assunto fica na sua tabela. A matrícula não guarda o nome do aluno, só o número dele."
+            },
+            {
+                "title": "Chave estrangeira",
+                "text": "É uma coluna que guarda o id de outra tabela. Em matriculas, aluno_id aponta para alunos.id e curso_id aponta para cursos.id.",
+                "query": "SELECT aluno_id, curso_id, nota FROM matriculas;"
+            },
+            {
+                "title": "Por que isso ajuda",
+                "text": "Se um aluno mudar de nome, você corrige em um lugar só. Todas as matrículas continuam certas, porque apontam para o número."
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -34,6 +49,21 @@
     {
         "id": "join-2",
         "intro": "O INNER JOIN junta duas tabelas e traz só as linhas que têm par nas duas. O ON diz qual coluna liga uma tabela à outra.",
+        "theory": [
+            {
+                "title": "INNER JOIN",
+                "text": "Junta duas tabelas e traz só as linhas que têm par nas duas. O ON diz qual coluna liga uma à outra."
+            },
+            {
+                "title": "Exemplo",
+                "text": "O nome do aluno ao lado da nota. O ponto indica de qual tabela é a coluna: alunos.nome.",
+                "query": "SELECT alunos.nome, matriculas.nota FROM matriculas INNER JOIN alunos ON alunos.id = matriculas.aluno_id;"
+            },
+            {
+                "title": "Cuidado",
+                "text": "Sem o ON certo, o banco combina linhas que não têm nada a ver. Ligue sempre a chave estrangeira com o id correspondente."
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -93,6 +123,21 @@
     {
         "id": "join-3",
         "intro": "O LEFT JOIN traz todas as linhas da tabela da esquerda, mesmo as que não têm par na da direita. Onde não há par, o resultado vem vazio (NULL).",
+        "theory": [
+            {
+                "title": "LEFT JOIN",
+                "text": "Traz todas as linhas da tabela da esquerda (a que vem no FROM), mesmo as que não têm par."
+            },
+            {
+                "title": "Exemplo",
+                "text": "O curso Design não tem matrícula, mas aparece mesmo assim, com a nota vazia (NULL).",
+                "query": "SELECT cursos.titulo, matriculas.nota FROM cursos LEFT JOIN matriculas ON matriculas.curso_id = cursos.id;"
+            },
+            {
+                "title": "Cuidado",
+                "text": "A condição que liga as tabelas vai no ON, e não no WHERE."
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -147,6 +192,18 @@
     {
         "id": "join-desafio",
         "intro": "Desafio final: use JOIN, GROUP BY e funções de resumo no banco completo.",
+        "theory": [
+            {
+                "title": "Juntando três tabelas",
+                "text": "Um JOIN depois do outro. Cada um com o seu ON.",
+                "query": "SELECT alunos.nome, cursos.titulo FROM matriculas JOIN alunos ON alunos.id = matriculas.aluno_id JOIN cursos ON cursos.id = matriculas.curso_id;"
+            },
+            {
+                "title": "JOIN com resumo",
+                "text": "Quantas matrículas cada curso tem, incluindo os que têm zero. COUNT(matriculas.aluno_id) não conta os vazios, já COUNT(*) contaria 1 para o curso sem ninguém.",
+                "query": "SELECT cursos.titulo, COUNT(matriculas.aluno_id) AS matriculas FROM cursos LEFT JOIN matriculas ON matriculas.curso_id = cursos.id GROUP BY cursos.titulo;"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",

@@ -2,6 +2,21 @@
     {
         "id": "agregacao-1",
         "intro": "As funções de resumo calculam um valor a partir de várias linhas: COUNT conta, SUM soma e AVG calcula a média.",
+        "theory": [
+            {
+                "title": "Funções de resumo",
+                "text": "Até aqui cada linha da tabela virava uma linha da resposta. As funções de resumo juntam várias linhas e devolvem um valor só."
+            },
+            {
+                "title": "COUNT, SUM e AVG",
+                "text": "COUNT(*) conta linhas, SUM soma os valores de uma coluna e AVG calcula a média.",
+                "query": "SELECT COUNT(*) AS cursos, SUM(preco) AS soma, AVG(preco) AS media FROM cursos;"
+            },
+            {
+                "title": "A coluna vai nos parênteses",
+                "text": "Dentro dos parênteses fica o que será calculado: SUM(preco) soma os preços. No COUNT(*), o asterisco conta todas as linhas."
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -38,6 +53,21 @@
     {
         "id": "agregacao-2",
         "intro": "O MIN traz o menor valor de uma coluna e o MAX traz o maior.",
+        "theory": [
+            {
+                "title": "MIN e MAX",
+                "text": "MIN devolve o menor valor de uma coluna e MAX devolve o maior."
+            },
+            {
+                "title": "Exemplo",
+                "text": "A menor e a maior idade entre os alunos.",
+                "query": "SELECT MIN(idade) AS mais_novo, MAX(idade) AS mais_velho FROM alunos;"
+            },
+            {
+                "title": "Cuidado",
+                "text": "Eles devolvem o valor, não a pessoa. Para ver quem é o mais velho, ordene por idade DESC e use LIMIT 1."
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -97,6 +127,22 @@
     {
         "id": "agregacao-3",
         "intro": "O GROUP BY agrupa as linhas iguais para contar ou somar por grupo. O HAVING filtra os grupos depois de calculados (o WHERE filtra antes).",
+        "theory": [
+            {
+                "title": "GROUP BY",
+                "text": "Junta as linhas que têm o mesmo valor e calcula o resumo de cada grupo. Aqui, quantos alunos há em cada cidade.",
+                "query": "SELECT cidade, COUNT(*) AS alunos FROM alunos GROUP BY cidade;"
+            },
+            {
+                "title": "HAVING",
+                "text": "Filtra os grupos depois de calculados. Só aparecem as cidades com mais de um aluno.",
+                "query": "SELECT cidade, COUNT(*) AS alunos FROM alunos GROUP BY cidade HAVING COUNT(*) > 1;"
+            },
+            {
+                "title": "WHERE ou HAVING",
+                "text": "WHERE filtra as linhas antes de agrupar. HAVING filtra os grupos depois. Por isso COUNT(*) não pode ficar no WHERE."
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -155,6 +201,17 @@
     {
         "id": "agregacao-desafio",
         "intro": "Desafio: monte relatórios de vendas com resumo, grupo e filtro de grupo.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "COUNT, SUM, AVG, MIN e MAX resumem. GROUP BY separa em grupos e HAVING filtra os grupos."
+            },
+            {
+                "title": "Um relatório",
+                "text": "A média das notas de cada curso, só dos que têm média acima de 7. A ordem é: WHERE, GROUP BY, HAVING, ORDER BY.",
+                "query": "SELECT curso_id, AVG(nota) AS media FROM matriculas GROUP BY curso_id HAVING AVG(nota) > 7;"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",

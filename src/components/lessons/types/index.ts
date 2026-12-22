@@ -93,9 +93,17 @@ export type Exercise =
     | ScriptExercise
     | PageExercise;
 
+export interface TheoryPage {
+    title: string;
+    text: string;
+    code?: string;
+    query?: string;
+}
+
 export interface LessonContent {
     id: string;
     intro: string;
+    theory?: TheoryPage[];
     exercises: Exercise[];
 }
 
