@@ -1,5 +1,5 @@
-# Gera o app Android no GitHub: APK para instalar no celular e AAB para a Play Store.
-# Roda a cada envio para a main ou develop, ou pelo botão "Run workflow". Os arquivos ficam em "Artifacts".
+# Gera o app Android no GitHub (APK e AAB) e envia o APK ao grupo "amigos" do Firebase.
+# Roda a cada envio para a main ou develop, ou pelo "Run workflow". Os arquivos ficam em "Artifacts".
 name: App Android
 
 on:
@@ -14,6 +14,7 @@ jobs:
       ENV_FILE: ${{ secrets.ENV_FILE }}
       ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
       ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      FIREBASE_SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
     steps:
       - uses: actions/checkout@v7
 
@@ -62,3 +63,14 @@ jobs:
         with:
           name: codly-aab-play-store
           path: android/app/build/outputs/bundle/release/app-release.aab
+
+      - name: Enviar o APK aos testadores
+        if: env.FIREBASE_SERVICE_ACCOUNT != ''
+        env:
+          NOTES: ${{ github.event.head_commit.message || 'Versão gerada manualmente' }}
+        run: |
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT" > "$RUNNER_TEMP/firebase.json"
+          APP_ID=$(node -p "require('./android/app/google-services.json').client[0].client_info.mobilesdk_app_id")
+          GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/firebase.json" npx --yes firebase-tools@16 appdistribution:distribute \
+            android/app/build/outputs/apk/release/app-release.apk \
+            --app "$APP_ID" --groups amigos --release-notes "$NOTES"
