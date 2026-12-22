@@ -3,15 +3,15 @@
 "use client";
 
 import { useState } from "react";
-import { TheoryDialog } from "@/components/lessons/components/TheoryDialog";
+import { QueuedNotice } from "@/components/lessons/components/QueuedNotice";
+import { useLessonSave } from "@/components/lessons/hooks/useLessonSave";
 import { ExerciseStep } from "@/components/lessons/sections/ExerciseStep";
 import { LessonOpening } from "@/components/lessons/sections/LessonOpening";
+import { LessonProgress } from "@/components/lessons/sections/LessonProgress";
 import { LessonResult } from "@/components/lessons/sections/LessonResult";
 import type { LessonContent } from "@/components/lessons/types";
 import { getNextLesson } from "@/components/trail/data/trail-progress";
 import type { ProgressLesson } from "@/components/trail/types";
-import { ProgressBar } from "@/components/ui/display/ProgressBar";
-import { useCompleteLesson } from "@/hooks/useCompleteLesson";
 import { useLessonRunner } from "@/hooks/useLessonRunner";
 import { useSoundEffects } from "@/hooks/useSoundEffects";
 import { apiErrorMessage } from "@/lib/api-error";
@@ -31,18 +31,16 @@ export function LessonPlayer({
 }: LessonPlayerProps) {
     const total = content.exercises.length;
     const runner = useLessonRunner(total);
-    const complete = useCompleteLesson();
+    const { complete, queued, save: send } = useLessonSave();
     const { play } = useSoundEffects();
     const [practice] = useState(lesson.status === "done");
-
-    const { theory } = content;
 
     const next = complete.data
         ? getNextLesson(courseId, complete.data.lessonsDone)
         : null;
 
     function save() {
-        complete.mutate({
+        send({
             courseId,
             lessonId: lesson.id,
             hits: runner.hits,
@@ -59,20 +57,15 @@ export function LessonPlayer({
 
     return (
         <div className="flex flex-col gap-5">
-            <div className="flex flex-col gap-2">
-                <ProgressBar
-                    value={runner.progress}
-                    label="Progresso da lição"
-                />
-                {runner.phase === "exercise" && (
-                    <div className="flex items-center justify-between">
-                        <p className="text-xs font-medium text-foreground/70">
-                            Exercício {runner.index + 1} de {total}
-                        </p>
-                        {theory && <TheoryDialog pages={theory} />}
-                    </div>
-                )}
-            </div>
+            <LessonProgress
+                value={runner.progress}
+                step={
+                    runner.phase === "exercise"
+                        ? `Exercício ${runner.index + 1} de ${total}`
+                        : undefined
+                }
+                theory={content.theory}
+            />
 
             {runner.phase === "intro" && (
                 <LessonOpening
@@ -92,13 +85,15 @@ export function LessonPlayer({
                 />
             )}
 
+            {queued && <QueuedNotice />}
+
             {runner.phase === "result" && (
                 <LessonResult
                     total={total}
                     hits={runner.hits}
                     practice={practice}
                     isPending={complete.isPending}
-                    isError={complete.isError}
+                    isError={complete.isError && !queued}
                     errorMessage={apiErrorMessage(
                         complete.error,
                         "Não foi possível salvar seu progresso.",

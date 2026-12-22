@@ -1,9 +1,10 @@
-// Cadastra o aparelho do celular na API para receber notificações (conquistas e atividade de amigos).
-// Só funciona no app nativo; na web não faz nada. A API é quem decide e envia cada notificação.
+// Cadastra o aparelho na API para receber notificações, no app nativo ou no navegador.
+// A API é quem decide e envia cada notificação.
 
 import { Capacitor } from "@capacitor/core";
 import { FirebaseMessaging } from "@capacitor-firebase/messaging";
 import { api } from "@/lib/api";
+import { deleteWebToken, getWebToken } from "@/lib/web-push";
 
 const device: { token: string | null } = { token: null };
 
@@ -16,7 +17,12 @@ async function saveToken(token: string) {
 }
 
 export async function registerPush() {
-    if (!Capacitor.isNativePlatform()) return;
+    if (!Capacitor.isNativePlatform()) {
+        const token = await getWebToken();
+
+        if (token) await saveToken(token);
+        return;
+    }
 
     const { receive } = await FirebaseMessaging.requestPermissions();
 
@@ -33,9 +39,16 @@ export async function registerPush() {
 }
 
 export async function unregisterPush() {
-    if (!device.token) return;
+    const { token } = device;
 
-    await FirebaseMessaging.removeAllListeners();
-    await api.delete("/me/push-token", { data: { token: device.token } });
+    if (!token) return;
+
+    await api.delete("/me/push-token", { data: { token } });
     device.token = null;
+
+    if (Capacitor.isNativePlatform()) {
+        await FirebaseMessaging.removeAllListeners();
+    } else {
+        await deleteWebToken();
+    }
 }

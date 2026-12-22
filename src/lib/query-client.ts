@@ -6,6 +6,7 @@ export function makeQueryClient() {
         defaultOptions: {
             queries: {
                 staleTime: 60_000,
+                gcTime: 24 * 60 * 60 * 1000,
                 retry: 1,
                 refetchOnWindowFocus: false,
             },

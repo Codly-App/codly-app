@@ -5,8 +5,8 @@ import { registerPush } from "@/lib/push";
 
 export function usePushRegistration() {
     const { data, dataUpdatedAt } = useSettings();
-    const { achievements, friendActivity } = data.notifications;
-    const wanted = achievements || friendActivity;
+    const { achievements, friendActivity, dailyReminder } = data.notifications;
+    const wanted = achievements || friendActivity || dailyReminder;
     const loaded = dataUpdatedAt > 0;
 
     useEffect(() => {

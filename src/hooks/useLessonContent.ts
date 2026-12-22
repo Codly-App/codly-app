@@ -17,6 +17,7 @@ export function useLessonContent(
     return useQuery({
         queryKey: ["lesson-content", courseId, lessonId],
         enabled,
+        networkMode: "always",
         staleTime: Number.POSITIVE_INFINITY,
         refetchOnWindowFocus: false,
         queryFn: async (): Promise<LessonContent> => {

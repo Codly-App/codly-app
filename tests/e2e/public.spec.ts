@@ -33,3 +33,15 @@ for (const path of ["/courses/", "/profile/", "/history/", "/ranking/"]) {
         await expect(page).toHaveURL(/\/login\/?$/);
     });
 }
+
+test("abre sem internet depois da primeira visita", async ({
+    page,
+    context,
+}) => {
+    await page.goto("/login/");
+    await page.evaluate(() => navigator.serviceWorker.ready);
+    await context.setOffline(true);
+    await page.goto("/login/");
+
+    await expect(page.getByRole("button", { name: /google/i })).toBeVisible();
+});
