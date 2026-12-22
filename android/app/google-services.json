@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "426505334472-epqcpptv462r58e1ts64p9i3p8pc7ab5.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "br.app.codly",
+            "certificate_hash": "e1afcc8658949e4920cd8153ccfeeae747534a59"
+          }
+        },
+        {
           "client_id": "426505334472-cdlupt1oek7ckfhcdjtsva8v0v87o5cb.apps.googleusercontent.com",
           "client_type": 3
         }
