@@ -2,6 +2,7 @@
 import { LandingCourses } from "@/components/landing/sections/LandingCourses";
 import { LandingFeatures } from "@/components/landing/sections/LandingFeatures";
 import { LandingHero } from "@/components/landing/sections/LandingHero";
+import { PrivacyLink } from "@/components/ui/navigation/PrivacyLink";
 
 export function LandingMain() {
     return (
@@ -10,7 +11,8 @@ export function LandingMain() {
             <LandingFeatures />
             <LandingCourses />
             <footer className="px-4 py-8 text-center text-sm text-foreground/70">
-                Codly Tecnologia Educacional. Aprenda. Pratique. Evolua.
+                <p>Codly Tecnologia Educacional. Aprenda. Pratique. Evolua.</p>
+                <PrivacyLink />
             </footer>
         </main>
     );

@@ -45,3 +45,12 @@ test("abre sem internet depois da primeira visita", async ({
 
     await expect(page.getByRole("button", { name: /google/i })).toBeVisible();
 });
+
+test("a política de privacidade abre sem login", async ({ page }) => {
+    await page.goto("/privacy/");
+
+    await expect(
+        page.getByRole("heading", { name: "Política de Privacidade" }),
+    ).toBeVisible();
+    await expect(page.getByText("Como excluir sua conta")).toBeVisible();
+});

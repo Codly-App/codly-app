@@ -1,5 +1,6 @@
 // Tela de login: um cartão centralizado com o formulário.
 import { LoginForm } from "@/components/login/sections/LoginForm";
+import { PrivacyLink } from "@/components/ui/navigation/PrivacyLink";
 
 export function LoginMain() {
     return (
@@ -8,6 +9,7 @@ export function LoginMain() {
 
             <div className="w-full max-w-md rounded-3xl bg-surface p-6 shadow-xl shadow-primary/10 ring-1 ring-primary/10 sm:p-9">
                 <LoginForm />
+                <PrivacyLink className="mt-5 block text-center" />
             </div>
         </main>
     );
