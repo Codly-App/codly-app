@@ -2,6 +2,24 @@
     {
         "id": "variaveis-1",
         "intro": "Uma variável guarda um valor com um nome. Você cria com =, como idade = 20. Depois pode usar o nome no lugar do valor, e trocar o valor quando quiser.",
+        "theory": [
+            {
+                "title": "O que é uma variável",
+                "text": "É um nome que guarda um valor. Você cria com um sinal de =, com o nome à esquerda e o valor à direita. Depois, usa o nome no lugar do valor.",
+                "code": "cidade = 'Recife'\nprint(cidade)",
+                "output": "Recife"
+            },
+            {
+                "title": "Trocando o valor",
+                "text": "Um novo = substitui o valor antigo. Dá para usar o próprio valor na conta: o lado direito é calculado primeiro e só depois guardado.",
+                "code": "pontos = 40\npontos = pontos + 2\nprint(pontos)\nprint(type(pontos))",
+                "output": "42\n<class 'int'>"
+            },
+            {
+                "title": "Cuidado",
+                "text": "Um = guarda um valor. Já == é outra coisa: compara dois valores.\n\nMaiúsculas importam: Cor e cor são nomes diferentes. Crie a variável antes de usar, senão dá erro."
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -60,6 +78,25 @@
     {
         "id": "variaveis-2",
         "intro": "input() pede um texto para a pessoa, e o resultado é sempre str. Para fazer conta, converta com int() ou float(). Para montar frases, use f-string: f'Olá, {nome}!' troca {nome} pelo valor.",
+        "theory": [
+            {
+                "title": "Lendo com input()",
+                "text": "input() mostra uma pergunta e espera a pessoa digitar. O resultado é sempre texto (str), mesmo que ela digite números.",
+                "code": "cidade = input('Sua cidade: ')\nprint(cidade)"
+            },
+            {
+                "title": "Convertendo",
+                "text": "Para fazer contas, converta o texto: int() vira número inteiro e float() vira decimal.",
+                "code": "texto = '30'\nn = int(texto)\nprint(n + 1)\nprint(float(texto))",
+                "output": "31\n30.0"
+            },
+            {
+                "title": "f-string",
+                "text": "Com um f antes das aspas, o que estiver entre { } é trocado pelo valor da variável. Sem o f, as chaves aparecem como texto comum.",
+                "code": "bicho = 'gato'\nprint(f'Meu {bicho}')\nprint('Meu {bicho}')",
+                "output": "Meu gato\nMeu {bicho}"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -115,6 +152,26 @@
     {
         "id": "variaveis-3",
         "intro": "Operadores fazem contas: + soma, - subtrai, * multiplica, / divide (sempre dá decimal), // divide e mantém só a parte inteira, % dá o resto e ** é potência.",
+        "theory": [
+            {
+                "title": "Contas básicas",
+                "text": "+ soma, - subtrai, * multiplica e / divide. A divisão com / sempre dá um decimal, mesmo quando é exata. Multiplicar é com *, não com a letra x.",
+                "code": "print(6 * 3)\nprint(9 / 2)\nprint(8 / 4)",
+                "output": "18\n4.5\n2.0"
+            },
+            {
+                "title": "//, % e **",
+                "text": "// é a divisão inteira: quantas vezes um número cabe no outro.\n% é o resto, o que sobra.\n** é a potência.",
+                "code": "print(14 // 4)\nprint(14 % 4)\nprint(3 ** 2)",
+                "output": "3\n2\n9"
+            },
+            {
+                "title": "Guardando o resultado",
+                "text": "Você pode guardar uma conta numa variável e usar depois.",
+                "code": "base = 6\naltura = 3\narea = base * altura\nprint(area)",
+                "output": "18"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -183,6 +240,18 @@
     {
         "id": "variaveis-desafio",
         "intro": "Hora de juntar variáveis, input, f-strings e operadores.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "= guarda um valor. input() lê um texto. f'{x}' coloca o valor no texto, e toda { precisa fechar com }.\n\nContas: * e / vêm antes de + e -. // divisão inteira, % resto, ** potência."
+            },
+            {
+                "title": "Tudo junto",
+                "text": "As linhas rodam em ordem, e cada uma usa o valor mais recente. Dentro das chaves da f-string também cabe uma conta.",
+                "code": "saldo = 50\nsaldo = saldo - 8\nprint(f'Saldo: {saldo}')\nprint(f'Terça parte: {saldo / 3}')",
+                "output": "Saldo: 42\nTerça parte: 14.0"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",

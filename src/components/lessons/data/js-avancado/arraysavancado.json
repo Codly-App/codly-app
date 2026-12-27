@@ -2,6 +2,26 @@
     {
         "id": "arraysavancado-1",
         "intro": "map cria uma nova lista transformando cada item. filter cria uma nova lista só com os itens que passam em um teste. Nenhum dos dois altera o array original.",
+        "theory": [
+            {
+                "title": "map",
+                "text": "map cria uma lista nova, do mesmo tamanho, aplicando a função a cada item. O array original não muda.",
+                "code": "const v = [2, 5, 7];\nconsole.log(v.map(x => x + 100));\nconsole.log(v);",
+                "output": "[102,105,107]\n[2,5,7]"
+            },
+            {
+                "title": "filter",
+                "text": "filter cria uma lista só com os itens em que o teste dá true. % é o resto da divisão.",
+                "code": "const v = [6, 11, 14, 3];\nconsole.log(v.filter(x => x % 2 === 0));\nconsole.log(v.filter(x => x > 10));",
+                "output": "[6,14]\n[11,14]"
+            },
+            {
+                "title": "Encadeando",
+                "text": "Como o resultado é um array, dá para chamar outro método em seguida. A ordem importa: primeiro filtra, depois transforma.",
+                "code": "const v = [1, 8, 9];\nconst r = v.filter(x => x > 5)\n  .map(x => x - 5);\nconsole.log(r);",
+                "output": "[3,4]"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -40,6 +60,26 @@
     {
         "id": "arraysavancado-2",
         "intro": "reduce junta a lista em um único valor, usando um acumulador. find devolve o primeiro item que passa no teste e findIndex devolve a posição dele (ou -1 se nenhum passar).",
+        "theory": [
+            {
+                "title": "reduce",
+                "text": "Junta a lista em um valor. A função recebe o acumulador e o item; o número depois dela é o valor inicial.",
+                "code": "const v = [2, 3, 4];\nconst prod = v.reduce((ac, x) => ac * x, 1);\nconsole.log(prod);",
+                "output": "24"
+            },
+            {
+                "title": "find e findIndex",
+                "text": "find devolve o primeiro item que passa no teste. findIndex devolve a posição dele, ou -1 se nenhum passar.",
+                "code": "const v = [4, 12, 30];\nconsole.log(v.find(x => x > 10));\nconsole.log(v.findIndex(x => x > 10));\nconsole.log(v.findIndex(x => x > 99));",
+                "output": "12\n1\n-1"
+            },
+            {
+                "title": "Cuidado com { }",
+                "text": "Arrow com chaves precisa de return. Sem chaves, o return é automático. Esquecer isso faz o reduce devolver undefined.",
+                "code": "const v = [1, 2];\nconst s = v.reduce((ac, x) => {\n  return ac + x;\n}, 10);\nconsole.log(s);",
+                "output": "13"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -95,6 +135,26 @@
     {
         "id": "arraysavancado-3",
         "intro": "some confere se pelo menos um item passa no teste e every confere se todos passam. sort ordena a lista: sem função de comparação ele ordena como texto, então para números use (a, b) => a - b.",
+        "theory": [
+            {
+                "title": "some e every",
+                "text": "some: pelo menos um item passa? every: todos passam? Os dois respondem true ou false.",
+                "code": "const t = [18, 22, 31];\nconsole.log(t.some(x => x > 30));\nconsole.log(t.every(x => x > 20));",
+                "output": "true\nfalse"
+            },
+            {
+                "title": "sort",
+                "text": "Para números, passe (a, b) => a - b (crescente) ou b - a (decrescente). sort muda o próprio array.",
+                "code": "const v = [40, 5, 100];\nv.sort((a, b) => a - b);\nconsole.log(v);\nv.sort((a, b) => b - a);\nconsole.log(v);",
+                "output": "[5,40,100]\n[100,40,5]"
+            },
+            {
+                "title": "Cuidado",
+                "text": "Sem a função, sort compara como texto, letra por letra: '2' vem depois de '15'. Para criar e somar, combine map e reduce.",
+                "code": "const v = [2, 15, 30];\nv.sort();\nconsole.log(v);",
+                "output": "[15,2,30]"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -152,6 +212,20 @@
     {
         "id": "arraysavancado-desafio",
         "intro": "Os métodos de array devolvem arrays (ou um valor), então dá para encadear: filter, depois map, depois reduce. Cada passo recebe o resultado do anterior.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "map transforma, filter escolhe, reduce junta em um valor. length é uma propriedade: use sem parênteses.",
+                "code": "const nomes = ['Iva', 'Téo'];\nconsole.log(nomes.length);",
+                "output": "2"
+            },
+            {
+                "title": "Cadeia de métodos",
+                "text": "Cada passo recebe o resultado do anterior. Em listas de objetos, leia a chave com o ponto.",
+                "code": "const v = [{ h: 3 }, { h: 9 }];\nconst t = v\n  .filter(i => i.h > 1)\n  .map(i => i.h)\n  .reduce((s, h) => s + h, 0);\nconsole.log(t);",
+                "output": "12"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",

@@ -2,6 +2,25 @@
     {
         "id": "flexbox-1",
         "intro": "Flexbox organiza itens em uma linha ou coluna. O elemento pai (container) recebe display: flex e os filhos diretos viram itens flex. flex-direction define a direção: row (padrão, da esquerda para a direita) ou column (de cima para baixo). Existem também row-reverse e column-reverse.",
+        "theory": [
+            {
+                "title": "display: flex",
+                "text": "Coloque display: flex no elemento pai (o container). Os filhos diretos viram itens flex e ficam lado a lado.",
+                "code": "<style>\n  ul {\n    display: flex;\n    list-style: none;\n    padding: 0;\n    gap: 12px;\n  }\n</style>\n<ul>\n  <li>Azul</li><li>Verde</li>\n</ul>",
+                "html": "<style>\n  ul {\n    display: flex;\n    list-style: none;\n    padding: 0;\n    gap: 12px;\n  }\n</style>\n<ul>\n  <li>Azul</li><li>Verde</li>\n</ul>"
+            },
+            {
+                "title": "Direção",
+                "text": "flex-direction: row (padrão) vai da esquerda para a direita; column, de cima para baixo. Com -reverse no fim, a ordem se inverte.",
+                "code": "<style>\n  div {\n    display: flex;\n    flex-direction: column-reverse;\n  }\n</style>\n<div>\n  <p>Primeiro</p>\n  <p>Segundo</p>\n</div>",
+                "html": "<style>\n  div {\n    display: flex;\n    flex-direction: column-reverse;\n  }\n</style>\n<div>\n  <p>Primeiro</p>\n  <p>Segundo</p>\n</div>"
+            },
+            {
+                "title": "Cuidado",
+                "text": "O valor é exatamente flex, no display. E a regra vai no pai, não em cada filho.",
+                "code": ".galeria {\n  display: flex;\n  flex-direction: row;\n}"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -69,6 +88,24 @@
     {
         "id": "flexbox-2",
         "intro": "justify-content alinha os itens no eixo principal (em row, na horizontal) e align-items alinha no eixo transversal (em row, na vertical). Valores: flex-start (padrão de justify-content), center, flex-end e space-between (primeiro item no início, último no fim e espaço igual entre os outros). Em flex-direction: column os eixos se invertem: justify-content passa a agir na vertical.",
+        "theory": [
+            {
+                "title": "justify-content",
+                "text": "Alinha no eixo principal (em row, a horizontal): flex-start (padrão), center, flex-end ou space-between (pontas, com espaço igual entre os itens).",
+                "code": "<style>\n  div {\n    display: flex;\n    justify-content: flex-end;\n    gap: 10px;\n  }\n</style>\n<div>\n  <button>Não</button>\n  <button>Sim</button>\n</div>",
+                "html": "<style>\n  div {\n    display: flex;\n    justify-content: flex-end;\n    gap: 10px;\n  }\n</style>\n<div>\n  <button>Não</button>\n  <button>Sim</button>\n</div>"
+            },
+            {
+                "title": "align-items",
+                "text": "Alinha no eixo transversal (em row, a vertical). Para o efeito aparecer, o container precisa ser mais alto que os itens.",
+                "code": "<style>\n  div {\n    display: flex;\n    height: 120px;\n    align-items: flex-end;\n    background-color: #e0f2fe;\n  }\n</style>\n<div><b>No chão</b></div>",
+                "html": "<style>\n  div {\n    display: flex;\n    height: 120px;\n    align-items: flex-end;\n    background-color: #e0f2fe;\n  }\n</style>\n<div><b>No chão</b></div>"
+            },
+            {
+                "title": "Eixos em column",
+                "text": "Em flex-direction: column os eixos trocam: justify-content age na vertical e align-items na horizontal. gap dá o espaço entre os itens.\nUse só valores válidos: \"middle\" não existe aqui."
+            }
+        ],
         "exercises": [
             {
                 "kind": "match",
@@ -136,6 +173,25 @@
     {
         "id": "flexbox-3",
         "intro": "gap cria espaço entre os itens, sem margin. flex-wrap: wrap permite que os itens passem para a próxima linha quando não cabem; o padrão é nowrap (tudo em uma linha só). Em um item, flex: 1 faz ele crescer e dividir o espaço livre igualmente com os outros itens que também têm flex: 1.",
+        "theory": [
+            {
+                "title": "gap e flex-wrap",
+                "text": "gap cria espaço entre os itens. O padrão é nowrap (uma linha só); com flex-wrap: wrap, o que não cabe desce para a linha de baixo.",
+                "code": "<style>\n  div {\n    display: flex;\n    flex-wrap: wrap;\n    gap: 8px;\n  }\n  span {\n    width: 130px;\n    background-color: #fde68a;\n  }\n</style>\n<div><span>A</span><span>B</span>\n<span>C</span></div>",
+                "html": "<style>\n  div {\n    display: flex;\n    flex-wrap: wrap;\n    gap: 8px;\n  }\n  span {\n    width: 130px;\n    background-color: #fde68a;\n  }\n</style>\n<div><span>A</span><span>B</span>\n<span>C</span></div>"
+            },
+            {
+                "title": "flex: 1",
+                "text": "Vai no item, não no container. Os itens com flex: 1 crescem e dividem o espaço igualmente. Ex.: 3 itens em 300px, sem gap, ficam com 100px cada.",
+                "code": "<style>\n  div { display: flex; gap: 6px; }\n  p {\n    flex: 1;\n    background-color: #d1fae5;\n  }\n</style>\n<div><p>X</p><p>Y</p><p>Z</p></div>",
+                "html": "<style>\n  div { display: flex; gap: 6px; }\n  p {\n    flex: 1;\n    background-color: #d1fae5;\n  }\n</style>\n<div><p>X</p><p>Y</p><p>Z</p></div>"
+            },
+            {
+                "title": "Container e itens",
+                "text": "O container abre primeiro, os filhos ficam dentro e ele fecha por último.",
+                "code": "<div class=\"fotos\">\n  <img src=\"1.png\" alt=\"Rio\">\n  <img src=\"2.png\" alt=\"Serra\">\n</div>"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -226,6 +282,19 @@
     {
         "id": "flexbox-desafio",
         "intro": "Flexbox completo: direção, alinhamento, gap e wrap.",
+        "theory": [
+            {
+                "title": "Revisão: alinhar",
+                "text": "justify-content age no eixo principal; align-items no outro. O padrão de align-items é stretch: os itens esticam. Em column, o eixo principal é vertical.",
+                "code": "<style>\n  div {\n    display: flex;\n    flex-direction: column;\n    justify-content: center;\n    height: 150px;\n    background-color: #ede9fe;\n  }\n</style>\n<div><b>Meio</b></div>",
+                "html": "<style>\n  div {\n    display: flex;\n    flex-direction: column;\n    justify-content: center;\n    height: 150px;\n    background-color: #ede9fe;\n  }\n</style>\n<div><b>Meio</b></div>"
+            },
+            {
+                "title": "Revisão: espaço e quebra",
+                "text": "gap separa os itens, flex-wrap: wrap permite quebrar linha e flex: 1 divide o espaço. Cada declaração usa dois-pontos (:) e termina com ponto e vírgula.",
+                "code": ".grade {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 20px;\n}"
+            }
+        ],
         "exercises": [
             {
                 "kind": "code",

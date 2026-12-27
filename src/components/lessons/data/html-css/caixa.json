@@ -2,6 +2,24 @@
     {
         "id": "caixa-1",
         "intro": "Todo elemento é uma caixa com quatro camadas, de dentro para fora: conteúdo (content), espaço interno (padding), borda (border) e espaço externo (margin). O padding fica dentro da borda e a margin fica fora dela. A borda usa três valores: espessura, estilo e cor, como border: 2px solid black.",
+        "theory": [
+            {
+                "title": "Tudo é uma caixa",
+                "text": "De dentro para fora: conteúdo (content), padding (espaço interno), border (borda) e margin (espaço externo, que afasta os vizinhos).",
+                "code": "<style>\n  p {\n    padding: 16px;\n    border: 4px solid teal;\n    margin: 24px;\n    background-color: #cdeee9;\n  }\n</style>\n<p>Uma caixa</p>",
+                "html": "<style>\n  p {\n    padding: 16px;\n    border: 4px solid teal;\n    margin: 24px;\n    background-color: #cdeee9;\n  }\n</style>\n<p>Uma caixa</p>"
+            },
+            {
+                "title": "A borda",
+                "text": "border usa três valores: espessura, estilo e cor. O estilo pode ser, por exemplo, dashed (tracejada), dotted (pontilhada) ou solid (contínua).",
+                "code": "img {\n  border: 3px dashed gray;\n}"
+            },
+            {
+                "title": "Não esqueça a unidade",
+                "text": "Um número diferente de 0 precisa de unidade, como px. Sem ela, o navegador ignora a declaração.",
+                "code": "h2 {\n  padding: 12px;\n  margin: 0;\n}"
+            }
+        ],
         "exercises": [
             {
                 "kind": "order",
@@ -42,6 +60,24 @@
     {
         "id": "caixa-2",
         "intro": "No atalho de 4 valores, a ordem é cima, direita, baixo, esquerda (sentido horário): margin: 10px 20px 30px 40px. Com 2 valores, o primeiro é cima e baixo e o segundo é esquerda e direita. Com 1 valor, vale para os 4 lados. Por padrão (content-box), width mede só o conteúdo; padding e borda somam à largura total. Com box-sizing: border-box, width já inclui padding e borda.",
+        "theory": [
+            {
+                "title": "Atalhos",
+                "text": "1 valor: os 4 lados.\n2 valores: cima/baixo, lados.\n3 valores: cima, lados, baixo.\n4 valores: cima, direita, baixo, esquerda (sentido horário).",
+                "code": "margin: 6px;\nmargin: 6px 12px;\nmargin: 6px 12px 18px;\nmargin: 6px 12px 18px 24px;"
+            },
+            {
+                "title": "Largura total",
+                "text": "No padrão (content-box), width mede só o conteúdo. Padding e borda somam dos dois lados.\nAqui: 300 + 15×2 + 3×2 = 336px.",
+                "code": "div {\n  width: 300px;\n  padding: 15px;\n  border: 3px solid black;\n}"
+            },
+            {
+                "title": "border-box",
+                "text": "Com box-sizing: border-box, o width já inclui padding e borda. E margin: 0 auto zera cima/baixo e centraliza um bloco na horizontal.",
+                "code": "<style>\n  div {\n    box-sizing: border-box;\n    width: 180px;\n    padding: 20px;\n    margin: 0 auto;\n    border: 5px solid olive;\n  }\n</style>\n<div>Total: 180px</div>",
+                "html": "<style>\n  div {\n    box-sizing: border-box;\n    width: 180px;\n    padding: 20px;\n    margin: 0 auto;\n    border: 5px solid olive;\n  }\n</style>\n<div>Total: 180px</div>"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -95,6 +131,26 @@
     {
         "id": "caixa-3",
         "intro": "A propriedade display define como o elemento se comporta. block ocupa a linha toda e aceita width e height (como div e p). inline fica na linha do texto e ignora width e height (como span e a). inline-block fica na linha, mas aceita width e height. none esconde o elemento e ele não ocupa espaço. Para centralizar um bloco com largura definida, use margin: 0 auto.",
+        "theory": [
+            {
+                "title": "block e inline",
+                "text": "block ocupa a linha toda e aceita width e height (como div e p). inline fica no meio do texto e ignora essas medidas (como span e a).",
+                "code": "<style>\n  div { background-color: #ffd9a0; }\n  span { background-color: #b8e0ff; }\n</style>\n<div>Sou block</div>\n<span>inline</span>\n<span>inline</span>",
+                "html": "<style>\n  div { background-color: #ffd9a0; }\n  span { background-color: #b8e0ff; }\n</style>\n<div>Sou block</div>\n<span>inline</span>\n<span>inline</span>"
+            },
+            {
+                "title": "inline-block e none",
+                "text": "inline-block fica na linha, mas aceita width e height. none esconde o elemento, que não ocupa espaço. O valor \"hidden\" não existe em display.",
+                "code": "<style>\n  b {\n    display: inline-block;\n    width: 90px;\n    height: 40px;\n    background-color: #c9f2c7;\n  }\n  i { display: none; }\n</style>\n<b>Um</b> <b>Dois</b> <i>Sumi</i>",
+                "html": "<style>\n  b {\n    display: inline-block;\n    width: 90px;\n    height: 40px;\n    background-color: #c9f2c7;\n  }\n  i { display: none; }\n</style>\n<b>Um</b> <b>Dois</b> <i>Sumi</i>"
+            },
+            {
+                "title": "Centralizar um bloco",
+                "text": "Dê uma largura ao bloco e use margin: 0 auto: a sobra é dividida igualmente entre os lados.",
+                "code": "<style>\n  div {\n    width: 160px;\n    margin: 0 auto;\n    background-color: #ffd1dc;\n  }\n</style>\n<div>No meio</div>",
+                "html": "<style>\n  div {\n    width: 160px;\n    margin: 0 auto;\n    background-color: #ffd1dc;\n  }\n</style>\n<div>No meio</div>"
+            }
+        ],
         "exercises": [
             {
                 "kind": "match",
@@ -187,6 +243,19 @@
     {
         "id": "caixa-desafio",
         "intro": "Modelo de caixa completo: padding, margin, borda, tamanho e display.",
+        "theory": [
+            {
+                "title": "Revisão: espaços e largura",
+                "text": "Ordem, de fora para dentro: margin, border, padding, content.\nAtalhos seguem o sentido horário.\nNo content-box: largura = width + padding×2 + borda×2.",
+                "code": "padding: 2px 4px 6px 8px;\nmargin: 12px 24px 0;"
+            },
+            {
+                "title": "Revisão: aparência e display",
+                "text": "border: espessura estilo cor. border-radius arredonda os cantos. box-sizing: border-box inclui padding e borda no width. margin: 0 auto centraliza.",
+                "code": "<style>\n  div {\n    border: 3px dotted navy;\n    border-radius: 20px;\n    padding: 14px 28px;\n    width: 200px;\n    margin: 0 auto;\n  }\n</style>\n<div>Convite</div>",
+                "html": "<style>\n  div {\n    border: 3px dotted navy;\n    border-radius: 20px;\n    padding: 14px 28px;\n    width: 200px;\n    margin: 0 auto;\n  }\n</style>\n<div>Convite</div>"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",

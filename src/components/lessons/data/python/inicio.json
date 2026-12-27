@@ -2,6 +2,24 @@
     {
         "id": "inicio-1",
         "intro": "Python é uma linguagem de programação fácil de ler. Para mostrar algo na tela, use print(). Textos ficam entre aspas, como print('Olá!'). O programa roda de cima para baixo, uma linha por vez.",
+        "theory": [
+            {
+                "title": "O que é o print",
+                "text": "print() mostra algo na tela. O que você quer mostrar vai dentro dos parênteses. Textos ficam entre aspas, que servem só para marcar o texto e não aparecem."
+            },
+            {
+                "title": "Vários valores e linhas",
+                "text": "Cada print ocupa uma linha, e as linhas rodam de cima para baixo. Com vírgula, um print mostra vários valores separados por espaço.",
+                "code": "print('Boa noite')\nprint('Sou', 'o', 'Caio')",
+                "output": "Boa noite\nSou o Caio"
+            },
+            {
+                "title": "Cuidado",
+                "text": "Toda aspa que abre precisa fechar, e todo parêntese também. Escreva print em letras minúsculas. Outras linguagens usam outros comandos, mas no Python é print().",
+                "code": "print('Até logo')",
+                "output": "Até logo"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -48,6 +66,22 @@
     {
         "id": "inicio-2",
         "intro": "Comentários são notas para quem lê o código. Tudo que vem depois de # na linha é ignorado pelo Python. Eles não aparecem na tela.",
+        "theory": [
+            {
+                "title": "O que é um comentário",
+                "text": "Um comentário é uma nota para quem lê o código. Ele começa com #. O Python ignora tudo do # até o fim da linha."
+            },
+            {
+                "title": "Exemplo",
+                "text": "O comentário pode ocupar a linha toda ou vir depois de um comando. Nada dele aparece na tela.",
+                "code": "# saudação inicial\nprint('Bem-vindo')  # isto é ignorado\nprint('Vamos lá')",
+                "output": "Bem-vindo\nVamos lá"
+            },
+            {
+                "title": "Cuidado",
+                "text": "Em Python só o # cria comentário. Os símbolos // e -- são de outras linguagens e não funcionam aqui.\n\nLembre também: 'casa' é um texto (string) e 7 é um número inteiro."
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -107,6 +141,24 @@
     {
         "id": "inicio-3",
         "intro": "Todo valor tem um tipo. Os principais são int (inteiro, como 42), float (decimal, como 3.14), str (texto, como 'Oi') e bool (True ou False). A função type() mostra o tipo.",
+        "theory": [
+            {
+                "title": "Tipos de valores",
+                "text": "Todo valor tem um tipo:\nint: inteiro, como 7\nfloat: decimal, como 1.75\nstr: texto, como 'casa'\nbool: True ou False\n\nO número decimal usa ponto, não vírgula."
+            },
+            {
+                "title": "A função type()",
+                "text": "type() diz o tipo de um valor. Use dentro do print para ver a resposta na tela.",
+                "code": "print(type(100))\nprint(type(0.5))\nprint(type(False))",
+                "output": "<class 'int'>\n<class 'float'>\n<class 'bool'>"
+            },
+            {
+                "title": "Cuidado",
+                "text": "Entre aspas é sempre texto, mesmo parecendo número. Já True e False não têm aspas e começam com letra maiúscula: true e false dão erro.",
+                "code": "print(type('2.0'))",
+                "output": "<class 'str'>"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -185,6 +237,18 @@
     {
         "id": "inicio-desafio",
         "intro": "Hora de juntar tudo: print, comentários e tipos de valores.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "print() mostra valores na tela, com parênteses. # começa um comentário, que é ignorado. type() diz o tipo: int, float, str ou bool."
+            },
+            {
+                "title": "Tudo junto",
+                "text": "Entre aspas é texto: o Python mostra exatamente o que está escrito, sem fazer conta.",
+                "code": "# exemplo de revisão\nprint('10 - 4')\nprint(10 - 4)\nprint(type('10'))",
+                "output": "10 - 4\n6\n<class 'str'>"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",

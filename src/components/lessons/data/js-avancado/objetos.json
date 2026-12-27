@@ -2,6 +2,26 @@
     {
         "id": "objetos-1",
         "intro": "A desestruturação tira valores de um objeto ou array direto para variáveis: const { nome } = pessoa e const [a, b] = lista. Em objetos vale o nome da chave, em arrays vale a posição.",
+        "theory": [
+            {
+                "title": "Desestruturar objetos",
+                "text": "Tira valores direto para variáveis. O nome entre chaves precisa ser igual ao da propriedade.",
+                "code": "const bola = { cor: 'azul', peso: 2 };\nconst { cor, peso } = bola;\nconsole.log(cor, peso);",
+                "output": "azul 2"
+            },
+            {
+                "title": "Desestruturar arrays",
+                "text": "Com colchetes, vale a posição: o primeiro nome pega o primeiro item, e assim por diante.",
+                "code": "const [ouro, prata] = ['Lu', 'Davi', 'Caio'];\nconsole.log(ouro);\nconsole.log(prata);",
+                "output": "Lu\nDavi"
+            },
+            {
+                "title": "Valor padrão",
+                "text": "Use = para um valor reserva. Ele só vale quando a propriedade não existe (é undefined).",
+                "code": "const { x, y = 9 } = { x: 4 };\nconsole.log(x, y);",
+                "output": "4 9"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -42,6 +62,26 @@
     {
         "id": "objetos-2",
         "intro": "O spread (...) espalha os itens de um array ou as propriedades de um objeto, e serve para copiar e juntar. O rest (...) faz o contrário: junta o que sobrou em uma lista, nos parâmetros ou na desestruturação.",
+        "theory": [
+            {
+                "title": "Spread (...)",
+                "text": "Espalha os itens dentro de outro array ou objeto. Ótimo para copiar e acrescentar. O que vem depois sobrescreve chaves iguais.",
+                "code": "const v = [7, 8];\nconsole.log([0, ...v]);\nconst o = { nivel: 1, vidas: 3 };\nconsole.log({ ...o, nivel: 2 });",
+                "output": "[0,7,8]\n{\"nivel\":2,\"vidas\":3}"
+            },
+            {
+                "title": "Rest (...)",
+                "text": "Faz o contrário: junta o que sobrou em um array, em parâmetros ou na desestruturação.",
+                "code": "function contar(...itens) {\n  return itens.length;\n}\nconsole.log(contar('a', 'b'));\nconst [p, ...resto] = [5, 6, 7];\nconsole.log(resto);",
+                "output": "2\n[6,7]"
+            },
+            {
+                "title": "Cuidado",
+                "text": "Sem os três pontos, o objeto entra inteiro como uma propriedade.",
+                "code": "const a = { id: 1 };\nconsole.log({ a });\nconsole.log({ ...a });",
+                "output": "{\"a\":{\"id\":1}}\n{\"id\":1}"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -101,6 +141,26 @@
     {
         "id": "objetos-3",
         "intro": "Object.keys, Object.values e Object.entries listam as chaves, os valores e os pares [chave, valor] de um objeto. O optional chaining (?.) lê uma propriedade sem dar erro quando o valor é null ou undefined, e ?? usa um valor padrão só nesses casos.",
+        "theory": [
+            {
+                "title": "keys, values, entries",
+                "text": "Listam as chaves, os valores ou os pares [chave, valor] de um objeto.",
+                "code": "const e = { sp: 11, rj: 21 };\nconsole.log(Object.keys(e));\nconsole.log(Object.values(e));\nconsole.log(Object.entries(e));",
+                "output": "[\"sp\",\"rj\"]\n[11,21]\n[[\"sp\",11],[\"rj\",21]]"
+            },
+            {
+                "title": "?. e ??",
+                "text": "?. lê sem erro se o valor antes for null ou undefined. ?? dá um padrão só nesses dois casos. Já || troca qualquer valor falso, como 0 ou false.",
+                "code": "const p = {};\nconsole.log(p.pet?.nome);\nconsole.log(p.apelido ?? 'sem');\nconsole.log(false ?? 1, false || 1);",
+                "output": "undefined\nsem\nfalse 1"
+            },
+            {
+                "title": "Template com crases",
+                "text": "Entre crases, ${ } coloca um valor dentro do texto. Fica bom junto com a desestruturação.",
+                "code": "const { item, qtd } = { item: 'uva', qtd: 6 };\nconsole.log(`Levei ${qtd} de ${item}`);",
+                "output": "Levei 6 de uva"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -166,6 +226,20 @@
     {
         "id": "objetos-desafio",
         "intro": "Juntando tudo: desestruture com valores padrão, copie objetos com spread, percorra com Object.entries e leia com segurança usando ?. e ??.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "{ a, b = 1 } desestrutura com padrão, ...obj copia (o último vence), ?. protege a leitura e ?? dá o padrão. Chamar um método de undefined dá TypeError.",
+                "code": "const c = { som: null };\nconsole.log(c.som?.volume ?? 5);\nconst { zoom = 2 } = c;\nconsole.log(zoom.toFixed(1));",
+                "output": "5\n2.0"
+            },
+            {
+                "title": "Percorrendo pares",
+                "text": "Object.entries com for...of entrega um par por volta, que você separa em duas variáveis.",
+                "code": "const n = { Bia: 8, Gil: 6 };\nfor (const [k, v] of Object.entries(n)) {\n  console.log(k + ': ' + v);\n}",
+                "output": "Bia: 8\nGil: 6"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",

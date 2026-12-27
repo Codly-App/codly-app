@@ -17,6 +17,12 @@
     --primary: #7c3aed;
     --primary-strong: #5b21b6;
     --on-primary: #ffffff;
+    /* certificado: sempre claro, para imprimir igual em qualquer tema */
+    --cert-paper: #fffdf8;
+    --cert-ink: #1f1535;
+    --cert-muted: #6b6480;
+    --cert-accent: #5b21b6;
+    --cert-gold: #b8912f;
 }
 
 /*(tema escuro) */

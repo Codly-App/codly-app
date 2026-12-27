@@ -2,6 +2,24 @@
     {
         "id": "estrutura-1",
         "intro": "HTML é feito de tags entre < >. Uma tag de abertura (<p>) e uma de fechamento (</p>, com barra) envolvem o conteúdo e formam um elemento. <h1> a <h6> são títulos (h1 é o maior e mais importante), <p> é parágrafo, <strong> marca texto importante, <em> marca ênfase e <br> quebra a linha.",
+        "theory": [
+            {
+                "title": "Tags e elementos",
+                "text": "HTML usa tags entre < > para dizer o que cada parte é. A tag de abertura, o conteúdo e a de fechamento (com /) formam um elemento.",
+                "code": "<p>Gosto de café.</p>"
+            },
+            {
+                "title": "Títulos e destaques",
+                "text": "De <h1> (o maior) a <h6> (o menor) são títulos. <p> é parágrafo, <strong> é texto importante e <em> dá ênfase. <br> quebra a linha e não tem fechamento.",
+                "code": "<h1>Diário</h1>\n<h3>Segunda</h3>\n<p>Hoje <strong>choveu</strong>\n<br>e <em>muito</em>.</p>",
+                "html": "<h1>Diário</h1>\n<h3>Segunda</h3>\n<p>Hoje <strong>choveu</strong>\n<br>e <em>muito</em>.</p>"
+            },
+            {
+                "title": "Cuidado ao fechar",
+                "text": "A tag de fechamento precisa ter o mesmo nome da abertura. Abrir um <h3> e fechar com </h4> está errado.",
+                "code": "<h3>Certo</h3>\n<p>Também <em>certo</em></p>"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -59,6 +77,23 @@
     {
         "id": "estrutura-2",
         "intro": "Todo documento HTML segue uma estrutura: <!DOCTYPE html> avisa que é HTML5, <html> envolve tudo, <head> guarda informações da página (como <title> e <meta>) e <body> guarda o que aparece na tela. O atributo lang diz o idioma e charset define os acentos corretos.",
+        "theory": [
+            {
+                "title": "O esqueleto da página",
+                "text": "Todo documento começa com <!DOCTYPE html>, que avisa que é HTML5. O <html> envolve o resto e tem duas partes: <head> e <body>.",
+                "code": "<!DOCTYPE html>\n<html>\n  <head></head>\n  <body></body>\n</html>"
+            },
+            {
+                "title": "head e body",
+                "text": "No <head> ficam informações da página, como o <title> (texto da aba). No <body> fica tudo o que aparece na tela.",
+                "code": "<head>\n  <title>Padaria</title>\n</head>\n<body>\n  <p>Pão quentinho!</p>\n</body>"
+            },
+            {
+                "title": "Idioma e acentos",
+                "text": "O atributo lang, na tag <html>, diz o idioma (en é inglês, pt-BR é português do Brasil). O charset, numa <meta>, evita acentos quebrados: o mais usado é UTF-8.\nConfira também a escrita das tags: uma letra trocada já não funciona.",
+                "code": "<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n</head>"
+            }
+        ],
         "exercises": [
             {
                 "kind": "order",
@@ -131,6 +166,26 @@
     {
         "id": "estrutura-3",
         "intro": "O link usa a tag <a> com o atributo href, que guarda o destino. A imagem usa <img> com src (o caminho do arquivo) e alt (texto que descreve a imagem). <img> não tem tag de fechamento. Para abrir um link em outra aba, use target=\"_blank\".",
+        "theory": [
+            {
+                "title": "Links",
+                "text": "A tag <a> cria um link. O destino vai no atributo href, e o texto entre as tags é o que se vê. Com target=\"_blank\", abre em outra aba.",
+                "code": "<a href=\"https://example.com\"\n   target=\"_blank\">\n  Ver receitas\n</a>",
+                "html": "<a href=\"https://example.com\"\n   target=\"_blank\">\n  Ver receitas\n</a>"
+            },
+            {
+                "title": "Imagens",
+                "text": "A <img> não tem tag de fechamento. O src é o caminho do arquivo e o alt descreve a imagem, para leitores de tela e para quando ela não carrega.",
+                "code": "<img src=\"praia.png\"\n     alt=\"Praia ao sol\">",
+                "html": "<img src=\"praia.png\"\n     alt=\"Praia ao sol\">"
+            },
+            {
+                "title": "Cada um no seu lugar",
+                "text": "href é do link e src é da imagem: trocar os dois é um erro comum. Atributos ficam sempre dentro da tag de abertura.",
+                "code": "<h2>Meu pet</h2>\n<p>Este é o Rex.</p>\n<a href=\"https://example.com\">\n  Mais fotos\n</a>",
+                "html": "<h2>Meu pet</h2>\n<p>Este é o Rex.</p>\n<a href=\"https://example.com\">\n  Mais fotos\n</a>"
+            }
+        ],
         "exercises": [
             {
                 "kind": "code",
@@ -226,6 +281,19 @@
     {
         "id": "estrutura-desafio",
         "intro": "Hora de juntar tudo: estrutura do documento, títulos, parágrafos, links e imagens.",
+        "theory": [
+            {
+                "title": "Revisão: a estrutura",
+                "text": "A ordem é: doctype, <html>, <head> (com meta e title), </head>, <body> com o conteúdo, </body> e </html>.",
+                "code": "<!DOCTYPE html>\n<html lang=\"pt-BR\">\n<head>\n  <title>Clube</title>\n</head>\n<body></body>\n</html>"
+            },
+            {
+                "title": "Revisão: o conteúdo",
+                "text": "Títulos, parágrafos, links e imagens se combinam. Quem abre por último fecha primeiro. A <img> não fecha.",
+                "code": "<h2>Trilhas</h2>\n<p>Leve <strong>água</strong>.\n<a href=\"/mapa\">Mapa</a></p>\n<img src=\"m.png\" alt=\"Morro\">",
+                "html": "<h2>Trilhas</h2>\n<p>Leve <strong>água</strong>.\n<a href=\"/mapa\">Mapa</a></p>\n<img src=\"m.png\" alt=\"Morro\">"
+            }
+        ],
         "exercises": [
             {
                 "kind": "order",

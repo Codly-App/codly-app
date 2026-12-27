@@ -2,6 +2,24 @@
     {
         "id": "lacos-1",
         "intro": "O laço for repete um bloco de código um número conhecido de vezes. Ele tem início, condição e passo: for (let i = 0; i < 3; i++) repete 3 vezes.",
+        "theory": [
+            {
+                "title": "Repetindo com for",
+                "text": "O for tem três partes: início; condição; passo. Ele repete enquanto a condição for true. i++ soma 1 ao contador.",
+                "code": "for (let i = 5; i < 8; i++) {\n  console.log(i);\n}",
+                "output": "5\n6\n7"
+            },
+            {
+                "title": "Somando no laço",
+                "text": "Crie o total antes do laço. total += i é o mesmo que total = total + i. Mostre depois de fechar o }.",
+                "code": "let total = 0;\nfor (let i = 2; i <= 4; i++) {\n  total += i;\n}\nconsole.log(total);",
+                "output": "9"
+            },
+            {
+                "title": "Cuidado com o limite",
+                "text": "< para antes do número final; <= inclui o número final. Confira isso para não repetir uma vez a mais ou a menos."
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -35,6 +53,22 @@
     {
         "id": "lacos-2",
         "intro": "O while repete enquanto a condição for verdadeira. Use quando não sabe quantas vezes vai repetir. Lembre de mudar algo dentro do laço, senão ele nunca termina.",
+        "theory": [
+            {
+                "title": "while",
+                "text": "Repete enquanto a condição for true. O contador é criado antes e muda dentro do laço. n-- tira 1 e n++ soma 1.",
+                "code": "let n = 10;\nwhile (n > 7) {\n  console.log(n);\n  n--;\n}",
+                "output": "10\n9\n8"
+            },
+            {
+                "title": "Laço infinito",
+                "text": "Se a condição nunca ficar false, o laço não acaba e o programa trava. Confira se o contador anda na direção certa."
+            },
+            {
+                "title": "Qual usar?",
+                "text": "for: quando você sabe quantas vezes repetir. while: quando depende de uma condição. Dentro de um laço, break encerra tudo e continue pula para a próxima volta."
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -90,6 +124,24 @@
     {
         "id": "lacos-3",
         "intro": "break encerra o laço na hora. continue pula a volta atual e segue para a próxima. Os dois costumam ficar dentro de um if.",
+        "theory": [
+            {
+                "title": "break",
+                "text": "Encerra o laço na hora, mesmo que a condição ainda seja true.",
+                "code": "for (let i = 10; i <= 50; i += 10) {\n  if (i === 30) break;\n  console.log(i);\n}",
+                "output": "10\n20"
+            },
+            {
+                "title": "continue",
+                "text": "Pula o resto da volta atual e segue para a próxima.",
+                "code": "for (let i = 7; i <= 9; i++) {\n  if (i === 8) continue;\n  console.log(i);\n}",
+                "output": "7\n9"
+            },
+            {
+                "title": "Cuidado no while",
+                "text": "O contador precisa caminhar até o fim da condição. Em while (x > 0), aumentar x faz o laço rodar para sempre: ali é preciso diminuir com x--."
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -141,6 +193,20 @@
     {
         "id": "lacos-desafio",
         "intro": "Use laços para somar, filtrar e contar. Combine for, while, if, break e continue.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "for e while repetem, break para e continue pula. i % 2 === 0 é true quando i é par.",
+                "code": "let pares = 0;\nfor (let i = 1; i <= 7; i++) {\n  if (i % 2 !== 0) continue;\n  pares++;\n}\nconsole.log(pares);",
+                "output": "3"
+            },
+            {
+                "title": "Acumulando",
+                "text": "Crie o acumulador antes, atualize dentro e mostre depois do laço para aparecer uma vez só.",
+                "code": "let produto = 1;\nlet k = 1;\nwhile (k <= 4) {\n  produto = produto * k;\n  k++;\n}\nconsole.log(produto);",
+                "output": "24"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",

@@ -1,5 +1,6 @@
 // Menu do perfil com os atalhos para as outras telas e o botão de sair.
 import {
+    FiAward,
     FiClock,
     FiSettings,
     FiShield,
@@ -15,6 +16,11 @@ export function ProfileMenu() {
                 href="/history"
                 icon={<FiClock />}
                 label="Histórico de estudo"
+            />
+            <MenuItem
+                href="/certificates"
+                icon={<FiAward />}
+                label="Certificados"
             />
             <MenuItem href="/plans" icon={<FiStar />} label="Planos" />
             <MenuItem

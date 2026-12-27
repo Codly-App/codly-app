@@ -2,6 +2,24 @@
     {
         "id": "classes-1",
         "intro": "Uma class é um molde para criar objetos. O constructor roda ao criar o objeto com new e guarda os dados em this, e os métodos são as funções da classe.",
+        "theory": [
+            {
+                "title": "class e new",
+                "text": "A classe é um molde. new cria um objeto a partir dela e roda o constructor, que guarda os dados em this (o próprio objeto).",
+                "code": "class Livro {\n  constructor(titulo) {\n    this.titulo = titulo;\n  }\n}\nconst l = new Livro('Duna');\nconsole.log(l.titulo);",
+                "output": "Duna"
+            },
+            {
+                "title": "Métodos",
+                "text": "São funções da classe. Escreva sem a palavra function e use this para ler os dados.",
+                "code": "class Cofre {\n  constructor(v) { this.v = v; }\n  dizer() { return 'Tem ' + this.v; }\n}\nconsole.log(new Cofre(50).dizer());",
+                "output": "Tem 50"
+            },
+            {
+                "title": "Cuidado",
+                "text": "Esquecer o new dá erro. Esquecer o this também: dentro da classe, o dado é this.titulo, e não só titulo."
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -46,6 +64,26 @@
     {
         "id": "classes-2",
         "intro": "Com extends uma classe herda tudo de outra, a classe pai. No constructor da classe filha é obrigatório chamar super(...) antes de usar this, para o pai montar a parte dele.",
+        "theory": [
+            {
+                "title": "Herança",
+                "text": "Com extends, a classe filha ganha tudo da classe pai.",
+                "code": "class Veiculo {\n  andar() { return 'andando'; }\n}\nclass Moto extends Veiculo {}\nconsole.log(new Moto().andar());",
+                "output": "andando"
+            },
+            {
+                "title": "Sobrescrever",
+                "text": "Se a filha cria um método com o mesmo nome, vale o dela.",
+                "code": "class Ave {\n  som() { return 'piu'; }\n}\nclass Pato extends Ave {\n  som() { return 'quack'; }\n}\nconsole.log(new Pato().som());",
+                "output": "quack"
+            },
+            {
+                "title": "super",
+                "text": "Se a filha tem constructor, chame super(...) antes de usar this. Sem isso, dá ReferenceError.",
+                "code": "class A { constructor(x) { this.x = x; } }\nclass B extends A {\n  constructor(x) {\n    super(x);\n    this.y = 2;\n  }\n}\nconsole.log(new B(1));",
+                "output": "{\"x\":1,\"y\":2}"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -106,6 +144,25 @@
     {
         "id": "classes-3",
         "intro": "Um getter (get) cria uma propriedade calculada, lida sem parênteses. Métodos static pertencem à classe e não ao objeto. E os módulos ES dividem o código em arquivos: export disponibiliza algo e import traz de outro arquivo.",
+        "theory": [
+            {
+                "title": "get e static",
+                "text": "get cria uma propriedade calculada, lida sem (). static pertence à classe, não ao objeto.",
+                "code": "class Dado {\n  constructor(n) { this.n = n; }\n  get triplo() { return this.n * 3; }\n  static lados() { return 6; }\n}\nconsole.log(new Dado(4).triplo);\nconsole.log(Dado.lados());",
+                "output": "12\n6"
+            },
+            {
+                "title": "Módulos",
+                "text": "export libera algo para outros arquivos e import traz. export default marca o valor principal.",
+                "code": "// cores.js\nexport const azul = 'blue';\nexport default 'tema';\n\n// app.js\nimport tema, { azul } from './cores.js';"
+            },
+            {
+                "title": "Método que mostra",
+                "text": "Um método pode usar console.log direto. Aí basta chamá-lo no objeto.",
+                "code": "class Robo {\n  constructor(id) { this.id = id; }\n  ligar() {\n    console.log('Robô ' + this.id);\n  }\n}\nnew Robo(7).ligar();",
+                "output": "Robô 7"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -167,6 +224,20 @@
     {
         "id": "classes-desafio",
         "intro": "Juntando tudo: classes com herança, getters e static. Lembre que static e getters não se usam do mesmo jeito: static é chamado na classe, e o getter, no objeto.",
+        "theory": [
+            {
+                "title": "Revisão: static",
+                "text": "Um campo ou método static é chamado pelo nome da classe, nunca pelo objeto criado com new.",
+                "code": "class Fila {\n  static senha = 100;\n  constructor() { Fila.senha++; }\n}\nnew Fila();\nconsole.log(Fila.senha);",
+                "output": "101"
+            },
+            {
+                "title": "Revisão: herança",
+                "text": "extends herda, super() chama o pai, um método repetido substitui o dele e get se lê sem ().",
+                "code": "class Forma {\n  constructor(l) { this.l = l; }\n}\nclass Quadrado extends Forma {\n  get area() { return this.l ** 2; }\n}\nconsole.log(new Quadrado(5).area);",
+                "output": "25"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",

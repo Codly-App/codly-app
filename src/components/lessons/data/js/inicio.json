@@ -2,6 +2,22 @@
     {
         "id": "inicio-1",
         "intro": "JavaScript é uma linguagem de programação que faz as páginas da internet ganharem vida: botões, animações e muito mais. Ela roda no navegador e também em servidores, com o Node.js.",
+        "theory": [
+            {
+                "title": "O que é JavaScript",
+                "text": "É uma linguagem de programação: um jeito de dar ordens ao computador. Nas páginas, o HTML monta o conteúdo, o CSS cuida do visual e o JavaScript cria o comportamento, como reagir a um clique."
+            },
+            {
+                "title": "Onde ele roda",
+                "text": "No navegador (o programa que abre sites) e também em servidores, com o Node.js. Este comando mostra uma mensagem:",
+                "code": "console.log('Meu primeiro código');",
+                "output": "Meu primeiro código"
+            },
+            {
+                "title": "Do código ao resultado",
+                "text": "Primeiro você escreve as ordens. Sozinhas, elas são só um texto parado: quando a página é aberta, o navegador as executa, e só então você vê o efeito na tela."
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -38,6 +54,26 @@
     {
         "id": "inicio-2",
         "intro": "O console é o lugar onde o programa mostra mensagens para você. Use console.log('Oi') para escrever algo nele. Comentários começam com // e o computador os ignora.",
+        "theory": [
+            {
+                "title": "O console",
+                "text": "O console é onde o programa mostra mensagens. console.log() escreve o que estiver entre os parênteses. Textos vão entre aspas, que não aparecem na saída.",
+                "code": "console.log('Bom dia');",
+                "output": "Bom dia"
+            },
+            {
+                "title": "Comentários",
+                "text": "Tudo que vem depois de // na linha é um comentário. Ele serve para quem lê, e o computador ignora.",
+                "code": "// mostra uma saudação\nconsole.log('Oi, turma');",
+                "output": "Oi, turma"
+            },
+            {
+                "title": "Guardar e somar",
+                "text": "let cria um nome que guarda um valor. Crie o nome antes de usar, pois as linhas rodam de cima para baixo.",
+                "code": "let x = 10;\nlet y = 5;\nconsole.log(x + y);",
+                "output": "15"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -84,6 +120,24 @@
     {
         "id": "inicio-3",
         "intro": "Um programa é uma lista de instruções que o computador executa de cima para baixo, uma por vez. Para mostrar uma mensagem, use console.log('Olá!'). Textos ficam entre aspas simples.",
+        "theory": [
+            {
+                "title": "Uma linha por vez",
+                "text": "Um programa é uma lista de instruções executadas de cima para baixo. Cada console.log mostra uma linha nova.",
+                "code": "console.log('um');\nconsole.log('dois');\nconsole.log(30);",
+                "output": "um\ndois\n30"
+            },
+            {
+                "title": "Juntando textos",
+                "text": "O sinal + cola um texto no outro. O espaço precisa estar dentro das aspas. const também cria um nome para guardar um valor.",
+                "code": "const cidade = 'Natal';\nconsole.log('Moro em ' + cidade);",
+                "output": "Moro em Natal"
+            },
+            {
+                "title": "Cuidado com as aspas",
+                "text": "Todo texto que abre aspas precisa fechar. console.log('Tchau); dá erro. Já números e nomes criados por você vão sem aspas."
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -141,6 +195,20 @@
     {
         "id": "inicio-desafio",
         "intro": "Hora de juntar console, textos e comentários. Lembre que o computador ignora os comentários e executa o resto em ordem.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "console.log mostra valores, textos usam aspas, + junta textos e linhas com // são ignoradas. Uma conta dentro dos parênteses é calculada antes de aparecer.",
+                "code": "// console.log('não aparece');\nconsole.log(8 + 1);",
+                "output": "9"
+            },
+            {
+                "title": "Tudo junto",
+                "text": "A ordem importa: crie o valor primeiro e use depois.",
+                "code": "const animal = 'gato';\nconsole.log('Meu ' + animal + '!');\nconsole.log('Tchau');",
+                "output": "Meu gato!\nTchau"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",

@@ -2,6 +2,22 @@
     {
         "id": "indices-1",
         "intro": "Um índice é uma estrutura que ajuda o banco a achar linhas mais rápido, como o índice de um livro. Criamos com CREATE INDEX. Usamos as tabelas alunos(id, nome, cidade, idade, indicado_por), cursos(id, titulo, preco) e matriculas(aluno_id, curso_id, nota, data).",
+        "theory": [
+            {
+                "title": "O que é um índice",
+                "text": "É como o índice de um livro: em vez de ler tudo, o banco vai direto às linhas procuradas. Ele é criado sobre uma coluna (ou mais) de uma tabela."
+            },
+            {
+                "title": "Como criar",
+                "text": "A forma é CREATE INDEX, o nome do índice, ON, a tabela e a coluna entre parênteses.",
+                "code": "CREATE INDEX idx_cursos_titulo\nON cursos(titulo);"
+            },
+            {
+                "title": "Cuidado",
+                "text": "O nome é obrigatório e vem antes do ON. Um costume é usar idx_tabela_coluna. Criar o índice não muda o resultado das consultas, só o caminho até ele.",
+                "code": "CREATE INDEX idx_matriculas_data\nON matriculas(data);"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -38,6 +54,21 @@
     {
         "id": "indices-2",
         "intro": "O índice acelera consultas, mas ocupa espaço e deixa INSERT, UPDATE e DELETE mais lentos. O EXPLAIN mostra o plano de execução: como o banco pretende buscar os dados.",
+        "theory": [
+            {
+                "title": "Quando vale a pena",
+                "text": "Ajuda em colunas muito usadas no WHERE ou no JOIN, em tabelas grandes. Em tabelas pequenas, ou em colunas que ninguém filtra, quase não faz diferença."
+            },
+            {
+                "title": "O preço",
+                "text": "O índice ocupa espaço e precisa ser atualizado a cada INSERT, UPDATE ou DELETE. Por isso, índices demais deixam as gravações mais lentas."
+            },
+            {
+                "title": "EXPLAIN",
+                "text": "Mostra o plano de execução, não os dados. No SQLite, EXPLAIN QUERY PLAN. SCAN indica varredura completa: a tabela inteira é lida.",
+                "query": "EXPLAIN QUERY PLAN\nSELECT nome FROM alunos\nWHERE idade = 30;"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -89,6 +120,23 @@
     {
         "id": "indices-3",
         "intro": "PRIMARY KEY identifica cada linha, UNIQUE impede valores repetidos e FOREIGN KEY liga uma coluna à chave de outra tabela. Uma transação agrupa comandos: BEGIN começa, COMMIT confirma e ROLLBACK desfaz.",
+        "theory": [
+            {
+                "title": "Regras da tabela",
+                "text": "PRIMARY KEY identifica cada linha. UNIQUE impede valores repetidos. FOREIGN KEY ... REFERENCES só liga a coluna a uma chave de outra tabela.",
+                "code": "CREATE TABLE turmas (\n  id INTEGER PRIMARY KEY,\n  codigo TEXT UNIQUE,\n  curso_id INTEGER,\n  FOREIGN KEY (curso_id)\n    REFERENCES cursos(id)\n);"
+            },
+            {
+                "title": "Transações",
+                "text": "Agrupam comandos que valem juntos. BEGIN começa e COMMIT confirma tudo.",
+                "code": "BEGIN;\nUPDATE estoque SET qtd = qtd - 1\n  WHERE id = 7;\nINSERT INTO vendas VALUES (7);\nCOMMIT;"
+            },
+            {
+                "title": "Desfazer",
+                "text": "ROLLBACK, no lugar do COMMIT, cancela tudo desde o BEGIN e os dados voltam a ser como antes.",
+                "code": "BEGIN;\nUPDATE cursos SET preco = 0;\nROLLBACK;"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -135,14 +183,26 @@
     {
         "id": "indices-desafio",
         "intro": "Desafio: boas práticas, chaves estrangeiras e transações juntas.",
+        "theory": [
+            {
+                "title": "Boas práticas",
+                "text": "Peça só as colunas que vai usar, em vez de SELECT *, e filtre no WHERE. Índices ajudam nos filtros frequentes.",
+                "code": "CREATE INDEX idx_cursos_preco\nON cursos(preco);\n\nSELECT titulo FROM cursos\nWHERE preco < 100;"
+            },
+            {
+                "title": "Chaves e transações",
+                "text": "REFERENCES liga a chave estrangeira à outra tabela. Em uma transação, termine com COMMIT para gravar ou ROLLBACK para desfazer. Separe os comandos com ponto e vírgula.",
+                "code": "BEGIN;\nDELETE FROM rascunhos;\nCOMMIT;"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
-                "prompt": "Qual consulta segue melhor as boas práticas para listar os nomes dos alunos de SP?",
+                "prompt": "Qual consulta segue melhor as boas práticas para listar os nomes dos alunos de Recife?",
                 "options": [
-                    "SELECT nome FROM alunos WHERE cidade = 'SP';",
+                    "SELECT nome FROM alunos WHERE cidade = 'Recife';",
                     "SELECT * FROM alunos;",
-                    "SELECT * FROM alunos WHERE cidade = 'SP';",
+                    "SELECT * FROM alunos WHERE cidade = 'Recife';",
                     "SELECT nome FROM alunos;"
                 ],
                 "explanation": "Peça só as colunas necessárias, evitando SELECT *, e filtre no WHERE para o banco trazer menos linhas."

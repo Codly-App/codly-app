@@ -2,6 +2,26 @@
     {
         "id": "lacos-1",
         "intro": "O for repete um bloco para cada valor. range(3) gera 0, 1 e 2: começa em 0 e para antes do número final. Também dá para escolher o início: range(2, 5) gera 2, 3 e 4.",
+        "theory": [
+            {
+                "title": "O que é o for",
+                "text": "O for repete um bloco uma vez para cada valor. range(n) gera números começando em 0 e parando antes de n. A linha usa in, termina com : e o bloco fica recuado.",
+                "code": "for x in range(4):\n    print(x)",
+                "output": "0\n1\n2\n3"
+            },
+            {
+                "title": "Início e passo",
+                "text": "range(início, fim) começa no início e não inclui o fim.\nrange(início, fim, passo) pula de passo em passo.",
+                "code": "for x in range(10, 17, 3):\n    print(x)",
+                "output": "10\n13\n16"
+            },
+            {
+                "title": "Cuidado",
+                "text": "O número final nunca entra. Para ir até 8, o fim precisa ser 9.",
+                "code": "for x in range(7, 9):\n    print(x)",
+                "output": "7\n8"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -61,6 +81,22 @@
     {
         "id": "lacos-2",
         "intro": "O while repete enquanto a condição for verdadeira. Dentro do bloco, mude alguma variável, senão o laço nunca termina.",
+        "theory": [
+            {
+                "title": "O que é o while",
+                "text": "O while repete o bloco enquanto a condição for verdadeira. Antes de cada volta ele testa de novo. A linha termina com : e while é escrito em minúsculas."
+            },
+            {
+                "title": "Contando",
+                "text": "A variável muda dentro do laço até a condição ficar falsa. O que está sem recuo roda depois.",
+                "code": "energia = 6\nwhile energia > 0:\n    print(energia)\n    energia = energia - 2\nprint('Cansei')",
+                "output": "6\n4\n2\nCansei"
+            },
+            {
+                "title": "Laço sem fim",
+                "text": "Se nada no bloco tornar a condição falsa, o programa repete para sempre. Confira sempre se a variável muda na direção certa e se essa linha está recuada."
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -108,6 +144,24 @@
     {
         "id": "lacos-3",
         "intro": "break sai do laço na hora. continue pula o resto da volta e vai para a próxima.",
+        "theory": [
+            {
+                "title": "break",
+                "text": "break sai do laço na hora. O resto do bloco não roda e não há novas voltas.",
+                "code": "for x in range(10, 20):\n    if x == 12:\n        break\n    print(x)",
+                "output": "10\n11"
+            },
+            {
+                "title": "continue",
+                "text": "continue pula só o resto da volta atual e vai para a próxima.",
+                "code": "for x in range(10, 14):\n    if x == 11:\n        continue\n    print(x)",
+                "output": "10\n12\n13"
+            },
+            {
+                "title": "Cuidado",
+                "text": "break e continue ficam dentro do if, com um recuo a mais. A ordem importa: o que vem antes deles na volta já rodou."
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -186,6 +240,18 @@
     {
         "id": "lacos-desafio",
         "intro": "Hora de juntar for, range, while, break e continue.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "for repete para cada valor de range(início, fim, passo), sem incluir o fim. while repete enquanto a condição valer. break sai do laço e continue pula a volta. O recuo diz o que está dentro."
+            },
+            {
+                "title": "Somando no laço",
+                "text": "Crie a variável antes, some dentro e mostre depois. Com % 2 você separa pares (resto 0) de ímpares (resto 1).",
+                "code": "soma = 0\nfor x in range(1, 8):\n    if x % 2 == 1:\n        soma = soma + x\nprint(soma)",
+                "output": "16"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",

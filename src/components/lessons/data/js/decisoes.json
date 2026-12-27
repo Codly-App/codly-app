@@ -2,6 +2,26 @@
     {
         "id": "decisoes-1",
         "intro": "Os operadores fazem contas: + soma, - subtrai, * multiplica, / divide e % dá o resto da divisão. A multiplicação acontece antes da soma, como na matemática.",
+        "theory": [
+            {
+                "title": "Fazendo contas",
+                "text": "+ soma, - subtrai, * multiplica e / divide.",
+                "code": "console.log(9 - 4);\nconsole.log(6 * 7);\nconsole.log(20 / 5);",
+                "output": "5\n42\n4"
+            },
+            {
+                "title": "Resto da divisão",
+                "text": "% mostra o que sobra de uma divisão. 17 dividido por 5 dá 3 e sobram 2.",
+                "code": "console.log(17 % 5);",
+                "output": "2"
+            },
+            {
+                "title": "A ordem das contas",
+                "text": "* / e % são feitos antes de + e -. Use parênteses para mudar a ordem.",
+                "code": "console.log(1 + 5 * 2);\nconsole.log((1 + 5) * 2);",
+                "output": "11\n12"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -30,6 +50,26 @@
     {
         "id": "decisoes-2",
         "intro": "Comparações devolvem true ou false. Use === para igual, !== para diferente, > para maior e < para menor. Prefira === porque ele também compara o tipo.",
+        "theory": [
+            {
+                "title": "Comparações",
+                "text": "Uma comparação responde true ou false. > é maior, < é menor, >= maior ou igual e <= menor ou igual.",
+                "code": "console.log(8 > 3);\nconsole.log(4 >= 4);\nconsole.log(4 < 4);",
+                "output": "true\ntrue\nfalse"
+            },
+            {
+                "title": "Igual e diferente",
+                "text": "=== pergunta se é igual e !== se é diferente. Os dois olham o valor e o tipo.",
+                "code": "console.log(10 === 10);\nconsole.log(10 === '10');\nconsole.log(7 !== 2);",
+                "output": "true\nfalse\ntrue"
+            },
+            {
+                "title": "Guardando a resposta",
+                "text": "O resultado pode ir para uma variável. Cuidado: um só = guarda, não compara.",
+                "code": "const altura = 150;\nconst podeIr = altura >= 140;\nconsole.log(podeIr);",
+                "output": "true"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -84,6 +124,24 @@
     {
         "id": "decisoes-3",
         "intro": "O if executa um bloco só se a condição for verdadeira, e o else roda quando ela é falsa. O switch escolhe entre vários casos e usa break para sair.",
+        "theory": [
+            {
+                "title": "if e else",
+                "text": "O bloco do if só roda se a condição for true. Senão, roda o else.",
+                "code": "const temp = 12;\nif (temp > 25) {\n  console.log('calor');\n} else {\n  console.log('frio');\n}",
+                "output": "frio"
+            },
+            {
+                "title": "switch",
+                "text": "Compara um valor com vários casos. break sai do switch e default vale quando nenhum caso serve.",
+                "code": "const cor = 'azul';\nswitch (cor) {\n  case 'azul':\n    console.log('céu');\n    break;\n  default:\n    console.log('outra');\n}",
+                "output": "céu"
+            },
+            {
+                "title": "Cuidado",
+                "text": "if (x = 5) guarda 5 em x em vez de comparar. Para comparar use ===, >= e os outros. Não esqueça de fechar cada { com }."
+            }
+        ],
         "exercises": [
             {
                 "kind": "code",
@@ -139,6 +197,20 @@
     {
         "id": "decisoes-desafio",
         "intro": "Combine operadores, comparações e decisões. Use && para exigir que duas condições sejam verdadeiras ao mesmo tempo.",
+        "theory": [
+            {
+                "title": "Várias condições",
+                "text": "else if testa outra condição quando a anterior falha. Só o primeiro bloco verdadeiro roda.",
+                "code": "const km = 40;\nif (km > 100) {\n  console.log('longe');\n} else if (km > 10) {\n  console.log('médio');\n} else {\n  console.log('perto');\n}",
+                "output": "médio"
+            },
+            {
+                "title": "E, ou",
+                "text": "&& só é true se os dois lados forem. || basta um. Um if de uma linha pode dispensar as chaves.",
+                "code": "const sol = true;\nconst folga = false;\nif (sol && folga) console.log('praia');\nelse console.log('outro dia');",
+                "output": "outro dia"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",

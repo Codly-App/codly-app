@@ -2,6 +2,21 @@
     {
         "id": "casewhen-1",
         "intro": "CASE WHEN escolhe um valor conforme condições, como um if dentro do SQL. Ele termina sempre com END. Usamos as tabelas alunos(id, nome, cidade, idade, indicado_por), cursos(id, titulo, preco) e matriculas(aluno_id, curso_id, nota, data).",
+        "theory": [
+            {
+                "title": "Um \"se\" dentro do SQL",
+                "text": "CASE testa condições e devolve um valor para cada linha:\nCASE WHEN condição THEN valor ... ELSE outro END.\nAS, depois do END, dá nome à coluna."
+            },
+            {
+                "title": "Exemplo",
+                "text": "Três faixas de preço:",
+                "query": "SELECT titulo,\n  CASE\n    WHEN preco >= 130 THEN 'alto'\n    WHEN preco >= 100 THEN 'médio'\n    ELSE 'baixo'\n  END AS faixa\nFROM cursos;"
+            },
+            {
+                "title": "Cuidados",
+                "text": "As condições são testadas em ordem e vale a primeira verdadeira. Sem ELSE, o que não se encaixa vira NULL. Esquecer o END dá erro de sintaxe."
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -47,6 +62,23 @@
     {
         "id": "casewhen-2",
         "intro": "COALESCE devolve o primeiro valor que não for NULL. NULLIF devolve NULL quando os dois valores são iguais, o que ajuda a evitar divisão por zero.",
+        "theory": [
+            {
+                "title": "COALESCE",
+                "text": "NULL é a ausência de valor. COALESCE devolve o primeiro valor da lista que não é NULL. Para só testar, use IS NULL.",
+                "query": "SELECT nome,\n  COALESCE(indicado_por, -1)\n    AS indicador\nFROM alunos;"
+            },
+            {
+                "title": "NULLIF",
+                "text": "NULLIF(a, b) devolve NULL se a e b forem iguais; senão, devolve a.",
+                "query": "SELECT\n  NULLIF(5, 5) AS iguais,\n  NULLIF(5, 3) AS diferentes;"
+            },
+            {
+                "title": "Divisão segura",
+                "text": "Qualquer conta com NULL dá NULL. Por isso NULLIF(x, 0) no divisor evita dividir por zero.",
+                "query": "SELECT\n  100 / NULLIF(4, 0) AS normal,\n  100 / NULLIF(0, 0) AS protegido;"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -90,6 +122,23 @@
     {
         "id": "casewhen-3",
         "intro": "O SQL tem funções para tratar texto, como UPPER, LOWER, LENGTH, SUBSTR e a concatenação com ||. Para datas, as funções mudam conforme o banco: aqui usamos strftime, do SQLite.",
+        "theory": [
+            {
+                "title": "Funções de texto",
+                "text": "UPPER: maiúsculas. LOWER: minúsculas. LENGTH: quantos caracteres.",
+                "query": "SELECT UPPER(titulo) AS maior,\n  LOWER(titulo) AS menor,\n  LENGTH(titulo) AS letras\nFROM cursos;"
+            },
+            {
+                "title": "Cortar e juntar",
+                "text": "SUBSTR(texto, início, tamanho) pega um pedaço, contando a partir de 1. O operador || junta textos (não é o +).",
+                "query": "SELECT\n  SUBSTR(titulo, 1, 3) AS sigla,\n  titulo || ': R$ ' || preco\n    AS etiqueta\nFROM cursos;"
+            },
+            {
+                "title": "Datas no SQLite",
+                "text": "strftime(formato, data) extrai partes como texto: %Y é o ano, %m o mês e %d o dia.",
+                "query": "SELECT data,\n  strftime('%Y', data) AS ano,\n  strftime('%d', data) AS dia\nFROM matriculas;"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -100,7 +149,7 @@
             },
             {
                 "kind": "code",
-                "prompt": "Complete para juntar nome e cidade em um só texto (ex.: Ana - SP):",
+                "prompt": "Complete para juntar nome e cidade em um só texto (ex.: Ana - Fortaleza):",
                 "template": "SELECT nome ___ ' - ' || cidade AS rotulo FROM alunos;",
                 "blanks": ["||"],
                 "extra": ["+", "&", "AND"],
@@ -128,6 +177,18 @@
     {
         "id": "casewhen-desafio",
         "intro": "Desafio: junte CASE com agregações e funções de texto.",
+        "theory": [
+            {
+                "title": "Contar com CASE",
+                "text": "COUNT ignora NULL, e um CASE sem ELSE dá NULL. Já SUM soma os 1 e 0. Os dois contam só o que interessa.",
+                "query": "SELECT\n  COUNT(CASE WHEN preco > 100\n        THEN 1 END) AS caros,\n  SUM(CASE WHEN preco <= 100\n      THEN 1 ELSE 0 END) AS outros\nFROM cursos;"
+            },
+            {
+                "title": "Revisão de texto",
+                "text": "UPPER, LOWER, LENGTH, SUBSTR e || tratam textos. Elas podem ser combinadas, inclusive com CASE.",
+                "query": "SELECT LOWER(nome) AS nome,\n  CASE WHEN LENGTH(nome) > 4\n    THEN 'longo' ELSE 'curto'\n  END AS tamanho\nFROM alunos;"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -138,11 +199,11 @@
             },
             {
                 "kind": "code",
-                "prompt": "Complete para contar quantos alunos moram em SP:",
-                "template": "SELECT SUM(CASE WHEN cidade = 'SP' ___ 1 ELSE 0 ___) FROM alunos;",
+                "prompt": "Complete para contar quantos alunos moram em Recife:",
+                "template": "SELECT SUM(CASE WHEN cidade = 'Recife' ___ 1 ELSE 0 ___) FROM alunos;",
                 "blanks": ["THEN", "END"],
                 "extra": ["WHEN", "ELSE", "AS"],
-                "explanation": "Cada aluno de SP vale 1 e os outros 0, então a soma dá 3."
+                "explanation": "Cada aluno de Recife vale 1 e os outros 0, então a soma dá 2."
             },
             {
                 "kind": "match",

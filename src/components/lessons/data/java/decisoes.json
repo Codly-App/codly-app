@@ -2,6 +2,24 @@
     {
         "id": "decisoes-1",
         "intro": "O if executa um bloco só quando a condição é verdadeira, e o else roda quando ela é falsa. A condição fica entre parênteses. Comparações: > maior, < menor, >= maior ou igual, <= menor ou igual, == igual e != diferente.",
+        "theory": [
+            {
+                "title": "if e else",
+                "text": "O if roda o bloco quando a condição é verdadeira. O else roda quando é falsa. A condição fica sempre entre parênteses."
+            },
+            {
+                "title": "Exemplo",
+                "text": "O bloco de cada um fica entre chaves.",
+                "code": "int saldo = 20;\nif (saldo >= 50) {\n    System.out.println(\"Compra\");\n} else {\n    System.out.println(\"Espera\");\n}",
+                "output": "Espera"
+            },
+            {
+                "title": "Comparações",
+                "text": "> maior, < menor\n>= maior ou igual\n<= menor ou igual\n== igual\n!= diferente\n\nCada uma dá true ou false.",
+                "code": "System.out.println(8 != 8);\nSystem.out.println(2 <= 2);",
+                "output": "false\ntrue"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -74,6 +92,24 @@
     {
         "id": "decisoes-2",
         "intro": "O switch escolhe entre vários casos. Cada case termina com break; sem o break o Java continua executando os casos seguintes. O default roda quando nenhum caso bate. Atenção: = atribui um valor e == compara.",
+        "theory": [
+            {
+                "title": "switch",
+                "text": "Compara um valor com vários casos. Cada case é um valor possível, que pode ser número ou texto. O default roda se nenhum bater."
+            },
+            {
+                "title": "Com break",
+                "text": "O break sai do switch depois do caso escolhido.",
+                "code": "String sinal = \"verde\";\nswitch (sinal) {\n    case \"vermelho\":\n        System.out.println(\"Pare\");\n        break;\n    case \"verde\":\n        System.out.println(\"Siga\");\n        break;\n    default:\n        System.out.println(\"Atenção\");\n}",
+                "output": "Siga"
+            },
+            {
+                "title": "Cuidado",
+                "text": "Sem break, o Java continua nos casos seguintes.\nE lembre: = atribui um valor, == compara.",
+                "code": "int v = 8;\nswitch (v) {\n    case 8:\n        System.out.print(\"X\");\n    case 9:\n        System.out.print(\"Y\");\n}",
+                "output": "XY"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -142,6 +178,24 @@
     {
         "id": "decisoes-3",
         "intro": "Operadores lógicos juntam condições: && (E) só é verdadeiro se as duas forem; || (OU) é verdadeiro se pelo menos uma for; ! inverte o resultado. O resultado de uma condição é um boolean: true ou false.",
+        "theory": [
+            {
+                "title": "Operadores lógicos",
+                "text": "&& (E): verdadeiro só se os dois forem.\n|| (OU): basta um ser verdadeiro.\n! (NÃO): inverte true e false."
+            },
+            {
+                "title": "Exemplo",
+                "text": "O resultado de uma condição é um boolean.",
+                "code": "int x = 12;\nSystem.out.println(x > 10 && x < 20);\nSystem.out.println(x < 5 || x == 7);\nSystem.out.println(!(x > 100));",
+                "output": "true\nfalse\ntrue"
+            },
+            {
+                "title": "Com if e else",
+                "text": "O else vem logo depois da chave que fecha o if.",
+                "code": "boolean chove = true;\nif (!chove) {\n    System.out.println(\"Parque\");\n} else {\n    System.out.println(\"Cinema\");\n}",
+                "output": "Cinema"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -205,7 +259,21 @@
     },
     {
         "id": "decisoes-desafio",
-        "intro": "Desafio de decisões: else if, condições combinadas, equals para textos e switch. Tracejem cada código com calma.",
+        "intro": "Desafio de decisões: else if, condições combinadas, equals para textos e switch. Acompanhe cada código com calma.",
+        "theory": [
+            {
+                "title": "else if e equals",
+                "text": "else if testa outra condição. Só o primeiro bloco verdadeiro roda.\nPara comparar textos, use equals(), não ==.",
+                "code": "String cor = \"azul\";\nif (cor.equals(\"rosa\")) {\n    System.out.println(\"1\");\n} else if (cor.equals(\"azul\")) {\n    System.out.println(\"2\");\n} else {\n    System.out.println(\"3\");\n}",
+                "output": "2"
+            },
+            {
+                "title": "Revisão",
+                "text": "% dá o resto: n % 2 == 0 testa se é par.\n&& exige as duas condições.\nNo switch, case marca o valor e break encerra o caso.",
+                "code": "int n = 9;\nSystem.out.println(n % 2 == 0);\nSystem.out.println(n % 3 == 0 && n > 5);",
+                "output": "false\ntrue"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",

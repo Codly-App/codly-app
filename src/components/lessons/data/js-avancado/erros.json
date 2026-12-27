@@ -2,6 +2,24 @@
     {
         "id": "erros-1",
         "intro": "try/catch evita que um erro derrube o programa: o código do try roda e, se algo lançar um erro, o catch assume. O finally roda sempre no final, com erro ou sem.",
+        "theory": [
+            {
+                "title": "try e catch",
+                "text": "O código do try roda. Se algo lançar erro, o resto do try é pulado e o catch assume. O programa segue.",
+                "code": "try {\n  null.x;\n  console.log('não chega');\n} catch (e) {\n  console.log('deu erro');\n}\nconsole.log('segue');",
+                "output": "deu erro\nsegue"
+            },
+            {
+                "title": "finally",
+                "text": "Roda sempre no final, com erro ou sem. JSON.parse lança erro se o texto for inválido.",
+                "code": "try {\n  JSON.parse('{\"a\":1}');\n  console.log('leu');\n} catch (e) {\n  console.log('falhou');\n} finally {\n  console.log('pronto');\n}",
+                "output": "leu\npronto"
+            },
+            {
+                "title": "Cuidado",
+                "text": "try só com finally não trata o erro: o finally roda, mas o erro continua e derruba o programa. Quem trata é o catch."
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -50,6 +68,24 @@
     {
         "id": "erros-2",
         "intro": "Com throw você lança um erro de propósito, normalmente com new Error('mensagem'). Os tipos comuns são TypeError (usar um valor do tipo errado), ReferenceError (variável que não existe) e SyntaxError (código ou texto inválido).",
+        "theory": [
+            {
+                "title": "throw",
+                "text": "Lança um erro de propósito e interrompe a função na hora. A mensagem fica em message.",
+                "code": "function entrar(idade) {\n  if (idade < 0) {\n    throw new Error('idade negativa');\n  }\n  return idade;\n}\ntry { entrar(-1); }\ncatch (e) { console.log(e.message); }",
+                "output": "idade negativa"
+            },
+            {
+                "title": "Tipos de erro",
+                "text": "TypeError: valor do tipo errado, como ler algo de undefined.\nReferenceError: nome que não existe.\nSyntaxError: código ou JSON mal escrito."
+            },
+            {
+                "title": "e.name",
+                "text": "name diz o tipo do erro capturado.",
+                "code": "try {\n  undefined.cor;\n} catch (e) {\n  console.log(e.name);\n}\ntry {\n  JSON.parse('oi');\n} catch (e) {\n  console.log(e.name);\n}",
+                "output": "TypeError\nSyntaxError"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -106,6 +142,24 @@
     {
         "id": "erros-3",
         "intro": "Valide os dados antes de usar, lançando um erro claro quando algo estiver errado. E escreva código limpo: nomes que explicam o que a coisa faz e funções pequenas que fazem uma coisa só.",
+        "theory": [
+            {
+                "title": "Validar antes",
+                "text": "Confira o tipo com typeof (responde em minúsculas: 'number', 'string') e lance um erro claro.",
+                "code": "function dobrar(v) {\n  if (typeof v !== 'number') {\n    throw new TypeError('não é número');\n  }\n  return v * 2;\n}\ntry { dobrar('a'); }\ncatch (e) { console.log(e.name, e.message); }",
+                "output": "TypeError não é número"
+            },
+            {
+                "title": "Código limpo",
+                "text": "Use nomes que dizem o que a coisa faz, como enviarEmail ou estaAtivo. Faça funções pequenas, com uma tarefa cada."
+            },
+            {
+                "title": "Testando os dois casos",
+                "text": "Mostre o resultado quando dá certo e a mensagem quando dá errado.",
+                "code": "function sacar(v) {\n  if (v > 50) throw new Error('sem saldo');\n  return 50 - v;\n}\ntry {\n  console.log(sacar(20));\n  sacar(80);\n} catch (e) {\n  console.log(e.message);\n}",
+                "output": "30\nsem saldo"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -158,6 +212,20 @@
     {
         "id": "erros-desafio",
         "intro": "Mini projeto: a loja. Aqui juntamos classes, métodos de array, async/await e tratamento de erros em programas pequenos e bem organizados.",
+        "theory": [
+            {
+                "title": "Revisão: classes e listas",
+                "text": "Métodos são chamados no objeto (obj.metodo()). Um get é lido sem (). Array.isArray diz se é uma lista.",
+                "code": "class Mochila {\n  constructor() { this.itens = [2, 5]; }\n  get peso() {\n    return this.itens.reduce((s, i) => s+i, 0);\n  }\n}\nconsole.log(new Mochila().peso);\nconsole.log(Array.isArray('abc'));",
+                "output": "7\nfalse"
+            },
+            {
+                "title": "Revisão: async e erros",
+                "text": "Numa função async, await espera o resultado de uma Promise (um valor que chega depois). try/catch trata a falha, e throw lança o erro.",
+                "code": "async function ver() {\n  try {\n    const n = await Promise.resolve([1, 2]);\n    console.log(n.map(x => x * 3));\n  } catch (e) {\n    console.log(e.message);\n  }\n}\nver();",
+                "output": "[3,6]"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",

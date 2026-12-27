@@ -2,6 +2,24 @@
     {
         "id": "responsivo-1",
         "intro": "Design responsivo faz a página se adaptar a qualquer tela. No head, a meta viewport (<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">) faz o celular usar a largura real da tela. Media queries aplicam estilos só em certas condições: @media (min-width: 768px) { ... } vale quando a tela tem 768px ou mais. Mobile first significa escrever primeiro o CSS do celular e usar min-width para telas maiores.",
+        "theory": [
+            {
+                "title": "Adaptar à tela",
+                "text": "Design responsivo faz a página se ajustar a qualquer tela. A meta viewport, no <head>, faz o celular usar a largura real do aparelho.",
+                "code": "<meta name=\"viewport\"\n  content=\"width=device-width,\n  initial-scale=1\">"
+            },
+            {
+                "title": "Media queries",
+                "text": "@media aplica estilos só numa condição, escrita entre parênteses. min-width: daquela largura para cima. max-width: daquela largura para baixo.",
+                "code": "<style>\n  p { color: blue; }\n  @media (min-width: 200px) {\n    p { color: green; }\n  }\n</style>\n<p>Tela com 200px ou mais</p>",
+                "html": "<style>\n  p { color: blue; }\n  @media (min-width: 200px) {\n    p { color: green; }\n  }\n</style>\n<p>Tela com 200px ou mais</p>"
+            },
+            {
+                "title": "Mobile first",
+                "text": "Escreva primeiro o CSS do celular, fora de media queries. Depois acrescente o que muda em telas maiores com min-width.",
+                "code": "aside { display: none; }\n\n@media (min-width: 900px) {\n  aside { display: block; }\n}"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -73,6 +91,24 @@
     {
         "id": "responsivo-2",
         "intro": "Unidades: px é fixa. % é relativa ao elemento pai. rem é relativa ao tamanho da fonte do html (padrão 16px, então 2rem = 32px). em é relativa ao tamanho da fonte do próprio elemento. vw é 1% da largura da tela (50vw em uma tela de 1000px = 500px) e vh é 1% da altura. Para uma imagem nunca passar da tela, use max-width: 100%.",
+        "theory": [
+            {
+                "title": "px, % e rem",
+                "text": "px é fixo. % depende do elemento pai: 25% de 600px são 150px. rem depende da fonte do html (padrão 16px): 3rem = 48px.",
+                "code": "<style>\n  div {\n    width: 75%;\n    font-size: 1.25rem;\n    background-color: #fee2e2;\n  }\n</style>\n<div>75% do pai</div>",
+                "html": "<style>\n  div {\n    width: 75%;\n    font-size: 1.25rem;\n    background-color: #fee2e2;\n  }\n</style>\n<div>75% do pai</div>"
+            },
+            {
+                "title": "em, vw e vh",
+                "text": "em depende da fonte do próprio elemento. vw é 1% da largura da tela e vh é 1% da altura. Em uma tela de 1200px, 25vw são 300px.",
+                "code": "section {\n  width: 80vw;\n  height: 40vh;\n  padding: 2em;\n}"
+            },
+            {
+                "title": "Imagens que cabem",
+                "text": "max-width: 100% impede a imagem de passar da largura do pai, sem esticar as pequenas. height: auto mantém a proporção.",
+                "code": "video {\n  max-width: 100%;\n  height: auto;\n}"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -128,6 +164,25 @@
     {
         "id": "responsivo-3",
         "intro": "CSS Grid organiza em linhas e colunas. display: grid cria o grid; grid-template-columns define as colunas; fr é uma fração do espaço livre (1fr 2fr: a segunda coluna é duas vezes maior); repeat(3, 1fr) cria 3 colunas iguais; gap cria o espaço entre as células.",
+        "theory": [
+            {
+                "title": "CSS Grid",
+                "text": "display: grid cria uma grade e grid-template-columns define as colunas. gap é o espaço entre as células.",
+                "code": "<style>\n  div {\n    display: grid;\n    grid-template-columns: 80px 80px;\n    gap: 6px;\n  }\n  b { background-color: #bfdbfe; }\n</style>\n<div><b>1</b><b>2</b><b>3</b></div>",
+                "html": "<style>\n  div {\n    display: grid;\n    grid-template-columns: 80px 80px;\n    gap: 6px;\n  }\n  b { background-color: #bfdbfe; }\n</style>\n<div><b>1</b><b>2</b><b>3</b></div>"
+            },
+            {
+                "title": "fr e repeat",
+                "text": "fr é uma fração do espaço livre: em 1fr 3fr, a segunda é três vezes maior. repeat(4, 1fr) cria 4 colunas iguais.",
+                "code": "<style>\n  div {\n    display: grid;\n    grid-template-columns: repeat(4, 1fr);\n    gap: 4px;\n  }\n  b { background-color: #fbcfe8; }\n</style>\n<div><b>a</b><b>b</b><b>c</b><b>d</b></div>",
+                "html": "<style>\n  div {\n    display: grid;\n    grid-template-columns: repeat(4, 1fr);\n    gap: 4px;\n  }\n  b { background-color: #fbcfe8; }\n</style>\n<div><b>a</b><b>b</b><b>c</b><b>d</b></div>"
+            },
+            {
+                "title": "Mobile first na prática",
+                "text": "Primeiro o estilo do celular, depois a media query. O nome completo da propriedade é grid-template-columns.",
+                "code": "h1 { font-size: 1.5rem; }\n\n@media (min-width: 900px) {\n  h1 { font-size: 2.5rem; }\n}"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -218,6 +273,19 @@
     {
         "id": "responsivo-desafio",
         "intro": "Media queries, unidades e grid juntos: uma página mobile first.",
+        "theory": [
+            {
+                "title": "Revisão: tela e grid",
+                "text": "Meta viewport no <head>. No celular, comece simples; com @media (min-width: ...) acrescente colunas. No grid: fr, repeat() e gap.",
+                "code": ".menu {\n  display: grid;\n  grid-template-columns: 1fr 1fr;\n}\n@media (min-width: 900px) {\n  .menu {\n    grid-template-columns:\n      repeat(5, 1fr);\n  }\n}"
+            },
+            {
+                "title": "Revisão: unidades",
+                "text": "rem: fonte do html (16px). %: tamanho do pai. vw e vh: tela. Escreva a unidade certinha: uma letra a mais invalida a linha.",
+                "code": "<style>\n  div {\n    width: 60vw;\n    padding: 0.5rem;\n    font-size: 2rem;\n    background-color: #dcfce7;\n  }\n</style>\n<div>60vw</div>",
+                "html": "<style>\n  div {\n    width: 60vw;\n    padding: 0.5rem;\n    font-size: 2rem;\n    background-color: #dcfce7;\n  }\n</style>\n<div>60vw</div>"
+            }
+        ],
         "exercises": [
             {
                 "kind": "code",

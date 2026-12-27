@@ -19,6 +19,8 @@ const PAGES = [
     "/playground/",
     "/review/",
     "/projects/",
+    "/certificates/",
+    "/certificate/",
     "/onboarding/",
     "/landing/",
 ];

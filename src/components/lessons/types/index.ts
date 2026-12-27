@@ -98,6 +98,8 @@ export interface TheoryPage {
     text: string;
     code?: string;
     query?: string;
+    output?: string;
+    html?: string;
 }
 
 export interface LessonContent {

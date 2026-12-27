@@ -2,6 +2,22 @@
     {
         "id": "inicio-1",
         "intro": "Todo programa Java vive dentro de uma classe. O Java começa a executar pelo método main, que sempre se escreve como public static void main(String[] args). O código fica entre chaves { } e cada comando termina com ponto e vírgula.",
+        "theory": [
+            {
+                "title": "A estrutura do programa",
+                "text": "Todo código Java fica dentro de uma classe. A classe pública tem o mesmo nome do arquivo: em Loja.java, ela se chama Loja. Chaves { } abrem e fecham cada bloco."
+            },
+            {
+                "title": "O método main",
+                "text": "O programa começa pelo main, sempre escrito assim. void quer dizer que ele não devolve nada.",
+                "code": "public class Loja {\n  public static void main(String[] args) {\n    System.out.println(\"Aberta\");\n  }\n}",
+                "output": "Aberta"
+            },
+            {
+                "title": "Cuidado",
+                "text": "Cada comando termina com ponto e vírgula. Toda chave que abre precisa fechar: primeiro fecha o bloco de dentro, depois o de fora."
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -76,6 +92,24 @@
     {
         "id": "inicio-2",
         "intro": "System.out.println mostra um texto na tela e pula para a próxima linha. System.out.print mostra sem pular linha. Textos ficam entre aspas duplas. Números e contas não precisam de aspas.",
+        "theory": [
+            {
+                "title": "println e print",
+                "text": "System.out.println mostra e pula para a próxima linha. System.out.print mostra e continua na mesma linha.",
+                "code": "System.out.print(\"Bom \");\nSystem.out.println(\"dia\");\nSystem.out.println(\"Ana\");",
+                "output": "Bom dia\nAna"
+            },
+            {
+                "title": "Texto e conta",
+                "text": "Texto vai entre aspas duplas e sai como está. Sem aspas, o Java faz a conta.",
+                "code": "System.out.println(\"4 * 2\");\nSystem.out.println(4 * 2);",
+                "output": "4 * 2\n8"
+            },
+            {
+                "title": "Cuidado",
+                "text": "O Java diferencia maiúsculas de minúsculas. System tem S maiúsculo; out e println são minúsculos. print não coloca espaço sozinho entre os textos."
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -146,6 +180,21 @@
     {
         "id": "inicio-3",
         "intro": "Java é compilado: o javac transforma o arquivo Main.java em Main.class, e o comando java executa esse resultado. Uma classe pública precisa estar em um arquivo com o mesmo nome dela.",
+        "theory": [
+            {
+                "title": "Java é compilado",
+                "text": "Primeiro o código-fonte (.java) é traduzido pelo compilador javac. Ele gera um arquivo .class. Depois o comando java executa."
+            },
+            {
+                "title": "No terminal",
+                "text": "Para um arquivo Loja.java, são dois passos. No segundo, vai só o nome da classe, sem .class.",
+                "code": "javac Loja.java\njava Loja"
+            },
+            {
+                "title": "Cuidado",
+                "text": "A classe pública e o arquivo têm o mesmo nome, com as mesmas maiúsculas: a classe Pizza fica em Pizza.java. javac compila; java executa."
+            }
+        ],
         "exercises": [
             {
                 "kind": "match",
@@ -216,6 +265,18 @@
     {
         "id": "inicio-desafio",
         "intro": "Hora de juntar tudo: estrutura do programa, print e println, e o ciclo de compilar e executar. Leia cada código com atenção, linha por linha.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "Classe → main → comandos terminados em ;\nprint não pula linha, println pula.\njavac compila e java executa.\nTextos usam aspas duplas. Aspas simples são só para um único caractere, como 'x'."
+            },
+            {
+                "title": "Lendo linha a linha",
+                "text": "Depois de um println, o próximo texto começa em uma nova linha. Depois de um print, continua ao lado.",
+                "code": "System.out.println(\"Um\");\nSystem.out.print(\"Dois \");\nSystem.out.print(\"e \");\nSystem.out.println(\"três\");",
+                "output": "Um\nDois e três"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",

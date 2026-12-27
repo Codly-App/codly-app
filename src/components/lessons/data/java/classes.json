@@ -2,6 +2,24 @@
     {
         "id": "classes-1",
         "intro": "Uma classe é um molde e um objeto é uma coisa criada a partir dele com new. Atributos são as variáveis do objeto. O construtor tem o mesmo nome da classe, não tem tipo de retorno e prepara o objeto. A palavra this é o próprio objeto.",
+        "theory": [
+            {
+                "title": "Classe e objeto",
+                "text": "A classe é o molde. O objeto é uma coisa criada dele com new. Atributos são as variáveis do objeto, acessadas com ponto."
+            },
+            {
+                "title": "Exemplo",
+                "text": "Crie o objeto, guarde um valor no atributo e só então use.",
+                "code": "class Livro {\n    String titulo;\n}\n\nLivro l = new Livro();\nl.titulo = \"Mar\";\nSystem.out.println(l.titulo);",
+                "output": "Mar"
+            },
+            {
+                "title": "Construtor e this",
+                "text": "O construtor prepara o objeto. Tem o nome da classe e nenhum tipo de retorno, nem void. this.nota é o atributo; nota é o parâmetro.",
+                "code": "class Prova {\n    int nota;\n    Prova(int nota) {\n        this.nota = nota;\n    }\n}\n\nSystem.out.println(new Prova(9).nota);",
+                "output": "9"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -71,6 +89,23 @@
     {
         "id": "classes-2",
         "intro": "Encapsulamento é proteger os dados da classe. O atributo fica private (só a própria classe acessa) e se expõe por métodos públicos: o getter lê (getNome) e o setter altera (setNome), podendo validar o valor antes.",
+        "theory": [
+            {
+                "title": "private e public",
+                "text": "private: só a própria classe acessa.\npublic: qualquer classe acessa.\n\nEncapsular é deixar o atributo private e liberar o acesso por métodos públicos."
+            },
+            {
+                "title": "Getter e setter",
+                "text": "O getter lê o valor e o setter altera. O setter pode recusar valores inválidos.",
+                "code": "class Jogo {\n    private int fase = 1;\n    public void setFase(int f) {\n        if (f > 0) {\n            fase = f;\n        }\n    }\n    public int getFase() {\n        return fase;\n    }\n}\n\nJogo j = new Jogo();\nj.setFase(4);\nj.setFase(0);\nSystem.out.println(j.getFase());",
+                "output": "4"
+            },
+            {
+                "title": "Cuidado com this",
+                "text": "Quando o parâmetro tem o mesmo nome do atributo, escreva this. para falar do atributo. Sem ele, o atributo não muda.",
+                "code": "public void setCor(String cor) {\n    this.cor = cor;\n}"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -143,6 +178,23 @@
     {
         "id": "classes-3",
         "intro": "Herança permite que uma classe aproveite outra com extends. A subclasse recebe os atributos e métodos da classe pai e pode substituir um método (@Override). A palavra super se refere à classe pai.",
+        "theory": [
+            {
+                "title": "Herança",
+                "text": "Com extends, uma classe (subclasse) aproveita os atributos e métodos de outra (classe pai)."
+            },
+            {
+                "title": "Herdar e substituir",
+                "text": "O que não for reescrito vem do pai. @Override marca um método que substitui o do pai.",
+                "code": "class Veiculo {\n    void ligar() {\n        System.out.println(\"Liguei\");\n    }\n    void buzinar() {\n        System.out.println(\"Bi\");\n    }\n}\nclass Moto extends Veiculo {\n    @Override\n    void buzinar() {\n        System.out.println(\"Fom\");\n    }\n}\n\nMoto m = new Moto();\nm.ligar();\nm.buzinar();",
+                "output": "Liguei\nFom"
+            },
+            {
+                "title": "super",
+                "text": "super se refere à classe pai. No construtor, super() chama o construtor do pai e deve ser a primeira linha.",
+                "code": "class Sala extends Lugar {\n    Sala() {\n        super();\n    }\n}"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -207,6 +259,18 @@
     {
         "id": "classes-desafio",
         "intro": "Desafio final: construtor, método que usa atributos, super.metodo(), encapsulamento e ordem de criação de objetos.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "Construtor: nome da classe, sem tipo.\nthis: o próprio objeto.\nprivate: fora da classe, use setter e getter.\nAtributos podem ser usados dentro dos métodos.\nCrie o objeto antes de chamar algo nele."
+            },
+            {
+                "title": "super.metodo()",
+                "text": "A subclasse pode aproveitar o resultado do método do pai e acrescentar algo.",
+                "code": "class Base {\n    String codigo() {\n        return \"7\";\n    }\n}\nclass Filha extends Base {\n    String codigo() {\n        return super.codigo() + \"-X\";\n    }\n}\n\nSystem.out.println(new Filha().codigo());",
+                "output": "7-X"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",

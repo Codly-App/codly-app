@@ -2,6 +2,24 @@
     {
         "id": "colecoes-1",
         "intro": "Uma lista guarda vários valores entre colchetes: ['maçã', 'uva']. Cada item tem uma posição que começa em 0. Posição -1 é o último. len() conta os itens e append() adiciona no fim.",
+        "theory": [
+            {
+                "title": "Listas",
+                "text": "Uma lista guarda vários valores entre colchetes. Cada item tem uma posição que começa em 0. A posição -1 é o último.",
+                "code": "bichos = ['boi', 'rã', 'ema']\nprint(bichos[0])\nprint(bichos[-1])",
+                "output": "boi\nema"
+            },
+            {
+                "title": "len e append",
+                "text": "len() conta os itens. append() adiciona um item no fim da lista.",
+                "code": "n = [10, 20]\nn.append(30)\nprint(n)\nprint(len(n))",
+                "output": "[10, 20, 30]\n3"
+            },
+            {
+                "title": "Cuidado",
+                "text": "Com 4 itens, as posições vão de 0 a 3. Pedir a posição 4 dá erro. A última posição é sempre a quantidade menos 1."
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -44,6 +62,24 @@
     {
         "id": "colecoes-2",
         "intro": "Listas têm métodos prontos: append adiciona no fim, pop remove o último, sort ordena e len conta. Dá para percorrer a lista com for.",
+        "theory": [
+            {
+                "title": "Métodos da lista",
+                "text": "append(x): adiciona no fim\npop(): remove o último\nsort(): ordena do menor ao maior\nlen(lista): conta os itens",
+                "code": "n = [8, 5, 9]\nn.sort()\nprint(n)\nn.pop()\nprint(n)",
+                "output": "[5, 8, 9]\n[5, 8]"
+            },
+            {
+                "title": "Percorrendo com for",
+                "text": "O for passa por cada item da lista. Dá para acumular um resultado numa variável.",
+                "code": "maior = 0\nfor x in [4, 11, 6]:\n    if x > maior:\n        maior = x\nprint(maior)",
+                "output": "11"
+            },
+            {
+                "title": "Cuidado",
+                "text": "sort() e pop() mudam a própria lista. Todo parêntese aberto na chamada precisa ser fechado."
+            }
+        ],
         "exercises": [
             {
                 "kind": "match",
@@ -103,6 +139,24 @@
     {
         "id": "colecoes-3",
         "intro": "Tupla é como uma lista que não muda: (1, 2, 3). Dicionário guarda pares chave e valor: {'nome': 'Ana'}. Você lê o valor pela chave: pessoa['nome'].",
+        "theory": [
+            {
+                "title": "Tuplas",
+                "text": "Tupla usa parênteses e é como uma lista que não muda. Dá para ler pela posição, mas tentar trocar um item dá erro.",
+                "code": "dias = ('seg', 'ter', 'qua')\nprint(dias[1])",
+                "output": "ter"
+            },
+            {
+                "title": "Dicionários",
+                "text": "Guardam pares chave: valor entre chaves. Você lê pela chave. Atribuir a uma chave nova cria um par. len() conta os pares.",
+                "code": "livro = {'titulo': 'Mar'}\nlivro['ano'] = 1999\nprint(livro['titulo'])\nprint(len(livro))",
+                "output": "Mar\n2"
+            },
+            {
+                "title": "Cuidado",
+                "text": "A chave precisa ser escrita igual, inclusive maiúsculas: 'Ano' e 'ano' são chaves diferentes. Chave que não existe dá erro ao ler."
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -163,6 +217,18 @@
     {
         "id": "colecoes-desafio",
         "intro": "Hora de juntar listas, tuplas e dicionários.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "[ ] lista, que muda (append, pop, sort)\n( ) tupla, que não muda\n{ } dicionário, com chave e valor\nlen() conta os itens. No for, o bloco precisa estar recuado."
+            },
+            {
+                "title": "Tudo junto",
+                "text": "Os valores do dicionário podem entrar em contas, e ele pode ser mostrado inteiro.",
+                "code": "estoque = {'uva': 4}\nestoque['kiwi'] = 2\nprint(estoque['uva'] + estoque['kiwi'])\nprint(estoque)",
+                "output": "6\n{'uva': 4, 'kiwi': 2}"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",

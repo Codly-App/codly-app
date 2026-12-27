@@ -2,6 +2,24 @@
     {
         "id": "promises-1",
         "intro": "Código assíncrono deixa o programa seguir enquanto espera algo demorado, como um pedido na internet. O setTimeout agenda uma função para daqui a alguns milissegundos, e o resto do código continua rodando sem esperar.",
+        "theory": [
+            {
+                "title": "Assíncrono",
+                "text": "Algo demorado, como um pedido na internet, não pode travar o programa. O código assíncrono agenda a tarefa e segue em frente."
+            },
+            {
+                "title": "setTimeout",
+                "text": "Roda uma função depois de um tempo em milissegundos (1000 = 1 segundo). O código seguinte não espera.",
+                "code": "setTimeout(() => console.log('chá'), 50);\nconsole.log('fervendo');",
+                "output": "fervendo\nchá"
+            },
+            {
+                "title": "Nem com zero",
+                "text": "Mesmo com 0 ms, a função só roda depois que o código atual termina.",
+                "code": "setTimeout(() => console.log('depois'), 0);\nconsole.log('agora');",
+                "output": "agora\ndepois"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -44,6 +62,24 @@
     {
         "id": "promises-2",
         "intro": "Antes das Promises usávamos callbacks: uma função entregue para ser chamada quando o resultado chegasse. Uma Promise é um objeto que representa um resultado futuro: new Promise recebe resolve (sucesso) e reject (erro), e then pega o valor.",
+        "theory": [
+            {
+                "title": "Callbacks",
+                "text": "Antes, entregávamos uma função para ser chamada quando o resultado chegasse.",
+                "code": "function pedir(pronto) {\n  setTimeout(() => pronto('pizza'), 10);\n}\npedir(x => console.log(x));\nconsole.log('pedido feito');",
+                "output": "pedido feito\npizza"
+            },
+            {
+                "title": "Promise",
+                "text": "Representa um resultado futuro. resolve conclui com sucesso, reject com erro, e then recebe o valor.",
+                "code": "const p = new Promise((resolve) => {\n  setTimeout(() => resolve(42), 10);\n});\np.then(n => console.log(n));",
+                "output": "42"
+            },
+            {
+                "title": "Estados",
+                "text": "pending: ainda esperando.\nfulfilled: deu certo.\nrejected: deu erro.\nCuidado: console.log(p) mostra a promessa, não o valor. Para o valor, use then."
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -101,6 +137,26 @@
     {
         "id": "promises-3",
         "intro": "then recebe o resultado e pode ser encadeado, catch trata erros e finally roda no fim, deu certo ou não. Promise.all espera várias promessas e devolve uma lista com todos os resultados.",
+        "theory": [
+            {
+                "title": "Encadeando then",
+                "text": "Cada then recebe o que o anterior devolveu.",
+                "code": "Promise.resolve(3)\n  .then(x => x + 1)\n  .then(x => console.log(x));",
+                "output": "4"
+            },
+            {
+                "title": "catch e finally",
+                "text": "Um erro pula os then até o catch. finally roda no fim, de qualquer jeito.",
+                "code": "Promise.reject('sem sinal')\n  .then(() => console.log('ok'))\n  .catch(e => console.log(e))\n  .finally(() => console.log('tchau'));",
+                "output": "sem sinal\ntchau"
+            },
+            {
+                "title": "Várias e a ordem",
+                "text": "Promise.all espera todas e devolve a lista de resultados. Ordem: código normal, depois then, depois setTimeout.",
+                "code": "setTimeout(() => console.log('t'), 0);\nPromise.all([Promise.resolve('p'), 'q'])\n  .then(r => console.log(r));\nconsole.log('s');",
+                "output": "s\n[\"p\",\"q\"]\nt"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -155,6 +211,20 @@
     {
         "id": "promises-desafio",
         "intro": "A ordem de execução é: primeiro o código normal, depois as Promises (then) e só então o setTimeout. Erros de uma Promise precisam de catch, senão viram erros não tratados.",
+        "theory": [
+            {
+                "title": "Revisão: a ordem",
+                "text": "Primeiro o código normal, depois os then e por último o setTimeout. Sem catch, uma rejeição vira erro não tratado.",
+                "code": "setTimeout(() => console.log(3), 0);\nPromise.reject(new Error('ih'))\n  .catch(e => console.log(e.message));\nconsole.log(1);",
+                "output": "1\nih\n3"
+            },
+            {
+                "title": "Criando e juntando",
+                "text": "Uma função pode devolver uma Promise, e Promise.all espera várias delas na ordem da lista.",
+                "code": "const depois = (v, ms) =>\n  new Promise(ok => setTimeout(ok, ms, v));\nPromise.all([depois('x', 20), depois('y', 5)])\n  .then(r => console.log(r));",
+                "output": "[\"x\",\"y\"]"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",

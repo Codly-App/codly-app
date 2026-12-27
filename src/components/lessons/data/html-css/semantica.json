@@ -2,6 +2,24 @@
     {
         "id": "semantica-1",
         "intro": "Listas usam <ul> (sem ordem, com marcadores) ou <ol> (numerada). Cada item fica em um <li>. Tabelas usam <table>, com <tr> para cada linha, <th> para células de cabeçalho e <td> para células de dados.",
+        "theory": [
+            {
+                "title": "Listas",
+                "text": "<ul> é uma lista com marcadores e <ol> é numerada. Nos dois casos, cada item vai dentro de um <li>.",
+                "code": "<ul>\n  <li>Caneta</li>\n  <li>Caderno</li>\n</ul>\n<ol>\n  <li>Acordar</li>\n</ol>",
+                "html": "<ul>\n  <li>Caneta</li>\n  <li>Caderno</li>\n</ul>\n<ol>\n  <li>Acordar</li>\n</ol>"
+            },
+            {
+                "title": "Tabelas",
+                "text": "A <table> é montada linha por linha com <tr>. Dentro da linha, <th> é célula de cabeçalho e <td> é célula de dados.",
+                "code": "<table border=\"1\">\n  <tr>\n    <th>Time</th><th>Pontos</th>\n  </tr>\n  <tr>\n    <td>Azul</td><td>7</td>\n  </tr>\n</table>",
+                "html": "<table border=\"1\">\n  <tr>\n    <th>Time</th><th>Pontos</th>\n  </tr>\n  <tr>\n    <td>Azul</td><td>7</td>\n  </tr>\n</table>"
+            },
+            {
+                "title": "Cuidado",
+                "text": "Não misture as famílias: <li> só em listas; <tr>, <th> e <td> só em tabelas. E feche de dentro para fora: a célula, depois a linha, depois a tabela."
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -66,6 +84,26 @@
     {
         "id": "semantica-2",
         "intro": "Formulários usam <form>. Dentro dele, <label> descreve o campo e <input> recebe dados; o atributo type define o tipo (text, email, password, checkbox, radio, submit). O for do label deve ser igual ao id do input. placeholder mostra uma dica, <textarea> é para textos longos, <select> com <option> cria uma lista de escolha e <button> envia o formulário.",
+        "theory": [
+            {
+                "title": "Campos de formulário",
+                "text": "O <form> agrupa os campos. O <label> é o rótulo e o <input> recebe o dado. O for do label é igual ao id do input.",
+                "code": "<form>\n  <label for=\"cidade\">Cidade</label>\n  <input type=\"text\" id=\"cidade\">\n</form>",
+                "html": "<form>\n  <label for=\"cidade\">Cidade</label>\n  <input type=\"text\" id=\"cidade\">\n</form>"
+            },
+            {
+                "title": "Tipos e dicas",
+                "text": "O atributo type muda o campo: text, email, password, checkbox, radio, submit. O placeholder mostra uma dica enquanto o campo está vazio.",
+                "code": "<input type=\"password\"\n  placeholder=\"Sua senha\"><br>\n<input type=\"checkbox\"> Aceito",
+                "html": "<input type=\"password\"\n  placeholder=\"Sua senha\"><br>\n<input type=\"checkbox\"> Aceito"
+            },
+            {
+                "title": "Outros campos",
+                "text": "<textarea> é para textos longos, <select> com <option> é uma lista de escolha e <button> envia o formulário.",
+                "code": "<textarea></textarea><br>\n<select>\n  <option>Manhã</option>\n  <option>Noite</option>\n</select>\n<button>Salvar</button>",
+                "html": "<textarea></textarea><br>\n<select>\n  <option>Manhã</option>\n  <option>Noite</option>\n</select>\n<button>Salvar</button>"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -126,6 +164,22 @@
     {
         "id": "semantica-3",
         "intro": "Tags semânticas dão significado à estrutura da página, em vez de usar só <div>: <header> (topo), <nav> (menu de links), <main> (conteúdo principal, um por página), <section> (seção), <article> (conteúdo independente), <aside> (conteúdo lateral) e <footer> (rodapé). Elas ajudam leitores de tela e buscadores.",
+        "theory": [
+            {
+                "title": "O que é semântica",
+                "text": "Tags semânticas dizem o papel de cada bloco, em vez de usar só <div>. Isso ajuda leitores de tela e buscadores."
+            },
+            {
+                "title": "As principais",
+                "text": "<header>: topo\n<nav>: menu de links\n<main>: conteúdo principal (um só)\n<section>: seção\n<article>: conteúdo independente\n<aside>: lateral\n<footer>: rodapé"
+            },
+            {
+                "title": "Exemplo",
+                "text": "Cada tag envolve o seu conteúdo. A ordem comum é topo, menu, conteúdo e rodapé.",
+                "code": "<header><h2>Horta</h2></header>\n<nav><a href=\"/\">Dicas</a></nav>\n<main><p>Regue cedo.</p></main>\n<footer>2026</footer>",
+                "html": "<header><h2>Horta</h2></header>\n<nav><a href=\"/\">Dicas</a></nav>\n<main><p>Regue cedo.</p></main>\n<footer>2026</footer>"
+            }
+        ],
         "exercises": [
             {
                 "kind": "match",
@@ -216,6 +270,20 @@
     {
         "id": "semantica-desafio",
         "intro": "Juntando tudo: listas, tabelas, formulários e tags semânticas.",
+        "theory": [
+            {
+                "title": "Revisão: listas e tabelas",
+                "text": "Listas: <ul> ou <ol>, com <li>. Tabelas: <table>, linhas <tr>, cabeçalhos <th> e dados <td>.",
+                "code": "<ul><li>Sol</li></ul>\n<table border=\"1\">\n  <tr><th>Dia</th><th>°C</th></tr>\n  <tr><td>Seg</td><td>28</td></tr>\n</table>",
+                "html": "<ul><li>Sol</li></ul>\n<table border=\"1\">\n  <tr><th>Dia</th><th>°C</th></tr>\n  <tr><td>Seg</td><td>28</td></tr>\n</table>"
+            },
+            {
+                "title": "Revisão: formulário e semântica",
+                "text": "No <form>, ligue o <label> (for) ao <input> (id). Use <nav> para menus, <article> para um texto independente, <aside> para a lateral e um único <main>.",
+                "code": "<main>\n  <form>\n    <label for=\"n\">Apelido</label>\n    <input type=\"text\" id=\"n\">\n    <button>OK</button>\n  </form>\n</main>",
+                "html": "<main>\n  <form>\n    <label for=\"n\">Apelido</label>\n    <input type=\"text\" id=\"n\">\n    <button>OK</button>\n  </form>\n</main>"
+            }
+        ],
         "exercises": [
             {
                 "kind": "code",

@@ -2,6 +2,26 @@
     {
         "id": "closures-1",
         "intro": "O escopo define onde uma variável pode ser usada. var vale na função inteira, enquanto let e const valem só no bloco {} onde foram criadas. Fora desse lugar, a variável não existe.",
+        "theory": [
+            {
+                "title": "Escopo",
+                "text": "É o lugar onde uma variável pode ser usada. let e const só existem dentro do bloco { } onde nasceram. O que é criado fora de tudo é global: visível no programa todo.",
+                "code": "const site = 'codly';\n{\n  const tag = 'js';\n  console.log(site, tag);\n}",
+                "output": "codly js"
+            },
+            {
+                "title": "var é diferente",
+                "text": "var ignora blocos como if e for: vale na função inteira. Por isso prefira let e const.",
+                "code": "if (true) {\n  var cor = 'roxo';\n}\nconsole.log(cor);",
+                "output": "roxo"
+            },
+            {
+                "title": "Fora do escopo",
+                "text": "Usar uma variável onde ela não existe lança ReferenceError. e.name mostra o nome do erro.",
+                "code": "function g() { const z = 1; }\ng();\ntry {\n  z;\n} catch (e) {\n  console.log(e.name);\n}",
+                "output": "ReferenceError"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -53,6 +73,26 @@
     {
         "id": "closures-2",
         "intro": "Uma closure é uma função que lembra as variáveis do lugar onde foi criada, mesmo depois de esse lugar terminar. É assim que uma função pode devolver outra função que guarda um valor.",
+        "theory": [
+            {
+                "title": "Closure",
+                "text": "Uma função lembra as variáveis do lugar onde foi criada, mesmo depois que esse lugar terminou.",
+                "code": "function saudacao(oi) {\n  return nome => oi + ', ' + nome;\n}\nconst ei = saudacao('Ei');\nconsole.log(ei('Lia'));",
+                "output": "Ei, Lia"
+            },
+            {
+                "title": "Guardando estado",
+                "text": "A variável presa continua viva e pode mudar a cada chamada. ++x soma 1 antes de devolver o valor.",
+                "code": "function cofre() {\n  let total = 0;\n  return v => total += v;\n}\nconst guardar = cofre();\nguardar(5);\nconsole.log(guardar(10));",
+                "output": "15"
+            },
+            {
+                "title": "Cuidado nos laços",
+                "text": "Com var há uma só variável para o laço todo, e as funções veem o valor final. Com let, cada volta tem a sua.",
+                "code": "const f = [];\nfor (var k = 0; k < 2; k++) {\n  f.push(() => k);\n}\nconsole.log(f[0](), f[1]());",
+                "output": "2 2"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -105,6 +145,26 @@
     {
         "id": "closures-3",
         "intro": "Callback é uma função passada para outra função, que a chama quando precisar. Funções de ordem superior são as que recebem ou devolvem funções, como map e filter.",
+        "theory": [
+            {
+                "title": "Callback",
+                "text": "É uma função entregue a outra, que a chama quando precisar.",
+                "code": "function duasVezes(acao) {\n  acao('A');\n  acao('B');\n}\nduasVezes(x => console.log(x));",
+                "output": "A\nB"
+            },
+            {
+                "title": "Ordem superior",
+                "text": "É a função que recebe ou devolve outra função, como map e filter.",
+                "code": "const prefixar = p => t => p + t;\nconst dr = prefixar('Dr. ');\nconsole.log(dr('Ivo'));",
+                "output": "Dr. Ivo"
+            },
+            {
+                "title": "Contador interno",
+                "text": "A função devolvida pode mudar uma variável da função de fora. Guarde o novo valor com = e use return se houver { }.",
+                "code": "function regressiva(n) {\n  return () => {\n    n = n - 1;\n    return n;\n  };\n}\nconst r = regressiva(10);\nconsole.log(r(), r());",
+                "output": "9 8"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -165,6 +225,20 @@
     {
         "id": "closures-desafio",
         "intro": "Closures permitem esconder dados: a variável fica dentro da função e só as funções devolvidas conseguem mexer nela. É um jeito de criar valores privados.",
+        "theory": [
+            {
+                "title": "Revisão: dados privados",
+                "text": "A variável fica dentro da função, e só as funções devolvidas mexem nela. De fora, ela não é uma propriedade do objeto.",
+                "code": "function placar() {\n  let gols = 0;\n  return {\n    marcar: () => (gols += 1),\n    ver: () => gols,\n  };\n}\nconst j = placar();\nj.marcar();\nconsole.log(j.ver(), j.gols);",
+                "output": "1 undefined"
+            },
+            {
+                "title": "Configurar uma vez",
+                "text": "Cada chamada da função de fora cria uma memória própria. Calcular sem guardar (x - 1;) não muda nada: use x = x - 1.",
+                "code": "const somar = a => b => a + b;\nconst mais2 = somar(2);\nconst mais7 = somar(7);\nconsole.log(mais2(1), mais7(1));",
+                "output": "3 8"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",

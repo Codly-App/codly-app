@@ -2,6 +2,24 @@
     {
         "id": "decisoes-1",
         "intro": "Com if o programa decide o que fazer. Depois da condição vem dois-pontos, e o bloco fica recuado (4 espaços). O else roda quando a condição é falsa.",
+        "theory": [
+            {
+                "title": "O que é o if",
+                "text": "Com if o programa decide: o bloco só roda se a condição for verdadeira. A linha termina com dois-pontos e o bloco fica recuado (4 espaços). Ex.: > é maior que e >= é maior ou igual."
+            },
+            {
+                "title": "if e else",
+                "text": "O else roda quando a condição é falsa. Ele também termina com dois-pontos.",
+                "code": "temperatura = 12\nif temperatura > 25:\n    print('Calor')\nelse:\n    print('Frio')",
+                "output": "Frio"
+            },
+            {
+                "title": "O recuo importa",
+                "text": "Linha recuada pertence ao if. Linha sem recuo está fora dele e roda sempre.",
+                "code": "saldo = 0\nif saldo > 0:\n    print('Tem saldo')\nprint('Fim')",
+                "output": "Fim"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -44,6 +62,26 @@
     {
         "id": "decisoes-2",
         "intro": "Comparações dão True ou False: == (igual), != (diferente), >, <, >=, <=. Cuidado: = guarda valor e == compara. Use elif para testar outra condição.",
+        "theory": [
+            {
+                "title": "Comparações",
+                "text": "Toda comparação dá True ou False:\n== igual\n!= diferente\n> maior, < menor\n>= maior ou igual\n<= menor ou igual",
+                "code": "print(4 != 9)\nprint(3 >= 8)\nprint('sol' == 'sol')",
+                "output": "True\nFalse\nTrue"
+            },
+            {
+                "title": "elif",
+                "text": "elif testa outra condição quando a anterior falhou. Só o primeiro bloco verdadeiro roda. O else fica para o resto.",
+                "code": "hora = 15\nif hora < 12:\n    print('Manhã')\nelif hora < 18:\n    print('Tarde')\nelse:\n    print('Noite')",
+                "output": "Tarde"
+            },
+            {
+                "title": "Cuidado",
+                "text": "= guarda um valor e == compara. No if use ==, senão dá erro.\n\nTextos com maiúsculas e minúsculas diferentes não são iguais.",
+                "code": "senha = 'abc'\nif senha == 'abc':\n    print('Entrou')",
+                "output": "Entrou"
+            }
+        ],
         "exercises": [
             {
                 "kind": "match",
@@ -103,6 +141,24 @@
     {
         "id": "decisoes-3",
         "intro": "and exige que os dois lados sejam verdadeiros, or aceita que só um seja e not inverte o valor. Eles combinam condições.",
+        "theory": [
+            {
+                "title": "and, or e not",
+                "text": "and: verdadeiro só se os dois lados forem.\nor: basta um lado ser verdadeiro.\nnot: inverte True e False."
+            },
+            {
+                "title": "Exemplo",
+                "text": "Você pode juntar comparações para testar uma faixa de valores.",
+                "code": "n = 30\nprint(n > 20 and n < 25)\nprint(n < 0 or n > 10)\nprint(not n == 30)",
+                "output": "False\nTrue\nFalse"
+            },
+            {
+                "title": "Cuidado",
+                "text": "No Python os operadores são palavras: and, or, not. Os símbolos && e || são de outras linguagens.",
+                "code": "tem_ingresso = True\natrasado = False\nif tem_ingresso and not atrasado:\n    print('Pode entrar')",
+                "output": "Pode entrar"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -170,6 +226,18 @@
     {
         "id": "decisoes-desafio",
         "intro": "Hora de juntar if, elif, else e os operadores lógicos.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "if testa a primeira condição, elif testa outra e else pega o resto (sem condição). Cada linha dessas termina com : e o bloco é recuado. Combine com and, or e not."
+            },
+            {
+                "title": "Par ou ímpar",
+                "text": "% dá o resto da divisão. Se o resto por 2 é 0, o número é par. A comparação sozinha já dá True ou False.",
+                "code": "n = 8\nprint(n % 2)\nprint(n % 2 == 0)\nif n % 4 == 0 and n > 5:\n    print('Passou nos dois')",
+                "output": "0\nTrue\nPassou nos dois"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",

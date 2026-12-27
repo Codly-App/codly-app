@@ -2,6 +2,24 @@
     {
         "id": "lacos-1",
         "intro": "O for repete um bloco. Ele tem três partes separadas por ponto e vírgula: início (int i = 0), condição (i < 3) e passo (i++). O i++ soma 1 ao i a cada volta.",
+        "theory": [
+            {
+                "title": "O que é o for",
+                "text": "Repete um bloco. Tem três partes separadas por ponto e vírgula: início; condição; passo. O i++ soma 1 a cada volta. O laço para quando a condição fica falsa."
+            },
+            {
+                "title": "Exemplo",
+                "text": "Aqui o i começa em 5 e vai até 7. Com <=, o último valor também entra; com <, não.",
+                "code": "for (int i = 5; i <= 7; i++) {\n    System.out.println(i);\n}\nSystem.out.println(\"Pronto\");",
+                "output": "5\n6\n7\nPronto"
+            },
+            {
+                "title": "Acumulando",
+                "text": "Crie a variável antes do laço. total += i é o mesmo que total = total + i.",
+                "code": "int total = 0;\nfor (int i = 2; i < 5; i++) {\n    total += i;\n}\nSystem.out.println(total);",
+                "output": "9"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -58,6 +76,24 @@
     {
         "id": "lacos-2",
         "intro": "O while repete enquanto a condição for verdadeira, e a condição é testada antes de cada volta. O do-while executa o bloco primeiro e só depois testa, então roda pelo menos uma vez. O do-while termina com ponto e vírgula.",
+        "theory": [
+            {
+                "title": "while",
+                "text": "Testa a condição antes de cada volta. Se já começar falsa, não roda nenhuma vez. i++ soma 1 e i-- subtrai 1.",
+                "code": "int v = 6;\nwhile (v > 3) {\n    System.out.print(v);\n    v--;\n}",
+                "output": "654"
+            },
+            {
+                "title": "do-while",
+                "text": "Roda o bloco primeiro e testa depois, então acontece pelo menos uma vez. Termina com ponto e vírgula.",
+                "code": "int t = 10;\ndo {\n    System.out.print(t);\n    t++;\n} while (t < 10);",
+                "output": "10"
+            },
+            {
+                "title": "Qual usar?",
+                "text": "for: quando você sabe quantas vezes repetir.\nwhile: enquanto algo for verdade.\ndo-while: quando precisa rodar ao menos uma vez.\n\nSem mudar a variável, o laço pode nunca terminar."
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -132,6 +168,26 @@
     {
         "id": "lacos-3",
         "intro": "O break sai do laço na hora. O continue pula o resto da volta atual e vai para a próxima. Um laço while (true) só termina com break.",
+        "theory": [
+            {
+                "title": "break",
+                "text": "Sai do laço na hora.",
+                "code": "for (int i = 7; i < 12; i++) {\n    if (i == 9) {\n        break;\n    }\n    System.out.print(i);\n}",
+                "output": "78"
+            },
+            {
+                "title": "continue",
+                "text": "Pula o resto da volta atual e vai para a próxima.",
+                "code": "for (int i = 6; i <= 9; i++) {\n    if (i == 7) {\n        continue;\n    }\n    System.out.print(i);\n}",
+                "output": "689"
+            },
+            {
+                "title": "while (true)",
+                "text": "A condição é sempre verdadeira, então só o break encerra o laço.",
+                "code": "int n = 0;\nwhile (true) {\n    n += 5;\n    if (n == 15) {\n        break;\n    }\n}\nSystem.out.println(n);",
+                "output": "15"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -194,7 +250,19 @@
     },
     {
         "id": "lacos-desafio",
-        "intro": "Desafio de laços: laços dentro de laços, condições que nunca são verdadeiras, continue e contadores. Tracejem as voltas uma a uma.",
+        "intro": "Desafio de laços: laços dentro de laços, condições que nunca são verdadeiras, continue e contadores. Acompanhe as voltas uma a uma.",
+        "theory": [
+            {
+                "title": "Laço dentro de laço",
+                "text": "A cada volta do laço de fora, o de dentro roda inteiro, do começo.",
+                "code": "for (int i = 1; i <= 2; i++) {\n    for (int j = 1; j <= 3; j++) {\n        System.out.print(i + j + \" \");\n    }\n}",
+                "output": "2 3 4 3 4 5 "
+            },
+            {
+                "title": "Revisão",
+                "text": "Confira a condição antes de entrar: se for falsa, o laço não roda.\nO passo (i++ ou i--) precisa levar a condição a ficar falsa.\ni % 2 == 0 indica número par; continue pula a volta."
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -220,7 +288,7 @@
             },
             {
                 "kind": "bug",
-                "prompt": "Este laço nunca termina. Qual linha corrigir?",
+                "prompt": "Este laço não para em 3 voltas. Qual linha corrigir?",
                 "lines": [
                     "public class Main {",
                     "    public static void main(String[] args) {",
@@ -232,7 +300,7 @@
                 ],
                 "bug": 3,
                 "fix": "        for (int i = 0; i < 3; i++) {",
-                "explanation": "O i-- diminui o contador e a condição nunca fica falsa. O certo é i++."
+                "explanation": "O i-- diminui o contador e i se afasta do 3, então o laço não para como deveria. O certo é i++."
             },
             {
                 "kind": "order",

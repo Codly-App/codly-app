@@ -123,6 +123,8 @@ const theoryPageSchema = z.object({
     text: z.string().min(1),
     code: z.string().min(1).optional(),
     query: z.string().min(1).optional(),
+    output: z.string().min(1).optional(),
+    html: z.string().min(1).optional(),
 });
 
 export const lessonSchema = z.object({

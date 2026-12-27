@@ -2,6 +2,24 @@
     {
         "id": "variaveis-1",
         "intro": "Variáveis guardam valores com um nome. Use let quando o valor pode mudar e const quando ele nunca muda, como em const PI = 3.14.",
+        "theory": [
+            {
+                "title": "Variáveis",
+                "text": "Uma variável é um nome que guarda um valor. let cria um valor que pode mudar. const cria um valor que nunca muda. O sinal = guarda o valor no nome.",
+                "code": "let pontos = 3;\nconst META = 100;\nconsole.log(pontos, META);",
+                "output": "3 100"
+            },
+            {
+                "title": "Trocando o valor",
+                "text": "Para mudar uma variável let, escreva o nome, = e o novo valor, sem repetir o let.",
+                "code": "let cor = 'azul';\ncor = 'verde';\nconsole.log(cor);",
+                "output": "verde"
+            },
+            {
+                "title": "Cuidado com const",
+                "text": "Tentar dar outro valor a uma const causa erro e o programa para:\nconst ano = 2000;\nano = 2001; // TypeError"
+            }
+        ],
         "exercises": [
             {
                 "kind": "code",
@@ -37,6 +55,26 @@
     {
         "id": "variaveis-2",
         "intro": "Textos (strings) ficam entre aspas, como 'Ana'. Números não usam aspas, como 5. O comando typeof diz o tipo de um valor.",
+        "theory": [
+            {
+                "title": "Textos e números",
+                "text": "Texto (string) fica entre aspas. Número não usa aspas. typeof diz o tipo de um valor.",
+                "code": "console.log(typeof 'casa');\nconsole.log(typeof 42);",
+                "output": "string\nnumber"
+            },
+            {
+                "title": "Juntando com +",
+                "text": "Com textos, + cola um no outro. Funciona também com variáveis.",
+                "code": "const bicho = 'Rex';\nconsole.log('Olá, ' + bicho);",
+                "output": "Olá, Rex"
+            },
+            {
+                "title": "Cuidado",
+                "text": "Aspas transformam um número em texto. Se um dos lados do + é texto, ele cola em vez de somar.",
+                "code": "console.log(4 + 4);\nconsole.log('4' + 4);",
+                "output": "8\n44"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -88,6 +126,26 @@
     {
         "id": "variaveis-3",
         "intro": "Um booleano é true (verdadeiro) ou false (falso). null significa vazio de propósito, e undefined é uma variável criada sem valor.",
+        "theory": [
+            {
+                "title": "Verdadeiro ou falso",
+                "text": "Um booleano só tem dois valores: true ou false. Escreva sem aspas, senão vira texto.",
+                "code": "const chovendo = false;\nconsole.log(typeof chovendo);",
+                "output": "boolean"
+            },
+            {
+                "title": "Vazio",
+                "text": "null é um vazio colocado de propósito. undefined é o que tem uma variável criada sem valor.",
+                "code": "let premio = null;\nlet sorteado;\nconsole.log(premio);\nconsole.log(sorteado);",
+                "output": "null\nundefined"
+            },
+            {
+                "title": "Contas e um cuidado",
+                "text": "* multiplica. Um = guarda um valor; == compara e não serve para criar variáveis.",
+                "code": "const caixas = 4;\nconst porCaixa = 6;\nconsole.log(caixas * porCaixa);",
+                "output": "24"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -136,6 +194,20 @@
     {
         "id": "variaveis-desafio",
         "intro": "Junte tudo: let, const, textos, números e reatribuição. Pense qual variável pode mudar e qual não pode.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "let muda, const não. Texto tem aspas, número não. Para aumentar um valor, use o próprio nome na conta: o lado direito é calculado primeiro.",
+                "code": "let moedas = 7;\nmoedas = moedas + 3;\nconsole.log(moedas);",
+                "output": "10"
+            },
+            {
+                "title": "Mostrando juntos",
+                "text": "console.log aceita vários valores separados por vírgula e coloca um espaço entre eles. Com +, o espaço fica por sua conta.",
+                "code": "const time = 'Sol';\nconsole.log(time, 2);\nconsole.log('Gols: ' + 2);",
+                "output": "Sol 2\nGols: 2"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",

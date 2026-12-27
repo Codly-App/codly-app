@@ -2,6 +2,24 @@
     {
         "id": "metodos-1",
         "intro": "Um método é um bloco de código com nome. Ele pode receber parâmetros e devolver um valor com return. O tipo antes do nome diz o que ele devolve; void significa que não devolve nada. Aqui usamos static para chamar o método direto do main.",
+        "theory": [
+            {
+                "title": "O que é um método",
+                "text": "É um bloco de código com nome. Os parâmetros recebem valores e o return devolve um resultado. O tipo antes do nome diz o que ele devolve."
+            },
+            {
+                "title": "Exemplo",
+                "text": "static permite chamar direto do main, sem criar objeto.",
+                "code": "static int triplo(int n) {\n    return n * 3;\n}\n\n// dentro do main:\nSystem.out.println(triplo(5));",
+                "output": "15"
+            },
+            {
+                "title": "void",
+                "text": "Um método void só executa comandos e não devolve valor. Por isso não use return com um valor dentro dele.",
+                "code": "static void avisar() {\n    System.out.println(\"Atenção\");\n}\n\n// dentro do main:\navisar();",
+                "output": "Atenção"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -20,7 +38,7 @@
             },
             {
                 "kind": "bug",
-                "prompt": "Uma linha deste programa não compila. Qual é?",
+                "prompt": "Este programa não compila. Qual linha corrigir?",
                 "lines": [
                     "public class Main {",
                     "    static void dobro(int x) {",
@@ -73,6 +91,22 @@
     {
         "id": "metodos-2",
         "intro": "Sobrecarga é ter métodos com o mesmo nome e parâmetros diferentes (outro tipo ou outra quantidade). O Java escolhe qual usar pelos argumentos da chamada. O argumento passado precisa ter o tipo que o parâmetro pede.",
+        "theory": [
+            {
+                "title": "Sobrecarga",
+                "text": "São métodos com o mesmo nome e parâmetros diferentes, no tipo ou na quantidade. A assinatura é o nome mais os parâmetros."
+            },
+            {
+                "title": "Exemplo",
+                "text": "O Java escolhe a versão pelos argumentos, os valores passados na chamada.",
+                "code": "static void ver(int n) {\n    System.out.println(\"Número \" + n);\n}\nstatic void ver(String s) {\n    System.out.println(\"Texto \" + s);\n}\n\n// dentro do main:\nver(\"A\");\nver(8);",
+                "output": "Texto A\nNúmero 8"
+            },
+            {
+                "title": "Cuidado",
+                "text": "O argumento precisa combinar com o tipo do parâmetro. \"7\" é um texto e 7 é um número: se só existe um método que pede int, passar texto não compila."
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -150,6 +184,26 @@
     {
         "id": "metodos-3",
         "intro": "Um array guarda vários valores do mesmo tipo e tem tamanho fixo. O tamanho vem de length, sem parênteses, e a contagem começa em 0. O ArrayList (de java.util) é uma lista que cresce: add adiciona, get pega pela posição e size diz o tamanho. Em listas se usa Integer em vez de int.",
+        "theory": [
+            {
+                "title": "Array",
+                "text": "Guarda vários valores do mesmo tipo, com tamanho fixo. A posição começa em 0. O tamanho é length, sem parênteses.",
+                "code": "String[] dias = {\"seg\", \"ter\", \"qua\"};\nSystem.out.println(dias[2]);\nSystem.out.println(dias.length);",
+                "output": "qua\n3"
+            },
+            {
+                "title": "ArrayList",
+                "text": "É uma lista que cresce. Vem de java.util.\nadd() adiciona, get(i) lê, size() conta.",
+                "code": "ArrayList<String> l = new ArrayList<>();\nl.add(\"pão\");\nl.add(\"leite\");\nSystem.out.println(l.get(0));\nSystem.out.println(l.size());",
+                "output": "pão\n2"
+            },
+            {
+                "title": "Cuidado",
+                "text": "Listas não aceitam tipos primitivos como int ou double. Use Integer ou Double.",
+                "code": "ArrayList<Double> precos =\n    new ArrayList<>();\nprecos.add(4.5);\nSystem.out.println(precos.get(0));",
+                "output": "4.5"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -220,6 +274,20 @@
     {
         "id": "metodos-desafio",
         "intro": "Desafio de métodos e coleções: chamadas aninhadas, for-each (for (int x : lista) percorre cada item), return e ArrayList.",
+        "theory": [
+            {
+                "title": "for-each",
+                "text": "Percorre cada item de um array ou lista, sem índice. Leia: para cada x em valores.",
+                "code": "int[] valores = {5, 2, 4};\nint produto = 1;\nfor (int x : valores) {\n    produto *= x;\n}\nSystem.out.println(produto);",
+                "output": "40"
+            },
+            {
+                "title": "Revisão",
+                "text": "Numa chamada dentro de outra, a de dentro é calculada primeiro. return encerra o método. ArrayList usa Integer, add e size.",
+                "code": "static int menos(int a, int b) {\n    return a - b;\n}\n\n// dentro do main:\nSystem.out.println(\n    menos(10, menos(5, 2)));",
+                "output": "7"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",

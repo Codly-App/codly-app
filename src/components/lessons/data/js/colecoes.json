@@ -2,6 +2,26 @@
     {
         "id": "colecoes-1",
         "intro": "Um array guarda vários valores em uma lista, como ['maçã', 'uva']. Cada item tem uma posição que começa em 0, e length diz quantos itens existem.",
+        "theory": [
+            {
+                "title": "Arrays",
+                "text": "Um array é uma lista de valores entre colchetes. Cada item tem uma posição, e a contagem começa em 0.",
+                "code": "const cores = ['azul', 'rosa', 'preto'];\nconsole.log(cores[0]);\nconsole.log(cores[2]);",
+                "output": "azul\npreto"
+            },
+            {
+                "title": "Tamanho",
+                "text": "length diz quantos itens a lista tem.",
+                "code": "const dias = ['seg', 'ter'];\nconsole.log(dias.length);",
+                "output": "2"
+            },
+            {
+                "title": "O último item",
+                "text": "Como a contagem começa em 0, o último está em length - 1. Pedir uma posição que não existe dá undefined.",
+                "code": "const v = [4, 9];\nconsole.log(v[v.length - 1]);\nconsole.log(v[5]);",
+                "output": "9\nundefined"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -30,6 +50,26 @@
     {
         "id": "colecoes-2",
         "intro": "Arrays têm métodos prontos: push adiciona no fim, pop remove o último, map transforma cada item, filter escolhe alguns itens e includes confere se um valor existe.",
+        "theory": [
+            {
+                "title": "Mudando a lista",
+                "text": "push coloca um item no fim e pop remove o último. includes responde se um valor existe.",
+                "code": "const fila = ['Edu'];\nfila.push('Lia');\nfila.push('Noa');\nfila.pop();\nconsole.log(fila);\nconsole.log(fila.includes('Lia'));",
+                "output": "[\"Edu\",\"Lia\"]\ntrue"
+            },
+            {
+                "title": "map",
+                "text": "Cria uma lista nova transformando cada item. O x => ... é a regra aplicada a cada um.",
+                "code": "const v = [10, 20];\nconsole.log(v.map(x => x + 1));",
+                "output": "[11,21]"
+            },
+            {
+                "title": "filter",
+                "text": "Cria uma lista só com os itens em que a regra dá true.",
+                "code": "const v = [3, 15, 7, 20];\nconst g = v.filter(x => x > 10);\nconsole.log(g);\nconsole.log(g.length);",
+                "output": "[15,20]\n2"
+            }
+        ],
         "exercises": [
             {
                 "kind": "code",
@@ -81,6 +121,24 @@
     {
         "id": "colecoes-3",
         "intro": "Um objeto guarda dados com nome, em pares chave e valor: { nome: 'Ana', idade: 20 }. Para acessar, use o ponto: pessoa.nome.",
+        "theory": [
+            {
+                "title": "Objetos",
+                "text": "Um objeto guarda pares chave: valor entre { }, separados por vírgula. Leia uma chave com o ponto.",
+                "code": "const livro = {\n  titulo: 'Mar',\n  paginas: 90\n};\nconsole.log(livro.titulo);",
+                "output": "Mar"
+            },
+            {
+                "title": "Mudando um valor",
+                "text": "Use o ponto e = para trocar. Mesmo com const, o conteúdo do objeto pode mudar.",
+                "code": "const moto = { ano: 2018 };\nmoto.ano = 2022;\nconsole.log(moto.ano);",
+                "output": "2022"
+            },
+            {
+                "title": "Cuidado",
+                "text": "livro[titulo] procura uma variável chamada titulo. Para a chave, use livro.titulo ou livro['titulo']. Em listas, o número vai nos colchetes e length dá o tamanho."
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -136,6 +194,20 @@
     {
         "id": "colecoes-desafio",
         "intro": "Junte arrays e objetos: listas de alunos, filtros e transformações. Lembre dos métodos push, map, filter e length.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "push adiciona, map transforma, filter escolhe e length conta. Textos têm toUpperCase() para virar maiúsculas.",
+                "code": "const p = ['sol', 'mar'];\np.push('rio');\nconsole.log(p.map(t => t.toUpperCase()));",
+                "output": "[\"SOL\",\"MAR\",\"RIO\"]"
+            },
+            {
+                "title": "Lista de objetos",
+                "text": "Cada item pode ser um objeto. Na regra, use o ponto para olhar uma chave.",
+                "code": "const jogos = [\n  { nome: 'A', horas: 2 },\n  { nome: 'B', horas: 8 }\n];\nconst r = jogos.filter(j => j.horas > 5);\nconsole.log(r.length);",
+                "output": "1"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",

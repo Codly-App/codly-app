@@ -2,6 +2,24 @@
     {
         "id": "variaveis-1",
         "intro": "Uma variável guarda um valor e tem um tipo. Os principais tipos primitivos são int (inteiro), double (número com vírgula, escrito com ponto), boolean (true ou false) e char (um caractere entre aspas simples). Divisão entre dois int dá um int.",
+        "theory": [
+            {
+                "title": "Variáveis e tipos",
+                "text": "Toda variável tem um tipo:\nint: inteiro\ndouble: decimal (com ponto)\nboolean: true ou false\nchar: um caractere em aspas simples"
+            },
+            {
+                "title": "Declarando",
+                "text": "Escreva o tipo, o nome, = e o valor.",
+                "code": "int vidas = 3;\ndouble peso = 62.5;\nboolean ativo = true;\nchar letra = 'k';\nSystem.out.println(vidas);\nSystem.out.println(peso);",
+                "output": "3\n62.5"
+            },
+            {
+                "title": "Cuidado",
+                "text": "int não aceita casas decimais: o código não compila. E divisão entre dois int dá um int, cortando o que vem depois da vírgula.",
+                "code": "System.out.println(9 / 2);",
+                "output": "4"
+            }
+        ],
         "exercises": [
             {
                 "kind": "match",
@@ -67,6 +85,25 @@
     {
         "id": "variaveis-2",
         "intro": "String guarda textos e começa com S maiúsculo. Use + para juntar textos, length() para o tamanho e toUpperCase() para maiúsculas. Para ler o que a pessoa digita, usa-se Scanner: nextLine() lê um texto e nextInt() lê um inteiro.",
+        "theory": [
+            {
+                "title": "String",
+                "text": "Guarda textos, entre aspas duplas. String tem S maiúsculo. O + junta textos. equals() compara o conteúdo.",
+                "code": "String fruta = \"manga\";\nSystem.out.println(\"Uma \" + fruta);\nSystem.out.println(fruta.equals(\"uva\"));",
+                "output": "Uma manga\nfalse"
+            },
+            {
+                "title": "Métodos úteis",
+                "text": "length() conta os caracteres.\ntoUpperCase() põe em maiúsculas.\ncharAt(i) pega o caractere da posição i, começando em 0.",
+                "code": "String t = \"sol\";\nSystem.out.println(t.length());\nSystem.out.println(t.toUpperCase());\nSystem.out.println(t.charAt(1));",
+                "output": "3\nSOL\no"
+            },
+            {
+                "title": "Scanner",
+                "text": "Lê o que a pessoa digita. Importe no topo do arquivo e crie antes de usar.\nnextLine() lê texto, nextInt() lê inteiro.",
+                "code": "import java.util.Scanner;\n\nScanner sc = new Scanner(System.in);\nString cidade = sc.nextLine();"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -137,6 +174,26 @@
     {
         "id": "variaveis-3",
         "intro": "Operadores: + soma, - subtrai, * multiplica, / divide e % dá o resto da divisão. Com dois int, a divisão joga fora as casas decimais. Para converter um tipo em outro usa-se cast, como (int) 9.8, que vira 9. Declarar a mesma variável duas vezes no mesmo bloco dá erro.",
+        "theory": [
+            {
+                "title": "Operadores",
+                "text": "+ soma, - subtrai, * multiplica, / divide, % resto da divisão. ++ soma 1 à variável.",
+                "code": "int a = 17;\na++;\nSystem.out.println(a / 5);\nSystem.out.println(a % 5);",
+                "output": "3\n3"
+            },
+            {
+                "title": "Cast",
+                "text": "O cast converte um tipo em outro: escreva o tipo entre parênteses antes do valor. De double para int, as casas decimais são cortadas, sem arredondar.",
+                "code": "double nota = 6.9;\nint inteira = (int) nota;\nSystem.out.println(inteira);",
+                "output": "6"
+            },
+            {
+                "title": "Cuidado",
+                "text": "O tipo só aparece na primeira vez. Para mudar o valor, use só o nome. Declarar de novo no mesmo bloco não compila.",
+                "code": "int gols = 1;\ngols = 2;\nSystem.out.println(gols);",
+                "output": "2"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -204,6 +261,20 @@
     {
         "id": "variaveis-desafio",
         "intro": "Desafio de variáveis: divisão de inteiros, char com número, Scanner e a ordem das linhas. Cuidado com as pegadinhas.",
+        "theory": [
+            {
+                "title": "Divisão e char",
+                "text": "int / int é calculado como int, mesmo se for guardado num double.\nCada char tem um código número: 'a' é 97. Somar char com int dá int.",
+                "code": "double m = 7 / 4;\nSystem.out.println(m);\nSystem.out.println('a' + 2);",
+                "output": "1.0\n99"
+            },
+            {
+                "title": "+ com texto",
+                "text": "O Java lê da esquerda para a direita. Depois que aparece um texto, o + só junta. Parênteses são calculados primeiro.",
+                "code": "System.out.println(1 + 4 + \"a\");\nSystem.out.println(\"a\" + 1 + 4);\nSystem.out.println(\"a\" + (1 + 4));",
+                "output": "5a\na14\na5"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",

@@ -2,6 +2,20 @@
     {
         "id": "funcoes-1",
         "intro": "Uma função é um bloco de código com nome que você pode usar quantas vezes quiser. Crie com function saudar() { ... } e execute escrevendo saudar().",
+        "theory": [
+            {
+                "title": "O que é uma função",
+                "text": "É um bloco de código com nome. Você cria com function e executa escrevendo o nome com ().",
+                "code": "function latir() {\n  console.log('Au!');\n}\nlatir();\nlatir();",
+                "output": "Au!\nAu!"
+            },
+            {
+                "title": "Criar não é chamar",
+                "text": "Declarar a função não executa nada. O código dentro dela só roda na hora da chamada.",
+                "code": "function fim() {\n  console.log('tchau');\n}\nconsole.log('oi');\nfim();",
+                "output": "oi\ntchau"
+            }
+        ],
         "exercises": [
             {
                 "kind": "code",
@@ -34,6 +48,26 @@
     {
         "id": "funcoes-2",
         "intro": "Parâmetros são os dados que a função recebe, como em function somar(a, b). O return devolve um resultado para quem chamou a função.",
+        "theory": [
+            {
+                "title": "Parâmetros",
+                "text": "São os dados que a função recebe, entre parênteses. return devolve o resultado para quem chamou.",
+                "code": "function area(largura, altura) {\n  return largura * altura;\n}\nconsole.log(area(3, 5));",
+                "output": "15"
+            },
+            {
+                "title": "Usando o resultado",
+                "text": "O valor devolvido pode ser guardado e usado em outra conta.",
+                "code": "function triplo(n) {\n  return n * 3;\n}\nconst t = triplo(5);\nconsole.log(t + 1);",
+                "output": "16"
+            },
+            {
+                "title": "Sem return",
+                "text": "Se a função não tem return, ela devolve undefined, o valor de quem não recebeu nada. Mais adiante você verá as arrow functions, escritas com a seta =>.",
+                "code": "function nada() {}\nconsole.log(nada());",
+                "output": "undefined"
+            }
+        ],
         "exercises": [
             {
                 "kind": "code",
@@ -84,6 +118,26 @@
     {
         "id": "funcoes-3",
         "intro": "Arrow functions são um jeito mais curto de escrever funções, com uma seta: const soma = (a, b) => a + b. Se tiver uma linha só, o return é automático.",
+        "theory": [
+            {
+                "title": "Arrow functions",
+                "text": "Um jeito curto de criar funções, guardadas em um nome. A seta => separa os parâmetros do corpo. Em uma linha só, o return é automático.",
+                "code": "const menos = (a, b) => a - b;\nconsole.log(menos(9, 4));",
+                "output": "5"
+            },
+            {
+                "title": "Um parâmetro",
+                "text": "Com um só parâmetro, os parênteses são opcionais.",
+                "code": "const metade = x => x / 2;\nconsole.log(metade(30));",
+                "output": "15"
+            },
+            {
+                "title": "Com chaves",
+                "text": "Se o corpo tem { }, você precisa escrever return. Sem ele, a função devolve undefined. Vale também para function.",
+                "code": "const mais1 = (x) => {\n  return x + 1;\n};\nconsole.log(mais1(6));",
+                "output": "7"
+            }
+        ],
         "exercises": [
             {
                 "kind": "code",
@@ -138,6 +192,20 @@
     {
         "id": "funcoes-desafio",
         "intro": "Crie funções que recebem dados, decidem e devolvem resultados. Combine parâmetros, return, if e arrow functions.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "Funções recebem parâmetros, decidem com if e devolvem com return. O return encerra a função na hora.",
+                "code": "const menor = (a, b) => {\n  if (a < b) {\n    return a;\n  }\n  return b;\n};\nconsole.log(menor(8, 3));",
+                "output": "3"
+            },
+            {
+                "title": "Textos e contas",
+                "text": "Parâmetros podem ser juntados a textos ou entrar em contas com parênteses.",
+                "code": "function tchau(quem) {\n  return 'Até, ' + quem + '.';\n}\nconsole.log(tchau('Rui'));\nconsole.log((9 + 3) / 2);",
+                "output": "Até, Rui.\n6"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",

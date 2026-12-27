@@ -2,6 +2,22 @@
     {
         "id": "funcoes-1",
         "intro": "Uma função é um bloco de código com nome. Você cria com def nome(): e o bloco recuado. Ela só roda quando é chamada, escrevendo nome().",
+        "theory": [
+            {
+                "title": "O que é uma função",
+                "text": "É um bloco de código com nome. Você cria com def, o nome, parênteses e dois-pontos. O bloco fica recuado."
+            },
+            {
+                "title": "Criar e chamar",
+                "text": "Criar não executa nada. A função só roda quando é chamada: o nome seguido de (). Cada chamada roda o bloco de novo.",
+                "code": "def bater():\n    print('Toc')\n\nprint('Porta:')\nbater()\nbater()\nbater()",
+                "output": "Porta:\nToc\nToc\nToc"
+            },
+            {
+                "title": "Cuidado",
+                "text": "Defina a função antes de chamar. Não esqueça o : no def nem os parênteses na chamada: só o nome, sem (), não executa a função."
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -44,6 +60,26 @@
     {
         "id": "funcoes-2",
         "intro": "Parâmetros são valores que a função recebe: def soma(a, b). Com return a função devolve um resultado, que você pode guardar ou mostrar.",
+        "theory": [
+            {
+                "title": "Parâmetros",
+                "text": "Parâmetros são nomes entre os parênteses que recebem valores na chamada. Eles são preenchidos na ordem.",
+                "code": "def apresentar(nome, idade):\n    print(nome, idade)\n\napresentar('Bia', 30)",
+                "output": "Bia 30"
+            },
+            {
+                "title": "return",
+                "text": "return devolve um resultado para quem chamou. Você pode guardar o valor numa variável ou mostrar com print.",
+                "code": "def triplo(x):\n    return x * 3\n\nr = triplo(5)\nprint(r)\nprint(triplo(2))",
+                "output": "15\n6"
+            },
+            {
+                "title": "Cuidado",
+                "text": "Sem return, a função devolve None, mesmo que faça a conta. E o return precisa estar recuado, dentro da função.",
+                "code": "def menos(a, b):\n    total = a - b\n\nprint(menos(9, 4))",
+                "output": "None"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -107,6 +143,24 @@
     {
         "id": "funcoes-3",
         "intro": "Variáveis criadas dentro de uma função só existem lá dentro (escopo local). Uma função pode ler variáveis de fora, e um parâmetro pode ter valor padrão: def f(nome='amigo').",
+        "theory": [
+            {
+                "title": "Escopo local",
+                "text": "Variável criada dentro da função só existe lá dentro. Fora dela, o nome não é conhecido. A função pode ler variáveis de fora."
+            },
+            {
+                "title": "Mesmo nome",
+                "text": "Se você atribui um valor dentro da função, nasce uma variável nova, local. A de fora não muda.",
+                "code": "cor = 'azul'\ndef pintar():\n    cor = 'verde'\n    print(cor)\n\npintar()\nprint(cor)",
+                "output": "verde\nazul"
+            },
+            {
+                "title": "Valor padrão",
+                "text": "Com = no parâmetro, ele ganha um valor padrão, usado quando a chamada não passa nada.",
+                "code": "def pedir(item='café'):\n    print('Quero', item)\n\npedir()\npedir('suco')",
+                "output": "Quero café\nQuero suco"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
@@ -156,7 +210,7 @@
             {
                 "kind": "script",
                 "language": "python",
-                "prompt": "Crie a função saudar com um parâmetro nome, com valor padrão 'amigo', que mostra Oi, seguido do nome. Chame saudar() sem argumento e depois saudar('Ana').",
+                "prompt": "A função saudar mostra Oi, seguido do nome, que vale 'amigo' por padrão. Chame saudar() sem argumento e depois saudar('Ana').",
                 "starter": "def saudar(nome='amigo'):\n    print('Oi,', nome)\n",
                 "solution": "def saudar(nome='amigo'):\n    print('Oi,', nome)\nsaudar()\nsaudar('Ana')\n",
                 "hint": "A função já está pronta. Falta chamá-la duas vezes: uma sem nada nos parênteses e outra com 'Ana'.",
@@ -167,6 +221,18 @@
     {
         "id": "funcoes-desafio",
         "intro": "Hora de juntar def, parâmetros, return e escopo.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "def cria, nome() chama. Parâmetros recebem valores e return devolve o resultado, encerrando a função. Variáveis de dentro são locais. Dá para usar o resultado em outra conta ou outra chamada."
+            },
+            {
+                "title": "Tudo junto",
+                "text": "Um return dentro do if encerra ali mesmo. Se a condição falha, o programa segue para a próxima linha.",
+                "code": "def menor(a, b):\n    if a < b:\n        return a\n    return b\n\nprint(menor(8, 3) * 10)\nprint(menor(menor(6, 9), 7))",
+                "output": "30\n6"
+            }
+        ],
         "exercises": [
             {
                 "kind": "choice",
