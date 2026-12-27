@@ -8,6 +8,7 @@ export const SHARING_TOPICS: PolicyTopic[] = [
         paragraphs: [
             "Outros usuários podem encontrar você pelo nome ou pelo código e ver nome e foto. No ranking aparecem também XP e nível. Amigos podem ver seu progresso, se você está online, o curso atual e a sequência.",
             "Em Segurança e privacidade você esconde o status online, o curso atual e a sequência, sai do ranking e deixa de receber pedidos de amizade.",
+            "Quem resolve o desafio do dia aparece no ranking daquele dia, com nome, foto e número de tentativas, a não ser que tenha saído do ranking.",
             "O certificado tem um link público: quem tiver o link ou o QR code vê seu nome, o curso, a carga horária e a data. Ele só existe se você emitir.",
         ],
     },

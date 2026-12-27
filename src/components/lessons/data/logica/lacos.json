@@ -1,0 +1,318 @@
+[
+    {
+        "id": "lacos-1",
+        "intro": "Repetir a mesma ordem muitas vezes cansa. Os laços fazem o computador repetir por você. O primeiro que vamos ver é o for.",
+        "theory": [
+            {
+                "title": "O laço for",
+                "text": "O for tem três partes, separadas por ponto e vírgula: onde começa, até quando continua e como avança. i++ significa somar 1 a i.",
+                "code": "for (let i = 1; i <= 3; i++) {\n  console.log('Oi');\n}",
+                "output": "Oi\nOi\nOi"
+            },
+            {
+                "title": "Usando o contador",
+                "text": "A variável i muda a cada volta, e você pode mostrá-la.",
+                "code": "for (let i = 1; i <= 4; i++) {\n  console.log(i);\n}",
+                "output": "1\n2\n3\n4"
+            },
+            {
+                "title": "Passos diferentes",
+                "text": "Dá para andar de 2 em 2 com i += 2 ou contar para trás com i--.",
+                "code": "for (let i = 3; i >= 1; i--) {\n  console.log(i);\n}",
+                "output": "3\n2\n1"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Quantas vezes aparece Olá?",
+                "code": "for (let i = 1; i <= 5; i++) {\n  console.log('Olá');\n}",
+                "options": ["5", "4", "6", "1"],
+                "explanation": "i vai de 1 a 5, o que dá cinco voltas."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada parte do for (let i = 1; i <= 9; i++) à sua função.",
+                "pairs": [
+                    {
+                        "left": "let i = 1",
+                        "right": "Onde a contagem começa"
+                    },
+                    {
+                        "left": "i <= 9",
+                        "right": "Até quando repete"
+                    },
+                    {
+                        "left": "i++",
+                        "right": "Como a contagem avança"
+                    }
+                ],
+                "explanation": "Começo, condição e avanço."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para mostrar os números de 1 a 10.",
+                "template": "___ (let i = 1; i <= ___; i++) {\n  console.log(i);\n}",
+                "blanks": ["for", "10"],
+                "extra": ["if", "9"],
+                "explanation": "for repete, e a condição i <= 10 inclui o 10."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O laço deveria mostrar 1, 2 e 3. Qual linha tem o erro?",
+                "lines": [
+                    "for (let i = 1; i < 3; i++) {",
+                    "  console.log(i);",
+                    "}"
+                ],
+                "bug": 1,
+                "fix": "for (let i = 1; i <= 3; i++) {",
+                "explanation": "Com i < 3, o 3 fica de fora."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Use um for para mostrar os números de 1 a 5, um por linha.",
+                "starter": "// escreva seu laço aqui\n",
+                "solution": "for (let i = 1; i <= 5; i++) {\n  console.log(i);\n}",
+                "hint": "Comece em 1 e repita enquanto i <= 5.",
+                "explanation": "O for dá cinco voltas e mostra i em cada uma."
+            }
+        ]
+    },
+    {
+        "id": "lacos-2",
+        "intro": "Às vezes não sabemos quantas vezes repetir, só até quando. Para isso existe o while, que significa \"enquanto\".",
+        "theory": [
+            {
+                "title": "O laço while",
+                "text": "O while repete o bloco enquanto a condição for verdadeira. Antes de cada volta, ele testa a condição de novo.",
+                "code": "let n = 3;\nwhile (n > 0) {\n  console.log(n);\n  n = n - 1;\n}",
+                "output": "3\n2\n1"
+            },
+            {
+                "title": "Laço sem fim",
+                "text": "Algo dentro do bloco precisa mudar a condição. Se n nunca mudasse, n > 0 seria verdadeiro para sempre e o programa travaria."
+            },
+            {
+                "title": "Sem nenhuma volta",
+                "text": "Se a condição já começa falsa, o bloco não roda nenhuma vez.",
+                "code": "let fome = false;\nwhile (fome) {\n  console.log('Comer');\n}\nconsole.log('Fim');",
+                "output": "Fim"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que causa um laço sem fim?",
+                "options": [
+                    "A condição nunca ficar falsa",
+                    "A condição começar falsa",
+                    "Usar console.log dentro do laço",
+                    "Dar um nome curto à variável"
+                ],
+                "explanation": "O while só para quando a condição fica falsa."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o algoritmo para encher um copo.",
+                "items": [
+                    "Colocar o copo embaixo da torneira",
+                    "Abrir a torneira",
+                    "Esperar enquanto o copo não estiver cheio",
+                    "Fechar a torneira"
+                ],
+                "explanation": "Fechamos quando a condição de \"ainda não está cheio\" deixa de valer."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O laço deveria parar, mas nunca para. Qual linha tem o erro?",
+                "lines": [
+                    "let x = 1;",
+                    "while (x <= 3) {",
+                    "  console.log(x);",
+                    "  x = x - 1;",
+                    "}"
+                ],
+                "bug": 4,
+                "fix": "  x = x + 1;",
+                "explanation": "x precisa crescer para passar de 3."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para repetir enquanto houver vidas.",
+                "template": "let vidas = 3;\n___ (vidas > 0) {\n  vidas = vidas ___ 1;\n}",
+                "blanks": ["while", "-"],
+                "extra": ["if", "+"],
+                "explanation": "while repete, e tirar 1 faz o laço chegar ao fim."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Use um while para mostrar 2, 4, 6 e 8, um por linha, usando a variável n.",
+                "starter": "let n = 2;\n",
+                "solution": "let n = 2;\nwhile (n <= 8) {\n  console.log(n);\n  n = n + 2;\n}",
+                "hint": "Repita enquanto n <= 8 e some 2 a cada volta.",
+                "explanation": "n começa em 2 e cresce de 2 em 2 até passar de 8."
+            }
+        ]
+    },
+    {
+        "id": "lacos-3",
+        "intro": "Dentro de um laço é comum contar coisas e somar valores. Para isso usamos contadores e acumuladores.",
+        "theory": [
+            {
+                "title": "Contador",
+                "text": "O contador começa em 0 e soma 1 cada vez que algo acontece.",
+                "code": "let voltas = 0;\nfor (let i = 0; i < 4; i++) {\n  voltas = voltas + 1;\n}\nconsole.log(voltas);",
+                "output": "4"
+            },
+            {
+                "title": "Acumulador",
+                "text": "O acumulador começa em 0 e vai somando valores. Aqui ele calcula 1 + 2 + 3.",
+                "code": "let soma = 0;\nfor (let i = 1; i <= 3; i++) {\n  soma = soma + i;\n}\nconsole.log(soma);",
+                "output": "6"
+            },
+            {
+                "title": "Onde mostrar",
+                "text": "Crie a variável antes do laço e mostre o resultado depois dele. Se criar dentro, ela recomeça a cada volta."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada ideia ao exemplo.",
+                "pairs": [
+                    {
+                        "left": "Contador",
+                        "right": "gols = gols + 1"
+                    },
+                    {
+                        "left": "Acumulador",
+                        "right": "total = total + preco"
+                    },
+                    {
+                        "left": "Valor inicial",
+                        "right": "let total = 0"
+                    }
+                ],
+                "explanation": "O contador soma 1; o acumulador soma valores."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let soma = 0;\nfor (let i = 1; i <= 4; i++) {\n  soma = soma + i;\n}\nconsole.log(soma);",
+                "options": ["10", "4", "0", "15"],
+                "explanation": "soma recebe 1, 2, 3 e 4: o total é 10."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene as linhas para somar de 1 a 5 e mostrar o total.",
+                "items": [
+                    "let total = 0;",
+                    "for (let i = 1; i <= 5; i++) {",
+                    "  total = total + i;",
+                    "}",
+                    "console.log(total);"
+                ],
+                "explanation": "Criar, repetir somando e, depois do laço, mostrar."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O programa deveria somar de 1 a 3. Qual linha tem o erro?",
+                "lines": [
+                    "let soma = 0;",
+                    "for (let i = 1; i <= 3; i++) {",
+                    "  soma = i;",
+                    "}",
+                    "console.log(soma);"
+                ],
+                "bug": 3,
+                "fix": "  soma = soma + i;",
+                "explanation": "Sem somar ao valor anterior, soma só guarda o último número."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Some os números de 1 a 10 com um for e mostre só o total.",
+                "starter": "let total = 0;\n",
+                "solution": "let total = 0;\nfor (let i = 1; i <= 10; i++) {\n  total = total + i;\n}\nconsole.log(total);",
+                "hint": "Dentro do laço, faça total = total + i.",
+                "explanation": "A soma de 1 a 10 é 55."
+            }
+        ]
+    },
+    {
+        "id": "lacos-desafio",
+        "intro": "Desafio do módulo: for, while, contadores e acumuladores.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "Use for quando souber quantas voltas quer. Use while quando souber apenas a condição para continuar. Cuide para o laço sempre terminar."
+            },
+            {
+                "title": "Laço com decisão",
+                "text": "Dentro do laço pode haver um if. Aqui contamos os pares de 1 a 6.",
+                "code": "let pares = 0;\nfor (let i = 1; i <= 6; i++) {\n  if (i % 2 === 0) {\n    pares++;\n  }\n}\nconsole.log(pares);",
+                "output": "3"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let n = 1;\nwhile (n < 10) {\n  n = n * 2;\n}\nconsole.log(n);",
+                "options": ["16", "8", "32", "10"],
+                "explanation": "O valor dobra: 2, 4, 8 e 16. Com 16, o laço para."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para mostrar a tabuada do 3, de 3 até 30.",
+                "template": "for (let i = 1; i <= 10; i___) {\n  console.log(3 ___ i);\n}",
+                "blanks": ["++", "*"],
+                "extra": ["--", "+"],
+                "explanation": "i++ avança a contagem e 3 * i dá cada resultado."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A contagem regressiva deveria mostrar 3, 2 e 1. Qual linha tem o erro?",
+                "lines": [
+                    "for (let i = 3; i >= 1; i++) {",
+                    "  console.log(i);",
+                    "}"
+                ],
+                "bug": 1,
+                "fix": "for (let i = 3; i >= 1; i--) {",
+                "explanation": "Para contar para trás, i precisa diminuir."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada necessidade à melhor escolha.",
+                "pairs": [
+                    {
+                        "left": "Repetir 10 vezes",
+                        "right": "for"
+                    },
+                    {
+                        "left": "Repetir até a pessoa acertar",
+                        "right": "while"
+                    },
+                    {
+                        "left": "Decidir uma única vez",
+                        "right": "if"
+                    }
+                ],
+                "explanation": "Quantidade conhecida pede for; condição aberta pede while."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Mostre quantos números de 1 a 20 são múltiplos de 5 (o resto da divisão por 5 é 0). Mostre só a quantidade.",
+                "starter": "let quantidade = 0;\n",
+                "solution": "let quantidade = 0;\nfor (let i = 1; i <= 20; i++) {\n  if (i % 5 === 0) {\n    quantidade++;\n  }\n}\nconsole.log(quantidade);",
+                "hint": "Use um for com um if dentro e conte com quantidade++.",
+                "explanation": "Os múltiplos são 5, 10, 15 e 20: quatro números."
+            }
+        ]
+    }
+]

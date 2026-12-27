@@ -1,0 +1,324 @@
+[
+    {
+        "id": "funcoes-1",
+        "intro": "Uma função é um conjunto de passos com um nome. Você ensina uma vez e usa quantas vezes quiser.",
+        "theory": [
+            {
+                "title": "Como uma receita",
+                "text": "Pense em \"fazer café\": o nome resume vários passos. No código, function cria a função e os passos ficam entre as chaves."
+            },
+            {
+                "title": "Criar e chamar",
+                "text": "Criar não executa. A função só roda quando é chamada: o nome seguido de parênteses.",
+                "code": "function saudar() {\n  console.log('Olá');\n}\nsaudar();",
+                "output": "Olá"
+            },
+            {
+                "title": "Usar de novo",
+                "text": "Cada chamada roda os passos outra vez, sem precisar copiar o código.",
+                "code": "function latir() {\n  console.log('Au');\n}\nlatir();\nlatir();",
+                "output": "Au\nAu"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "function despedir() {\n  console.log('Tchau');\n}",
+                "options": ["Nada", "Tchau", "despedir", "Um erro"],
+                "explanation": "A função foi criada, mas nunca foi chamada."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para criar e chamar a função.",
+                "template": "___ avisar() {\n  console.log('Atenção');\n}\n___();",
+                "blanks": ["function", "avisar"],
+                "extra": ["let", "console"],
+                "explanation": "function cria, e o nome com parênteses chama."
+            },
+            {
+                "kind": "order",
+                "prompt": "Crie a função na primeira linha e depois ordene o resto para mostrar Início, Oi e Fim.",
+                "items": [
+                    "function oi() { console.log('Oi'); }",
+                    "console.log('Início');",
+                    "oi();",
+                    "console.log('Fim');"
+                ],
+                "explanation": "Neste programa, a função é definida no topo e o Oi só aparece na chamada."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada trecho ao que ele faz.",
+                "pairs": [
+                    {
+                        "left": "function pular() {}",
+                        "right": "Cria a função"
+                    },
+                    {
+                        "left": "pular();",
+                        "right": "Chama a função"
+                    },
+                    {
+                        "left": "// pular();",
+                        "right": "É ignorado pelo computador"
+                    }
+                ],
+                "explanation": "Criar, chamar e comentar são coisas diferentes."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Crie a função parabens, que mostra Parabéns! no console, e chame essa função duas vezes.",
+                "starter": "// crie e chame a função\n",
+                "solution": "function parabens() {\n  console.log('Parabéns!');\n}\nparabens();\nparabens();",
+                "hint": "Depois de criar, escreva parabens(); duas vezes.",
+                "explanation": "Cada chamada mostra uma linha."
+            }
+        ]
+    },
+    {
+        "id": "funcoes-2",
+        "intro": "Funções podem receber informações (parâmetros) e devolver um resultado (retorno). É a entrada e a saída da função.",
+        "theory": [
+            {
+                "title": "Parâmetros",
+                "text": "O parâmetro é um nome entre os parênteses. Na chamada, você passa o valor que ele vai receber.",
+                "code": "function oi(nome) {\n  console.log('Oi, ' + nome);\n}\noi('Lia');",
+                "output": "Oi, Lia"
+            },
+            {
+                "title": "return",
+                "text": "return devolve um valor para quem chamou. Você pode guardá-lo ou mostrá-lo.",
+                "code": "function dobro(n) {\n  return n * 2;\n}\nconsole.log(dobro(4));",
+                "output": "8"
+            },
+            {
+                "title": "Vários parâmetros",
+                "text": "Separe os parâmetros com vírgula. A ordem dos valores na chamada é a mesma da definição. O return também encerra a função.",
+                "code": "function sub(a, b) {\n  return a - b;\n}\nconsole.log(sub(9, 4));",
+                "output": "5"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "function somar(a, b) {\n  return a + b;\n}\nconsole.log(somar(3, 4));",
+                "options": ["7", "34", "a + b", "Nada"],
+                "explanation": "a recebe 3, b recebe 4 e a função devolve a soma."
+            },
+            {
+                "kind": "match",
+                "prompt": "Para function area(lado) { return lado * lado; }, ligue cada item.",
+                "pairs": [
+                    {
+                        "left": "lado",
+                        "right": "Parâmetro"
+                    },
+                    {
+                        "left": "area(5)",
+                        "right": "Chamada da função"
+                    },
+                    {
+                        "left": "25",
+                        "right": "Valor devolvido por area(5)"
+                    }
+                ],
+                "explanation": "O parâmetro recebe o valor, e o return devolve o resultado."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a função que devolve o triplo.",
+                "template": "function triplo(n) {\n  ___ n ___ 3;\n}",
+                "blanks": ["return", "*"],
+                "extra": ["print", "+"],
+                "explanation": "return devolve o valor e * multiplica."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A função deveria devolver a soma. Qual linha tem o erro?",
+                "lines": [
+                    "function somar(a, b) {",
+                    "  let total = a + b;",
+                    "}",
+                    "console.log(somar(1, 2));"
+                ],
+                "bug": 2,
+                "fix": "  return a + b;",
+                "explanation": "Sem return, a função não devolve nada e aparece undefined."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Crie a função metade, que recebe um número e devolve a metade dele. Mostre o resultado de metade(30).",
+                "starter": "// crie a função aqui\n",
+                "solution": "function metade(n) {\n  return n / 2;\n}\nconsole.log(metade(30));",
+                "hint": "Use return n / 2 e mostre com console.log.",
+                "explanation": "metade(30) devolve 15."
+            }
+        ]
+    },
+    {
+        "id": "funcoes-3",
+        "intro": "Problemas grandes ficam fáceis quando são divididos em partes pequenas. Cada parte pode virar uma função.",
+        "theory": [
+            {
+                "title": "Partes pequenas",
+                "text": "Organizar uma festa parece difícil. Dividindo em convidar, comprar comida e arrumar a sala, cada tarefa fica simples."
+            },
+            {
+                "title": "Uma tarefa por função",
+                "text": "Cada função faz uma coisa e tem um nome que diz o que faz. Assim é fácil testar e consertar."
+            },
+            {
+                "title": "Funções juntas",
+                "text": "Uma função pode usar o resultado de outra.",
+                "code": "function soma(a, b) {\n  return a + b;\n}\nfunction media(a, b) {\n  return soma(a, b) / 2;\n}\nconsole.log(media(6, 8));",
+                "output": "7"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a vantagem de dividir um problema em funções?",
+                "options": [
+                    "Cada parte fica menor e mais fácil de testar",
+                    "O computador deixa de precisar de ordem",
+                    "Não é mais preciso chamar nada",
+                    "Os erros deixam de existir"
+                ],
+                "explanation": "Partes pequenas são mais fáceis de entender e consertar."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene as partes para calcular o valor de uma compra.",
+                "items": [
+                    "Ler os preços dos produtos",
+                    "Somar os preços",
+                    "Aplicar o desconto sobre a soma",
+                    "Mostrar o valor final"
+                ],
+                "explanation": "Cada etapa usa o resultado da anterior."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada nome de função à tarefa.",
+                "pairs": [
+                    {
+                        "left": "calcularTotal",
+                        "right": "Soma os preços"
+                    },
+                    {
+                        "left": "aplicarDesconto",
+                        "right": "Tira uma parte do valor"
+                    },
+                    {
+                        "left": "mostrarRecibo",
+                        "right": "Exibe o resultado na tela"
+                    }
+                ],
+                "explanation": "Um bom nome diz o que a função faz."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete usando a função dobro dentro de quadruplo.",
+                "template": "function dobro(n) {\n  return n * 2;\n}\nfunction quadruplo(n) {\n  return ___(___(n));\n}",
+                "blanks": ["dobro", "dobro"],
+                "extra": ["return", "soma"],
+                "explanation": "Dobrar duas vezes é o mesmo que multiplicar por 4."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "A função total(preco, quantidade) já existe. Crie a função comFrete(valor), que devolve valor + 10, e mostre o resultado de comFrete(total(20, 3)).",
+                "starter": "function total(preco, quantidade) {\n  return preco * quantidade;\n}",
+                "solution": "function total(preco, quantidade) {\n  return preco * quantidade;\n}\nfunction comFrete(valor) {\n  return valor + 10;\n}\nconsole.log(comFrete(total(20, 3)));",
+                "hint": "Primeiro total calcula 60; depois comFrete soma 10.",
+                "explanation": "O resultado de uma função entra na outra: 60 + 10 = 70."
+            }
+        ]
+    },
+    {
+        "id": "funcoes-desafio",
+        "intro": "Desafio final: funções com tudo o que você aprendeu no curso, como decisões, laços e listas.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "function cria, o nome com parênteses chama, parâmetros recebem valores e return devolve o resultado."
+            },
+            {
+                "title": "Juntando tudo",
+                "text": "Uma função pode receber uma lista, percorrê-la e devolver um resultado.",
+                "code": "function somar(lista) {\n  let s = 0;\n  for (const n of lista) s += n;\n  return s;\n}\nconsole.log(somar([1, 2, 3]));",
+                "output": "6"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "function faixa(idade) {\n  if (idade >= 18) return 'Maior';\n  return 'Menor';\n}\nconsole.log(faixa(20));",
+                "options": ["Maior", "Menor", "true", "Nada"],
+                "explanation": "20 é maior ou igual a 18, então a função devolve Maior."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A função deveria dizer se o número é par. Qual linha tem o erro?",
+                "lines": [
+                    "function ehPar(n) {",
+                    "  return n % 2 === 1;",
+                    "}",
+                    "console.log(ehPar(4));"
+                ],
+                "bug": 2,
+                "fix": "  return n % 2 === 0;",
+                "explanation": "Um número par tem resto 0 na divisão por 2."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a função que conta os itens positivos.",
+                "items": [
+                    "function positivos(lista) {",
+                    "  let q = 0;",
+                    "  for (const n of lista) if (n > 0) q++;",
+                    "  return q;",
+                    "}"
+                ],
+                "explanation": "Criar o contador, percorrer e devolver ao final."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada conceito ao seu papel.",
+                "pairs": [
+                    {
+                        "left": "if",
+                        "right": "Decidir um caminho"
+                    },
+                    {
+                        "left": "for",
+                        "right": "Repetir passos"
+                    },
+                    {
+                        "left": "lista",
+                        "right": "Guardar vários valores"
+                    },
+                    {
+                        "left": "função",
+                        "right": "Dar nome a um conjunto de passos"
+                    }
+                ],
+                "explanation": "São os blocos da lógica de programação."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Crie a função maior(lista), que devolve o maior número da lista, e mostre o resultado de maior(valores).",
+                "starter": "let valores = [14, 52, 9, 30];\n",
+                "solution": "let valores = [14, 52, 9, 30];\nfunction maior(lista) {\n  let m = lista[0];\n  for (const n of lista) {\n    if (n > m) m = n;\n  }\n  return m;\n}\nconsole.log(maior(valores));",
+                "hint": "Guarde o primeiro item e troque quando achar um maior.",
+                "explanation": "A função percorre a lista e devolve 52."
+            }
+        ]
+    }
+]

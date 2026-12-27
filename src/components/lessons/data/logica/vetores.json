@@ -1,0 +1,322 @@
+[
+    {
+        "id": "vetores-1",
+        "intro": "Quando temos muitos valores parecidos, guardamos todos em uma lista, também chamada de vetor ou array.",
+        "theory": [
+            {
+                "title": "Criando uma lista",
+                "text": "A lista fica entre colchetes [ ], com os itens separados por vírgula. Uma variável só guarda todos eles.",
+                "code": "let frutas = ['uva', 'kiwi'];\nconsole.log(frutas);",
+                "output": "[\"uva\",\"kiwi\"]"
+            },
+            {
+                "title": "Posições",
+                "text": "Cada item tem uma posição, chamada índice, que começa em 0. O primeiro é o índice 0, o segundo é o 1.",
+                "code": "let cores = ['azul', 'verde'];\nconsole.log(cores[0]);\nconsole.log(cores[1]);",
+                "output": "azul\nverde"
+            },
+            {
+                "title": "Tamanho e novos itens",
+                "text": "length diz quantos itens há. push coloca um item no final.",
+                "code": "let n = [5, 8];\nn.push(9);\nconsole.log(n.length);\nconsole.log(n[2]);",
+                "output": "3\n9"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let nomes = ['Ana', 'Bia', 'Caio'];\nconsole.log(nomes[1]);",
+                "options": ["Bia", "Ana", "Caio", "1"],
+                "explanation": "O índice 1 é o segundo item."
+            },
+            {
+                "kind": "match",
+                "prompt": "Para let v = [10, 20, 30], ligue cada item ao valor.",
+                "pairs": [
+                    {
+                        "left": "v[0]",
+                        "right": "10"
+                    },
+                    {
+                        "left": "v[2]",
+                        "right": "30"
+                    },
+                    {
+                        "left": "v.length",
+                        "right": "3"
+                    }
+                ],
+                "explanation": "Os índices começam em 0 e length conta os itens."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para acrescentar pão à lista e mostrar o tamanho.",
+                "template": "let compras = ['leite'];\ncompras.___('pão');\nconsole.log(compras.___);",
+                "blanks": ["push", "length"],
+                "extra": ["add", "size"],
+                "explanation": "push acrescenta no final e length conta os itens."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O programa deveria mostrar o primeiro item. Qual linha tem o erro?",
+                "lines": [
+                    "let dias = ['seg', 'ter', 'qua'];",
+                    "console.log(dias[1]);"
+                ],
+                "bug": 2,
+                "fix": "console.log(dias[0]);",
+                "explanation": "O primeiro item fica no índice 0."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "A lista times já existe. Mostre o último item dela no console.",
+                "starter": "let times = ['Azul', 'Verde', 'Roxo'];\n",
+                "solution": "let times = ['Azul', 'Verde', 'Roxo'];\nconsole.log(times[times.length - 1]);",
+                "hint": "São 3 itens e os índices vão de 0 a 2.",
+                "explanation": "O último índice é length - 1, e o item é Roxo."
+            }
+        ]
+    },
+    {
+        "id": "vetores-2",
+        "intro": "Com um laço, visitamos todos os itens de uma lista, um por um, sem repetir código.",
+        "theory": [
+            {
+                "title": "for com índice",
+                "text": "Comece em 0 e continue enquanto i for menor que o tamanho da lista. lista[i] é o item da vez.",
+                "code": "let v = ['a', 'b', 'c'];\nfor (let i = 0; i < v.length; i++) {\n  console.log(v[i]);\n}",
+                "output": "a\nb\nc"
+            },
+            {
+                "title": "for...of",
+                "text": "Quando só importa o item, o for...of é mais curto: a cada volta, a variável recebe o próximo item.",
+                "code": "for (const n of [4, 7]) {\n  console.log(n * 2);\n}",
+                "output": "8\n14"
+            },
+            {
+                "title": "Somando a lista",
+                "text": "Junte o laço com um acumulador para somar todos os valores.",
+                "code": "let soma = 0;\nfor (const n of [2, 3, 5]) {\n  soma = soma + n;\n}\nconsole.log(soma);",
+                "output": "10"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Por que a condição é i < lista.length, e não i <= lista.length?",
+                "options": [
+                    "Porque o último índice é o tamanho menos 1",
+                    "Porque o primeiro índice é 1",
+                    "Porque o laço ficaria mais lento",
+                    "Porque <= não funciona em laços"
+                ],
+                "explanation": "Com 3 itens, os índices são 0, 1 e 2."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para mostrar cada nota da lista.",
+                "items": [
+                    "let notas = [7, 9, 8];",
+                    "for (let i = 0; i < notas.length; i++) {",
+                    "  console.log(notas[i]);",
+                    "}"
+                ],
+                "explanation": "A lista é criada antes, e a exibição fica dentro do laço."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para percorrer a lista.",
+                "template": "for (const fruta ___ frutas) {\n  console.log(___);\n}",
+                "blanks": ["of", "fruta"],
+                "extra": ["in", "frutas"],
+                "explanation": "for...of entrega um item por volta."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O programa deveria mostrar todos os itens. Qual linha tem o erro?",
+                "lines": [
+                    "let v = [1, 2, 3];",
+                    "for (let i = 1; i < v.length; i++) {",
+                    "  console.log(v[i]);",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "for (let i = 0; i < v.length; i++) {",
+                "explanation": "Começando em 1, o primeiro item é pulado."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Some todos os preços da lista e mostre só o total.",
+                "starter": "let precos = [12, 8, 5];\n",
+                "solution": "let precos = [12, 8, 5];\nlet total = 0;\nfor (const preco of precos) {\n  total = total + preco;\n}\nconsole.log(total);",
+                "hint": "Crie total com 0 antes do laço.",
+                "explanation": "12 + 8 + 5 é 25."
+            }
+        ]
+    },
+    {
+        "id": "vetores-3",
+        "intro": "Procurar um valor e descobrir o maior são tarefas clássicas. As duas percorrem a lista comparando cada item.",
+        "theory": [
+            {
+                "title": "Buscar",
+                "text": "Comece supondo que não achou (false). Se algum item for igual ao procurado, mude para true.",
+                "code": "let achou = false;\nfor (const n of [3, 8, 1]) {\n  if (n === 8) achou = true;\n}\nconsole.log(achou);",
+                "output": "true"
+            },
+            {
+                "title": "O maior",
+                "text": "Guarde o primeiro item como o maior até agora. A cada item maior que ele, troque.",
+                "code": "let v = [4, 9, 2];\nlet maior = v[0];\nfor (const n of v) {\n  if (n > maior) maior = n;\n}\nconsole.log(maior);",
+                "output": "9"
+            },
+            {
+                "title": "Atalho: includes",
+                "text": "Depois de entender a ideia, você pode usar includes, que responde se o item está na lista.",
+                "code": "console.log(['a', 'b'].includes('b'));\nconsole.log(['a', 'b'].includes('z'));",
+                "output": "true\nfalse"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "order",
+                "prompt": "Ordene o algoritmo para achar a pessoa mais alta de uma fila.",
+                "items": [
+                    "Anotar a altura da primeira pessoa",
+                    "Medir a próxima pessoa",
+                    "Se for mais alta, anotar essa altura no lugar",
+                    "Repetir até acabar a fila",
+                    "Informar a altura anotada"
+                ],
+                "explanation": "Começa com o primeiro e só troca quando aparece alguém maior."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Por que começar com maior = v[0] em vez de 0?",
+                "options": [
+                    "Para funcionar mesmo se todos os números forem negativos",
+                    "Porque 0 não é um número",
+                    "Para o laço dar menos voltas",
+                    "Porque a lista sempre começa com o maior"
+                ],
+                "explanation": "Se todos forem negativos, 0 nunca seria trocado e a resposta sairia errada."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O programa deveria achar o maior. Qual linha tem o erro?",
+                "lines": [
+                    "let v = [5, 12, 7];",
+                    "let maior = v[0];",
+                    "for (const n of v) {",
+                    "  if (n < maior) maior = n;",
+                    "}"
+                ],
+                "bug": 4,
+                "fix": "  if (n > maior) maior = n;",
+                "explanation": "Com < o programa acha o menor."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para saber se a lista tem o número 7.",
+                "template": "let numeros = [2, 7, 4];\nconsole.log(numeros.___(___));",
+                "blanks": ["includes", "7"],
+                "extra": ["push", "'7'"],
+                "explanation": "includes responde true ou false, e o número vai sem aspas."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Encontre o menor número da lista e mostre só ele.",
+                "starter": "let idades = [23, 17, 31, 19];\n",
+                "solution": "let idades = [23, 17, 31, 19];\nlet menor = idades[0];\nfor (const idade of idades) {\n  if (idade < menor) menor = idade;\n}\nconsole.log(menor);",
+                "hint": "É como achar o maior, mas usando <.",
+                "explanation": "Depois de comparar todos, o menor é 17."
+            }
+        ]
+    },
+    {
+        "id": "vetores-desafio",
+        "intro": "Desafio do módulo: crie, percorra e analise listas.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "Os índices começam em 0, length é o tamanho e push acrescenta no final. Um laço visita todos os itens."
+            },
+            {
+                "title": "Contando na lista",
+                "text": "Um contador com if responde quantos itens atendem a uma condição.",
+                "code": "let n = 0;\nfor (const nota of [8, 4, 9]) {\n  if (nota >= 7) n++;\n}\nconsole.log(n);",
+                "output": "2"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let v = [1, 3, 5];\nv.push(7);\nconsole.log(v.length);",
+                "options": ["4", "3", "7", "5"],
+                "explanation": "Depois do push, a lista tem quatro itens."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada objetivo ao trecho.",
+                "pairs": [
+                    {
+                        "left": "Primeiro item",
+                        "right": "lista[0]"
+                    },
+                    {
+                        "left": "Último item",
+                        "right": "lista[lista.length - 1]"
+                    },
+                    {
+                        "left": "Acrescentar no final",
+                        "right": "lista.push(x)"
+                    },
+                    {
+                        "left": "Quantidade de itens",
+                        "right": "lista.length"
+                    }
+                ],
+                "explanation": "São as operações básicas com listas."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para contar os números maiores que 10.",
+                "items": [
+                    "let quantos = 0;",
+                    "for (const n of [15, 3, 20]) {",
+                    "  if (n > 10) quantos++;",
+                    "}",
+                    "console.log(quantos);"
+                ],
+                "explanation": "Contador antes, comparação dentro e resultado depois do laço."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "let v = [2, 4, 6];",
+                    "for (let i = 0; i <= v.length; i++) {",
+                    "  console.log(v[i]);",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "for (let i = 0; i < v.length; i++) {",
+                "explanation": "Com <=, o laço tenta ler uma posição que não existe."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Calcule a média das notas da lista e mostre só o número.",
+                "starter": "let notas = [6, 8, 10, 4];\n",
+                "solution": "let notas = [6, 8, 10, 4];\nlet soma = 0;\nfor (const nota of notas) {\n  soma = soma + nota;\n}\nconsole.log(soma / notas.length);",
+                "hint": "Some tudo e divida por notas.length.",
+                "explanation": "A soma é 28 e há 4 notas, então a média é 7."
+            }
+        ]
+    }
+]

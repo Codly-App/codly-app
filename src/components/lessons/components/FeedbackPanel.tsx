@@ -5,7 +5,7 @@ import { FiCheckCircle, FiXCircle } from "react-icons/fi";
 interface FeedbackPanelProps {
     readonly correct: boolean;
     readonly explanation: string;
-    readonly answerText: string;
+    readonly answerText?: string;
     readonly isLast: boolean;
     readonly onContinue: () => void;
 }
@@ -38,7 +38,7 @@ export function FeedbackPanel({
                 )}
                 {correct ? "Muito bem!" : "Quase lá!"}
             </h3>
-            {!correct && (
+            {!correct && answerText !== undefined && (
                 <p className="text-sm text-foreground">
                     Resposta certa:{" "}
                     <span className="font-mono font-semibold text-success">

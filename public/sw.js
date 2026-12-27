@@ -18,6 +18,7 @@ const PAGES = [
     "/login/",
     "/playground/",
     "/review/",
+    "/daily/",
     "/projects/",
     "/certificates/",
     "/certificate/",

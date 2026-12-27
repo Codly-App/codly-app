@@ -1,0 +1,315 @@
+[
+    {
+        "id": "variaveis-1",
+        "intro": "Uma variável é um nome que guarda um valor, como uma caixa com etiqueta. Aqui começamos a escrever em JavaScript, uma linguagem de programação, bem devagar.",
+        "theory": [
+            {
+                "title": "Mostrando na tela",
+                "text": "console.log() manda o computador mostrar o que está entre os parênteses. Textos vão entre aspas, que não aparecem na tela. O ponto e vírgula marca o fim da ordem.",
+                "code": "console.log('Olá');",
+                "output": "Olá"
+            },
+            {
+                "title": "Guardando um valor",
+                "text": "let cria uma variável. O sinal = significa \"guarde\": o valor da direita vai para o nome da esquerda. Depois é só usar o nome, sem aspas.",
+                "code": "let idade = 20;\nconsole.log(idade);",
+                "output": "20"
+            },
+            {
+                "title": "Mudando o valor",
+                "text": "O valor pode ser trocado: escreva o nome, = e o novo valor, sem repetir o let. Vale sempre o último valor guardado.",
+                "code": "let pontos = 5;\npontos = 8;\nconsole.log(pontos);",
+                "output": "8"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let nome = 'Ana';\nconsole.log(nome);",
+                "options": ["Ana", "nome", "'Ana'", "let"],
+                "explanation": "console.log(nome) mostra o valor guardado na variável."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para criar a variável e mostrá-la.",
+                "template": "___ cidade = 'Recife';\nconsole.log(___);",
+                "blanks": ["let", "cidade"],
+                "extra": ["'cidade'", "mostrar"],
+                "explanation": "let cria a variável, e o nome sem aspas busca o valor."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para mostrar 12.",
+                "items": ["let ovos = 6;", "ovos = 12;", "console.log(ovos);"],
+                "explanation": "Primeiro se cria, depois se troca o valor e só então se mostra."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "let fruta = 'uva';",
+                    "console.log('fruta');",
+                    "console.log('Fim');"
+                ],
+                "bug": 2,
+                "fix": "console.log(fruta);",
+                "explanation": "Com aspas aparece a palavra fruta, e não o valor guardado."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Crie a variável animal com o texto gato e mostre o valor dela no console.",
+                "starter": "// escreva seu código aqui\n",
+                "solution": "let animal = 'gato';\nconsole.log(animal);",
+                "hint": "Use let para criar e console.log para mostrar.",
+                "explanation": "A variável guarda o texto, e console.log(animal) mostra gato."
+            }
+        ]
+    },
+    {
+        "id": "variaveis-2",
+        "intro": "Valores têm tipos. Os mais usados no começo são o texto, o número e o verdadeiro ou falso. O tipo muda o que o computador faz com o valor.",
+        "theory": [
+            {
+                "title": "Texto e número",
+                "text": "Texto vai entre aspas e número vai sem aspas. Com números, + soma. Com textos, + cola um no outro.",
+                "code": "console.log(2 + 3);\nconsole.log('2' + '3');",
+                "output": "5\n23"
+            },
+            {
+                "title": "Verdadeiro ou falso",
+                "text": "O tipo booleano só tem dois valores: true (verdadeiro) e false (falso). Eles vão sem aspas e servem para respostas de sim ou não.",
+                "code": "let chovendo = false;\nconsole.log(chovendo);",
+                "output": "false"
+            },
+            {
+                "title": "Que tipo é?",
+                "text": "typeof diz o tipo de um valor: string é texto, number é número e boolean é verdadeiro ou falso.",
+                "code": "console.log(typeof 'oi');\nconsole.log(typeof 7);\nconsole.log(typeof true);",
+                "output": "string\nnumber\nboolean"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada valor ao seu tipo.",
+                "pairs": [
+                    {
+                        "left": "'Maria'",
+                        "right": "Texto"
+                    },
+                    {
+                        "left": "35",
+                        "right": "Número"
+                    },
+                    {
+                        "left": "true",
+                        "right": "Verdadeiro ou falso"
+                    }
+                ],
+                "explanation": "Aspas indicam texto, dígitos sem aspas são número e true é booleano."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "console.log('5' + '5');",
+                "options": ["55", "10", "5 5", "Um erro"],
+                "explanation": "Os dois valores são textos, então + apenas os junta."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete com um número e um valor booleano.",
+                "template": "let gols = ___;\nlet venceu = ___;",
+                "blanks": ["3", "true"],
+                "extra": ["'3'", "'sim'"],
+                "explanation": "Número vai sem aspas e verdadeiro é true."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A variável preco deveria ser um número. Qual linha tem o erro?",
+                "lines": [
+                    "let produto = 'caneta';",
+                    "let preco = '4';",
+                    "console.log(preco + 1);"
+                ],
+                "bug": 2,
+                "fix": "let preco = 4;",
+                "explanation": "Com aspas, o 4 vira texto e a conta mostraria 41."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "As variáveis nome e idade já existem. Mostre o valor de nome em uma linha e o valor de idade na linha de baixo.",
+                "starter": "let nome = 'Bia';\nlet idade = 15;",
+                "solution": "let nome = 'Bia';\nlet idade = 15;\nconsole.log(nome);\nconsole.log(idade);",
+                "hint": "Use um console.log para cada variável.",
+                "explanation": "Cada console.log mostra uma linha."
+            }
+        ]
+    },
+    {
+        "id": "variaveis-3",
+        "intro": "O computador é ótimo em fazer contas. Você usa sinais chamados operadores e pode guardar o resultado em uma variável.",
+        "theory": [
+            {
+                "title": "Os quatro sinais",
+                "text": "+ soma, - subtrai, * multiplica e / divide. Repare que a multiplicação usa o asterisco.",
+                "code": "console.log(10 - 4);\nconsole.log(3 * 5);\nconsole.log(20 / 4);",
+                "output": "6\n15\n5"
+            },
+            {
+                "title": "Quem vem primeiro",
+                "text": "Como na matemática, * e / são feitos antes de + e -. Parênteses mudam a ordem.",
+                "code": "console.log(2 + 3 * 4);\nconsole.log((2 + 3) * 4);",
+                "output": "14\n20"
+            },
+            {
+                "title": "O resto da divisão",
+                "text": "O sinal % dá o que sobra de uma divisão. 7 dividido por 2 dá 3 e sobra 1. Se o resto por 2 é 0, o número é par.",
+                "code": "console.log(7 % 2);\nconsole.log(8 % 2);",
+                "output": "1\n0"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada sinal à sua conta.",
+                "pairs": [
+                    {
+                        "left": "*",
+                        "right": "Multiplicação"
+                    },
+                    {
+                        "left": "/",
+                        "right": "Divisão"
+                    },
+                    {
+                        "left": "-",
+                        "right": "Subtração"
+                    },
+                    {
+                        "left": "%",
+                        "right": "Resto da divisão"
+                    }
+                ],
+                "explanation": "Em programação, a multiplicação é * e a divisão é /."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "console.log(5 + 2 * 3);",
+                "options": ["11", "16", "9", "26"],
+                "explanation": "A multiplicação vem antes: 2 * 3 é 6, e 5 + 6 é 11."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para calcular o preço de 3 pães de 2 reais cada.",
+                "template": "let preco = 2;\nlet total = preco ___ 3;\nconsole.log(___);",
+                "blanks": ["*", "total"],
+                "extra": ["+", "'total'"],
+                "explanation": "Três vezes o preço é uma multiplicação, e o nome vai sem aspas."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para calcular e mostrar a área de um retângulo.",
+                "items": [
+                    "let largura = 4;",
+                    "let altura = 3;",
+                    "let area = largura * altura;",
+                    "console.log(area);"
+                ],
+                "explanation": "Os dados vêm antes da conta, e a conta antes de mostrar."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Calcule a média das notas nota1 e nota2 e mostre só o número da média.",
+                "starter": "let nota1 = 6;\nlet nota2 = 9;",
+                "solution": "let nota1 = 6;\nlet nota2 = 9;\nconsole.log((nota1 + nota2) / 2);",
+                "hint": "Some as notas entre parênteses e divida por 2.",
+                "explanation": "(6 + 9) / 2 dá 7.5."
+            }
+        ]
+    },
+    {
+        "id": "variaveis-desafio",
+        "intro": "Desafio do módulo: variáveis, tipos e contas trabalhando juntos.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "let cria a variável e = guarda o valor. Textos usam aspas. Com números, + soma; com textos, + junta.",
+                "code": "let preco = 10;\nlet quantidade = 3;\nconsole.log(preco * quantidade);",
+                "output": "30"
+            },
+            {
+                "title": "Texto com número",
+                "text": "Ao juntar um texto com um número usando +, o resultado é um texto. O espaço precisa estar dentro das aspas.",
+                "code": "let idade = 30;\nconsole.log('Idade: ' + idade);",
+                "output": "Idade: 30"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let x = 10;\nx = x + 5;\nconsole.log(x);",
+                "options": ["15", "10", "5", "x + 5"],
+                "explanation": "x começa com 10 e recebe o próprio valor mais 5."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "let a = 8;",
+                    "let b = 2;",
+                    "let metade = a * b;",
+                    "console.log(metade);"
+                ],
+                "bug": 3,
+                "fix": "let metade = a / b;",
+                "explanation": "Para dividir se usa /, e não *."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para mostrar Total: 20.",
+                "template": "let total = 4 ___ 5;\nconsole.log('Total: ' ___ total);",
+                "blanks": ["*", "+"],
+                "extra": ["-", "/"],
+                "explanation": "4 * 5 é 20, e + junta o texto com o número."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada expressão ao resultado.",
+                "pairs": [
+                    {
+                        "left": "3 + 4",
+                        "right": "7"
+                    },
+                    {
+                        "left": "'3' + '4'",
+                        "right": "34"
+                    },
+                    {
+                        "left": "10 % 3",
+                        "right": "1"
+                    },
+                    {
+                        "left": "(1 + 2) * 3",
+                        "right": "9"
+                    }
+                ],
+                "explanation": "Textos são juntados, % dá o resto e parênteses vêm primeiro."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Uma pizza custa 40 reais e será dividida entre 4 pessoas. Mostre o texto Cada um paga: 10, calculando o valor com as variáveis.",
+                "starter": "let preco = 40;\nlet pessoas = 4;",
+                "solution": "let preco = 40;\nlet pessoas = 4;\nconsole.log('Cada um paga: ' + preco / pessoas);",
+                "hint": "Junte o texto, com um espaço no final, ao resultado de preco / pessoas.",
+                "explanation": "A divisão é feita primeiro e depois o resultado é juntado ao texto."
+            }
+        ]
+    }
+]

@@ -1,0 +1,310 @@
+[
+    {
+        "id": "algoritmos-1",
+        "intro": "Um algoritmo é uma sequência de passos para resolver um problema ou fazer uma tarefa. Você já usa vários: uma receita de bolo, o caminho até a escola ou o jeito de amarrar o tênis.",
+        "theory": [
+            {
+                "title": "Passos para chegar lá",
+                "text": "Algoritmo é uma lista de passos claros que leva a um resultado. Fazer um sanduíche é um exemplo: pegar o pão, colocar o recheio e fechar. Você segue os passos e, no fim, tem o sanduíche."
+            },
+            {
+                "title": "Instruções claras",
+                "text": "O computador não adivinha nada. Uma ordem como \"faça um café gostoso\" é vaga demais. Já \"coloque 2 colheres de pó no filtro\" é clara: só existe um jeito de entender."
+            },
+            {
+                "title": "Algoritmo e programa",
+                "text": "Programar é escrever um algoritmo em uma linguagem que o computador entende. Primeiro você pensa nos passos em português. Depois, traduz os passos para o código."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que é um algoritmo?",
+                "options": [
+                    "Uma sequência de passos para resolver um problema",
+                    "Uma peça que fica dentro do computador",
+                    "Um tipo de tela de celular",
+                    "Uma senha para entrar em um site"
+                ],
+                "explanation": "Algoritmo é a lista de passos que leva a um resultado."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual instrução é a mais clara?",
+                "options": [
+                    "Ande 3 passos para a frente",
+                    "Ande um pouco",
+                    "Vá mais ou menos por ali",
+                    "Faça do seu jeito"
+                ],
+                "explanation": "A instrução clara diz exatamente o que fazer e quanto."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o algoritmo para escovar os dentes.",
+                "items": [
+                    "Pegar a escova",
+                    "Colocar pasta na escova",
+                    "Escovar os dentes",
+                    "Enxaguar a boca"
+                ],
+                "explanation": "Sem a escova e a pasta, não dá para escovar. O enxágue fica para o final."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada situação ao algoritmo que ela lembra.",
+                "pairs": [
+                    {
+                        "left": "Receita de bolo",
+                        "right": "Passos para preparar um alimento"
+                    },
+                    {
+                        "left": "Rota no mapa",
+                        "right": "Passos para chegar a um lugar"
+                    },
+                    {
+                        "left": "Manual de montagem",
+                        "right": "Passos para montar um móvel"
+                    }
+                ],
+                "explanation": "Todos são listas de passos que levam a um resultado."
+            }
+        ]
+    },
+    {
+        "id": "algoritmos-2",
+        "intro": "A ordem dos passos muda o resultado. Calçar o sapato antes da meia não funciona, e com o computador é igual: ele faz exatamente o que foi pedido, na ordem em que foi pedido.",
+        "theory": [
+            {
+                "title": "Um de cada vez",
+                "text": "Um algoritmo é seguido de cima para baixo, um passo por vez. O passo 2 só começa quando o passo 1 termina. Trocar dois passos de lugar pode estragar o resultado."
+            },
+            {
+                "title": "O que vem antes?",
+                "text": "Para ordenar, pergunte: o que precisa estar pronto para este passo acontecer? Para beber o suco, ele precisa estar no copo. Para estar no copo, a jarra precisa ter suco."
+            },
+            {
+                "title": "Ordem no código",
+                "text": "No código é igual. console.log() é uma ordem que significa \"mostre na tela\". As linhas rodam de cima para baixo, então a primeira mensagem aparece primeiro.",
+                "code": "console.log('Acordar');\nconsole.log('Levantar');",
+                "output": "Acordar\nLevantar"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "order",
+                "prompt": "Ordene os passos para lavar as mãos.",
+                "items": [
+                    "Abrir a torneira",
+                    "Molhar as mãos",
+                    "Passar sabonete e esfregar",
+                    "Enxaguar",
+                    "Secar com a toalha"
+                ],
+                "explanation": "Cada passo depende do anterior: primeiro a água, depois o sabonete e, por fim, a toalha."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual passo está errado neste algoritmo de fazer suco de limão?",
+                "lines": [
+                    "Cortar o limão",
+                    "Espremer o limão na jarra",
+                    "Colocar água e açúcar na jarra",
+                    "Beber o suco antes de misturar",
+                    "Servir o resto nos copos"
+                ],
+                "bug": 4,
+                "fix": "Misturar bem o suco",
+                "explanation": "Antes de beber, é preciso misturar."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que acontece se trocarmos a ordem de \"abrir a porta\" e \"sair de casa\"?",
+                "options": [
+                    "Não dá certo: a porta ainda está fechada na hora de sair",
+                    "Nada muda, a ordem não importa",
+                    "A porta se abre sozinha",
+                    "Saímos mais rápido"
+                ],
+                "explanation": "Um passo que depende de outro precisa vir depois dele."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual palavra aparece primeiro?",
+                "code": "console.log('Bom');\nconsole.log('dia');",
+                "options": ["Bom", "dia", "As duas juntas", "Nenhuma"],
+                "explanation": "As linhas rodam de cima para baixo."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para mostrar 1, 2 e 3, nessa ordem.",
+                "items": [
+                    "console.log(1);",
+                    "console.log(2);",
+                    "console.log(3);"
+                ],
+                "explanation": "A ordem das linhas é a ordem das mensagens."
+            }
+        ]
+    },
+    {
+        "id": "algoritmos-3",
+        "intro": "Quase todo programa faz três coisas: recebe informações (entrada), faz alguma coisa com elas (processamento) e devolve um resultado (saída).",
+        "theory": [
+            {
+                "title": "Três partes",
+                "text": "Entrada é o que chega. Processamento é o que se faz com isso. Saída é o resultado. No liquidificador: a entrada são as frutas e o leite, o processamento é bater e a saída é a vitamina."
+            },
+            {
+                "title": "No dia a dia",
+                "text": "No caixa eletrônico, você digita o valor do saque (entrada), a máquina confere o saldo (processamento) e entrega o dinheiro (saída)."
+            },
+            {
+                "title": "No código",
+                "text": "Aqui, os números 4 e 5 são a entrada, a soma é o processamento e console.log() mostra a saída. O sinal + soma os números.",
+                "code": "console.log(4 + 5);",
+                "output": "9"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "No preparo de uma vitamina, ligue cada item à sua parte.",
+                "pairs": [
+                    {
+                        "left": "Frutas e leite",
+                        "right": "Entrada"
+                    },
+                    {
+                        "left": "Bater no liquidificador",
+                        "right": "Processamento"
+                    },
+                    {
+                        "left": "Vitamina pronta",
+                        "right": "Saída"
+                    }
+                ],
+                "explanation": "Os ingredientes entram, o liquidificador transforma e a vitamina sai."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Em uma calculadora, o que é a saída?",
+                "options": [
+                    "O resultado mostrado no visor",
+                    "Os números que você digita",
+                    "A conta que ela faz por dentro",
+                    "O botão de ligar"
+                ],
+                "explanation": "A saída é o que o programa devolve para você."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o que acontece em uma busca na internet.",
+                "items": [
+                    "Você digita o que procura",
+                    "O site procura as páginas",
+                    "A lista de resultados aparece"
+                ],
+                "explanation": "Entrada, processamento e saída, nessa ordem."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a frase.",
+                "template": "O que você digita é a ___, e o que aparece como resposta é a ___.",
+                "blanks": ["entrada", "saída"],
+                "extra": ["tomada", "pasta"],
+                "explanation": "O programa recebe a entrada e devolve a saída."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "console.log(10 + 2);",
+                "options": ["12", "10 + 2", "102", "Nada"],
+                "explanation": "O computador faz a soma e mostra o resultado."
+            }
+        ]
+    },
+    {
+        "id": "algoritmos-desafio",
+        "intro": "Desafio do módulo: junte o que aprendeu sobre algoritmos, ordem dos passos, entrada, processamento e saída.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "Algoritmo é uma sequência de passos claros. A ordem importa. A entrada chega, o processamento transforma e a saída mostra o resultado."
+            },
+            {
+                "title": "Pense antes",
+                "text": "Antes de programar, escreva os passos em português. Depois confira: algum passo está vago? Algum depende de outro que ainda não aconteceu?"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "order",
+                "prompt": "Ordene o algoritmo para mandar uma mensagem no celular.",
+                "items": [
+                    "Abrir o aplicativo de mensagens",
+                    "Escolher a pessoa",
+                    "Escrever o texto",
+                    "Tocar em enviar"
+                ],
+                "explanation": "Primeiro o aplicativo e a conversa, depois o texto e o envio."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual passo está errado neste algoritmo para fazer um bolo?",
+                "lines": [
+                    "Separar os ingredientes",
+                    "Misturar tudo em uma tigela",
+                    "Colocar a massa na forma",
+                    "Tirar do forno antes de assar",
+                    "Esperar esfriar e servir"
+                ],
+                "bug": 4,
+                "fix": "Assar no forno",
+                "explanation": "Não dá para tirar do forno o que ainda não foi assado."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada palavra ao seu significado.",
+                "pairs": [
+                    {
+                        "left": "Algoritmo",
+                        "right": "Sequência de passos"
+                    },
+                    {
+                        "left": "Entrada",
+                        "right": "Informação que chega"
+                    },
+                    {
+                        "left": "Processamento",
+                        "right": "O que se faz com a informação"
+                    },
+                    {
+                        "left": "Saída",
+                        "right": "Resultado entregue"
+                    }
+                ],
+                "explanation": "Essas quatro ideias aparecem em quase todo programa."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual destas é uma instrução vaga, que o computador não entenderia?",
+                "options": [
+                    "Deixe o número bonito",
+                    "Some 2 ao número",
+                    "Mostre o número na tela",
+                    "Multiplique o número por 3"
+                ],
+                "explanation": "\"Bonito\" pode significar muitas coisas."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o programa para mostrar o resultado de 7 + 3.",
+                "template": "console.___(7 ___ 3);",
+                "blanks": ["log", "+"],
+                "extra": ["-", "ler"],
+                "explanation": "console.log mostra o resultado e + faz a soma."
+            }
+        ]
+    }
+]

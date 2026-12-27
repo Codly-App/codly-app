@@ -1,9 +1,10 @@
 // Ícone de um curso, escolhido pela chave que a API envia.
 import type { IconType } from "react-icons";
 import { FaCss3Alt, FaJava, FaJs, FaPython } from "react-icons/fa";
-import { FiBookOpen, FiDatabase } from "react-icons/fi";
+import { FiBookOpen, FiCpu, FiDatabase } from "react-icons/fi";
 
 const COURSE_ICONS: Record<string, IconType> = {
+    logic: FiCpu,
     sql: FiDatabase,
     javascript: FaJs,
     python: FaPython,

@@ -1,0 +1,287 @@
+[
+    {
+        "kind": "script",
+        "language": "javascript",
+        "prompt": "Da lista `numeros`, mostre somente os números pares, um por linha, na ordem em que aparecem.",
+        "starter": "const numeros = [7, 12, 3, 8, 21, 40, 5, 16];\n",
+        "solution": "const numeros = [7, 12, 3, 8, 21, 40, 5, 16];\nfor (const numero of numeros) {\n    if (numero % 2 === 0) console.log(numero);\n}",
+        "hint": "O operador % devolve o resto de uma divisão. Que resto um número par deixa ao dividir por 2?",
+        "explanation": "Um número é par quando o resto da divisão por 2 é zero."
+    },
+    {
+        "kind": "query",
+        "prompt": "Na tabela `alunos`, mostre as colunas nome e idade (nesta ordem) de quem mora em Recife.",
+        "dataset": "escola",
+        "starter": "SELECT nome, idade FROM alunos;",
+        "solution": "SELECT nome, idade FROM alunos\nWHERE cidade = 'Recife';",
+        "ordered": false,
+        "hint": "Falta um filtro pela cidade. Textos vão entre aspas simples.",
+        "explanation": "WHERE mantém só as linhas que cumprem a condição."
+    },
+    {
+        "kind": "script",
+        "language": "javascript",
+        "prompt": "Conte quantas vogais (a, e, i, o, u) existem em `frase` e mostre apenas esse número.",
+        "starter": "const frase = \"Programar todo dia melhora a logica\";\n",
+        "solution": "const frase = \"Programar todo dia melhora a logica\";\nlet total = 0;\nfor (const letra of frase.toLowerCase()) {\n    if (\"aeiou\".includes(letra)) total++;\n}\nconsole.log(total);",
+        "hint": "Percorra a frase letra por letra. O método includes diz se um texto contém outro.",
+        "explanation": "Um contador soma 1 a cada letra que está no texto \"aeiou\"."
+    },
+    {
+        "kind": "query",
+        "prompt": "Na tabela `alunos`, mostre nome e idade (nesta ordem) de quem tem mais de 24 anos, do mais velho para o mais novo.",
+        "dataset": "escola",
+        "starter": "SELECT nome, idade FROM alunos;",
+        "solution": "SELECT nome, idade FROM alunos\nWHERE idade > 24\nORDER BY idade DESC;",
+        "ordered": true,
+        "hint": "Primeiro filtre, depois ordene. Existe uma palavra para a ordem decrescente.",
+        "explanation": "ORDER BY com DESC ordena do maior para o menor."
+    },
+    {
+        "kind": "script",
+        "language": "javascript",
+        "prompt": "Crie a função `inverter(texto)`, que devolve o texto de trás para frente. Mostre o resultado para cada palavra de `palavras`, uma por linha.",
+        "starter": "const palavras = [\"codigo\", \"roxo\", \"javascript\"];\n\nfunction inverter(texto) {\n}\n",
+        "solution": "const palavras = [\"codigo\", \"roxo\", \"javascript\"];\nfunction inverter(texto) {\n    return texto.split(\"\").reverse().join(\"\");\n}\nfor (const palavra of palavras) console.log(inverter(palavra));",
+        "hint": "Listas sabem se inverter. Como transformar um texto em lista de letras e depois juntar de novo?",
+        "explanation": "split separa as letras, reverse inverte a lista e join junta tudo."
+    },
+    {
+        "kind": "query",
+        "prompt": "Na tabela `alunos`, mostre cada cidade uma única vez (só a coluna cidade), em ordem alfabética.",
+        "dataset": "escola",
+        "starter": "SELECT cidade FROM alunos;",
+        "solution": "SELECT DISTINCT cidade FROM alunos\nORDER BY cidade;",
+        "ordered": true,
+        "hint": "Há uma palavra que vai logo depois do SELECT e remove repetições.",
+        "explanation": "DISTINCT elimina linhas repetidas do resultado."
+    },
+    {
+        "kind": "script",
+        "language": "javascript",
+        "prompt": "Mostre o maior e o menor valor de `temperaturas`, neste formato, em duas linhas:\nMaior: X\nMenor: Y",
+        "starter": "const temperaturas = [27, 31, 24, 35, 29, 22, 30];\n",
+        "solution": "const temperaturas = [27, 31, 24, 35, 29, 22, 30];\nlet maior = temperaturas[0];\nlet menor = temperaturas[0];\nfor (const valor of temperaturas) {\n    if (valor > maior) maior = valor;\n    if (valor < menor) menor = valor;\n}\nconsole.log(`Maior: ${maior}`);\nconsole.log(`Menor: ${menor}`);",
+        "hint": "Comece supondo que o primeiro valor é o maior e o menor, e vá corrigindo.",
+        "explanation": "Cada valor é comparado com o maior e o menor vistos até ali. Math.max e Math.min também resolvem."
+    },
+    {
+        "kind": "query",
+        "prompt": "Na tabela `cursos`, mostre titulo e preco (nesta ordem) dos cursos que custam entre 95 e 130, do mais barato para o mais caro.",
+        "dataset": "escola",
+        "starter": "SELECT titulo, preco FROM cursos;",
+        "solution": "SELECT titulo, preco FROM cursos\nWHERE preco BETWEEN 95 AND 130\nORDER BY preco;",
+        "ordered": true,
+        "hint": "Dá para testar um intervalo com duas condições ou com um operador próprio para isso.",
+        "explanation": "BETWEEN inclui os dois limites do intervalo."
+    },
+    {
+        "kind": "script",
+        "language": "javascript",
+        "prompt": "Calcule a média das `notas` e mostre duas linhas: a média com uma casa decimal e depois \"Aprovado\" (média 7 ou mais) ou \"Reprovado\".",
+        "starter": "const notas = [8, 6.5, 9, 5.5, 7];\n",
+        "solution": "const notas = [8, 6.5, 9, 5.5, 7];\nlet soma = 0;\nfor (const nota of notas) soma += nota;\nconst media = soma / notas.length;\nconsole.log(media.toFixed(1));\nconsole.log(media >= 7 ? \"Aprovado\" : \"Reprovado\");",
+        "hint": "Some tudo primeiro e divida pela quantidade. O método toFixed controla as casas decimais.",
+        "explanation": "A média é a soma dividida pelo tamanho da lista."
+    },
+    {
+        "kind": "query",
+        "prompt": "Na tabela `alunos`, mostre em uma única linha duas colunas, nesta ordem: a quantidade de alunos e a média de idade.",
+        "dataset": "escola",
+        "starter": "SELECT COUNT(*) FROM alunos;",
+        "solution": "SELECT COUNT(*) AS total, AVG(idade) AS media_idade\nFROM alunos;",
+        "ordered": false,
+        "hint": "Uma função conta linhas e outra calcula médias. As duas cabem no mesmo SELECT.",
+        "explanation": "Funções de agregação resumem várias linhas em uma."
+    },
+    {
+        "kind": "script",
+        "language": "javascript",
+        "prompt": "Para os números de 1 a 15, mostre um por linha: \"Fizz\" se for múltiplo de 3, \"Buzz\" se for múltiplo de 5, \"FizzBuzz\" se for dos dois e o próprio número nos outros casos.",
+        "starter": "for (let i = 1; i <= 15; i++) {\n}\n",
+        "solution": "for (let i = 1; i <= 15; i++) {\n    if (i % 15 === 0) console.log(\"FizzBuzz\");\n    else if (i % 3 === 0) console.log(\"Fizz\");\n    else if (i % 5 === 0) console.log(\"Buzz\");\n    else console.log(i);\n}",
+        "hint": "A ordem das condições importa: qual caso é o mais específico?",
+        "explanation": "O caso dos dois múltiplos precisa ser testado antes dos outros."
+    },
+    {
+        "kind": "query",
+        "prompt": "Na tabela `alunos`, mostre a cidade e a quantidade de alunos de cada uma (nesta ordem de colunas). Ordene pela quantidade, da maior para a menor, e em caso de empate pela cidade em ordem alfabética.",
+        "dataset": "escola",
+        "starter": "SELECT cidade FROM alunos;",
+        "solution": "SELECT cidade, COUNT(*) AS total FROM alunos\nGROUP BY cidade\nORDER BY total DESC, cidade;",
+        "ordered": true,
+        "hint": "Agrupe por cidade antes de contar. O ORDER BY aceita mais de um critério.",
+        "explanation": "GROUP BY forma um grupo por cidade e COUNT conta cada um."
+    },
+    {
+        "kind": "script",
+        "language": "javascript",
+        "prompt": "Um palíndromo se lê igual nos dois sentidos. Para cada palavra de `palavras`, mostre uma linha no formato \"palavra: sim\" ou \"palavra: não\".",
+        "starter": "const palavras = [\"arara\", \"casa\", \"radar\", \"nivel\", \"porta\"];\n",
+        "solution": "const palavras = [\"arara\", \"casa\", \"radar\", \"nivel\", \"porta\"];\nfor (const palavra of palavras) {\n    const inversa = [...palavra].reverse().join(\"\");\n    console.log(`${palavra}: ${palavra === inversa ? \"sim\" : \"não\"}`);\n}",
+        "hint": "Compare a palavra com uma versão dela escrita ao contrário.",
+        "explanation": "Se a palavra invertida é igual à original, ela é um palíndromo."
+    },
+    {
+        "kind": "query",
+        "prompt": "Na tabela `alunos`, mostre nome e cidade (nesta ordem) de quem não foi indicado por ninguém, ou seja, com a coluna indicado_por vazia.",
+        "dataset": "escola",
+        "starter": "SELECT nome, cidade FROM alunos;",
+        "solution": "SELECT nome, cidade FROM alunos\nWHERE indicado_por IS NULL;",
+        "ordered": false,
+        "hint": "Valor vazio no banco é NULL, e ele não se compara com o sinal de igual.",
+        "explanation": "Para testar NULL usa-se IS NULL."
+    },
+    {
+        "kind": "script",
+        "language": "javascript",
+        "prompt": "Mostre a tabuada do 7, de 1 a 10, uma conta por linha, no formato \"7 x 1 = 7\".",
+        "starter": "const numero = 7;\n",
+        "solution": "const numero = 7;\nfor (let i = 1; i <= 10; i++) {\n    console.log(`${numero} x ${i} = ${numero * i}`);\n}",
+        "hint": "Um laço de 1 a 10 e um texto com crases ajudam a montar cada linha.",
+        "explanation": "O laço repete a conta e o texto com ${} encaixa os valores."
+    },
+    {
+        "kind": "query",
+        "prompt": "Mostre o nome do aluno e a nota (nesta ordem) das matrículas do curso de id 1, da maior nota para a menor; no empate, por nome. Tabelas: `alunos` (id, nome) e `matriculas` (aluno_id, curso_id, nota).",
+        "dataset": "escola",
+        "starter": "SELECT aluno_id, nota FROM matriculas;",
+        "solution": "SELECT a.nome, m.nota FROM matriculas m\nJOIN alunos a ON a.id = m.aluno_id\nWHERE m.curso_id = 1\nORDER BY m.nota DESC, a.nome;",
+        "ordered": true,
+        "hint": "O nome está em uma tabela e a nota em outra. Ligue as duas pelo id do aluno.",
+        "explanation": "JOIN combina as linhas que têm o mesmo identificador."
+    },
+    {
+        "kind": "script",
+        "language": "javascript",
+        "prompt": "A lista `nomes` tem repetições. Mostre cada nome uma única vez, na ordem da primeira aparição, todos em uma linha separados por \", \".",
+        "starter": "const nomes = [\"Ana\", \"Leo\", \"Ana\", \"Bia\", \"Leo\", \"Caio\", \"Bia\"];\n",
+        "solution": "const nomes = [\"Ana\", \"Leo\", \"Ana\", \"Bia\", \"Leo\", \"Caio\", \"Bia\"];\nconst unicos = [];\nfor (const nome of nomes) {\n    if (!unicos.includes(nome)) unicos.push(nome);\n}\nconsole.log(unicos.join(\", \"));",
+        "hint": "Monte uma lista nova e só coloque o nome se ele ainda não estiver lá.",
+        "explanation": "includes evita repetidos e join monta a linha. Um Set também resolve."
+    },
+    {
+        "kind": "query",
+        "prompt": "Mostre o titulo de cada curso que tem matrículas e a média das notas com uma casa decimal (nesta ordem de colunas). Tabelas: `cursos` (id, titulo) e `matriculas` (curso_id, nota).",
+        "dataset": "escola",
+        "starter": "SELECT curso_id, nota FROM matriculas;",
+        "solution": "SELECT c.titulo, ROUND(AVG(m.nota), 1) AS media FROM cursos c\nJOIN matriculas m ON m.curso_id = c.id\nGROUP BY c.id, c.titulo;",
+        "ordered": false,
+        "hint": "Junte as tabelas, agrupe por curso e arredonde o resultado da média.",
+        "explanation": "AVG calcula a média de cada grupo e ROUND limita as casas."
+    },
+    {
+        "kind": "script",
+        "language": "javascript",
+        "prompt": "Deixe a primeira letra de cada palavra de `titulo` em maiúscula e mostre o título completo em uma linha.",
+        "starter": "const titulo = \"aprendendo a programar com pequenos desafios\";\n",
+        "solution": "const titulo = \"aprendendo a programar com pequenos desafios\";\nconst palavras = titulo.split(\" \");\nconst prontas = palavras.map((p) => p[0].toUpperCase() + p.slice(1));\nconsole.log(prontas.join(\" \"));",
+        "hint": "Separe o título em palavras. Em cada uma, trate a primeira letra separada do resto.",
+        "explanation": "toUpperCase muda a primeira letra e slice(1) pega o restante."
+    },
+    {
+        "kind": "query",
+        "prompt": "Mostre o nome e a quantidade de matrículas (nesta ordem de colunas) somente dos alunos com 2 ou mais matrículas. Tabelas: `alunos` (id, nome) e `matriculas` (aluno_id).",
+        "dataset": "escola",
+        "starter": "SELECT nome FROM alunos;",
+        "solution": "SELECT a.nome, COUNT(*) AS total FROM alunos a\nJOIN matriculas m ON m.aluno_id = a.id\nGROUP BY a.id, a.nome\nHAVING COUNT(*) >= 2;",
+        "ordered": false,
+        "hint": "O filtro é sobre a contagem do grupo, e o WHERE não serve para isso.",
+        "explanation": "HAVING filtra os grupos depois da agregação."
+    },
+    {
+        "kind": "script",
+        "language": "javascript",
+        "prompt": "Conte quantas vezes cada fruta aparece em `frutas`. Mostre uma linha por fruta, no formato \"fruta: quantidade\", na ordem da primeira aparição.",
+        "starter": "const frutas = [\"uva\", \"manga\", \"uva\", \"caju\", \"manga\", \"uva\"];\n",
+        "solution": "const frutas = [\"uva\", \"manga\", \"uva\", \"caju\", \"manga\", \"uva\"];\nconst contagem = {};\nfor (const fruta of frutas) {\n    contagem[fruta] = (contagem[fruta] || 0) + 1;\n}\nfor (const fruta in contagem) {\n    console.log(`${fruta}: ${contagem[fruta]}`);\n}",
+        "hint": "Um objeto pode usar o nome da fruta como chave e guardar o total.",
+        "explanation": "O objeto acumula um contador para cada chave."
+    },
+    {
+        "kind": "query",
+        "prompt": "Mostre o titulo de todos os cursos e a quantidade de matrículas de cada um (nesta ordem de colunas), inclusive os cursos sem nenhuma, que devem aparecer com 0. Tabelas: `cursos` (id, titulo) e `matriculas` (aluno_id, curso_id).",
+        "dataset": "escola",
+        "starter": "SELECT c.titulo, COUNT(*) FROM cursos c\nJOIN matriculas m ON m.curso_id = c.id\nGROUP BY c.id;",
+        "solution": "SELECT c.titulo, COUNT(m.aluno_id) AS total FROM cursos c\nLEFT JOIN matriculas m ON m.curso_id = c.id\nGROUP BY c.id, c.titulo;",
+        "ordered": false,
+        "hint": "Um tipo de JOIN mantém todas as linhas da primeira tabela. Pense também no que o COUNT está contando.",
+        "explanation": "LEFT JOIN mantém cursos sem matrícula e COUNT de uma coluna ignora NULL."
+    },
+    {
+        "kind": "script",
+        "language": "javascript",
+        "prompt": "Crie a função `fatorial(n)`, que multiplica todos os números de 1 até n. Mostre o fatorial de 3, 5 e 7, um por linha.",
+        "starter": "function fatorial(n) {\n}\n",
+        "solution": "function fatorial(n) {\n    let resultado = 1;\n    for (let i = 2; i <= n; i++) resultado *= i;\n    return resultado;\n}\nfor (const n of [3, 5, 7]) console.log(fatorial(n));",
+        "hint": "Guarde o resultado em uma variável que começa em 1 e vá multiplicando.",
+        "explanation": "O acumulador de multiplicação começa em 1, não em 0."
+    },
+    {
+        "kind": "query",
+        "prompt": "Mostre o titulo e o faturamento (soma do preco de cada matrícula) dos cursos que têm matrículas, do maior faturamento para o menor. Colunas nesta ordem: titulo, faturamento. Tabelas: `cursos` (id, titulo, preco) e `matriculas` (curso_id).",
+        "dataset": "escola",
+        "starter": "SELECT titulo, preco FROM cursos;",
+        "solution": "SELECT c.titulo, SUM(c.preco) AS faturamento FROM cursos c\nJOIN matriculas m ON m.curso_id = c.id\nGROUP BY c.id, c.titulo\nORDER BY faturamento DESC;",
+        "ordered": true,
+        "hint": "Depois do JOIN, cada matrícula é uma linha com o preço do curso. O que fazer com esses preços?",
+        "explanation": "SUM soma o preço uma vez para cada matrícula do grupo."
+    },
+    {
+        "kind": "script",
+        "language": "javascript",
+        "prompt": "Some o valor do `carrinho` (preço vezes quantidade). Se passar de 100, aplique 10% de desconto. Mostre apenas o total final com duas casas decimais.",
+        "starter": "const carrinho = [\n    { nome: \"caderno\", preco: 18.5, quantidade: 3 },\n    { nome: \"caneta\", preco: 2.5, quantidade: 10 },\n    { nome: \"mochila\", preco: 89.9, quantidade: 1 },\n];\n",
+        "solution": "const carrinho = [\n    { nome: \"caderno\", preco: 18.5, quantidade: 3 },\n    { nome: \"caneta\", preco: 2.5, quantidade: 10 },\n    { nome: \"mochila\", preco: 89.9, quantidade: 1 },\n];\nlet total = 0;\nfor (const item of carrinho) total += item.preco * item.quantidade;\nif (total > 100) total *= 0.9;\nconsole.log(total.toFixed(2));",
+        "hint": "Calcule o total de todos os itens antes de pensar no desconto.",
+        "explanation": "Tirar 10% é o mesmo que multiplicar por 0,9."
+    },
+    {
+        "kind": "query",
+        "prompt": "Mostre duas colunas, nesta ordem: o nome de cada aluno indicado e o nome de quem o indicou. A tabela `alunos` tem id, nome e indicado_por (o id de outro aluno). Quem não foi indicado não aparece.",
+        "dataset": "escola",
+        "starter": "SELECT nome, indicado_por FROM alunos\nWHERE indicado_por IS NOT NULL;",
+        "solution": "SELECT a.nome, i.nome AS indicador FROM alunos a\nJOIN alunos i ON i.id = a.indicado_por;",
+        "ordered": false,
+        "hint": "A mesma tabela pode entrar duas vezes na consulta, cada vez com um apelido.",
+        "explanation": "O auto-relacionamento é feito com um JOIN da tabela nela mesma."
+    },
+    {
+        "kind": "script",
+        "language": "javascript",
+        "prompt": "Mostre todos os números primos de 2 a 40, em uma única linha, separados por espaço.",
+        "starter": "const limite = 40;\n",
+        "solution": "const limite = 40;\nconst primos = [];\nfor (let n = 2; n <= limite; n++) {\n    let primo = true;\n    for (let d = 2; d < n; d++) {\n        if (n % d === 0) primo = false;\n    }\n    if (primo) primos.push(n);\n}\nconsole.log(primos.join(\" \"));",
+        "hint": "Um número primo não tem divisor entre 2 e o número anterior a ele. Use um laço dentro do outro.",
+        "explanation": "O laço de dentro procura divisores; se não achar nenhum, o número é primo."
+    },
+    {
+        "kind": "query",
+        "prompt": "Mostre as 3 maiores notas: nome do aluno, titulo do curso e nota (nesta ordem de colunas). Ordene pela nota, da maior para a menor, e no empate pelo nome. Tabelas: `alunos` (id, nome), `cursos` (id, titulo) e `matriculas` (aluno_id, curso_id, nota).",
+        "dataset": "escola",
+        "starter": "SELECT aluno_id, curso_id, nota FROM matriculas\nORDER BY nota DESC\nLIMIT 3;",
+        "solution": "SELECT a.nome, c.titulo, m.nota FROM matriculas m\nJOIN alunos a ON a.id = m.aluno_id\nJOIN cursos c ON c.id = m.curso_id\nORDER BY m.nota DESC, a.nome\nLIMIT 3;",
+        "ordered": true,
+        "hint": "São dois JOINs a partir de matrículas. No fim, limite a quantidade de linhas.",
+        "explanation": "LIMIT corta o resultado depois da ordenação."
+    },
+    {
+        "kind": "script",
+        "language": "javascript",
+        "prompt": "Duas palavras são anagramas quando têm as mesmas letras em outra ordem. Para cada par de `pares`, mostre \"a/b: sim\" ou \"a/b: não\", trocando a e b pelas palavras.",
+        "starter": "const pares = [\n    [\"amor\", \"roma\"],\n    [\"pedra\", \"perda\"],\n    [\"carro\", \"corar\"],\n    [\"gato\", \"rato\"],\n];\n",
+        "solution": "const pares = [\n    [\"amor\", \"roma\"],\n    [\"pedra\", \"perda\"],\n    [\"carro\", \"corar\"],\n    [\"gato\", \"rato\"],\n];\nconst ordenar = (p) => [...p].sort().join(\"\");\nfor (const [a, b] of pares) {\n    console.log(`${a}/${b}: ${ordenar(a) === ordenar(b) ? \"sim\" : \"não\"}`);\n}",
+        "hint": "O que acontece com duas palavras anagramas se você colocar as letras delas em ordem?",
+        "explanation": "Anagramas ficam idênticos depois de ordenar as letras."
+    },
+    {
+        "kind": "query",
+        "prompt": "Mostre o nome e o total gasto em cursos (soma dos preços) de cada aluno matriculado, apenas para quem gastou mais de 100. Colunas: nome, total. Ordene pelo total, do maior para o menor, e no empate pelo nome. Tabelas: `alunos` (id, nome), `matriculas` (aluno_id, curso_id) e `cursos` (id, preco).",
+        "dataset": "escola",
+        "starter": "SELECT nome FROM alunos;",
+        "solution": "SELECT a.nome, SUM(c.preco) AS total FROM alunos a\nJOIN matriculas m ON m.aluno_id = a.id\nJOIN cursos c ON c.id = m.curso_id\nGROUP BY a.id, a.nome\nHAVING SUM(c.preco) > 100\nORDER BY total DESC, a.nome;",
+        "ordered": true,
+        "hint": "Junte as três tabelas, agrupe por aluno e filtre os grupos pela soma.",
+        "explanation": "JOIN, GROUP BY, HAVING e ORDER BY se combinam nessa ordem."
+    }
+]

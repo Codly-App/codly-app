@@ -1,0 +1,318 @@
+[
+    {
+        "id": "decisoes-1",
+        "intro": "Programas tomam decisões. Se uma condição for verdadeira, fazem uma coisa; se não, fazem outra. Como na vida: se está chovendo, leve o guarda-chuva.",
+        "theory": [
+            {
+                "title": "if: se",
+                "text": "if quer dizer \"se\". A condição vai entre parênteses. O bloco entre chaves { } só roda se a condição for verdadeira.",
+                "code": "let chovendo = true;\nif (chovendo) {\n  console.log('Guarda-chuva');\n}",
+                "output": "Guarda-chuva"
+            },
+            {
+                "title": "else: senão",
+                "text": "else quer dizer \"senão\". O bloco dele roda quando a condição do if é falsa. Só um dos dois caminhos é executado.",
+                "code": "let temPao = false;\nif (temPao) {\n  console.log('Comer');\n} else {\n  console.log('Comprar');\n}",
+                "output": "Comprar"
+            },
+            {
+                "title": "Depois da decisão",
+                "text": "O que está fora das chaves roda sempre, seja qual for o caminho escolhido.",
+                "code": "if (false) {\n  console.log('dentro');\n}\nconsole.log('fora');",
+                "output": "fora"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let sol = false;\nif (sol) {\n  console.log('Sair');\n} else {\n  console.log('Dormir');\n}",
+                "options": ["Dormir", "Sair", "Sair e Dormir", "Nada"],
+                "explanation": "A condição é falsa, então roda o bloco do else."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a decisão.",
+                "template": "___ (temFome) {\n  console.log('Comer');\n} ___ {\n  console.log('Estudar');\n}",
+                "blanks": ["if", "else"],
+                "extra": ["while", "let"],
+                "explanation": "if é o \"se\" e else é o \"senão\"."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a decisão do semáforo.",
+                "items": [
+                    "Olhar a cor do semáforo",
+                    "Se estiver verde, atravessar",
+                    "Senão, esperar na calçada"
+                ],
+                "explanation": "Primeiro se olha a informação, depois vêm o se e o senão."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "let logado = true;",
+                    "if (logado) {",
+                    "  console.log('Bem-vindo');",
+                    "} if {",
+                    "  console.log('Entre na conta');",
+                    "}"
+                ],
+                "bug": 4,
+                "fix": "} else {",
+                "explanation": "O caminho contrário se escreve com else."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "A variável temIngresso diz se a pessoa tem ingresso. Use if e else para mostrar Pode entrar quando for true, ou Sem ingresso quando for false.",
+                "starter": "let temIngresso = true;\n",
+                "solution": "let temIngresso = true;\nif (temIngresso) {\n  console.log('Pode entrar');\n} else {\n  console.log('Sem ingresso');\n}",
+                "hint": "Coloque temIngresso entre os parênteses do if.",
+                "explanation": "Como temIngresso é true, aparece Pode entrar."
+            }
+        ]
+    },
+    {
+        "id": "decisoes-2",
+        "intro": "Para decidir, o computador compara valores. Toda comparação responde true (verdadeiro) ou false (falso).",
+        "theory": [
+            {
+                "title": "Maior e menor",
+                "text": "> é maior que, < é menor que, >= é maior ou igual e <= é menor ou igual.",
+                "code": "console.log(5 > 3);\nconsole.log(5 < 3);\nconsole.log(4 >= 4);",
+                "output": "true\nfalse\ntrue"
+            },
+            {
+                "title": "Igual e diferente",
+                "text": "Para perguntar se é igual use ===, com três sinais. Um = sozinho guarda um valor, não compara. !== significa diferente.",
+                "code": "console.log(2 === 2);\nconsole.log(2 !== 2);",
+                "output": "true\nfalse"
+            },
+            {
+                "title": "Dentro do if",
+                "text": "A comparação vira a condição do if. Também dá para ter vários caminhos com else if (senão, se).",
+                "code": "let nota = 5;\nif (nota >= 7) {\n  console.log('Aprovado');\n} else if (nota >= 5) {\n  console.log('Recuperação');\n}",
+                "output": "Recuperação"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada sinal ao seu significado.",
+                "pairs": [
+                    {
+                        "left": "===",
+                        "right": "É igual a"
+                    },
+                    {
+                        "left": "!==",
+                        "right": "É diferente de"
+                    },
+                    {
+                        "left": ">=",
+                        "right": "Maior ou igual"
+                    },
+                    {
+                        "left": "<",
+                        "right": "Menor que"
+                    }
+                ],
+                "explanation": "Comparações sempre respondem true ou false."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "console.log(17 >= 18);",
+                "options": ["false", "true", "18", "17"],
+                "explanation": "17 não é maior nem igual a 18."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para perguntar se a senha é 1234.",
+                "template": "if (senha ___ 1234) {\n  console.log('Acesso liberado');\n}",
+                "blanks": ["==="],
+                "extra": ["=", "!=="],
+                "explanation": "=== compara se os valores são iguais."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "let idade = 10;",
+                    "if (idade > 18) {",
+                    "  console.log('Criança');",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "if (idade < 18) {",
+                "explanation": "Criança é quem tem menos de 18 anos, então o sinal é <."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Se a temperatura for maior que 30, mostre Calor. Senão, mostre Agradável. Use a variável temperatura.",
+                "starter": "let temperatura = 24;\n",
+                "solution": "let temperatura = 24;\nif (temperatura > 30) {\n  console.log('Calor');\n} else {\n  console.log('Agradável');\n}",
+                "hint": "A condição é temperatura > 30.",
+                "explanation": "24 não é maior que 30, então aparece Agradável."
+            }
+        ]
+    },
+    {
+        "id": "decisoes-3",
+        "intro": "Às vezes uma decisão depende de mais de uma condição. Para isso existem o E, o OU e o NÃO.",
+        "theory": [
+            {
+                "title": "E: &&",
+                "text": "&& quer dizer \"e\". Só é verdadeiro se as duas condições forem verdadeiras.",
+                "code": "console.log(true && true);\nconsole.log(true && false);",
+                "output": "true\nfalse"
+            },
+            {
+                "title": "OU: ||",
+                "text": "|| quer dizer \"ou\". É verdadeiro se pelo menos uma das condições for verdadeira.",
+                "code": "console.log(false || true);\nconsole.log(false || false);",
+                "output": "true\nfalse"
+            },
+            {
+                "title": "NÃO: !",
+                "text": "! inverte: o que era verdadeiro vira falso, e o contrário. Lê-se \"não\".",
+                "code": "let chovendo = false;\nconsole.log(!chovendo);",
+                "output": "true"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada operador à sua leitura.",
+                "pairs": [
+                    {
+                        "left": "&&",
+                        "right": "E: as duas precisam valer"
+                    },
+                    {
+                        "left": "||",
+                        "right": "OU: basta uma valer"
+                    },
+                    {
+                        "left": "!",
+                        "right": "NÃO: inverte o valor"
+                    }
+                ],
+                "explanation": "São os três operadores lógicos."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Para andar na montanha-russa é preciso ter ingresso E altura mínima. Quem tem ingresso, mas não tem a altura, pode ir?",
+                "options": [
+                    "Não, pois as duas condições precisam ser verdadeiras",
+                    "Sim, basta ter o ingresso",
+                    "Sim, a altura não conta",
+                    "Só se comprar outro ingresso"
+                ],
+                "explanation": "Com E, uma condição falsa já torna tudo falso."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let sabado = false;\nlet domingo = true;\nconsole.log(sabado || domingo);",
+                "options": ["true", "false", "sabado", "Um erro"],
+                "explanation": "Com ||, basta um lado ser verdadeiro."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete: entra quem tem 18 anos ou mais E tem documento.",
+                "template": "if (idade >= 18 ___ temDocumento) {\n  console.log('Entrada liberada');\n}",
+                "blanks": ["&&"],
+                "extra": ["||", "!"],
+                "explanation": "&& exige que as duas condições sejam verdadeiras."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Ganha frete grátis quem é sócio OU gastou mais de 100 reais. Use if e || para mostrar Frete grátis; senão, mostre Frete pago.",
+                "starter": "let socio = false;\nlet gasto = 150;",
+                "solution": "let socio = false;\nlet gasto = 150;\nif (socio || gasto > 100) {\n  console.log('Frete grátis');\n} else {\n  console.log('Frete pago');\n}",
+                "hint": "A condição é socio || gasto > 100.",
+                "explanation": "Não é sócio, mas gastou 150, então o frete é grátis."
+            }
+        ]
+    },
+    {
+        "id": "decisoes-desafio",
+        "intro": "Desafio do módulo: use se, senão, comparações e os operadores E, OU e NÃO.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "if roda o bloco quando a condição é verdadeira, e else cuida do caso contrário. Comparações: >, <, >=, <=, === e !==."
+            },
+            {
+                "title": "Vários caminhos",
+                "text": "Com else if, o computador testa de cima para baixo e entra só no primeiro caminho verdadeiro.",
+                "code": "let n = 10;\nif (n > 5) {\n  console.log('grande');\n} else if (n > 2) {\n  console.log('médio');\n}",
+                "output": "grande"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let pontos = 75;\nif (pontos >= 90) {\n  console.log('A');\n} else if (pontos >= 70) {\n  console.log('B');\n} else {\n  console.log('C');\n}",
+                "options": ["B", "A", "C", "A e B"],
+                "explanation": "75 não chega a 90, mas é pelo menos 70."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene as linhas para classificar um número.",
+                "items": [
+                    "let numero = -4;",
+                    "if (numero < 0) {",
+                    "  console.log('Negativo');",
+                    "} else {",
+                    "  console.log('Zero ou positivo');",
+                    "}"
+                ],
+                "explanation": "Primeiro o valor, depois o if com seu bloco e, por fim, o else."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A entrada é grátis para crianças até 5 anos ou idosos a partir de 60. Qual linha tem o erro?",
+                "lines": [
+                    "let idade = 70;",
+                    "if (idade <= 5 && idade >= 60) {",
+                    "  console.log('Grátis');",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "if (idade <= 5 || idade >= 60) {",
+                "explanation": "Ninguém tem as duas idades ao mesmo tempo: o certo é OU."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada expressão ao resultado.",
+                "pairs": [
+                    {
+                        "left": "5 > 2 && 2 > 5",
+                        "right": "false"
+                    },
+                    {
+                        "left": "!(3 === 4)",
+                        "right": "true"
+                    }
+                ],
+                "explanation": "No E, um lado falso basta; o ! inverte o false da comparação."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Descubra se numero é par: se numero % 2 for igual a 0, mostre Par; senão, mostre Ímpar.",
+                "starter": "let numero = 7;\n",
+                "solution": "let numero = 7;\nif (numero % 2 === 0) {\n  console.log('Par');\n} else {\n  console.log('Ímpar');\n}",
+                "hint": "Use === para comparar o resto com 0.",
+                "explanation": "7 dividido por 2 deixa resto 1, então é ímpar."
+            }
+        ]
+    }
+]

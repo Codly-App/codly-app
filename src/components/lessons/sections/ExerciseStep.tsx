@@ -11,6 +11,7 @@ import { useSoundEffects } from "@/hooks/useSoundEffects";
 interface ExerciseStepProps {
     readonly exercise: Exercise;
     readonly isLast: boolean;
+    readonly hideAnswer?: boolean;
     readonly onChecked: (correct: boolean) => void;
     readonly onContinue: () => void;
 }
@@ -18,6 +19,7 @@ interface ExerciseStepProps {
 export function ExerciseStep({
     exercise,
     isLast,
+    hideAnswer,
     onChecked,
     onContinue,
 }: ExerciseStepProps) {
@@ -45,8 +47,14 @@ export function ExerciseStep({
             {checked ? (
                 <FeedbackPanel
                     correct={result.correct}
-                    explanation={exercise.explanation}
-                    answerText={correctAnswerText(exercise)}
+                    explanation={
+                        hideAnswer && !result.correct
+                            ? "Não foi dessa vez. Use a dica e tente de novo."
+                            : exercise.explanation
+                    }
+                    answerText={
+                        hideAnswer ? undefined : correctAnswerText(exercise)
+                    }
                     isLast={isLast}
                     onContinue={onContinue}
                 />

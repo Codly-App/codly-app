@@ -6,13 +6,22 @@ import { useState } from "react";
 import { ExerciseStep } from "@/components/lessons/sections/ExerciseStep";
 import type { ReviewItem } from "@/components/review/hooks/useReviewQueue";
 import { ProgressBar } from "@/components/ui/display/ProgressBar";
-import { resolveMistake } from "@/hooks/useMistakes";
 
 interface ReviewPlayerProps {
     readonly items: ReviewItem[];
+    readonly footnote: string;
+    readonly onChecked: (
+        item: ReviewItem,
+        correct: boolean,
+        lastOfLesson: boolean,
+    ) => void;
 }
 
-export function ReviewPlayer({ items }: ReviewPlayerProps) {
+export function ReviewPlayer({
+    items,
+    footnote,
+    onChecked,
+}: ReviewPlayerProps) {
     const [queue] = useState(items);
     const [position, setPosition] = useState(0);
     const [hits, setHits] = useState(0);
@@ -25,8 +34,7 @@ export function ReviewPlayer({ items }: ReviewPlayerProps) {
                     Revisão concluída!
                 </h2>
                 <p className="text-foreground/70">
-                    Você acertou {hits} de {queue.length}. O que errou continua
-                    na lista.
+                    Você acertou {hits} de {queue.length}. {footnote}
                 </p>
                 <Link
                     href="/"
@@ -49,10 +57,12 @@ export function ReviewPlayer({ items }: ReviewPlayerProps) {
                 exercise={item.exercise}
                 isLast={position === queue.length - 1}
                 onChecked={(correct) => {
-                    if (!correct) return;
-
-                    setHits((current) => current + 1);
-                    resolveMistake(item.courseId, item.lessonId, item.index);
+                    if (correct) setHits((current) => current + 1);
+                    const next = queue[position + 1];
+                    const lastOfLesson =
+                        next?.lessonId !== item.lessonId ||
+                        next?.courseId !== item.courseId;
+                    onChecked(item, correct, lastOfLesson);
                 }}
                 onContinue={() => setPosition(position + 1)}
             />
