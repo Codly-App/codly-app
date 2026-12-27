@@ -7,6 +7,7 @@ export function useLessonRunner(total: number) {
     const [index, setIndex] = useState(0);
     const [hits, setHits] = useState(0);
     const [checked, setChecked] = useState(false);
+    const [wrong, setWrong] = useState<number[]>([]);
 
     let progress = 100;
 
@@ -19,6 +20,7 @@ export function useLessonRunner(total: number) {
         phase,
         index,
         hits,
+        wrong,
         progress,
         isLast: index === total - 1,
         start: () => setPhase("exercise"),
@@ -26,6 +28,7 @@ export function useLessonRunner(total: number) {
             setChecked(true);
 
             if (correct) setHits((current) => current + 1);
+            else setWrong((current) => [...current, index]);
         },
         next: () => {
             setChecked(false);

@@ -5,6 +5,7 @@ export type SummaryPlan = "free" | "pro";
 export interface UserStats {
     xp: number;
     streak: number;
+    streakFreezes?: number;
     level: number;
     weeklyXp: number;
     levelXp: number;

@@ -1,0 +1,44 @@
+{
+    "id": "js-carrinho",
+    "courseId": "js-basico",
+    "title": "Carrinho de compras",
+    "description": "Crie a conta de um carrinho de loja, com desconto.",
+    "steps": [
+        {
+            "kind": "script",
+            "language": "javascript",
+            "prompt": "Etapa 1: mostre o nome de cada item do carrinho, um por linha.",
+            "starter": "const carrinho = [\n  { nome: \"Caderno\", preco: 15, qtd: 2 },\n  { nome: \"Caneta\", preco: 3, qtd: 5 },\n  { nome: \"Mochila\", preco: 90, qtd: 1 },\n];\n",
+            "solution": "const carrinho = [\n  { nome: \"Caderno\", preco: 15, qtd: 2 },\n  { nome: \"Caneta\", preco: 3, qtd: 5 },\n  { nome: \"Mochila\", preco: 90, qtd: 1 },\n];\ncarrinho.forEach((item) => console.log(item.nome));\n",
+            "hint": "Use carrinho.forEach e console.log(item.nome).",
+            "explanation": "Percorrer a lista é a base do carrinho."
+        },
+        {
+            "kind": "script",
+            "language": "javascript",
+            "prompt": "Etapa 2: mostre quantos itens diferentes o carrinho tem e o preço do primeiro, um por linha.",
+            "starter": "const carrinho = [\n  { nome: \"Caderno\", preco: 15, qtd: 2 },\n  { nome: \"Caneta\", preco: 3, qtd: 5 },\n  { nome: \"Mochila\", preco: 90, qtd: 1 },\n];\n",
+            "solution": "const carrinho = [\n  { nome: \"Caderno\", preco: 15, qtd: 2 },\n  { nome: \"Caneta\", preco: 3, qtd: 5 },\n  { nome: \"Mochila\", preco: 90, qtd: 1 },\n];\nconsole.log(carrinho.length);\nconsole.log(carrinho[0].preco);\n",
+            "hint": "length conta a lista e carrinho[0] é o primeiro.",
+            "explanation": "Listas começam na posição 0."
+        },
+        {
+            "kind": "script",
+            "language": "javascript",
+            "prompt": "Etapa 3: crie a função total(itens), que soma preco vezes qtd, e mostre o total do carrinho.",
+            "starter": "const carrinho = [\n  { nome: \"Caderno\", preco: 15, qtd: 2 },\n  { nome: \"Caneta\", preco: 3, qtd: 5 },\n  { nome: \"Mochila\", preco: 90, qtd: 1 },\n];\n",
+            "solution": "const carrinho = [\n  { nome: \"Caderno\", preco: 15, qtd: 2 },\n  { nome: \"Caneta\", preco: 3, qtd: 5 },\n  { nome: \"Mochila\", preco: 90, qtd: 1 },\n];\nfunction total(itens) {\n  return itens.reduce((soma, item) => soma + item.preco * item.qtd, 0);\n}\nconsole.log(total(carrinho));\n",
+            "hint": "Some item.preco * item.qtd, com reduce ou um for.",
+            "explanation": "A função pode ser usada para qualquer carrinho."
+        },
+        {
+            "kind": "script",
+            "language": "javascript",
+            "prompt": "Etapa 4: se o total passar de 100, dê 10% de desconto. Mostre no formato Total: R$ 0.00 (duas casas).",
+            "starter": "const carrinho = [\n  { nome: \"Caderno\", preco: 15, qtd: 2 },\n  { nome: \"Caneta\", preco: 3, qtd: 5 },\n  { nome: \"Mochila\", preco: 90, qtd: 1 },\n];\nfunction total(itens) {\n  return itens.reduce((soma, item) => soma + item.preco * item.qtd, 0);\n}\nconsole.log(total(carrinho));\n",
+            "solution": "const carrinho = [\n  { nome: \"Caderno\", preco: 15, qtd: 2 },\n  { nome: \"Caneta\", preco: 3, qtd: 5 },\n  { nome: \"Mochila\", preco: 90, qtd: 1 },\n];\nfunction total(itens) {\n  return itens.reduce((soma, item) => soma + item.preco * item.qtd, 0);\n}\nconst valor = total(carrinho);\nconst final = valor > 100 ? valor * 0.9 : valor;\nconsole.log(`Total: R$ ${final.toFixed(2)}`);\n",
+            "hint": "Multiplique por 0.9 e use toFixed(2).",
+            "explanation": "Regra de negócio aplicada: o carrinho está pronto."
+        }
+    ]
+}

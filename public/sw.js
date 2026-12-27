@@ -16,6 +16,9 @@ const PAGES = [
     "/security-privacy/",
     "/plans/",
     "/login/",
+    "/playground/",
+    "/review/",
+    "/projects/",
     "/onboarding/",
     "/landing/",
 ];

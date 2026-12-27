@@ -13,6 +13,7 @@ import type { LessonContent } from "@/components/lessons/types";
 import { getNextLesson } from "@/components/trail/data/trail-progress";
 import type { ProgressLesson } from "@/components/trail/types";
 import { useLessonRunner } from "@/hooks/useLessonRunner";
+import { reportMistakes } from "@/hooks/useMistakes";
 import { useSoundEffects } from "@/hooks/useSoundEffects";
 import { apiErrorMessage } from "@/lib/api-error";
 
@@ -50,6 +51,7 @@ export function LessonPlayer({
 
     function finish() {
         if (!practice) save();
+        reportMistakes(courseId, lesson.id, runner.wrong);
 
         play("complete");
         runner.finish();

@@ -1,0 +1,44 @@
+{
+    "id": "python-notas",
+    "courseId": "python-basico",
+    "title": "Boletim da turma",
+    "description": "Calcule médias e diga quem foi aprovado.",
+    "steps": [
+        {
+            "kind": "script",
+            "language": "python",
+            "prompt": "Etapa 1: mostre o nome de cada aluno, um por linha.",
+            "starter": "notas = {\"Ana\": [8, 9], \"Bruno\": [5, 6], \"Carla\": [10, 7]}\n",
+            "solution": "notas = {\"Ana\": [8, 9], \"Bruno\": [5, 6], \"Carla\": [10, 7]}\nfor nome in notas:\n    print(nome)\n",
+            "hint": "for nome in notas: percorre as chaves do dicionário.",
+            "explanation": "O dicionário guarda cada aluno com suas notas."
+        },
+        {
+            "kind": "script",
+            "language": "python",
+            "prompt": "Etapa 2: crie a função media(valores) e mostre a média da Ana.",
+            "starter": "notas = {\"Ana\": [8, 9], \"Bruno\": [5, 6], \"Carla\": [10, 7]}\n",
+            "solution": "notas = {\"Ana\": [8, 9], \"Bruno\": [5, 6], \"Carla\": [10, 7]}\ndef media(valores):\n    return sum(valores) / len(valores)\nprint(media(notas['Ana']))\n",
+            "hint": "sum(valores) dividido por len(valores).",
+            "explanation": "A função serve para qualquer aluno."
+        },
+        {
+            "kind": "script",
+            "language": "python",
+            "prompt": "Etapa 3: mostre cada aluno e sua média, no formato Ana 8.5",
+            "starter": "notas = {\"Ana\": [8, 9], \"Bruno\": [5, 6], \"Carla\": [10, 7]}\ndef media(valores):\n    return sum(valores) / len(valores)\n",
+            "solution": "notas = {\"Ana\": [8, 9], \"Bruno\": [5, 6], \"Carla\": [10, 7]}\ndef media(valores):\n    return sum(valores) / len(valores)\nfor nome, valores in notas.items():\n    print(nome, media(valores))\n",
+            "hint": "Use notas.items() para ter o nome e as notas.",
+            "explanation": "items() entrega a chave e o valor juntos."
+        },
+        {
+            "kind": "script",
+            "language": "python",
+            "prompt": "Etapa 4: mostre o nome de cada aluno seguido de Aprovado (média 7 ou mais) ou Recuperação.",
+            "starter": "notas = {\"Ana\": [8, 9], \"Bruno\": [5, 6], \"Carla\": [10, 7]}\ndef media(valores):\n    return sum(valores) / len(valores)\n",
+            "solution": "notas = {\"Ana\": [8, 9], \"Bruno\": [5, 6], \"Carla\": [10, 7]}\ndef media(valores):\n    return sum(valores) / len(valores)\nfor nome, valores in notas.items():\n    situacao = 'Aprovado' if media(valores) >= 7 else 'Recuperação'\n    print(nome, situacao)\n",
+            "hint": "Compare a média com 7 usando if.",
+            "explanation": "O boletim está completo."
+        }
+    ]
+}

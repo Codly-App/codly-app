@@ -2,6 +2,7 @@
 "use client";
 
 import { useState } from "react";
+import { DuosSection } from "@/components/friends/sections/DuosSection";
 import { FriendsHeader } from "@/components/friends/sections/FriendsHeader";
 import { FriendsListSection } from "@/components/friends/sections/FriendsListSection";
 import { RequestsSection } from "@/components/friends/sections/RequestsSection";
@@ -28,6 +29,7 @@ export function FriendsMain() {
                     onChange={setTab}
                     options={[
                         { value: "friends", label: "Amigos" },
+                        { value: "duos", label: "Duplas" },
                         {
                             value: "requests",
                             label:
@@ -40,14 +42,15 @@ export function FriendsMain() {
                 />
 
                 {tab === "search" && <SearchSection />}
+                {tab === "duos" && <DuosSection />}
 
-                {tab !== "search" && isLoading && (
+                {(tab === "friends" || tab === "requests") && isLoading && (
                     <output className="block text-sm text-foreground/70">
                         Carregando...
                     </output>
                 )}
 
-                {tab !== "search" && isError && (
+                {(tab === "friends" || tab === "requests") && isError && (
                     <p role="alert" className="text-sm text-danger">
                         Não foi possível carregar seus amigos.
                     </p>

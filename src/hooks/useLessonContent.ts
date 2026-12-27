@@ -9,15 +9,10 @@ import { api } from "@/lib/api";
 
 const REFUSED = [401, 403];
 
-export function useLessonContent(
-    courseId: string,
-    lessonId: string,
-    enabled: boolean,
-) {
-    return useQuery({
+export function lessonContentQuery(courseId: string, lessonId: string) {
+    return {
         queryKey: ["lesson-content", courseId, lessonId],
-        enabled,
-        networkMode: "always",
+        networkMode: "always" as const,
         staleTime: Number.POSITIVE_INFINITY,
         refetchOnWindowFocus: false,
         queryFn: async (): Promise<LessonContent> => {
@@ -40,5 +35,13 @@ export function useLessonContent(
                 return fallback;
             }
         },
-    });
+    };
+}
+
+export function useLessonContent(
+    courseId: string,
+    lessonId: string,
+    enabled: boolean,
+) {
+    return useQuery({ ...lessonContentQuery(courseId, lessonId), enabled });
 }

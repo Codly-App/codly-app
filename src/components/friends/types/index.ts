@@ -27,4 +27,4 @@ export interface FriendsData {
     sent: PublicUser[];
 }
 
-export type FriendsTab = "friends" | "requests" | "search";
+export type FriendsTab = "friends" | "duos" | "requests" | "search";

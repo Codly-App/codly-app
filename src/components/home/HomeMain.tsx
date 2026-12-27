@@ -4,7 +4,9 @@
 import { ContinueCard } from "@/components/home/sections/ContinueCard";
 import { CourseList } from "@/components/home/sections/CourseList";
 import { DailyGoalCard } from "@/components/home/sections/DailyGoalCard";
+import { FreezeNote } from "@/components/home/sections/FreezeNote";
 import { HomeHeader } from "@/components/home/sections/HomeHeader";
+import { PracticeSection } from "@/components/home/sections/PracticeSection";
 import { AppShell } from "@/components/ui/navigation/AppShell";
 import { useOnboardingRedirect } from "@/hooks/useOnboardingRedirect";
 import { useSummary } from "@/hooks/useSummary";
@@ -33,7 +35,11 @@ export function HomeMain() {
             )}
 
             {data && <DailyGoalCard goal={data.dailyGoal} />}
+            {data?.stats.streakFreezes !== undefined && (
+                <FreezeNote freezes={data.stats.streakFreezes} />
+            )}
             {current && <ContinueCard course={current} />}
+            <PracticeSection />
             {data && <CourseList courses={data.courses} />}
         </AppShell>
     );

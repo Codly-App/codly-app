@@ -1,0 +1,48 @@
+{
+    "id": "sql-relatorio",
+    "courseId": "sql-basico",
+    "title": "Relatório da escola",
+    "description": "Monte, passo a passo, o relatório de cursos que a direção pediu.",
+    "steps": [
+        {
+            "kind": "query",
+            "prompt": "Etapa 1: liste o titulo e o preco de todos os cursos. Tabela: cursos(id, titulo, preco).",
+            "dataset": "escola",
+            "starter": "SELECT ",
+            "solution": "SELECT titulo, preco FROM cursos;",
+            "ordered": false,
+            "hint": "Escolha as duas colunas depois do SELECT.",
+            "explanation": "Todo relatório começa escolhendo as colunas."
+        },
+        {
+            "kind": "query",
+            "prompt": "Etapa 2: mostre o titulo do curso e a nota de cada matrícula. Ligue cursos com matriculas(aluno_id, curso_id, nota).",
+            "dataset": "escola",
+            "starter": "SELECT cursos.titulo, matriculas.nota\nFROM cursos\n",
+            "solution": "SELECT cursos.titulo, matriculas.nota FROM cursos JOIN matriculas ON matriculas.curso_id = cursos.id;",
+            "ordered": false,
+            "hint": "Use JOIN ... ON matriculas.curso_id = cursos.id.",
+            "explanation": "O JOIN junta cada matrícula ao seu curso."
+        },
+        {
+            "kind": "query",
+            "prompt": "Etapa 3: agora mostre cada curso (titulo) e quantas matrículas ele tem, incluindo os que não têm nenhuma.",
+            "dataset": "escola",
+            "starter": "SELECT cursos.titulo, \nFROM cursos\n",
+            "solution": "SELECT cursos.titulo, COUNT(matriculas.aluno_id) FROM cursos LEFT JOIN matriculas ON matriculas.curso_id = cursos.id GROUP BY cursos.titulo;",
+            "ordered": false,
+            "hint": "LEFT JOIN, COUNT(matriculas.aluno_id) e GROUP BY.",
+            "explanation": "O LEFT JOIN mantém o curso sem alunos, com contagem zero."
+        },
+        {
+            "kind": "query",
+            "prompt": "Etapa 4: o relatório final. Mostre titulo e média das notas só dos cursos com média maior que 7, da maior média para a menor.",
+            "dataset": "escola",
+            "starter": "SELECT cursos.titulo, AVG(matriculas.nota)\nFROM cursos\nJOIN matriculas ON matriculas.curso_id = cursos.id\n",
+            "solution": "SELECT cursos.titulo, AVG(matriculas.nota) FROM cursos JOIN matriculas ON matriculas.curso_id = cursos.id GROUP BY cursos.titulo HAVING AVG(matriculas.nota) > 7 ORDER BY AVG(matriculas.nota) DESC;",
+            "ordered": true,
+            "hint": "GROUP BY, depois HAVING, depois ORDER BY ... DESC.",
+            "explanation": "HAVING filtra os grupos e ORDER BY entrega o ranking."
+        }
+    ]
+}
