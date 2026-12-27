@@ -1,7 +1,8 @@
 // Monta o certificado inteiro num canvas em alta resolução (formato A4 deitado).
 import type { Certificate } from "@/components/certificates/types";
-import { drawFrame, drawSeal, HEIGHT, WIDTH } from "@/lib/certificate-frame";
+import { drawFrame, HEIGHT, WIDTH } from "@/lib/certificate-frame";
 import { certificateLink } from "@/lib/certificate-link";
+import { drawQrCode } from "@/lib/certificate-qr";
 import { goldLine, write } from "@/lib/certificate-text";
 
 function loadLogo() {
@@ -31,7 +32,11 @@ function drawFooter(ctx: CanvasRenderingContext2D, data: Certificate) {
         write(ctx, label, 1032, { size: 22, color: "muted", x });
     }
 
-    drawSeal(ctx, WIDTH / 2, 970);
+    drawQrCode(ctx, certificateLink(data.code), WIDTH / 2, 865, 185);
+    write(ctx, "Aponte a câmera para conferir", 1070, {
+        size: 20,
+        color: "muted",
+    });
     write(ctx, `Código de verificação: ${data.code}`, 1105, {
         size: 22,
         weight: 600,
@@ -52,7 +57,7 @@ export async function drawCertificate(
     if (!ctx) return;
 
     const muted = { size: 30, color: "muted" };
-    const lessons = `com ${data.lessons} lições e exercícios práticos de programação`;
+    const lessons = `com carga horária de ${data.hours} horas, entre teoria e prática`;
 
     drawFrame(ctx);
     ctx.drawImage(logo, WIDTH / 2 - 62, 122, 124, 124);

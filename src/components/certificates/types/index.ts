@@ -5,6 +5,7 @@ export interface Certificate {
     courseTitle: string;
     userName: string;
     lessons: number;
+    hours: number;
     issuedAt: string;
 }
 
