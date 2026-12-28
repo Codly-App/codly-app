@@ -14,8 +14,8 @@ export const PLANS: PlanInfo[] = [
         name: "Gratuito",
         description: "Para começar a aprender sem pagar nada.",
         features: [
-            "Cursos iniciais de SQL e JavaScript",
-            "Até 2 cursos ao mesmo tempo",
+            "Cursos do zero e intermediários",
+            "Até 3 cursos em andamento ao mesmo tempo",
             "XP, sequência diária, metas e conquistas",
             "Amigos e ranking",
         ],
@@ -23,11 +23,10 @@ export const PLANS: PlanInfo[] = [
     {
         id: "pro",
         name: "Pro",
-        description: "Para ir mais longe, sem limites.",
+        description: "Para ir mais longe.",
         features: [
             "Tudo do plano gratuito",
             "Cursos avançados",
-            "Quantos cursos quiser ao mesmo tempo",
             "Desafios e recursos exclusivos no futuro",
         ],
     },
