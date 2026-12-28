@@ -41,7 +41,11 @@ export function useAuthActions() {
         });
     }
 
-    async function emailAuth(mode: AuthMode, values: EmailAuthValues) {
+    async function emailAuth(
+        mode: AuthMode,
+        values: EmailAuthValues,
+        captchaToken?: string,
+    ) {
         clearMessages();
 
         const invalid = mode === "register" ? validateRegister(values) : null;
@@ -63,11 +67,13 @@ export function useAuthActions() {
                           options: {
                               data: { full_name: values.name.trim() },
                               emailRedirectTo: siteUrl(),
+                              captchaToken,
                           },
                       })
                     : await supabase.auth.signInWithPassword({
                           email,
                           password,
+                          options: { captchaToken },
                       });
 
             if (result.error) throw result.error;
@@ -77,7 +83,7 @@ export function useAuthActions() {
         });
     }
 
-    async function passwordReset(rawEmail: string) {
+    async function passwordReset(rawEmail: string, captchaToken?: string) {
         const email = rawEmail.trim().toLowerCase();
 
         if (!email) {
@@ -91,6 +97,7 @@ export function useAuthActions() {
             const { error: failure } =
                 await supabase.auth.resetPasswordForEmail(email, {
                     redirectTo: siteUrl("/reset-password/"),
+                    captchaToken,
                 });
 
             if (failure) throw failure;

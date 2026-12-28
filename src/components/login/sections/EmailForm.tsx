@@ -1,9 +1,12 @@
 // Campos do formulário de login e de cadastro por e-mail.
 "use client";
 
-import { FiMail, FiPhone, FiUser } from "react-icons/fi";
+import { FiMail } from "react-icons/fi";
+import { Captcha } from "@/components/login/components/Captcha";
+import { ForgotPasswordLink } from "@/components/login/components/ForgotPasswordLink";
 import { FormMessages } from "@/components/login/components/FormMessages";
 import { PasswordField } from "@/components/login/components/PasswordField";
+import { RegisterFields } from "@/components/login/components/RegisterFields";
 import { SubmitButton } from "@/components/login/components/SubmitButton";
 import { TextField } from "@/components/login/components/TextField";
 import type { AuthMode, EmailAuthValues } from "@/components/login/types";
@@ -15,6 +18,9 @@ interface EmailFormProps {
     readonly error: string;
     readonly notice: string;
     readonly onChange: (field: keyof EmailAuthValues, value: string) => void;
+    readonly onCaptchaToken: (token: string) => void;
+    readonly captchaPending: boolean;
+    readonly captchaResetKey: number;
     readonly onSubmit: () => void;
     readonly onResetPassword: () => void;
 }
@@ -26,6 +32,9 @@ export function EmailForm({
     error,
     notice,
     onChange,
+    onCaptchaToken,
+    captchaPending,
+    captchaResetKey,
     onSubmit,
     onResetPassword,
 }: EmailFormProps) {
@@ -40,15 +49,10 @@ export function EmailForm({
             className="space-y-4"
         >
             {isRegister && (
-                <TextField
-                    id="name"
-                    label="Nome completo"
-                    icon={<FiUser />}
-                    autoComplete="name"
-                    placeholder="Seu nome completo"
-                    minLength={3}
-                    value={values.name}
-                    onChange={(value) => onChange("name", value)}
+                <RegisterFields
+                    name={values.name}
+                    phone={values.phone}
+                    onChange={onChange}
                 />
             )}
             <TextField
@@ -61,19 +65,6 @@ export function EmailForm({
                 value={values.email}
                 onChange={(value) => onChange("email", value)}
             />
-            {isRegister && (
-                <TextField
-                    id="phone"
-                    type="tel"
-                    label="Telefone com DDD"
-                    icon={<FiPhone />}
-                    autoComplete="tel"
-                    placeholder="(85) 99999-9999"
-                    hint="Usaremos este número como contato."
-                    value={values.phone}
-                    onChange={(value) => onChange("phone", value)}
-                />
-            )}
             <PasswordField
                 id="password"
                 label="Senha"
@@ -96,19 +87,17 @@ export function EmailForm({
                 />
             )}
             {!isRegister && (
-                <div className="text-right">
-                    <button
-                        type="button"
-                        onClick={onResetPassword}
-                        disabled={loading}
-                        className="cursor-pointer text-xs font-medium text-primary hover:underline disabled:opacity-60"
-                    >
-                        Esqueceu sua senha?
-                    </button>
-                </div>
+                <ForgotPasswordLink
+                    loading={loading}
+                    onClick={onResetPassword}
+                />
             )}
+            <Captcha key={captchaResetKey} onToken={onCaptchaToken} />
             <FormMessages error={error} notice={notice} />
-            <SubmitButton loading={loading} isRegister={isRegister} />
+            <SubmitButton
+                loading={loading || captchaPending}
+                isRegister={isRegister}
+            />
         </form>
     );
 }

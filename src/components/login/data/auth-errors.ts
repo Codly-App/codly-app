@@ -10,6 +10,7 @@ const MESSAGES: Record<string, string> = {
     email_not_confirmed: "Confirme seu e-mail pelo link que enviamos.",
     over_request_rate_limit: "Muitas tentativas. Tente novamente mais tarde.",
     over_email_send_rate_limit: "Muitos e-mails enviados. Tente mais tarde.",
+    captcha_failed: "Confirme que você não é um robô.",
 };
 
 export function getErrorMessage(error: unknown): string {

@@ -21,6 +21,8 @@ const EMPTY_VALUES: EmailAuthValues = {
 export function LoginForm() {
     const [mode, setMode] = useState<AuthMode>("login");
     const [values, setValues] = useState(EMPTY_VALUES);
+    const [captchaToken, setCaptchaToken] = useState("");
+    const [captchaResetKey, setCaptchaResetKey] = useState(0);
     const {
         loading,
         error,
@@ -45,6 +47,18 @@ export function LoginForm() {
         setValues((current) => ({ ...current, [field]: value }));
     }
 
+    function submit() {
+        emailAuth(mode, values, captchaToken || undefined);
+        setCaptchaToken("");
+        setCaptchaResetKey((current) => current + 1);
+    }
+
+    function resetPassword() {
+        passwordReset(values.email, captchaToken || undefined);
+        setCaptchaToken("");
+        setCaptchaResetKey((current) => current + 1);
+    }
+
     return (
         <>
             <LoginHeader mode={mode} />
@@ -58,8 +72,14 @@ export function LoginForm() {
                 error={error}
                 notice={notice}
                 onChange={changeField}
-                onSubmit={() => emailAuth(mode, values)}
-                onResetPassword={() => passwordReset(values.email)}
+                onCaptchaToken={setCaptchaToken}
+                captchaPending={
+                    Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY) &&
+                    !captchaToken
+                }
+                captchaResetKey={captchaResetKey}
+                onSubmit={submit}
+                onResetPassword={resetPassword}
             />
             <p className="mx-auto mt-7 max-w-xs text-center text-xs leading-5 text-foreground/70">
                 Ao continuar, você concorda com os termos de uso e a política de
