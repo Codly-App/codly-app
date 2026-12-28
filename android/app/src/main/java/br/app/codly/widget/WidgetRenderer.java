@@ -36,22 +36,24 @@ final class WidgetRenderer {
         int target = Math.max(data.getInt("target", 1), 1);
         String course = data.getString(WidgetStore.COURSE, "");
 
-        views.setViewVisibility(R.id.widget_empty, signedIn ? View.GONE : View.VISIBLE);
-        row(views, R.id.widget_streak, signedIn && items.contains(WidgetStore.STREAK),
-                "🔥 " + data.getInt(WidgetStore.STREAK, 0) + " dias seguidos");
-        row(views, R.id.widget_goal, signedIn && items.contains(WidgetStore.GOAL),
-                "🎯 Meta de hoje: " + earned + "/" + target + " XP");
-        views.setViewVisibility(R.id.widget_progress,
-                signedIn && items.contains(WidgetStore.GOAL) ? View.VISIBLE : View.GONE);
+        boolean streak = signedIn && items.contains(WidgetStore.STREAK);
+        boolean goal = signedIn && items.contains(WidgetStore.GOAL);
+        boolean level = signedIn && items.contains(WidgetStore.LEVEL);
+        boolean xp = signedIn && items.contains(WidgetStore.XP);
+        boolean freezes = signedIn && items.contains(WidgetStore.FREEZES);
+
+        show(views, R.id.widget_empty, !signedIn);
+        show(views, R.id.widget_streak_box, streak);
+        views.setTextViewText(R.id.widget_streak, "🔥 " + data.getInt(WidgetStore.STREAK, 0));
+        show(views, R.id.widget_goal_box, goal);
+        views.setTextViewText(R.id.widget_goal, earned + "/" + target + " XP");
         views.setProgressBar(R.id.widget_progress, target, Math.min(earned, target), false);
         row(views, R.id.widget_course, signedIn && items.contains(WidgetStore.COURSE) && !course.isEmpty(),
                 "📘 " + course);
-        row(views, R.id.widget_level, signedIn && items.contains(WidgetStore.LEVEL),
-                "⭐ Nível " + data.getInt(WidgetStore.LEVEL, 1));
-        row(views, R.id.widget_xp, signedIn && items.contains(WidgetStore.XP),
-                "⚡ " + data.getInt(WidgetStore.XP, 0) + " XP no total");
-        row(views, R.id.widget_freezes, signedIn && items.contains(WidgetStore.FREEZES),
-                "🛡 Protetores: " + data.getInt(WidgetStore.FREEZES, 0));
+        show(views, R.id.widget_chips, level || xp || freezes);
+        row(views, R.id.widget_level, level, "⭐ Nível " + data.getInt(WidgetStore.LEVEL, 1));
+        row(views, R.id.widget_xp, xp, "⚡ " + data.getInt(WidgetStore.XP, 0) + " XP");
+        row(views, R.id.widget_freezes, freezes, "🛡 " + data.getInt(WidgetStore.FREEZES, 0));
 
         Intent open = new Intent(context, MainActivity.class);
         views.setOnClickPendingIntent(R.id.widget_root, PendingIntent.getActivity(context, 0, open, FLAGS));
@@ -59,8 +61,12 @@ final class WidgetRenderer {
         manager.updateAppWidget(widgetId, views);
     }
 
-    private static void row(RemoteViews views, int id, boolean visible, String text) {
+    private static void show(RemoteViews views, int id, boolean visible) {
         views.setViewVisibility(id, visible ? View.VISIBLE : View.GONE);
+    }
+
+    private static void row(RemoteViews views, int id, boolean visible, String text) {
+        show(views, id, visible);
         views.setTextViewText(id, text);
     }
 

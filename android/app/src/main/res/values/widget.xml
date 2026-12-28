@@ -13,7 +13,13 @@
     <string name="widget_freezes">Protetores de sequência</string>
     <string name="widget_save">Salvar</string>
     <string name="widget_settings">Personalizar o widget</string>
-    <color name="widget_background">#EDE9FE</color>
-    <color name="widget_title">#5B21B6</color>
-    <color name="widget_text">#1F1535</color>
+    <string name="widget_days">dias seguidos</string>
+    <string name="widget_today">Meta de hoje</string>
+    <color name="widget_gradient_start">#7C3AED</color>
+    <color name="widget_gradient_end">#5B21B6</color>
+    <color name="widget_text">#FFFFFF</color>
+    <color name="widget_soft">#D9FFFFFF</color>
+    <color name="widget_card">#29FFFFFF</color>
+    <color name="widget_track">#40FFFFFF</color>
+    <color name="widget_bar">#FFB020</color>
 </resources>
