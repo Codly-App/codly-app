@@ -38,7 +38,7 @@ export const SHARING_TOPICS: PolicyTopic[] = [
         id: "aparelho",
         title: "O que fica no seu aparelho",
         paragraphs: [
-            "Para funcionar sem internet, o app guarda no aparelho o login, suas preferências, uma cópia do seu progresso, lições concluídas aguardando envio e o código do Playground. Não usamos cookies de publicidade. Ao sair da conta, a cópia dos seus dados é apagada.",
+            "Para funcionar sem internet, o app guarda no aparelho o login, suas preferências, uma cópia do seu progresso, lições concluídas aguardando envio e o código do Playground. No Android, o widget guarda sua sequência, XP, nível, meta e curso atual, que ficam visíveis na tela inicial do aparelho. Não usamos cookies de publicidade. Ao sair da conta, a cópia dos seus dados é apagada.",
         ],
     },
 ];

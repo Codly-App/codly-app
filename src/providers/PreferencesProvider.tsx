@@ -4,6 +4,7 @@
 import { MotionConfig } from "framer-motion";
 import { type ReactNode, useEffect } from "react";
 import { OfflineBanner } from "@/components/ui/display/OfflineBanner";
+import { useHomeWidgetSync } from "@/hooks/useHomeWidgetSync";
 import { usePendingLessons } from "@/hooks/usePendingLessons";
 import { usePushRegistration } from "@/hooks/usePushRegistration";
 import { useReduceMotion } from "@/hooks/useReduceMotion";
@@ -19,6 +20,7 @@ export function PreferencesProvider({ children }: PreferencesProviderProps) {
     useStudyReminder();
     usePushRegistration();
     usePendingLessons();
+    useHomeWidgetSync();
 
     useEffect(() => {
         document.documentElement.classList.toggle(

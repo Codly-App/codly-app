@@ -5,9 +5,10 @@ import type { UserSummary } from "@/types/summary";
 
 export const SUMMARY_KEY = ["summary"];
 
-export function useSummary() {
+export function useSummary(enabled = true) {
     return useQuery({
         queryKey: SUMMARY_KEY,
+        enabled,
         queryFn: async () => (await api.get<UserSummary>("/me/summary")).data,
     });
 }

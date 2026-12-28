@@ -54,3 +54,21 @@ test("a política de privacidade abre sem login", async ({ page }) => {
     ).toBeVisible();
     await expect(page.getByText("Como excluir sua conta")).toBeVisible();
 });
+
+test("no iPhone aparece a faixa para instalar, com o passo a passo", async ({
+    browser,
+}) => {
+    const context = await browser.newContext({
+        userAgent:
+            "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+        viewport: { width: 390, height: 844 },
+    });
+    const page = await context.newPage();
+
+    await page.goto("/login/");
+    await page.getByRole("button", { name: "Instalar" }).click();
+    await expect(page.getByText("Adicionar à Tela de Início")).toBeVisible();
+    await page.getByRole("button", { name: "Fechar" }).click();
+    await expect(page.getByText("Tenha o Codly como app")).toBeHidden();
+    await context.close();
+});

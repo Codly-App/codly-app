@@ -4,6 +4,7 @@
 import { QueryClientProvider } from "@tanstack/react-query";
 import { ThemeProvider } from "next-themes";
 import { type ReactNode, useState } from "react";
+import { IosInstallBanner } from "@/components/ui/display/IosInstallBanner";
 import { makeQueryClient } from "@/lib/query-client";
 import { OfflineCache } from "@/providers/OfflineCache";
 import { SentryStart } from "@/providers/SentryStart";
@@ -28,6 +29,7 @@ export function Providers({ children }: ProvidersProps) {
                 <OfflineCache />
                 <ServiceWorkerRegister />
                 {children}
+                <IosInstallBanner />
             </QueryClientProvider>
         </ThemeProvider>
     );

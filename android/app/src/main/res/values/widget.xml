@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos e cores do widget no tema claro. -->
+<resources>
+    <string name="widget_name">Codly</string>
+    <string name="widget_description">Sua sequência, meta do dia e progresso.</string>
+    <string name="widget_empty">Abra o Codly e entre na sua conta.</string>
+    <string name="widget_config_title">O que mostrar no widget</string>
+    <string name="widget_streak">Sequência de dias</string>
+    <string name="widget_goal">Meta de XP de hoje</string>
+    <string name="widget_course">Curso atual</string>
+    <string name="widget_level">Nível</string>
+    <string name="widget_xp">XP total</string>
+    <string name="widget_freezes">Protetores de sequência</string>
+    <string name="widget_save">Salvar</string>
+    <string name="widget_settings">Personalizar o widget</string>
+    <color name="widget_background">#EDE9FE</color>
+    <color name="widget_title">#5B21B6</color>
+    <color name="widget_text">#1F1535</color>
+</resources>

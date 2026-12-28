@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tela de escolha do que o widget mostra. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingBottom="12dp"
+            android:text="@string/widget_config_title"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <CheckBox
+            android:id="@+id/check_streak"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="@string/widget_streak" />
+
+        <CheckBox
+            android:id="@+id/check_goal"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="@string/widget_goal" />
+
+        <CheckBox
+            android:id="@+id/check_course"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="@string/widget_course" />
+
+        <CheckBox
+            android:id="@+id/check_level"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="@string/widget_level" />
+
+        <CheckBox
+            android:id="@+id/check_xp"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="@string/widget_xp" />
+
+        <CheckBox
+            android:id="@+id/check_freezes"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:text="@string/widget_freezes" />
+
+        <Button
+            android:id="@+id/widget_save"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/widget_save" />
+    </LinearLayout>
+</ScrollView>

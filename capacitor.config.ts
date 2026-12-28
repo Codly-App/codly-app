@@ -17,6 +17,10 @@ const config: CapacitorConfig = {
             skipNativeAuth: true,
             providers: ["google.com"],
         },
+        LocalNotifications: {
+            smallIcon: "ic_stat_codly",
+            iconColor: "#7C3AED",
+        },
         FirebaseMessaging: {
             presentationOptions: ["alert", "badge", "sound"],
         },
