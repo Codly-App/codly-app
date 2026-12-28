@@ -1,6 +1,6 @@
 // Controla o passo atual da lição e a contagem de acertos.
 import { useState } from "react";
-import type { LessonPhase } from "@/components/lessons/types";
+import type { Answer, LessonPhase } from "@/components/lessons/types";
 
 export function useLessonRunner(total: number) {
     const [phase, setPhase] = useState<LessonPhase>("intro");
@@ -8,6 +8,7 @@ export function useLessonRunner(total: number) {
     const [hits, setHits] = useState(0);
     const [checked, setChecked] = useState(false);
     const [wrong, setWrong] = useState<number[]>([]);
+    const [answers, setAnswers] = useState<Answer[]>([]);
 
     let progress = 100;
 
@@ -21,11 +22,13 @@ export function useLessonRunner(total: number) {
         index,
         hits,
         wrong,
+        answers,
         progress,
         isLast: index === total - 1,
         start: () => setPhase("exercise"),
-        check: (correct: boolean) => {
+        check: (correct: boolean, answer: Answer = "") => {
             setChecked(true);
+            setAnswers((current) => [...current, answer]);
 
             if (correct) setHits((current) => current + 1);
             else setWrong((current) => [...current, index]);

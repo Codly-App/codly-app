@@ -1,5 +1,5 @@
 // Conduz a lição do começo ao fim: introdução, exercícios um a um e resultado.
-// Ao terminar, envia para a API os acertos para ela calcular o XP.
+// Ao terminar, envia para a API as respostas para ela corrigir e calcular o XP.
 "use client";
 
 import { useState } from "react";
@@ -44,8 +44,7 @@ export function LessonPlayer({
         send({
             courseId,
             lessonId: lesson.id,
-            hits: runner.hits,
-            total,
+            answers: runner.answers,
         });
     }
 

@@ -16,7 +16,9 @@ export function BugQuestion({
         if (locked) return;
 
         setSelected(index);
-        onChange({ ready: true, correct: index === exercise.bugIndex });
+        const correct = index === exercise.bugIndex;
+
+        onChange({ ready: true, correct, answer: index });
     }
 
     function lineClass(index: number) {

@@ -5,14 +5,18 @@ import { useState } from "react";
 import { ExerciseRenderer } from "@/components/lessons/components/ExerciseRenderer";
 import { FeedbackPanel } from "@/components/lessons/components/FeedbackPanel";
 import { correctAnswerText } from "@/components/lessons/data/correct-answer";
-import type { Exercise, ExerciseResult } from "@/components/lessons/types";
+import type {
+    Answer,
+    Exercise,
+    ExerciseResult,
+} from "@/components/lessons/types";
 import { useSoundEffects } from "@/hooks/useSoundEffects";
 
 interface ExerciseStepProps {
     readonly exercise: Exercise;
     readonly isLast: boolean;
     readonly hideAnswer?: boolean;
-    readonly onChecked: (correct: boolean) => void;
+    readonly onChecked: (correct: boolean, answer?: Answer) => void;
     readonly onContinue: () => void;
 }
 
@@ -32,7 +36,7 @@ export function ExerciseStep({
 
     function check() {
         setChecked(true);
-        onChecked(result.correct);
+        onChecked(result.correct, result.answer);
         play(result.correct ? "success" : "error");
     }
 

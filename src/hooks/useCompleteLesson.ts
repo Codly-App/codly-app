@@ -1,7 +1,8 @@
-// Avisa a API que o aluno concluiu uma lição, enviando os acertos.
+// Avisa a API que o aluno concluiu uma lição, enviando as respostas.
 // Depois atualiza a trilha, o resumo, o ranking e os amigos com o XP novo.
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import type { Course } from "@/components/courses/types";
+import type { Answer } from "@/components/lessons/types";
 import { COURSES_KEY } from "@/hooks/useCourses";
 import { HISTORY_KEY } from "@/hooks/useHistory";
 import { SUMMARY_KEY } from "@/hooks/useSummary";
@@ -11,8 +12,7 @@ import type { Achievement } from "@/types/summary";
 interface CompleteLessonInput {
     courseId: string;
     lessonId: string;
-    hits: number;
-    total: number;
+    answers: Answer[];
 }
 
 export interface XpBreakdown {
@@ -39,12 +39,11 @@ export function useCompleteLesson() {
         mutationFn: async ({
             courseId,
             lessonId,
-            hits,
-            total,
+            answers,
         }: CompleteLessonInput): Promise<CompleteLessonResult> => {
             const { data } = await api.post<Partial<CompleteLessonResult>>(
                 `/me/courses/${courseId}/lessons/${lessonId}/complete`,
-                { hits, total },
+                { answers },
             );
 
             return {

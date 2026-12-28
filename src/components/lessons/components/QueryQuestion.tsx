@@ -17,7 +17,7 @@ export function QueryQuestion({
 }: ExerciseProps<QueryExercise>) {
     const [sql, setSql] = useState(exercise.starter);
     const runner = useQueryRunner(exercise, (matched) =>
-        onChange({ ready: true, correct: matched }),
+        onChange({ ready: true, correct: matched, answer: matched }),
     );
 
     return (

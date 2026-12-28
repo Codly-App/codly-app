@@ -109,9 +109,12 @@ export interface LessonContent {
     exercises: Exercise[];
 }
 
+export type Answer = string | string[] | number | boolean;
+
 export interface ExerciseResult {
     ready: boolean;
     correct: boolean;
+    answer?: Answer;
 }
 
 export interface ExerciseProps<T extends Exercise> {

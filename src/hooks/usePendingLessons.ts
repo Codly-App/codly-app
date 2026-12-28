@@ -14,12 +14,12 @@ async function send() {
     const mine = listPending().filter((item) => item.userId === userId);
 
     for (const item of mine) {
-        const { courseId, lessonId, hits, total } = item;
+        const { courseId, lessonId, answers } = item;
 
         try {
             await api.post(
                 `/me/courses/${courseId}/lessons/${lessonId}/complete`,
-                { hits, total },
+                { answers },
             );
         } catch (error) {
             const status = isAxiosError(error) ? error.response?.status : 0;

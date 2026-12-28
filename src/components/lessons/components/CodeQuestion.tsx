@@ -40,7 +40,7 @@ export function CodeQuestion({
             );
 
         setSlots(next);
-        onChange({ ready, correct });
+        onChange({ ready, correct, answer: next.map(labelOf) });
     }
 
     function put(id: string) {

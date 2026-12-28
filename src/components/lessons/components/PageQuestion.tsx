@@ -18,7 +18,7 @@ export function PageQuestion({
 }: ExerciseProps<PageExercise>) {
     const [html, setHtml] = useState(exercise.starter);
     const runner = usePageRunner(exercise, (matched) =>
-        onChange({ ready: true, correct: matched }),
+        onChange({ ready: true, correct: matched, answer: matched }),
     );
 
     return (

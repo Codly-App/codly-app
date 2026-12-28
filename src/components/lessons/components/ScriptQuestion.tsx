@@ -17,7 +17,7 @@ export function ScriptQuestion({
 }: ExerciseProps<ScriptExercise>) {
     const [code, setCode] = useState(exercise.starter);
     const runner = useScriptRunner(exercise, (matched) =>
-        onChange({ ready: true, correct: matched }),
+        onChange({ ready: true, correct: matched, answer: matched }),
     );
     const loading =
         exercise.language === "python" && !runner.ready && !runner.loadError;

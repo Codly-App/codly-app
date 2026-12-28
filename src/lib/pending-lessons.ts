@@ -1,13 +1,14 @@
 // Fila das lições concluídas sem internet, guardada no aparelho até a API receber.
-// Guarda só os acertos: quem calcula o XP continua sendo a API, na hora do envio.
+// Guarda só as respostas: quem corrige e calcula o XP é a API, na hora do envio.
+import type { Answer } from "@/components/lessons/types";
+
 const KEY = "codly-pending-lessons";
 
 export interface PendingLesson {
     userId: string;
     courseId: string;
     lessonId: string;
-    hits: number;
-    total: number;
+    answers: Answer[];
 }
 
 export function listPending(): PendingLesson[] {

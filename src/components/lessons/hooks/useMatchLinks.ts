@@ -3,7 +3,7 @@ import { useState } from "react";
 import type { ExerciseResult } from "@/components/lessons/types";
 
 export function useMatchLinks(
-    total: number,
+    rights: string[],
     locked: boolean,
     onChange: (result: ExerciseResult) => void,
 ) {
@@ -11,13 +11,17 @@ export function useMatchLinks(
     const [active, setActive] = useState<number | null>(null);
 
     function update(next: Record<number, string>) {
-        const ready = Object.keys(next).length === total;
+        const ready = Object.keys(next).length === rights.length;
         const correct =
             ready &&
             Object.entries(next).every(([left, right]) => left === right);
 
         setLinks(next);
-        onChange({ ready, correct });
+        const answer = rights.map(
+            (_, left) => rights[Number(next[left])] ?? "",
+        );
+
+        onChange({ ready, correct, answer });
     }
 
     function unlink(left: number) {

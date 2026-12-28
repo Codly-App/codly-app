@@ -25,7 +25,7 @@ export function MatchQuestion({
         ),
     );
     const { links, active, pickLeft, pickAnswer } = useMatchLinks(
-        exercise.pairs.length,
+        exercise.pairs.map((pair) => pair.right),
         locked,
         onChange,
     );

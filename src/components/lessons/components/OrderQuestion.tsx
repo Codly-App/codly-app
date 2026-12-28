@@ -41,7 +41,7 @@ export function OrderQuestion({
             );
 
         setPicked(next);
-        onChange({ ready, correct });
+        onChange({ ready, correct, answer: next.map(labelOf) });
     }
 
     function add(id: string) {

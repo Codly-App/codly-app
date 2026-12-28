@@ -34,7 +34,11 @@ export function ChoiceQuestion({
         if (locked) return;
 
         setSelected(id);
-        onChange({ ready: true, correct: id === CORRECT_ID });
+        onChange({
+            ready: true,
+            correct: id === CORRECT_ID,
+            answer: options.find((option) => option.id === id)?.label,
+        });
     }
 
     function stateClass(id: string) {
