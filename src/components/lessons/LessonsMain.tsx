@@ -6,6 +6,7 @@ import { LessonUnavailable } from "@/components/lessons/components/LessonUnavail
 import { LessonPlayer } from "@/components/lessons/sections/LessonPlayer";
 import { withProgress } from "@/components/trail/data/trail-progress";
 import { TRAILS } from "@/components/trail/data/trails";
+import { TutorLauncherButton } from "@/components/tutor/components/TutorLauncherButton";
 import { SubPageLayout } from "@/components/ui/navigation/SubPageLayout";
 import { useCourses } from "@/hooks/useCourses";
 import { useLessonContent } from "@/hooks/useLessonContent";
@@ -85,6 +86,7 @@ export function LessonsMain() {
                 content={content}
                 backHref={trailHref}
             />
+            <TutorLauncherButton courseId={courseId} />
         </SubPageLayout>
     );
 }
