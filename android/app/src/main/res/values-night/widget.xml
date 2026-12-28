@@ -3,4 +3,12 @@
 <resources>
     <color name="widget_gradient_start">#3B1A78</color>
     <color name="widget_gradient_end">#1A1330</color>
+    <color name="widget_blue_start">#1E3A8A</color>
+    <color name="widget_blue_end">#111A30</color>
+    <color name="widget_green_start">#064E3B</color>
+    <color name="widget_green_end">#0F2219</color>
+    <color name="widget_gray_start">#3F3F46</color>
+    <color name="widget_gray_end">#18181B</color>
+    <color name="widget_yellow_start">#713F12</color>
+    <color name="widget_yellow_end">#241C08</color>
 </resources>

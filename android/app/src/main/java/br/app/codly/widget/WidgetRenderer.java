@@ -42,6 +42,7 @@ final class WidgetRenderer {
         boolean xp = signedIn && items.contains(WidgetStore.XP);
         boolean freezes = signedIn && items.contains(WidgetStore.FREEZES);
 
+        views.setInt(R.id.widget_root, "setBackgroundResource", WidgetColor.background(context));
         show(views, R.id.widget_empty, !signedIn);
         show(views, R.id.widget_streak_box, streak);
         views.setTextViewText(R.id.widget_streak, "🔥 " + data.getInt(WidgetStore.STREAK, 0));

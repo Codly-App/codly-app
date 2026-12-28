@@ -1,9 +1,10 @@
-// Troca a cor do ícone do app, ligando o atalho da cor escolhida e desligando os outros.
-// A troca acontece quando o app sai da tela, para o Android não fechá-lo durante o uso.
+// Troca a cor do widget e do ícone do app, ligando o atalho da cor escolhida e desligando os outros.
+// O ícone só troca quando o app sai da tela, para o Android não fechá-lo durante o uso.
 package br.app.codly;
 
 import android.content.ComponentName;
 import android.content.pm.PackageManager;
+import br.app.codly.widget.WidgetColor;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
@@ -26,6 +27,7 @@ public class AppIconPlugin extends Plugin {
         }
 
         pending = color;
+        WidgetColor.save(getContext(), color);
         call.resolve();
     }
 

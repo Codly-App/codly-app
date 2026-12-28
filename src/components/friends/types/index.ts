@@ -19,6 +19,7 @@ export interface Friend extends PublicUser {
     online: boolean | null;
     currentCourse: string | null;
     streak: number | null;
+    lastSeenAt: string | null;
 }
 
 export interface FriendsData {

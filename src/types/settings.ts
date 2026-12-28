@@ -7,6 +7,7 @@ export interface PrivacySettings {
     showInRanking: boolean;
     showStreak: boolean;
     allowFriendRequests: boolean;
+    showLastSeen: boolean;
 }
 
 export type ColorTheme = "purple" | "blue" | "green" | "gray" | "yellow";

@@ -6,6 +6,7 @@ import { useState } from "react";
 import type { Friend } from "@/components/friends/types";
 import { Avatar } from "@/components/ui/display/Avatar";
 import { useFriendActions } from "@/hooks/useFriendActions";
+import { relativeTime } from "@/lib/relative-time";
 
 interface FriendCardProps {
     readonly friend: Friend;
@@ -21,6 +22,9 @@ export function FriendCard({ friend }: FriendCardProps) {
         `${friend.weeklyXp} XP na semana`,
         friend.streak !== null && `${friend.streak} dias seguidos`,
         friend.currentCourse && `Estudando ${friend.currentCourse}`,
+        !friend.online &&
+            friend.lastSeenAt &&
+            `Visto ${relativeTime(friend.lastSeenAt)}`,
     ].filter(Boolean);
 
     return (

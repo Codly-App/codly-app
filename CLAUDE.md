@@ -124,7 +124,7 @@ Use apenas classes de cor desta tabela. Classes como `text-muted` só podem ser 
 
 ## Temas de cor
 
-- A pessoa escolhe no perfil a cor do Codly (roxo, azul, verde, cinza ou amarelo), gravada em `settings.preferences.colorTheme`. As cores de cada tema ficam só no `globals.css` (`:root[data-color=...]`), e as classes da tabela valem em todos: por isso nunca escreva uma cor fixa numa tela. `lib/accent.ts` aplica a cor, o ícone da aba e, no Android, o ícone do app (um `activity-alias` por cor, trocado pelo `AppIconPlugin`). Os ícones de cada cor saem de `node scripts/generate-theme-icons.mjs`.
+- A pessoa escolhe no perfil a cor do Codly (roxo, azul, verde, cinza ou amarelo), gravada em `settings.preferences.colorTheme`. As cores de cada tema ficam só no `globals.css` (`:root[data-color=...]`), e as classes da tabela valem em todos: por isso nunca escreva uma cor fixa numa tela. `lib/accent.ts` aplica a cor, o ícone da aba e, no Android, o ícone do app (um `activity-alias` por cor, trocado pelo `AppIconPlugin`). O widget também segue a cor (`WidgetColor.java` e um `widget_background_<cor>.xml` por tema). Os ícones de cada cor saem de `node scripts/generate-theme-icons.mjs`.
 
 ## Código
 

@@ -22,4 +22,12 @@
     <color name="widget_card">#29FFFFFF</color>
     <color name="widget_track">#40FFFFFF</color>
     <color name="widget_bar">#FFB020</color>
+    <color name="widget_blue_start">#2563EB</color>
+    <color name="widget_blue_end">#1E40AF</color>
+    <color name="widget_green_start">#047857</color>
+    <color name="widget_green_end">#064E3B</color>
+    <color name="widget_gray_start">#4B5563</color>
+    <color name="widget_gray_end">#1F2937</color>
+    <color name="widget_yellow_start">#A16207</color>
+    <color name="widget_yellow_end">#713F12</color>
 </resources>

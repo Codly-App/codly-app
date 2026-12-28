@@ -12,6 +12,7 @@ export const DEFAULT_SETTINGS: UserSettings = {
         showInRanking: true,
         showStreak: true,
         allowFriendRequests: true,
+        showLastSeen: true,
     },
     preferences: {
         dailyGoalXp: 50,
