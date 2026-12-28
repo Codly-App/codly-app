@@ -1,0 +1,343 @@
+[
+    {
+        "id": "jsonb-1",
+        "intro": "O tipo jsonb guarda JSON em formato binário, com operadores para navegar no documento. Os exemplos usam a tabela eventos(id, dados jsonb).",
+        "theory": [
+            {
+                "title": "-> e ->>",
+                "text": "-> devolve jsonb e ->> devolve texto. Use -> para descer níveis e ->> no final.",
+                "code": "SELECT dados->'usuario'->>'nome'\nFROM eventos;\n-- dados: {\"usuario\": {\"nome\": \"Ana\"}}",
+                "output": "Ana"
+            },
+            {
+                "title": "Arrays",
+                "text": "Em arrays, informe o índice, que começa em 0. Índice ou chave inexistente resulta em NULL, sem erro.",
+                "code": "SELECT '[\"a\",\"b\",\"c\"]'::jsonb ->> 1;",
+                "output": "b"
+            },
+            {
+                "title": "Caminhos",
+                "text": "#> e #>> recebem o caminho inteiro como array de texto: #> devolve jsonb e #>> devolve texto.",
+                "code": "SELECT dados #>> '{usuario,nome}'\nFROM eventos;",
+                "output": "Ana"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada operador ao que ele devolve.",
+                "pairs": [
+                    {
+                        "left": "->",
+                        "right": "Campo como jsonb"
+                    },
+                    {
+                        "left": "->>",
+                        "right": "Campo como texto"
+                    },
+                    {
+                        "left": "#>",
+                        "right": "Caminho como jsonb"
+                    },
+                    {
+                        "left": "#>>",
+                        "right": "Caminho como texto"
+                    }
+                ],
+                "explanation": "O segundo > indica que o resultado é texto."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que esta consulta devolve?",
+                "code": "SELECT '{\"n\": [10, 20, 30]}'::jsonb -> 'n' ->> 1;",
+                "options": ["20", "10", "30", "NULL"],
+                "explanation": "O índice começa em 0, então 1 é o segundo elemento."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para pegar a cidade como texto em {\"endereco\": {\"cidade\": \"Natal\"}}:",
+                "template": "SELECT dados ___ 'endereco' ___ 'cidade' FROM clientes;",
+                "blanks": ["->", "->>"],
+                "extra": ["#>", "@>", "?"],
+                "explanation": "Primeiro desce com -> (jsonb) e depois extrai o texto com ->>."
+            },
+            {
+                "kind": "choice",
+                "prompt": "A chave 'apelido' não existe no documento. O que volta?",
+                "code": "SELECT dados ->> 'apelido' FROM eventos;",
+                "options": ["NULL", "Um erro", "Uma string vazia", "{}"],
+                "explanation": "Acessar uma chave ausente resulta em NULL."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A consulta deveria somar 1 à idade, mas dá erro de tipos. Encontre a linha.",
+                "lines": [
+                    "SELECT",
+                    "dados->>'idade' + 1 AS proxima",
+                    "FROM clientes;"
+                ],
+                "bug": 2,
+                "fix": "(dados->>'idade')::int + 1 AS proxima",
+                "explanation": "->> devolve texto, então é preciso converter para número antes da conta."
+            }
+        ]
+    },
+    {
+        "id": "jsonb-2",
+        "intro": "Há operadores para filtrar documentos e funções para gerar versões modificadas deles.",
+        "theory": [
+            {
+                "title": "Contém",
+                "text": "@> testa se o documento da esquerda contém o da direita. O operador ? testa se existe uma chave no nível de cima.",
+                "code": "SELECT * FROM eventos\nWHERE dados @> '{\"tipo\": \"login\"}';\n\nSELECT * FROM eventos\nWHERE dados ? 'ip';"
+            },
+            {
+                "title": "jsonb_set",
+                "text": "Recebe o documento, o caminho e o novo valor em jsonb. Devolve uma cópia alterada, que o UPDATE grava.",
+                "code": "UPDATE usuarios\nSET prefs = jsonb_set(\n  prefs, '{tema}', '\"escuro\"')\nWHERE id = 1;"
+            },
+            {
+                "title": "Juntar e remover",
+                "text": "|| junta objetos (a chave da direita vence, só no primeiro nível) e - remove uma chave.",
+                "code": "SELECT '{\"a\":1,\"b\":2}'::jsonb\n  || '{\"b\":3}'::jsonb;\nSELECT '{\"a\":1,\"b\":2}'::jsonb - 'a';",
+                "output": "{\"a\": 1, \"b\": 3}\n{\"b\": 2}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual filtro traz documentos cujo array tags inclui \"sql\"?",
+                "options": [
+                    "dados @> '{\"tags\": [\"sql\"]}'",
+                    "dados ->> 'tags' = 'sql'",
+                    "dados ? 'sql'",
+                    "dados <@ '{\"tags\": \"sql\"}'"
+                ],
+                "explanation": "@> verifica se o array do documento contém o elemento informado."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para definir o campo ativo como verdadeiro:",
+                "template": "UPDATE contas SET info = ___(info, '{ativo}', 'true') WHERE id = 2;",
+                "blanks": ["jsonb_set"],
+                "extra": ["jsonb_get", "json_update", "jsonb_agg"],
+                "explanation": "jsonb_set devolve o documento com o valor trocado no caminho."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o resultado?",
+                "code": "SELECT '{\"x\":{\"a\":1}}'::jsonb\n  || '{\"x\":{\"b\":2}}'::jsonb;",
+                "options": [
+                    "{\"x\": {\"b\": 2}}",
+                    "{\"x\": {\"a\": 1, \"b\": 2}}",
+                    "{\"x\": {\"a\": 1}}",
+                    "Um erro"
+                ],
+                "explanation": "A junção com || é rasa: o objeto x da direita substitui o da esquerda por inteiro."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O comando deveria remover a chave token, mas dá erro. Encontre a linha.",
+                "lines": [
+                    "UPDATE sessoes",
+                    "SET dados = dados REMOVE 'token'",
+                    "WHERE id = 4;"
+                ],
+                "bug": 2,
+                "fix": "SET dados = dados - 'token'",
+                "explanation": "Em jsonb, a chave é removida com o operador -."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o UPDATE que muda a cidade dentro de endereco:",
+                "items": [
+                    "UPDATE clientes",
+                    "SET dados = jsonb_set(dados,",
+                    "'{endereco,cidade}',",
+                    "'\"Recife\"')",
+                    "WHERE id = 3;"
+                ],
+                "explanation": "Os argumentos são documento, caminho e novo valor em JSON (texto com aspas duplas)."
+            }
+        ]
+    },
+    {
+        "id": "jsonb-3",
+        "intro": "Índices GIN e de expressão evitam ler a tabela inteira ao filtrar documentos.",
+        "theory": [
+            {
+                "title": "GIN padrão",
+                "text": "A classe padrão, jsonb_ops, atende @>, ?, ?| e ?&.",
+                "code": "CREATE INDEX idx_eventos_dados\n  ON eventos USING GIN (dados);\n\nSELECT * FROM eventos\nWHERE dados @> '{\"tipo\": \"compra\"}';"
+            },
+            {
+                "title": "jsonb_path_ops",
+                "text": "Gera um índice geralmente menor e mais rápido para @>, mas não atende os operadores de existência de chave, como ?.",
+                "code": "CREATE INDEX idx_eventos_path\n  ON eventos\n  USING GIN (dados jsonb_path_ops);"
+            },
+            {
+                "title": "Um campo específico",
+                "text": "Para comparar um campo extraído com ->>, crie um B-tree sobre a expressão. São necessários parênteses duplos.",
+                "code": "CREATE INDEX idx_eventos_email\n  ON eventos ((dados->>'email'));\n\nSELECT * FROM eventos\nWHERE dados->>'email' = 'ana@ex.com';"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Existe um GIN em (dados). Qual filtro pode usá-lo?",
+                "options": [
+                    "dados @> '{\"status\": \"ok\"}'",
+                    "dados->>'status' = 'ok'",
+                    "dados->'total' > '10'",
+                    "length(dados::text) > 100"
+                ],
+                "explanation": "O GIN de jsonb atende operadores como @> e ?, não a comparação do texto extraído."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada consulta ao índice mais indicado.",
+                "pairs": [
+                    {
+                        "left": "Várias chaves, com @> e ?",
+                        "right": "GIN com jsonb_ops"
+                    },
+                    {
+                        "left": "Somente contenção com @>",
+                        "right": "GIN com jsonb_path_ops"
+                    },
+                    {
+                        "left": "Intervalo em um único campo numérico",
+                        "right": "B-tree por expressão"
+                    }
+                ],
+                "explanation": "A escolha depende dos operadores usados."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o índice sobre o campo sku:",
+                "template": "CREATE INDEX idx_sku ON produtos ((dados___'sku'));",
+                "blanks": ["->>"],
+                "extra": ["@>", "?", "||"],
+                "explanation": "->> extrai o texto do campo, que é então indexado em um B-tree."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O índice usa a classe menor para buscas com @>, mas o comando dá erro. Encontre a linha.",
+                "lines": [
+                    "CREATE INDEX idx_dados",
+                    "ON eventos",
+                    "USING BTREE (dados jsonb_path_ops);"
+                ],
+                "bug": 3,
+                "fix": "USING GIN (dados jsonb_path_ops);",
+                "explanation": "jsonb_path_ops é uma classe de operadores do GIN."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Com um índice jsonb_path_ops, qual operador NÃO é atendido?",
+                "options": ["?", "@>", "@?", "@@"],
+                "explanation": "Essa classe não indexa a existência de chaves soltas."
+            }
+        ]
+    },
+    {
+        "id": "jsonb-desafio",
+        "intro": "Desafio: leia, filtre, altere e indexe documentos.",
+        "theory": [
+            {
+                "title": "Abrir arrays",
+                "text": "jsonb_array_elements transforma cada item do array em uma linha, permitindo agregar.",
+                "code": "SELECT p.id,\n  SUM((item->>'qtd')::int) AS total\nFROM pedidos p,\n  jsonb_array_elements(p.dados->'itens') AS item\nGROUP BY p.id;"
+            },
+            {
+                "title": "Montar JSON",
+                "text": "jsonb_build_object cria um objeto a partir de pares de chave e valor. jsonb_agg junta valores em um array.",
+                "code": "SELECT jsonb_agg(\n  jsonb_build_object('id', id, 'nome', nome)\n  ORDER BY id)\nFROM clientes;",
+                "output": "[{\"id\": 1, \"nome\": \"Ana\"}]"
+            },
+            {
+                "title": "Colunas ou jsonb",
+                "text": "Dados estáveis, com tipos e chaves estrangeiras, ficam melhor em colunas. jsonb é bom para atributos que variam.",
+                "code": "CREATE TABLE produtos (\n  id int PRIMARY KEY,\n  preco numeric NOT NULL,\n  atributos jsonb NOT NULL DEFAULT '{}'\n);"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O campo dados->'itens' tem 3 elementos. Quantas linhas esse pedido gera?",
+                "code": "SELECT item\nFROM pedidos,\n  jsonb_array_elements(dados->'itens') AS item\nWHERE id = 1;",
+                "options": ["3", "1", "0", "9"],
+                "explanation": "Cada elemento do array vira uma linha."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para devolver os nomes em um único array JSON:",
+                "template": "SELECT ___(nome) FROM clientes;",
+                "blanks": ["jsonb_agg"],
+                "extra": [
+                    "jsonb_set",
+                    "jsonb_array_elements",
+                    "jsonb_build_object"
+                ],
+                "explanation": "jsonb_agg é uma função de agregação que monta um array."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a consulta que filtra por tipo e ordena pelo valor numérico:",
+                "items": [
+                    "SELECT id, dados->>'valor' AS valor",
+                    "FROM eventos",
+                    "WHERE dados @> '{\"tipo\": \"compra\"}'",
+                    "ORDER BY (dados->>'valor')::numeric DESC;"
+                ],
+                "explanation": "A conversão para numeric ordena como número, e não como texto."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A consulta deveria filtrar produtos com peso acima de 100, mas há um erro de tipo. Encontre a linha.",
+                "lines": [
+                    "SELECT id",
+                    "FROM produtos",
+                    "WHERE atributos->>'peso' > 100;"
+                ],
+                "bug": 3,
+                "fix": "WHERE (atributos->>'peso')::numeric > 100;",
+                "explanation": "->> devolve texto, que não se compara direto com número."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada expressão ao resultado sobre {\"a\": 1, \"b\": [2, 3]}.",
+                "pairs": [
+                    {
+                        "left": "doc ->> 'a'",
+                        "right": "1"
+                    },
+                    {
+                        "left": "doc -> 'b'",
+                        "right": "[2, 3]"
+                    },
+                    {
+                        "left": "doc #>> '{b,1}'",
+                        "right": "3"
+                    },
+                    {
+                        "left": "doc ? 'c'",
+                        "right": "false"
+                    }
+                ],
+                "explanation": "Os operadores leem campos, caminhos e testam chaves."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual dado deveria virar uma coluna comum, e não um campo jsonb?",
+                "options": [
+                    "O id do cliente, ligado por chave estrangeira",
+                    "Atributos opcionais que mudam por produto",
+                    "A resposta bruta de uma API externa",
+                    "Preferências variadas de tela"
+                ],
+                "explanation": "Uma chave estrangeira precisa de uma coluna para garantir a integridade."
+            }
+        ]
+    }
+]

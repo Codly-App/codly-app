@@ -1,0 +1,365 @@
+[
+    {
+        "id": "transacoes-1",
+        "intro": "Uma transação agrupa comandos para que valham todos ou nenhum. Sem BEGIN, cada comando já é uma transação própria.",
+        "theory": [
+            {
+                "title": "BEGIN e COMMIT",
+                "text": "BEGIN abre a transação e COMMIT grava tudo. Antes do COMMIT, outras sessões não veem as mudanças.",
+                "code": "BEGIN;\nUPDATE contas SET saldo = saldo - 50\n  WHERE id = 1;\nUPDATE contas SET saldo = saldo + 50\n  WHERE id = 2;\nCOMMIT;"
+            },
+            {
+                "title": "ROLLBACK e erros",
+                "text": "ROLLBACK desfaz tudo. Se um comando falha, a transação fica abortada: os próximos são recusados até você desfazer.",
+                "code": "BEGIN;\nSELECT 1/0;\nSELECT 2;",
+                "output": "ERROR:  division by zero\nERROR:  current transaction is aborted,\ncommands ignored until end of transaction block"
+            },
+            {
+                "title": "SAVEPOINT",
+                "text": "Um ponto de retorno permite desfazer só uma parte e continuar a transação.",
+                "code": "BEGIN;\nINSERT INTO pedidos (id) VALUES (10);\nSAVEPOINT antes_cupom;\nINSERT INTO cupons (pedido_id) VALUES (10);\nROLLBACK TO SAVEPOINT antes_cupom;\nCOMMIT;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Depois destes comandos, o que fica gravado?",
+                "code": "BEGIN;\nINSERT INTO t VALUES (1);\nSAVEPOINT s;\nINSERT INTO t VALUES (2);\nROLLBACK TO s;\nCOMMIT;",
+                "options": [
+                    "Apenas a linha 1",
+                    "As linhas 1 e 2",
+                    "Apenas a linha 2",
+                    "Nenhuma linha"
+                ],
+                "explanation": "O ROLLBACK TO desfaz só o que veio depois do SAVEPOINT, e o COMMIT grava o resto."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada comando ao seu efeito.",
+                "pairs": [
+                    {
+                        "left": "BEGIN",
+                        "right": "Abre a transação"
+                    },
+                    {
+                        "left": "COMMIT",
+                        "right": "Grava as mudanças"
+                    },
+                    {
+                        "left": "ROLLBACK",
+                        "right": "Desfaz a transação inteira"
+                    },
+                    {
+                        "left": "ROLLBACK TO",
+                        "right": "Volta até um ponto de retorno"
+                    }
+                ],
+                "explanation": "Esses são os comandos de controle de transação."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene uma transferência segura entre duas contas:",
+                "items": [
+                    "BEGIN;",
+                    "UPDATE contas SET saldo = saldo - 10 WHERE id = 1;",
+                    "UPDATE contas SET saldo = saldo + 10 WHERE id = 2;",
+                    "COMMIT;"
+                ],
+                "explanation": "Primeiro abre, depois debita, credita e só então confirma."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para desfazer apenas a parte depois do ponto de retorno:",
+                "template": "___ etapa; DELETE FROM itens; ___ TO etapa;",
+                "blanks": ["SAVEPOINT", "ROLLBACK"],
+                "extra": ["COMMIT", "BEGIN", "RELEASE"],
+                "explanation": "SAVEPOINT marca o ponto e ROLLBACK TO volta até ele."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Um comando falhou dentro da transação e você envia COMMIT. O que acontece?",
+                "options": [
+                    "A transação é desfeita",
+                    "Os comandos anteriores ao erro são gravados",
+                    "O comando com erro é repetido",
+                    "A sessão é encerrada"
+                ],
+                "explanation": "Numa transação abortada, o COMMIT se comporta como ROLLBACK."
+            }
+        ]
+    },
+    {
+        "id": "transacoes-2",
+        "intro": "O nível de isolamento define o quanto uma transação percebe o que as outras confirmam enquanto ela roda.",
+        "theory": [
+            {
+                "title": "Read Committed",
+                "text": "É o padrão. Cada comando vê o que foi confirmado antes de ele começar. Dois SELECTs seguidos podem dar resultados diferentes.",
+                "code": "BEGIN;\nSELECT saldo FROM contas WHERE id = 1;\n-- outra sessão altera e confirma\nSELECT saldo FROM contas WHERE id = 1;\nCOMMIT;"
+            },
+            {
+                "title": "Repeatable Read",
+                "text": "A transação usa a mesma foto dos dados, tirada no primeiro comando. Alterar uma linha que outra transação já mudou e confirmou gera erro de serialização.",
+                "code": "BEGIN ISOLATION LEVEL REPEATABLE READ;\nSELECT SUM(saldo) FROM contas;\nSELECT SUM(saldo) FROM contas;\nCOMMIT;"
+            },
+            {
+                "title": "Serializable",
+                "text": "O resultado equivale a executar as transações uma de cada vez. Pode falhar com o código 40001, e a aplicação deve repetir a transação inteira.",
+                "code": "BEGIN ISOLATION LEVEL SERIALIZABLE;\nSELECT COUNT(*) FROM plantoes\n  WHERE de_plantao;\nUPDATE plantoes SET de_plantao = false\n  WHERE medico_id = 3;\nCOMMIT;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é o nível de isolamento padrão do PostgreSQL?",
+                "options": [
+                    "Read Committed",
+                    "Read Uncommitted",
+                    "Repeatable Read",
+                    "Serializable"
+                ],
+                "explanation": "Por padrão, cada comando enxerga o que já foi confirmado quando ele começa."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que o PostgreSQL faz quando você pede Read Uncommitted?",
+                "options": [
+                    "Age como Read Committed",
+                    "Permite ler dados não confirmados",
+                    "Recusa o comando com erro",
+                    "Age como Serializable"
+                ],
+                "explanation": "O PostgreSQL nunca permite leitura suja."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada anomalia à sua descrição.",
+                "pairs": [
+                    {
+                        "left": "Leitura suja",
+                        "right": "Ver dados ainda não confirmados"
+                    },
+                    {
+                        "left": "Leitura não repetível",
+                        "right": "A mesma linha muda entre duas leituras"
+                    },
+                    {
+                        "left": "Leitura fantasma",
+                        "right": "Novas linhas surgem na mesma busca"
+                    },
+                    {
+                        "left": "Anomalia de serialização",
+                        "right": "Resultado impossível em execução uma a uma"
+                    }
+                ],
+                "explanation": "Níveis mais altos impedem mais anomalias."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para que a transação veja sempre a mesma foto dos dados:",
+                "template": "BEGIN ISOLATION LEVEL ___ ___;",
+                "blanks": ["REPEATABLE", "READ"],
+                "extra": ["COMMITTED", "WRITE", "LOCKED"],
+                "explanation": "REPEATABLE READ mantém a mesma foto do primeiro comando até o fim."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Uma transação Serializable falhou com o erro 40001. O que a aplicação deve fazer?",
+                "options": [
+                    "Desfazer e repetir a transação inteira",
+                    "Repetir só o último comando",
+                    "Ignorar e enviar COMMIT",
+                    "Reiniciar o servidor"
+                ],
+                "explanation": "Falhas de serialização são esperadas, e a transação deve ser refeita desde o início."
+            }
+        ]
+    },
+    {
+        "id": "transacoes-3",
+        "intro": "Escritas concorrentes usam bloqueios de linha. Bloqueios em ordem cruzada podem causar deadlock.",
+        "theory": [
+            {
+                "title": "FOR UPDATE",
+                "text": "Trava as linhas lidas até o fim da transação. Outras que tentem alterá-las ou travá-las esperam. SELECT comum continua lendo.",
+                "code": "BEGIN;\nSELECT estoque FROM produtos\n  WHERE id = 5 FOR UPDATE;\nUPDATE produtos SET estoque = estoque - 1\n  WHERE id = 5;\nCOMMIT;"
+            },
+            {
+                "title": "NOWAIT e SKIP LOCKED",
+                "text": "NOWAIT dá erro em vez de esperar. SKIP LOCKED pula linhas travadas, útil para filas de tarefas.",
+                "code": "SELECT id FROM tarefas\nWHERE status = 'nova'\nORDER BY id\nLIMIT 1\nFOR UPDATE SKIP LOCKED;"
+            },
+            {
+                "title": "Deadlock",
+                "text": "A transação A trava a linha 1 e quer a 2; B trava a 2 e quer a 1. O PostgreSQL detecta e aborta uma delas. Travar sempre na mesma ordem evita o problema.",
+                "code": "-- sessão A        -- sessão B\n-- UPDATE id = 1;  -- UPDATE id = 2;\n-- UPDATE id = 2;  -- UPDATE id = 1;",
+                "output": "ERROR:  deadlock detected"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Uma transação travou uma linha com FOR UPDATE. O que acontece com um SELECT simples de outra sessão nessa linha?",
+                "options": [
+                    "Lê a versão confirmada, sem esperar",
+                    "Espera o COMMIT",
+                    "Dá erro imediatamente",
+                    "Lê a versão ainda não confirmada"
+                ],
+                "explanation": "No PostgreSQL, leituras comuns não são bloqueadas por bloqueios de linha."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada cláusula ao comportamento quando a linha já está travada.",
+                "pairs": [
+                    {
+                        "left": "FOR UPDATE",
+                        "right": "Espera a liberação"
+                    },
+                    {
+                        "left": "FOR UPDATE NOWAIT",
+                        "right": "Falha na hora com erro"
+                    },
+                    {
+                        "left": "FOR UPDATE SKIP LOCKED",
+                        "right": "Ignora a linha e segue"
+                    }
+                ],
+                "explanation": "A cláusula escolhe o que fazer diante de uma linha ocupada."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene os acontecimentos que formam um deadlock:",
+                "items": [
+                    "A transação A altera a linha 1",
+                    "A transação B altera a linha 2",
+                    "A tenta alterar a linha 2 e espera",
+                    "B tenta alterar a linha 1 e fecha o ciclo"
+                ],
+                "explanation": "Cada uma passa a esperar um bloqueio que a outra só libera ao terminar."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual prática reduz deadlocks?",
+                "options": [
+                    "Travar as linhas sempre na mesma ordem",
+                    "Manter transações abertas por mais tempo",
+                    "Trocar COMMIT por SAVEPOINT",
+                    "Criar mais índices GIN"
+                ],
+                "explanation": "Com a mesma ordem, não se forma um ciclo de espera entre essas linhas."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para pegar uma tarefa livre sem esperar as que outros trabalhadores travaram:",
+                "template": "SELECT id FROM fila LIMIT 1 FOR UPDATE ___ ___;",
+                "blanks": ["SKIP", "LOCKED"],
+                "extra": ["NOWAIT", "WAIT", "FREE"],
+                "explanation": "SKIP LOCKED pula as linhas já travadas."
+            }
+        ]
+    },
+    {
+        "id": "transacoes-desafio",
+        "intro": "Desafio: proteja operações concorrentes e recupere-se de falhas.",
+        "theory": [
+            {
+                "title": "Atualização perdida",
+                "text": "Ler um valor, calcular na aplicação e gravar pode apagar a mudança de outra sessão. Faça a conta no próprio UPDATE ou trave a linha antes.",
+                "code": "UPDATE produtos\nSET estoque = estoque - 1\nWHERE id = 5 AND estoque > 0\nRETURNING estoque;"
+            },
+            {
+                "title": "RELEASE SAVEPOINT",
+                "text": "Remove um ponto de retorno que não é mais necessário, mantendo o que foi feito depois dele.",
+                "code": "BEGIN;\nSAVEPOINT passo;\nINSERT INTO logs (msg) VALUES ('ok');\nRELEASE SAVEPOINT passo;\nCOMMIT;"
+            },
+            {
+                "title": "Transações curtas",
+                "text": "Bloqueios duram até o fim da transação. Não espere o usuário ou uma API externa com ela aberta.",
+                "code": "-- prepare os dados antes\nBEGIN;\nUPDATE pedidos SET status = 'pago'\n  WHERE id = 9;\nCOMMIT;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Só há 1 unidade em estoque e duas sessões rodam este UPDATE ao mesmo tempo (Read Committed). Qual é o resultado?",
+                "code": "UPDATE produtos SET estoque = estoque - 1\nWHERE id = 5 AND estoque > 0;",
+                "options": [
+                    "Uma vende; a outra atualiza 0 linhas",
+                    "As duas vendem e o estoque fica -1",
+                    "As duas sempre dão deadlock",
+                    "Nenhuma vende"
+                ],
+                "explanation": "A segunda espera a primeira confirmar e reavalia a condição estoque > 0 na nova versão da linha."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A transação deveria reservar o assento antes de vendê-lo, mas há um comando inválido. Encontre a linha.",
+                "lines": [
+                    "BEGIN;",
+                    "SELECT * FROM assentos WHERE id = 8 LOCK UPDATE;",
+                    "UPDATE assentos SET livre = false WHERE id = 8;",
+                    "COMMIT;"
+                ],
+                "bug": 2,
+                "fix": "SELECT * FROM assentos WHERE id = 8 FOR UPDATE;",
+                "explanation": "O bloqueio de linha em um SELECT é pedido com FOR UPDATE."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a transação que tenta um passo opcional e segue mesmo se ele falhar:",
+                "items": [
+                    "BEGIN;",
+                    "INSERT INTO pedidos (id) VALUES (1);",
+                    "SAVEPOINT brinde;",
+                    "INSERT INTO brindes (pedido_id) VALUES (1); -- falha",
+                    "ROLLBACK TO SAVEPOINT brinde;",
+                    "COMMIT;"
+                ],
+                "explanation": "Voltar ao ponto de retorno tira a transação do estado abortado sem perder o pedido."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para descartar o ponto de retorno mantendo as mudanças:",
+                "template": "___ SAVEPOINT etapa;",
+                "blanks": ["RELEASE"],
+                "extra": ["ROLLBACK", "DELETE", "DROP"],
+                "explanation": "RELEASE SAVEPOINT remove o ponto sem desfazer nada."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada problema à solução mais direta.",
+                "pairs": [
+                    {
+                        "left": "Atualização perdida em um contador",
+                        "right": "Somar dentro do próprio UPDATE"
+                    },
+                    {
+                        "left": "Trabalhadores pegando a mesma tarefa",
+                        "right": "FOR UPDATE SKIP LOCKED"
+                    },
+                    {
+                        "left": "Relatório precisa de números coerentes",
+                        "right": "Isolamento Repeatable Read"
+                    },
+                    {
+                        "left": "Deadlock entre duas transferências",
+                        "right": "Travar as contas em ordem de id"
+                    }
+                ],
+                "explanation": "Cada situação de concorrência tem uma ferramenta própria."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Sua aplicação recebeu o erro de deadlock (40P01). O que é correto?",
+                "options": [
+                    "Fazer ROLLBACK e tentar a transação de novo",
+                    "Enviar COMMIT para salvar o que deu certo",
+                    "Repetir só o comando na mesma transação",
+                    "Apagar as linhas envolvidas"
+                ],
+                "explanation": "A transação escolhida como vítima é abortada e precisa ser refeita."
+            }
+        ]
+    }
+]

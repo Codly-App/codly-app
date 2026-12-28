@@ -1,0 +1,357 @@
+[
+    {
+        "id": "indices-1",
+        "intro": "Índices aceleram buscas. O tipo padrão do PostgreSQL é o B-tree, que mantém os valores ordenados.",
+        "theory": [
+            {
+                "title": "B-tree",
+                "text": "Serve para =, <, <=, >, >=, BETWEEN, IN e também ajuda o ORDER BY. Em troca, ocupa espaço e deixa INSERT, UPDATE e DELETE mais caros.",
+                "code": "CREATE INDEX idx_pedidos_data\n  ON pedidos (criado_em);\n\nSELECT * FROM pedidos\nWHERE criado_em >= '2026-01-01';"
+            },
+            {
+                "title": "Índice composto",
+                "text": "A ordem das colunas importa. O índice é ordenado primeiro pela primeira coluna e, dentro dela, pela segunda. Ele rende mais quando a consulta filtra a primeira.",
+                "code": "CREATE INDEX idx_pedidos_cliente_data\n  ON pedidos (cliente_id, criado_em);\n\nSELECT * FROM pedidos\nWHERE cliente_id = 7\n  AND criado_em >= '2026-01-01';"
+            },
+            {
+                "title": "Único e sem travar",
+                "text": "Um índice UNIQUE impede valores repetidos. Em produção, CONCURRENTLY cria o índice sem bloquear as escritas, mas não pode rodar dentro de uma transação.",
+                "code": "CREATE UNIQUE INDEX idx_usuarios_cpf\n  ON usuarios (cpf);\n\nCREATE INDEX CONCURRENTLY idx_itens_pedido\n  ON itens (pedido_id);"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Há um índice em (cliente_id, status). Qual filtro o aproveita melhor?",
+                "options": [
+                    "WHERE cliente_id = 5 AND status = 'pago'",
+                    "WHERE status = 'pago'",
+                    "WHERE total > 100",
+                    "WHERE lower(status) = 'pago'"
+                ],
+                "explanation": "Filtrando as duas colunas, a começar pela primeira, o índice vai direto ao trecho certo."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o custo de criar índices demais?",
+                "options": [
+                    "Escritas mais lentas e mais espaço em disco",
+                    "SELECT passa a devolver linhas repetidas",
+                    "A tabela deixa de aceitar NULL",
+                    "As transações deixam de funcionar"
+                ],
+                "explanation": "Cada índice precisa ser mantido quando as linhas mudam."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o índice composto que atende buscas por autor e ordenação por data:",
+                "template": "CREATE ___ idx_posts ___ posts (autor_id, publicado_em);",
+                "blanks": ["INDEX", "ON"],
+                "extra": ["VIEW", "IN", "FOR"],
+                "explanation": "A sintaxe é CREATE INDEX nome ON tabela (colunas)."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O índice deveria impedir e-mails repetidos, mas o comando dá erro. Encontre a linha.",
+                "lines": [
+                    "CREATE INDEX UNIQUE idx_email",
+                    "ON usuarios",
+                    "(email);"
+                ],
+                "bug": 1,
+                "fix": "CREATE UNIQUE INDEX idx_email",
+                "explanation": "UNIQUE vem antes da palavra INDEX."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Como o PostgreSQL trata a chave primária de uma tabela?",
+                "options": [
+                    "Cria um índice único B-tree automaticamente",
+                    "Exige que você crie o índice depois",
+                    "Cria um índice GIN automaticamente",
+                    "Não usa índice para chaves"
+                ],
+                "explanation": "PRIMARY KEY e UNIQUE criam índices únicos. Já as chaves estrangeiras não ganham índice sozinhas."
+            }
+        ]
+    },
+    {
+        "id": "indices-2",
+        "intro": "Além do B-tree simples, há o GIN para valores com vários elementos, índices parciais e índices sobre expressões.",
+        "theory": [
+            {
+                "title": "GIN",
+                "text": "Indexa cada elemento de um valor: itens de um array, chaves de um jsonb ou palavras de um tsvector.",
+                "code": "CREATE INDEX idx_artigos_tags\n  ON artigos USING GIN (tags);\n\nSELECT * FROM artigos\nWHERE tags @> ARRAY['sql'];"
+            },
+            {
+                "title": "Índice parcial",
+                "text": "Com WHERE, só parte das linhas entra no índice. Ele fica menor e é usado quando a condição da consulta garante a condição do índice.",
+                "code": "CREATE INDEX idx_pendentes\n  ON pedidos (criado_em)\n  WHERE status = 'pendente';\n\nSELECT * FROM pedidos\nWHERE status = 'pendente'\nORDER BY criado_em;"
+            },
+            {
+                "title": "Índice por expressão",
+                "text": "Indexa o resultado de uma expressão. A consulta precisa usar a mesma expressão. Funções usadas assim devem ser IMMUTABLE.",
+                "code": "CREATE INDEX idx_email_minusculo\n  ON usuarios (lower(email));\n\nSELECT * FROM usuarios\nWHERE lower(email) = 'ana@ex.com';"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada necessidade ao índice mais indicado.",
+                "pairs": [
+                    {
+                        "left": "Buscar uma tag dentro de um array",
+                        "right": "GIN"
+                    },
+                    {
+                        "left": "Filtrar um intervalo de datas",
+                        "right": "B-tree comum"
+                    },
+                    {
+                        "left": "Buscar só entre pedidos em aberto",
+                        "right": "Índice parcial"
+                    },
+                    {
+                        "left": "Comparar lower(email)",
+                        "right": "Índice por expressão"
+                    }
+                ],
+                "explanation": "O tipo de índice depende de como a consulta filtra os dados."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Existe o índice abaixo. Qual consulta pode usá-lo?",
+                "code": "CREATE INDEX idx_ativos ON clientes (nome)\n  WHERE ativo;",
+                "options": [
+                    "WHERE ativo AND nome = 'Ana'",
+                    "WHERE nome = 'Ana'",
+                    "WHERE NOT ativo AND nome = 'Ana'",
+                    "WHERE ativo OR nome = 'Ana'"
+                ],
+                "explanation": "O índice parcial só tem as linhas ativas, então a consulta precisa garantir que só quer linhas ativas."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o índice para buscas sem diferenciar maiúsculas:",
+                "template": "CREATE INDEX idx_nome ON produtos (___(nome));",
+                "blanks": ["lower"],
+                "extra": ["length", "count", "random"],
+                "explanation": "O índice guarda o nome em minúsculas, e a consulta deve filtrar por lower(nome)."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o comando que cria um índice GIN parcial:",
+                "items": [
+                    "CREATE INDEX idx_tags_publicados",
+                    "ON artigos",
+                    "USING GIN (tags)",
+                    "WHERE publicado;"
+                ],
+                "explanation": "A ordem é: nome, tabela, método com as colunas e, por último, o WHERE."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O índice deveria ser GIN, mas o comando dá erro. Encontre a linha.",
+                "lines": [
+                    "CREATE INDEX idx_tags",
+                    "ON artigos",
+                    "TYPE GIN (tags);"
+                ],
+                "bug": 3,
+                "fix": "USING GIN (tags);",
+                "explanation": "O método do índice é escolhido com USING."
+            }
+        ]
+    },
+    {
+        "id": "indices-3",
+        "intro": "EXPLAIN mostra o plano escolhido pelo PostgreSQL. Com ANALYZE, a consulta é executada e os números reais aparecem.",
+        "theory": [
+            {
+                "title": "Lendo o plano",
+                "text": "cost é uma estimativa em unidades próprias do planejador, não em milissegundos. rows é a quantidade estimada de linhas.",
+                "code": "EXPLAIN SELECT * FROM pedidos\nWHERE cliente_id = 7;",
+                "output": "Index Scan using idx_cliente on pedidos\n  (cost=0.42..36.10 rows=9 width=48)\n  Index Cond: (cliente_id = 7)"
+            },
+            {
+                "title": "ANALYZE executa de verdade",
+                "text": "actual time é em milissegundos; rows e loops são reais. Em UPDATE ou DELETE, use uma transação e desfaça.",
+                "code": "BEGIN;\nEXPLAIN ANALYZE\nDELETE FROM logs WHERE nivel = 'debug';\nROLLBACK;"
+            },
+            {
+                "title": "Seq Scan não é sempre ruim",
+                "text": "Se a tabela é pequena ou a consulta traz grande parte das linhas, ler tudo pode ser o mais barato. O comando ANALYZE atualiza as estatísticas usadas nas estimativas.",
+                "code": "ANALYZE pedidos;\n\nEXPLAIN ANALYZE\nSELECT * FROM pedidos\nWHERE total > 0;",
+                "output": "Seq Scan on pedidos\n  (cost=0.00..1834.00 rows=100000 width=48)\n  (actual time=0.010..12.300 rows=100000 loops=1)\n  Filter: (total > '0'::numeric)"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada nó do plano ao que ele faz.",
+                "pairs": [
+                    {
+                        "left": "Seq Scan",
+                        "right": "Lê a tabela inteira"
+                    },
+                    {
+                        "left": "Index Scan",
+                        "right": "Percorre o índice e busca as linhas na tabela"
+                    },
+                    {
+                        "left": "Index Only Scan",
+                        "right": "Tenta responder só com o índice"
+                    },
+                    {
+                        "left": "Bitmap Heap Scan",
+                        "right": "Lê as páginas marcadas por um mapa do índice"
+                    }
+                ],
+                "explanation": "Cada nó descreve uma forma de obter as linhas."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual a diferença de EXPLAIN ANALYZE para EXPLAIN?",
+                "options": [
+                    "EXPLAIN ANALYZE executa o comando e mede",
+                    "EXPLAIN ANALYZE cria os índices que faltam",
+                    "EXPLAIN ANALYZE nunca altera dados",
+                    "Não há diferença"
+                ],
+                "explanation": "Por executar o comando, um DELETE com EXPLAIN ANALYZE apaga mesmo as linhas."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que esta saída sugere?",
+                "code": "(cost=... rows=1 width=40)\n(actual time=... rows=50000 loops=1)",
+                "options": [
+                    "As estatísticas podem estar desatualizadas",
+                    "O índice está corrompido",
+                    "A consulta deu erro",
+                    "Faltam permissões na tabela"
+                ],
+                "explanation": "A diferença enorme entre linhas estimadas (1) e reais (50000) indica estimativa ruim. Rodar ANALYZE costuma ajudar."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para medir a execução real da consulta:",
+                "template": "___ ___ SELECT * FROM pedidos WHERE id = 10;",
+                "blanks": ["EXPLAIN", "ANALYZE"],
+                "extra": ["VACUUM", "DESCRIBE", "PROFILE"],
+                "explanation": "EXPLAIN ANALYZE mostra o plano junto com tempos e linhas reais."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene os comandos para medir um UPDATE sem manter a mudança:",
+                "items": [
+                    "BEGIN;",
+                    "EXPLAIN ANALYZE",
+                    "UPDATE contas SET saldo = saldo * 1.1;",
+                    "ROLLBACK;"
+                ],
+                "explanation": "O ROLLBACK desfaz o que o EXPLAIN ANALYZE executou."
+            }
+        ]
+    },
+    {
+        "id": "indices-desafio",
+        "intro": "Desafio: escolha o índice certo e confirme com o plano de execução.",
+        "theory": [
+            {
+                "title": "Filtrar e ordenar",
+                "text": "Um índice com a coluna da igualdade primeiro e a da ordenação depois evita um Sort separado.",
+                "code": "CREATE INDEX ON mensagens\n  (conversa_id, enviada_em DESC);\n\nSELECT * FROM mensagens\nWHERE conversa_id = 3\nORDER BY enviada_em DESC\nLIMIT 20;"
+            },
+            {
+                "title": "Colunas incluídas",
+                "text": "INCLUDE guarda colunas extras no índice sem usá-las na busca, o que pode permitir um Index Only Scan.",
+                "code": "CREATE INDEX ON usuarios (email)\n  INCLUDE (nome);\n\nSELECT nome FROM usuarios\nWHERE email = 'ana@ex.com';"
+            },
+            {
+                "title": "Quando o índice é ignorado",
+                "text": "Aplicar função na coluna ou começar o LIKE com % impede o uso de um B-tree comum sobre ela.",
+                "code": "-- índice comum em (nome) não ajuda:\nWHERE upper(nome) = 'ANA'\nWHERE nome LIKE '%silva'"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual índice atende melhor esta consulta?",
+                "code": "SELECT * FROM notas\nWHERE usuario_id = 4\nORDER BY criado_em DESC\nLIMIT 10;",
+                "options": [
+                    "(usuario_id, criado_em DESC)",
+                    "(criado_em DESC, texto)",
+                    "(texto)",
+                    "(id)"
+                ],
+                "explanation": "A igualdade em usuario_id localiza o trecho, já ordenado por data, e o LIMIT para cedo."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para que a busca por código devolva o preço direto do índice:",
+                "template": "CREATE INDEX idx_cod ON produtos (codigo) ___ (preco);",
+                "blanks": ["INCLUDE"],
+                "extra": ["WHERE", "USING", "WITH"],
+                "explanation": "INCLUDE adiciona colunas de carga ao índice, sem fazerem parte da chave."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Existe um B-tree em (criado_em). Qual filtro tende a usá-lo?",
+                "options": [
+                    "WHERE criado_em >= '2026-03-01' AND criado_em < '2026-04-01'",
+                    "WHERE EXTRACT(MONTH FROM criado_em) = 3",
+                    "WHERE to_char(criado_em, 'MM') = '03'",
+                    "WHERE date_part('month', criado_em) = 3"
+                ],
+                "explanation": "Comparar a própria coluna com um intervalo permite usar o índice. As outras opções aplicam função sobre ela."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O índice parcial deveria cobrir só tarefas não concluídas, mas o comando dá erro. Encontre a linha.",
+                "lines": [
+                    "CREATE INDEX idx_abertas",
+                    "ON tarefas (prazo)",
+                    "HAVING concluida = false;"
+                ],
+                "bug": 3,
+                "fix": "WHERE concluida = false;",
+                "explanation": "Índices parciais usam WHERE. HAVING só existe em consultas com agregação."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada sintoma no plano a uma ação razoável.",
+                "pairs": [
+                    {
+                        "left": "Estimativa de linhas muito errada",
+                        "right": "Rodar ANALYZE na tabela"
+                    },
+                    {
+                        "left": "Seq Scan para achar 1 linha em milhões",
+                        "right": "Criar um índice na coluna filtrada"
+                    },
+                    {
+                        "left": "Sort caro antes do LIMIT",
+                        "right": "Índice na ordem do ORDER BY"
+                    },
+                    {
+                        "left": "Índice que nunca é usado",
+                        "right": "Avaliar a sua remoção"
+                    }
+                ],
+                "explanation": "O plano mostra onde o tempo é gasto e orienta o ajuste."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o processo de otimização de uma consulta lenta:",
+                "items": [
+                    "Medir com EXPLAIN ANALYZE",
+                    "Identificar o nó mais caro",
+                    "Criar o índice adequado",
+                    "Medir de novo e comparar"
+                ],
+                "explanation": "Sempre meça antes e depois para confirmar o ganho."
+            }
+        ]
+    }
+]

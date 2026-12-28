@@ -1,0 +1,285 @@
+[
+    {
+        "id": "subconsultas-1",
+        "intro": "Uma subconsulta é um SELECT dentro de outro comando. No WHERE, ela calcula o valor ou a lista usada no filtro.",
+        "theory": [
+            {
+                "title": "Um único valor",
+                "text": "Quando a subconsulta devolve um só valor, pode ser comparada com =, >, < e os demais operadores.",
+                "query": "SELECT titulo, preco FROM cursos WHERE preco > (SELECT AVG(preco) FROM cursos);"
+            },
+            {
+                "title": "Uma lista com IN",
+                "text": "Quando devolve várias linhas de uma coluna, use IN.",
+                "query": "SELECT nome FROM alunos WHERE id IN (SELECT aluno_id FROM matriculas WHERE curso_id = 2);"
+            },
+            {
+                "title": "Cuidado com NOT IN",
+                "text": "Se a lista do NOT IN contiver um NULL, a condição nunca é verdadeira e nada é retornado. Filtre os NULL na subconsulta.",
+                "query": "SELECT nome FROM alunos WHERE id NOT IN (SELECT indicado_por FROM alunos WHERE indicado_por IS NOT NULL);"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que acontece se uma subconsulta usada com = devolver duas linhas no PostgreSQL?",
+                "options": [
+                    "A consulta dá erro",
+                    "Só a primeira linha é usada",
+                    "As duas são somadas",
+                    "O = passa a funcionar como IN"
+                ],
+                "explanation": "Para várias linhas, use IN, ANY ou ALL."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para achar o aluno mais velho:",
+                "template": "SELECT nome FROM alunos WHERE idade = (SELECT ___(idade) ___ alunos);",
+                "blanks": ["MAX", "FROM"],
+                "extra": ["MIN", "WHERE"],
+                "explanation": "A subconsulta devolve a maior idade, e o filtro a compara."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A subconsulta pode devolver várias linhas. Ache o erro.",
+                "lines": [
+                    "SELECT nome",
+                    "FROM alunos",
+                    "WHERE id = (",
+                    "  SELECT aluno_id FROM matriculas WHERE nota >= 9",
+                    ");"
+                ],
+                "bug": 3,
+                "fix": "WHERE id IN (",
+                "explanation": "Há mais de uma matrícula com nota 9 ou mais, então é preciso IN."
+            },
+            {
+                "kind": "query",
+                "prompt": "Mostre o nome e a idade dos alunos mais velhos que a média de idade. Retorne nome e idade. Use alunos(id, nome, idade).",
+                "dataset": "escola",
+                "starter": "SELECT nome, idade\nFROM alunos\nWHERE ",
+                "solution": "SELECT nome, idade FROM alunos WHERE idade > (SELECT AVG(idade) FROM alunos);",
+                "hint": "Compare idade com uma subconsulta que calcula AVG(idade).",
+                "explanation": "A média é calculada primeiro e depois cada aluno é comparado com ela."
+            }
+        ]
+    },
+    {
+        "id": "subconsultas-2",
+        "intro": "EXISTS testa se uma subconsulta encontra ao menos uma linha. NOT EXISTS testa o contrário.",
+        "theory": [
+            {
+                "title": "EXISTS",
+                "text": "Para cada linha de fora, a subconsulta é avaliada. Se achar qualquer linha, a condição é verdadeira.",
+                "query": "SELECT c.titulo FROM cursos c WHERE EXISTS (SELECT 1 FROM matriculas m WHERE m.curso_id = c.id);"
+            },
+            {
+                "title": "Subconsulta correlacionada",
+                "text": "Ela usa uma coluna da consulta de fora (aqui, c.id). O SELECT 1 é uma convenção: o EXISTS não olha os valores."
+            },
+            {
+                "title": "NOT EXISTS",
+                "text": "Traz as linhas para as quais nada foi encontrado. Funciona bem mesmo quando há valores NULL.",
+                "query": "SELECT a.nome FROM alunos a WHERE NOT EXISTS (SELECT 1 FROM alunos i WHERE i.indicado_por = a.id);"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Quando EXISTS é verdadeiro?",
+                "options": [
+                    "Quando a subconsulta retorna pelo menos uma linha",
+                    "Quando a subconsulta retorna o número 1",
+                    "Só quando retorna exatamente uma linha",
+                    "Quando a subconsulta retorna zero linhas"
+                ],
+                "explanation": "O conteúdo das linhas não importa, só a existência delas."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para achar cursos sem matrícula:",
+                "template": "SELECT titulo FROM cursos c WHERE ___ EXISTS (SELECT 1 FROM matriculas m WHERE m.curso_id = c.___);",
+                "blanks": ["NOT", "id"],
+                "extra": ["IS", "titulo"],
+                "explanation": "A correlação é entre m.curso_id e c.id."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A consulta deveria achar os alunos que têm matrícula. Ache o erro.",
+                "lines": [
+                    "SELECT a.nome",
+                    "FROM alunos a",
+                    "WHERE EXISTS (",
+                    "  SELECT 1 FROM matriculas m",
+                    "  WHERE m.curso_id = a.id",
+                    ");"
+                ],
+                "bug": 5,
+                "fix": "WHERE m.aluno_id = a.id",
+                "explanation": "A matrícula aponta para o aluno pela coluna aluno_id."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte a consulta:",
+                "items": [
+                    "SELECT a.nome",
+                    "FROM alunos a",
+                    "WHERE EXISTS (SELECT 1",
+                    "FROM matriculas m",
+                    "WHERE m.aluno_id = a.id AND m.nota = 10);"
+                ],
+                "explanation": "A subconsulta inteira fica dentro dos parênteses do EXISTS."
+            },
+            {
+                "kind": "query",
+                "prompt": "Usando EXISTS, mostre o nome dos alunos que indicaram pelo menos um outro aluno. Retorne apenas nome. Use alunos(id, nome, indicado_por).",
+                "dataset": "escola",
+                "starter": "SELECT a.nome\nFROM alunos a\nWHERE ",
+                "solution": "SELECT a.nome FROM alunos a WHERE EXISTS (SELECT 1 FROM alunos i WHERE i.indicado_por = a.id);",
+                "hint": "Na subconsulta, procure um aluno cujo indicado_por seja a.id.",
+                "explanation": "A mesma tabela aparece duas vezes, com apelidos diferentes."
+            }
+        ]
+    },
+    {
+        "id": "subconsultas-3",
+        "intro": "Subconsultas também podem virar uma tabela temporária no FROM ou calcular uma coluna no SELECT.",
+        "theory": [
+            {
+                "title": "No FROM",
+                "text": "O resultado funciona como uma tabela. Dê sempre um apelido a ele: antes da versão 16, o PostgreSQL exige.",
+                "query": "SELECT AVG(t.total) FROM (SELECT curso_id, COUNT(*) AS total FROM matriculas GROUP BY curso_id) AS t;"
+            },
+            {
+                "title": "No SELECT",
+                "text": "A subconsulta precisa devolver no máximo um valor por linha. Ela pode usar colunas da linha atual.",
+                "query": "SELECT c.titulo, (SELECT COUNT(*) FROM matriculas m WHERE m.curso_id = c.id) AS total FROM cursos c;"
+            },
+            {
+                "title": "Juntando com o resultado",
+                "text": "Uma subconsulta no FROM pode participar de um JOIN como qualquer tabela.",
+                "query": "SELECT a.nome, t.media FROM alunos a JOIN (SELECT aluno_id, AVG(nota) AS media FROM matriculas GROUP BY aluno_id) AS t ON t.aluno_id = a.id;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Quantas colunas e linhas uma subconsulta no SELECT pode devolver?",
+                "options": [
+                    "Uma coluna e no máximo uma linha",
+                    "Várias colunas e uma linha",
+                    "Uma coluna e várias linhas",
+                    "Qualquer quantidade"
+                ],
+                "explanation": "Ela ocupa o lugar de um único valor. Sem linhas, o valor é NULL."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "SELECT MAX(t.total) FROM (SELECT cidade, COUNT(*) AS total FROM alunos ___ BY cidade) ___ t;",
+                "blanks": ["GROUP", "AS"],
+                "extra": ["ORDER", "ON"],
+                "explanation": "A subconsulta agrupa e recebe o apelido t."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "SELECT c.titulo,",
+                    "  (SELECT m.aluno_id, m.nota FROM matriculas m",
+                    "   WHERE m.curso_id = c.id LIMIT 1) AS primeiro",
+                    "FROM cursos c;"
+                ],
+                "bug": 2,
+                "fix": "(SELECT m.nota FROM matriculas m",
+                "explanation": "A subconsulta no SELECT só pode devolver uma coluna."
+            },
+            {
+                "kind": "query",
+                "prompt": "Mostre o nome de cada aluno e, usando uma subconsulta no SELECT, a maior nota dele. Retorne nome e a maior nota. Use alunos(id, nome) e matriculas(aluno_id, nota).",
+                "dataset": "escola",
+                "starter": "SELECT a.nome, (\n\n) AS maior\nFROM alunos a;",
+                "solution": "SELECT a.nome, (SELECT MAX(m.nota) FROM matriculas m WHERE m.aluno_id = a.id) AS maior FROM alunos a;",
+                "hint": "Dentro dos parênteses, use MAX(m.nota) filtrando m.aluno_id = a.id.",
+                "explanation": "A subconsulta roda para cada aluno."
+            }
+        ]
+    },
+    {
+        "id": "subconsultas-desafio",
+        "intro": "Desafio: escolha o lugar certo para cada subconsulta.",
+        "theory": [
+            {
+                "title": "Qual usar",
+                "text": "WHERE para filtrar, FROM para resumir em etapas e SELECT para acrescentar um valor a cada linha."
+            },
+            {
+                "title": "IN ou EXISTS",
+                "text": "IN compara um valor com uma lista. EXISTS testa uma condição linha a linha. Para negar, NOT EXISTS evita a surpresa do NULL.",
+                "query": "SELECT titulo FROM cursos c WHERE NOT EXISTS (SELECT 1 FROM matriculas m WHERE m.curso_id = c.id);"
+            },
+            {
+                "title": "ANY e ALL",
+                "text": "No PostgreSQL, > ALL exige ser maior que todos os valores da subconsulta, e > ANY que pelo menos um.",
+                "code": "SELECT nome FROM alunos\nWHERE idade > ALL (\n  SELECT idade FROM alunos WHERE cidade = 'Recife'\n);"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "A coluna indicado_por tem valores NULL. O que retorna esta consulta?",
+                "code": "SELECT nome FROM alunos\nWHERE id NOT IN (SELECT indicado_por FROM alunos);",
+                "options": [
+                    "Nenhuma linha",
+                    "Todos os alunos",
+                    "Os alunos que não indicaram ninguém",
+                    "Só os alunos sem indicado_por"
+                ],
+                "explanation": "A comparação com NULL fica desconhecida, e nenhuma linha passa."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada operador ao significado.",
+                "pairs": [
+                    { "left": "IN", "right": "Igual a algum valor da lista" },
+                    { "left": "> ALL", "right": "Maior que todos os valores" },
+                    {
+                        "left": "> ANY",
+                        "right": "Maior que pelo menos um valor"
+                    },
+                    {
+                        "left": "NOT EXISTS",
+                        "right": "Nenhuma linha encontrada"
+                    }
+                ],
+                "explanation": "Cada um compara de um jeito com o resultado da subconsulta."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para achar quem tem nota acima da média geral:",
+                "template": "SELECT aluno_id, nota FROM matriculas WHERE nota > (SELECT ___(___) FROM matriculas);",
+                "blanks": ["AVG", "nota"],
+                "extra": ["COUNT", "aluno_id"],
+                "explanation": "AVG(nota) devolve um único valor para a comparação."
+            },
+            {
+                "kind": "query",
+                "prompt": "Mostre o nome dos alunos que têm alguma matrícula no curso de titulo 'Python'. Tente resolver com subconsultas, sem JOIN. Retorne apenas nome. Use alunos(id, nome), cursos(id, titulo) e matriculas(aluno_id, curso_id).",
+                "dataset": "escola",
+                "starter": "SELECT nome\nFROM alunos\nWHERE ",
+                "solution": "SELECT nome FROM alunos WHERE id IN (SELECT aluno_id FROM matriculas WHERE curso_id IN (SELECT id FROM cursos WHERE titulo = 'Python'));",
+                "hint": "Uma subconsulta acha o id do curso e outra os alunos matriculados nele.",
+                "explanation": "Subconsultas podem ser colocadas umas dentro das outras."
+            },
+            {
+                "kind": "query",
+                "prompt": "Mostre o titulo e o preco do curso mais caro, usando uma subconsulta. Retorne titulo e preco. Use cursos(id, titulo, preco).",
+                "dataset": "escola",
+                "starter": "SELECT titulo, preco\nFROM cursos\nWHERE ",
+                "solution": "SELECT titulo, preco FROM cursos WHERE preco = (SELECT MAX(preco) FROM cursos);",
+                "hint": "Compare preco com o MAX(preco).",
+                "explanation": "Se dois cursos empatarem no maior preço, os dois aparecem."
+            }
+        ]
+    }
+]

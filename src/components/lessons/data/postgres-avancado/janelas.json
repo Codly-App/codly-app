@@ -1,0 +1,306 @@
+[
+    {
+        "id": "janelas-1",
+        "intro": "Uma função de janela calcula sobre um conjunto de linhas sem juntá-las. Nesta lição você controla a janela com OVER e PARTITION BY. Tabelas: alunos(id, nome, cidade, idade, indicado_por), cursos(id, titulo, preco) e matriculas(aluno_id, curso_id, nota, data).",
+        "theory": [
+            {
+                "title": "Grupo sem GROUP BY",
+                "text": "PARTITION BY separa as linhas em partições. Cada linha continua no resultado e recebe o valor calculado sobre a própria partição.",
+                "query": "SELECT curso_id, aluno_id, nota,\n  MAX(nota) OVER (\n    PARTITION BY curso_id\n  ) AS maior\nFROM matriculas;"
+            },
+            {
+                "title": "Comparar com o grupo",
+                "text": "O resultado da janela pode entrar em contas. Aqui, a distância de cada idade até a média da cidade.",
+                "query": "SELECT nome, cidade,\n  idade - AVG(idade) OVER (\n    PARTITION BY cidade\n  ) AS diferenca\nFROM alunos;"
+            },
+            {
+                "title": "Janela com nome",
+                "text": "Quando várias funções usam a mesma janela, declare-a uma vez com WINDOW, depois do FROM (e do WHERE, se houver).",
+                "query": "SELECT aluno_id, nota,\n  MIN(nota) OVER w AS menor,\n  MAX(nota) OVER w AS maior\nFROM matriculas\nWINDOW w AS (PARTITION BY curso_id);"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Quantas linhas esta consulta devolve? A tabela alunos tem 6 linhas, de 4 cidades diferentes.",
+                "code": "SELECT nome,\n  COUNT(*) OVER (PARTITION BY cidade)\nFROM alunos;",
+                "options": ["6", "4", "1", "24"],
+                "explanation": "A janela não agrupa: cada uma das 6 linhas continua no resultado."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para mostrar, em cada aluno, quantos moram na mesma cidade:",
+                "template": "SELECT nome, COUNT(*) ___ (___ BY cidade) AS total FROM alunos;",
+                "blanks": ["OVER", "PARTITION"],
+                "extra": ["GROUP", "WINDOW", "ORDER"],
+                "explanation": "OVER transforma o COUNT em função de janela, e PARTITION BY separa as linhas por cidade."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Esta consulta quer declarar uma janela com nome, mas dá erro. Encontre a linha.",
+                "lines": [
+                    "SELECT nome, cidade,",
+                    "AVG(idade) OVER w AS media",
+                    "FROM alunos",
+                    "WINDOW w (PARTITION BY cidade);"
+                ],
+                "bug": 4,
+                "fix": "WINDOW w AS (PARTITION BY cidade);",
+                "explanation": "Na cláusula WINDOW, o nome é seguido de AS e da definição entre parênteses."
+            },
+            {
+                "kind": "query",
+                "prompt": "Para cada matrícula, mostre aluno_id, curso_id, nota e quanto a nota está acima (ou abaixo) da média do curso. Tabela: matriculas(aluno_id, curso_id, nota, data).",
+                "dataset": "escola",
+                "starter": "SELECT aluno_id, curso_id, nota,\n  \nFROM matriculas;",
+                "solution": "SELECT aluno_id, curso_id, nota, nota - AVG(nota) OVER (PARTITION BY curso_id) AS diferenca FROM matriculas;",
+                "ordered": false,
+                "hint": "Subtraia de nota o AVG(nota) OVER (PARTITION BY curso_id).",
+                "explanation": "A média é calculada por curso e repetida em cada linha, então dá para subtraí-la da nota de cada matrícula."
+            }
+        ]
+    },
+    {
+        "id": "janelas-2",
+        "intro": "ROW_NUMBER, RANK e DENSE_RANK numeram as linhas na ordem definida dentro do OVER. A diferença entre eles aparece nos empates.",
+        "theory": [
+            {
+                "title": "As três numerações",
+                "text": "Nos empates, ROW_NUMBER continua contando (1, 2, 3), RANK repete e salta (1, 1, 3) e DENSE_RANK repete sem saltar (1, 1, 2).",
+                "query": "SELECT aluno_id, nota,\n  ROW_NUMBER() OVER w AS num,\n  RANK() OVER w AS pos,\n  DENSE_RANK() OVER w AS densa\nFROM matriculas\nWINDOW w AS (ORDER BY nota DESC);"
+            },
+            {
+                "title": "Desempate",
+                "text": "Com empate, o ROW_NUMBER não garante qual linha vem primeiro. Acrescente uma coluna de desempate para o resultado ser sempre o mesmo.",
+                "query": "SELECT aluno_id, data, nota,\n  ROW_NUMBER() OVER (\n    ORDER BY nota DESC, data\n  ) AS num\nFROM matriculas;"
+            },
+            {
+                "title": "Dividir em faixas",
+                "text": "NTILE(n) reparte as linhas ordenadas em n faixas de tamanho parecido. Se a divisão não for exata, as primeiras faixas ficam maiores.",
+                "query": "SELECT nome, idade,\n  NTILE(3) OVER (\n    ORDER BY idade\n  ) AS faixa\nFROM alunos;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Os valores ordenados são 50, 50 e 40 (ordem decrescente). Ligue cada função à numeração que ela produz.",
+                "pairs": [
+                    {
+                        "left": "ROW_NUMBER()",
+                        "right": "1, 2, 3"
+                    },
+                    {
+                        "left": "RANK()",
+                        "right": "1, 1, 3"
+                    },
+                    {
+                        "left": "DENSE_RANK()",
+                        "right": "1, 1, 2"
+                    }
+                ],
+                "explanation": "ROW_NUMBER nunca repete, RANK salta depois do empate e DENSE_RANK não salta."
+            },
+            {
+                "kind": "choice",
+                "prompt": "As notas são 10, 9, 9, 8, 7, 7, 6 e 5. Que valor DENSE_RANK() (ordem decrescente) dá à nota 5?",
+                "options": ["6", "8", "5", "7"],
+                "explanation": "DENSE_RANK conta valores distintos: 10, 9, 8, 7, 6 e 5. A nota 5 fica em 6º. RANK daria 8."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a consulta que numera os alunos de cada cidade, do mais novo ao mais velho:",
+                "items": [
+                    "SELECT nome, cidade,",
+                    "ROW_NUMBER() OVER (",
+                    "PARTITION BY cidade",
+                    "ORDER BY idade",
+                    ") AS num",
+                    "FROM alunos;"
+                ],
+                "explanation": "Dentro do OVER, o PARTITION BY vem antes do ORDER BY."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para que alunos com a mesma cidade recebam o mesmo número, sem saltos na contagem:",
+                "template": "SELECT nome, cidade, ___() OVER (ORDER BY cidade) AS grupo FROM alunos;",
+                "blanks": ["DENSE_RANK"],
+                "extra": ["RANK", "ROW_NUMBER", "NTILE"],
+                "explanation": "DENSE_RANK repete o número nos empates e segue sem pular."
+            },
+            {
+                "kind": "query",
+                "prompt": "Numere os cursos do mais caro para o mais barato. Mostre titulo, preco e o número. Tabela: cursos(id, titulo, preco).",
+                "dataset": "escola",
+                "starter": "SELECT titulo, preco,\n  \nFROM cursos;",
+                "solution": "SELECT titulo, preco, ROW_NUMBER() OVER (ORDER BY preco DESC) AS num FROM cursos;",
+                "ordered": false,
+                "hint": "Use ROW_NUMBER() OVER (ORDER BY preco DESC).",
+                "explanation": "Como os preços são diferentes, a numeração é única: 150, 120, 100 e 90."
+            }
+        ]
+    },
+    {
+        "id": "janelas-3",
+        "intro": "LAG e LEAD olham linhas vizinhas. Com ORDER BY no OVER, funções como SUM passam a acumular.",
+        "theory": [
+            {
+                "title": "Salto e valor padrão",
+                "text": "LAG e LEAD aceitam o número de linhas a saltar e um valor para usar quando não há vizinho: LAG(coluna, 1, 0).",
+                "query": "SELECT data, nota,\n  LAG(nota, 1, 0) OVER (\n    ORDER BY data\n  ) AS anterior,\n  LEAD(nota, 2) OVER (\n    ORDER BY data\n  ) AS duas_depois\nFROM matriculas;"
+            },
+            {
+                "title": "Soma acumulada",
+                "text": "SUM com ORDER BY dentro do OVER soma do começo até a linha atual, mostrando a evolução do total.",
+                "query": "SELECT data, nota,\n  SUM(nota) OVER (\n    ORDER BY data\n  ) AS acumulado\nFROM matriculas;"
+            },
+            {
+                "title": "A moldura da janela",
+                "text": "Por padrão, com ORDER BY, linhas empatadas entram juntas na soma. ROWS conta linha a linha e permite escolher quantas considerar.",
+                "query": "SELECT data, nota,\n  SUM(nota) OVER (\n    ORDER BY data\n    ROWS BETWEEN 1 PRECEDING\n      AND CURRENT ROW\n  ) AS duas_ultimas\nFROM matriculas;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "As notas em ordem de data começam com 9, 7, 6, 8. Qual é o valor de acumulado na 3ª linha?",
+                "code": "SELECT data,\n  SUM(nota) OVER (ORDER BY data) AS acumulado\nFROM matriculas;",
+                "options": ["22", "6", "13", "30"],
+                "explanation": "A soma vai da primeira linha até a atual: 9 + 7 + 6 = 22."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na coluna prox da última linha?",
+                "code": "SELECT data,\n  LEAD(nota, 1, 0) OVER (ORDER BY data) AS prox\nFROM matriculas;",
+                "options": [
+                    "0",
+                    "NULL",
+                    "O valor da primeira linha",
+                    "A consulta dá erro"
+                ],
+                "explanation": "Não há linha depois da última, então LEAD usa o valor padrão informado: 0."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para somar a nota atual com as duas anteriores:",
+                "template": "SUM(nota) OVER (ORDER BY data ___ BETWEEN 2 ___ AND CURRENT ROW)",
+                "blanks": ["ROWS", "PRECEDING"],
+                "extra": ["FOLLOWING", "LIMIT", "UNBOUNDED"],
+                "explanation": "ROWS BETWEEN 2 PRECEDING AND CURRENT ROW pega até três linhas: a atual e as duas antes."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A consulta quer a nota seguinte de cada aluno, mas dá erro. Encontre a linha.",
+                "lines": [
+                    "SELECT aluno_id, data,",
+                    "LEAD(nota) OVER (",
+                    "ORDER BY data PARTITION BY aluno_id",
+                    ") AS proxima",
+                    "FROM matriculas;"
+                ],
+                "bug": 3,
+                "fix": "PARTITION BY aluno_id ORDER BY data",
+                "explanation": "PARTITION BY precisa vir antes do ORDER BY."
+            },
+            {
+                "kind": "query",
+                "prompt": "Mostre data, preco do curso matriculado e o total acumulado arrecadado em ordem de data. Tabelas: matriculas(aluno_id, curso_id, nota, data) e cursos(id, titulo, preco).",
+                "dataset": "escola",
+                "starter": "SELECT m.data, c.preco,\n  \nFROM matriculas m\nJOIN cursos c ON c.id = m.curso_id;",
+                "solution": "SELECT m.data, c.preco, SUM(c.preco) OVER (ORDER BY m.data) AS total FROM matriculas m JOIN cursos c ON c.id = m.curso_id;",
+                "ordered": false,
+                "hint": "Use SUM(c.preco) OVER (ORDER BY m.data).",
+                "explanation": "O join traz o preço de cada matrícula e a janela ordenada por data acumula os valores."
+            }
+        ]
+    },
+    {
+        "id": "janelas-desafio",
+        "intro": "Desafio: combine janelas com CTEs, agregação e filtros.",
+        "theory": [
+            {
+                "title": "A ordem de execução",
+                "text": "As janelas são calculadas depois de WHERE, GROUP BY e HAVING. Para filtrar pelo resultado, calcule numa CTE e filtre fora.",
+                "query": "WITH r AS (\n  SELECT nome, idade,\n    RANK() OVER (\n      ORDER BY idade DESC\n    ) AS pos\n  FROM alunos\n)\nSELECT nome, idade\nFROM r\nWHERE pos <= 3;"
+            },
+            {
+                "title": "Janela sobre agregados",
+                "text": "Depois do GROUP BY, a janela trabalha sobre os grupos. SUM(COUNT(*)) OVER () soma as contagens de todos eles.",
+                "query": "SELECT curso_id,\n  COUNT(*) AS qtd,\n  SUM(COUNT(*)) OVER () AS total\nFROM matriculas\nGROUP BY curso_id;"
+            },
+            {
+                "title": "Primeiro valor",
+                "text": "FIRST_VALUE devolve o valor da primeira linha da janela, na ordem escolhida.",
+                "query": "SELECT curso_id, aluno_id, nota,\n  FIRST_VALUE(aluno_id) OVER (\n    PARTITION BY curso_id\n    ORDER BY nota DESC, data\n  ) AS melhor_aluno\nFROM matriculas;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Por que esta consulta dá erro?",
+                "code": "SELECT nome\nFROM alunos\nWHERE ROW_NUMBER() OVER (ORDER BY idade) = 1;",
+                "options": [
+                    "Função de janela não é permitida no WHERE",
+                    "ROW_NUMBER exige PARTITION BY",
+                    "Falta um GROUP BY",
+                    "ORDER BY não pode ficar dentro do OVER"
+                ],
+                "explanation": "O WHERE é avaliado antes das janelas. Use uma subconsulta ou CTE e filtre fora."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a consulta que pega a matrícula mais recente de cada aluno:",
+                "items": [
+                    "WITH r AS (",
+                    "SELECT aluno_id, data, ROW_NUMBER() OVER (",
+                    "PARTITION BY aluno_id ORDER BY data DESC",
+                    ") AS n FROM matriculas",
+                    ")",
+                    "SELECT aluno_id, data FROM r",
+                    "WHERE n = 1;"
+                ],
+                "explanation": "A CTE numera as matrículas de cada aluno da mais nova para a mais antiga, e a consulta externa fica com a número 1."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quantas linhas saem, sabendo que há 3 cursos com matrículas?",
+                "code": "SELECT curso_id,\n  SUM(COUNT(*)) OVER () AS total\nFROM matriculas\nGROUP BY curso_id;",
+                "options": ["3", "8", "1", "24"],
+                "explanation": "O GROUP BY gera uma linha por curso, e a janela é calculada sobre essas 3 linhas sem reduzi-las."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A consulta deveria trazer o primeiro título em ordem de preço crescente, mas dá erro. Encontre a linha.",
+                "lines": [
+                    "SELECT titulo,",
+                    "FIRST_VALUE() OVER (",
+                    "ORDER BY preco",
+                    ") AS mais_barato",
+                    "FROM cursos;"
+                ],
+                "bug": 2,
+                "fix": "FIRST_VALUE(titulo) OVER (",
+                "explanation": "FIRST_VALUE precisa receber a coluna ou expressão que deve devolver."
+            },
+            {
+                "kind": "query",
+                "prompt": "Mostre curso_id, aluno_id e nota apenas da melhor nota de cada curso. Em caso de empate, vale a matrícula mais antiga. Tabela: matriculas(aluno_id, curso_id, nota, data).",
+                "dataset": "escola",
+                "starter": "",
+                "solution": "WITH r AS (SELECT curso_id, aluno_id, nota, ROW_NUMBER() OVER (PARTITION BY curso_id ORDER BY nota DESC, data) AS n FROM matriculas) SELECT curso_id, aluno_id, nota FROM r WHERE n = 1;",
+                "ordered": false,
+                "hint": "Numere por curso com ORDER BY nota DESC, data numa CTE e filtre a posição 1.",
+                "explanation": "No curso 1 há duas notas 9, e o desempate pela data escolhe o aluno 1."
+            },
+            {
+                "kind": "query",
+                "prompt": "Para cada cidade, mostre a cidade, a quantidade de alunos e a posição da cidade pela quantidade (maior primeiro, empates na mesma posição, sem saltos). Tabela: alunos(id, nome, cidade, idade, indicado_por).",
+                "dataset": "escola",
+                "starter": "SELECT cidade, COUNT(*) AS qtd,\n  \nFROM alunos\nGROUP BY cidade;",
+                "solution": "SELECT cidade, COUNT(*) AS qtd, DENSE_RANK() OVER (ORDER BY COUNT(*) DESC) AS pos FROM alunos GROUP BY cidade;",
+                "ordered": false,
+                "hint": "Use DENSE_RANK() OVER (ORDER BY COUNT(*) DESC).",
+                "explanation": "A janela é calculada depois do GROUP BY, então pode ordenar pela contagem de cada cidade."
+            }
+        ]
+    }
+]

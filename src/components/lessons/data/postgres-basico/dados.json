@@ -1,0 +1,292 @@
+[
+    {
+        "id": "dados-1",
+        "intro": "O INSERT acrescenta linhas em uma tabela. Você diz quais colunas vai preencher e, depois de VALUES, os valores na mesma ordem.",
+        "theory": [
+            {
+                "title": "Inserindo uma linha",
+                "text": "Escreva INSERT INTO, o nome da tabela, as colunas entre parênteses, VALUES e os valores. Textos vão entre aspas simples e números sem aspas.",
+                "code": "INSERT INTO alunos (nome, idade)\nVALUES ('Ana', 20);",
+                "output": "INSERT 0 1"
+            },
+            {
+                "title": "Várias linhas de uma vez",
+                "text": "Separe cada grupo de valores com vírgula. O último número da resposta mostra quantas linhas foram inseridas.",
+                "code": "INSERT INTO alunos (nome, idade)\nVALUES ('Bruno', 25),\n       ('Carla', 31);",
+                "output": "INSERT 0 2"
+            },
+            {
+                "title": "RETURNING",
+                "text": "No PostgreSQL, o RETURNING mostra o que acabou de ser gravado. As colunas não citadas no INSERT ficam com o valor padrão ou vazias (NULL).",
+                "code": "INSERT INTO alunos (nome)\nVALUES ('Davi')\nRETURNING nome, idade;",
+                "output": " nome | idade\n------+-------\n Davi |\n(1 row)\n\nINSERT 0 1"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete o comando que insere um livro:",
+                "template": "INSERT ___ livros (titulo)\n___ ('Dom Casmurro');",
+                "blanks": ["INTO", "VALUES"],
+                "extra": ["FROM", "SET"],
+                "explanation": "A forma é INSERT INTO tabela (colunas) VALUES (valores)."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte o comando:",
+                "items": [
+                    "INSERT INTO",
+                    "cidades",
+                    "(nome)",
+                    "VALUES",
+                    "('Recife');"
+                ],
+                "explanation": "Primeiro a tabela, depois a lista de colunas, VALUES e os valores."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro. A coluna idade é INTEGER.",
+                "lines": [
+                    "INSERT INTO alunos (nome, idade)",
+                    "VALUES ('Lia', 19),",
+                    "       ('Noa', 'vinte');"
+                ],
+                "bug": 3,
+                "fix": "       ('Noa', 20);",
+                "explanation": "O texto 'vinte' não pode ser convertido em número inteiro."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quantas linhas este comando insere?",
+                "code": "INSERT INTO cores (nome)\nVALUES ('azul'), ('verde'), ('roxo');",
+                "options": ["3", "1", "0", "6"],
+                "explanation": "Cada grupo entre parênteses é uma linha."
+            }
+        ]
+    },
+    {
+        "id": "dados-2",
+        "intro": "O UPDATE muda valores de linhas que já existem. O SET diz o que mudar e o WHERE diz em quais linhas.",
+        "theory": [
+            {
+                "title": "UPDATE com WHERE",
+                "text": "Escreva UPDATE, a tabela, SET com a coluna e o novo valor, e um WHERE para escolher as linhas.",
+                "code": "UPDATE alunos\nSET idade = 21\nWHERE nome = 'Ana';",
+                "output": "UPDATE 1"
+            },
+            {
+                "title": "Várias colunas",
+                "text": "Separe as mudanças com vírgula, usando um único SET. Também dá para calcular o novo valor a partir do atual.",
+                "code": "UPDATE produtos\nSET preco = preco * 2,\n    ativo = TRUE\nWHERE id = 3;",
+                "output": "UPDATE 1"
+            },
+            {
+                "title": "Sem WHERE, muda tudo",
+                "text": "Se você esquecer o WHERE, todas as linhas da tabela são alteradas, sem pedir confirmação. Antes de atualizar, vale testar a condição com um SELECT.",
+                "code": "UPDATE alunos SET idade = 30;",
+                "output": "UPDATE 4"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete para mudar a cidade do aluno de id 2:",
+                "template": "___ alunos\n___ cidade = 'Natal'\n___ id = 2;",
+                "blanks": ["UPDATE", "SET", "WHERE"],
+                "extra": ["INTO", "VALUES"],
+                "explanation": "UPDATE escolhe a tabela, SET define o novo valor e WHERE escolhe a linha."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este comando faz?",
+                "code": "UPDATE produtos SET estoque = 0;",
+                "options": [
+                    "Zera o estoque de todos os produtos",
+                    "Zera o estoque só do primeiro produto",
+                    "Apaga todos os produtos",
+                    "Cria a coluna estoque"
+                ],
+                "explanation": "Sem WHERE, o UPDATE atinge todas as linhas."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "UPDATE alunos",
+                    "SET nome = 'Bia' AND idade = 22",
+                    "WHERE id = 5;"
+                ],
+                "bug": 2,
+                "fix": "SET nome = 'Bia', idade = 22",
+                "explanation": "No SET, as colunas são separadas por vírgula, não por AND."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte o comando que dá 1 ponto a mais para o jogador de id 7:",
+                "items": [
+                    "UPDATE jogadores",
+                    "SET pontos",
+                    "= pontos + 1",
+                    "WHERE id = 7;"
+                ],
+                "explanation": "A ordem é UPDATE, SET com o novo valor e, por fim, o WHERE."
+            }
+        ]
+    },
+    {
+        "id": "dados-3",
+        "intro": "O DELETE remove linhas de uma tabela. O WHERE escolhe quais serão apagadas.",
+        "theory": [
+            {
+                "title": "Apagando linhas",
+                "text": "Escreva DELETE FROM, o nome da tabela e a condição. O número na resposta mostra quantas linhas saíram.",
+                "code": "DELETE FROM alunos\nWHERE id = 4;",
+                "output": "DELETE 1"
+            },
+            {
+                "title": "Cuidado com o WHERE",
+                "text": "Sem WHERE, todas as linhas são apagadas. A tabela continua existindo, só fica vazia.",
+                "code": "DELETE FROM rascunhos;",
+                "output": "DELETE 12"
+            },
+            {
+                "title": "DELETE e DROP TABLE",
+                "text": "DELETE apaga linhas. DROP TABLE apaga a tabela inteira, com suas colunas. Para treinar com segurança, abra uma transação com BEGIN e desfaça com ROLLBACK.",
+                "code": "BEGIN;\nDELETE FROM alunos;\nROLLBACK;",
+                "output": "BEGIN\nDELETE 3\nROLLBACK"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete para apagar o pedido de id 10:",
+                "template": "___ ___ pedidos ___ id = 10;",
+                "blanks": ["DELETE", "FROM", "WHERE"],
+                "extra": ["SET", "INTO"],
+                "explanation": "A forma é DELETE FROM tabela WHERE condição."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Depois de executar este comando, o que sobra?",
+                "code": "DELETE FROM mensagens;",
+                "options": [
+                    "A tabela mensagens, sem nenhuma linha",
+                    "Nada: a tabela deixa de existir",
+                    "Só a primeira mensagem",
+                    "Todas as mensagens, pois faltou o WHERE"
+                ],
+                "explanation": "O DELETE remove linhas. A estrutura da tabela continua."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": ["DELETE * FROM clientes", "WHERE cidade = 'Natal';"],
+                "bug": 1,
+                "fix": "DELETE FROM clientes",
+                "explanation": "O DELETE apaga linhas inteiras, então não leva asterisco."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada comando ao seu efeito.",
+                "pairs": [
+                    {
+                        "left": "DELETE FROM t WHERE id = 1;",
+                        "right": "Apaga só as linhas com id 1"
+                    },
+                    {
+                        "left": "DELETE FROM t;",
+                        "right": "Apaga todas as linhas"
+                    },
+                    {
+                        "left": "DROP TABLE t;",
+                        "right": "Apaga a própria tabela"
+                    },
+                    {
+                        "left": "ROLLBACK;",
+                        "right": "Desfaz a transação aberta"
+                    }
+                ],
+                "explanation": "Saber o alcance de cada comando evita perder dados."
+            }
+        ]
+    },
+    {
+        "id": "dados-desafio",
+        "intro": "Desafio: inserir, atualizar e apagar dados com segurança.",
+        "theory": [
+            {
+                "title": "Revisão: INSERT",
+                "text": "INSERT INTO tabela (colunas) VALUES (valores). A ordem dos valores segue a ordem das colunas.",
+                "code": "INSERT INTO pets (nome, idade) VALUES ('Mel', 3);",
+                "output": "INSERT 0 1"
+            },
+            {
+                "title": "Revisão: UPDATE",
+                "text": "UPDATE tabela SET coluna = valor WHERE condição.",
+                "code": "UPDATE pets SET idade = 4 WHERE nome = 'Mel';",
+                "output": "UPDATE 1"
+            },
+            {
+                "title": "Revisão: DELETE",
+                "text": "DELETE FROM tabela WHERE condição. Sem o WHERE, o UPDATE e o DELETE atingem todas as linhas.",
+                "code": "DELETE FROM pets WHERE nome = 'Mel';",
+                "output": "DELETE 1"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada objetivo ao comando.",
+                "pairs": [
+                    { "left": "Cadastrar um cliente novo", "right": "INSERT" },
+                    { "left": "Corrigir um telefone", "right": "UPDATE" },
+                    { "left": "Remover um cadastro", "right": "DELETE" },
+                    { "left": "Consultar os cadastros", "right": "SELECT" }
+                ],
+                "explanation": "Cada operação básica com dados tem o seu comando."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para inserir o produto e mostrar o que foi gravado:",
+                "template": "INSERT INTO produtos (nome, preco)\n___ ('Caneta', 2.50)\n___ *;",
+                "blanks": ["VALUES", "RETURNING"],
+                "extra": ["SELECT", "SET"],
+                "explanation": "VALUES traz os dados e RETURNING devolve a linha criada."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro. A tabela tem as colunas nome e cidade.",
+                "lines": [
+                    "INSERT INTO clientes (nome, cidade)",
+                    "VALUES ('Iara', 'Belém'),",
+                    "       ('Caio');"
+                ],
+                "bug": 3,
+                "fix": "       ('Caio', 'Manaus');",
+                "explanation": "Todos os grupos de VALUES precisam ter a mesma quantidade de valores."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual comando apaga somente os produtos sem estoque?",
+                "options": [
+                    "DELETE FROM produtos WHERE estoque = 0;",
+                    "DELETE FROM produtos;",
+                    "UPDATE produtos SET estoque = 0;",
+                    "DROP TABLE produtos;"
+                ],
+                "explanation": "O WHERE limita a exclusão às linhas com estoque igual a zero."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene os comandos para cadastrar, corrigir e conferir a tarefa:",
+                "items": [
+                    "CREATE TABLE tarefas (titulo TEXT, feita BOOLEAN);",
+                    "INSERT INTO tarefas VALUES ('Estudar', FALSE);",
+                    "UPDATE tarefas SET feita = TRUE;",
+                    "SELECT feita FROM tarefas;"
+                ],
+                "explanation": "Primeiro a tabela precisa existir, depois ter dados, ser atualizada e então conferida."
+            }
+        ]
+    }
+]

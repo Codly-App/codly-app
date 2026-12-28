@@ -1,0 +1,301 @@
+[
+    {
+        "id": "modelagem-1",
+        "intro": "ALTER TABLE muda a estrutura de uma tabela que já existe, sem precisar recriá-la.",
+        "theory": [
+            {
+                "title": "Colunas",
+                "text": "ADD COLUMN cria uma coluna e DROP COLUMN remove a coluna com os dados dela.",
+                "code": "ALTER TABLE alunos ADD COLUMN email TEXT;\nALTER TABLE alunos DROP COLUMN email;"
+            },
+            {
+                "title": "Renomear e mudar o tipo",
+                "text": "RENAME troca nomes. No PostgreSQL, ALTER COLUMN ... TYPE muda o tipo, convertendo os valores existentes.",
+                "code": "ALTER TABLE alunos RENAME COLUMN cidade TO municipio;\nALTER TABLE cursos ALTER COLUMN preco TYPE NUMERIC(8,2);"
+            },
+            {
+                "title": "Restrições",
+                "text": "Dá para exigir valor ou criar regras depois. Se os dados atuais violarem a regra, o comando falha.",
+                "code": "ALTER TABLE alunos ALTER COLUMN nome SET NOT NULL;\nALTER TABLE cursos\n  ADD CONSTRAINT preco_positivo CHECK (preco > 0);"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada comando ao efeito.",
+                "pairs": [
+                    { "left": "ADD COLUMN", "right": "Cria uma coluna" },
+                    {
+                        "left": "DROP COLUMN",
+                        "right": "Remove uma coluna e seus dados"
+                    },
+                    { "left": "RENAME TO", "right": "Muda o nome da tabela" },
+                    {
+                        "left": "ADD CONSTRAINT",
+                        "right": "Cria uma regra para os dados"
+                    }
+                ],
+                "explanation": "Todos são usados com ALTER TABLE."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para criar a coluna telefone:",
+                "template": "___ TABLE alunos ___ COLUMN telefone TEXT;",
+                "blanks": ["ALTER", "ADD"],
+                "extra": ["UPDATE", "INSERT"],
+                "explanation": "ALTER TABLE muda a estrutura. UPDATE muda dados."
+            },
+            {
+                "kind": "choice",
+                "prompt": "A tabela tem linhas. O que acontece ao adicionar uma coluna NOT NULL sem DEFAULT?",
+                "options": [
+                    "O comando falha, pois as linhas ficariam com NULL",
+                    "As linhas antigas são apagadas",
+                    "As linhas antigas recebem texto vazio",
+                    "A restrição é ignorada"
+                ],
+                "explanation": "Informe um DEFAULT, ou preencha os valores antes de exigir NOT NULL."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "ALTER TABLE cursos",
+                    "ADD COLUMN ativo BOOLEAN NOT NULL DEFAULT true;",
+                    "ALTER TABLE cursos",
+                    "CHANGE COLUMN titulo TO nome;"
+                ],
+                "bug": 4,
+                "fix": "RENAME COLUMN titulo TO nome;",
+                "explanation": "No PostgreSQL, renomear coluna usa RENAME COLUMN."
+            }
+        ]
+    },
+    {
+        "id": "modelagem-2",
+        "intro": "Uma view é uma consulta salva com nome. A view materializada também guarda o resultado.",
+        "theory": [
+            {
+                "title": "View",
+                "text": "A view não copia dados: cada consulta a ela executa o SELECT de novo, então o resultado está sempre atualizado.",
+                "code": "CREATE VIEW aprovados AS\nSELECT aluno_id, curso_id, nota\nFROM matriculas\nWHERE nota >= 7;\n\nSELECT * FROM aprovados;"
+            },
+            {
+                "title": "View materializada",
+                "text": "Grava o resultado em disco. A leitura é rápida, mas os dados só mudam quando você manda atualizar.",
+                "code": "CREATE MATERIALIZED VIEW totais AS\nSELECT curso_id, COUNT(*) AS total\nFROM matriculas\nGROUP BY curso_id;\n\nREFRESH MATERIALIZED VIEW totais;"
+            },
+            {
+                "title": "Apagar e substituir",
+                "text": "DROP VIEW apaga só a consulta, nunca os dados das tabelas. CREATE OR REPLACE VIEW troca a definição, desde que as colunas antigas continuem com os mesmos nomes, tipos e ordem."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Entrou uma matrícula nova. Onde ela aparece sem fazer mais nada?",
+                "options": [
+                    "Na view comum",
+                    "Na view materializada",
+                    "Nas duas",
+                    "Em nenhuma"
+                ],
+                "explanation": "A materializada só muda depois de um REFRESH."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para atualizar os dados guardados:",
+                "template": "___ MATERIALIZED ___ totais;",
+                "blanks": ["REFRESH", "VIEW"],
+                "extra": ["UPDATE", "TABLE"],
+                "explanation": "O comando é REFRESH MATERIALIZED VIEW."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte a criação da view:",
+                "items": [
+                    "CREATE VIEW alunos_recife AS",
+                    "SELECT id, nome",
+                    "FROM alunos",
+                    "WHERE cidade = 'Recife';"
+                ],
+                "explanation": "CREATE VIEW nome AS, seguido da consulta."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "CREATE VIEW notas_altas",
+                    "IS",
+                    "SELECT aluno_id, nota FROM matriculas",
+                    "WHERE nota >= 9;"
+                ],
+                "bug": 2,
+                "fix": "AS",
+                "explanation": "A view é definida com AS."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada item à sua característica.",
+                "pairs": [
+                    { "left": "Tabela", "right": "Guarda os dados originais" },
+                    {
+                        "left": "View",
+                        "right": "Executa a consulta a cada leitura"
+                    },
+                    {
+                        "left": "View materializada",
+                        "right": "Guarda uma cópia do resultado"
+                    },
+                    { "left": "REFRESH", "right": "Recalcula a cópia guardada" }
+                ],
+                "explanation": "A escolha depende de precisar de dados atuais ou de leitura rápida."
+            }
+        ]
+    },
+    {
+        "id": "modelagem-3",
+        "intro": "Normalizar é organizar os dados para que cada informação fique em um só lugar. Relações N:N usam uma tabela intermediária.",
+        "theory": [
+            {
+                "title": "Formas normais",
+                "text": "1FN: cada campo guarda um só valor. 2FN: os dados fora da chave dependem da chave inteira. 3FN: não dependem de outra coluna que não seja chave."
+            },
+            {
+                "title": "Relacionamento N:N",
+                "text": "Um aluno faz vários cursos e um curso tem vários alunos. A tabela matriculas liga os dois, com uma chave estrangeira para cada lado.",
+                "query": "SELECT a.nome, c.titulo FROM matriculas m JOIN alunos a ON a.id = m.aluno_id JOIN cursos c ON c.id = m.curso_id ORDER BY a.nome, c.titulo;"
+            },
+            {
+                "title": "Chave composta",
+                "text": "A chave primária da tabela intermediária pode ser o par de colunas, o que impede matricular o mesmo aluno duas vezes no mesmo curso.",
+                "code": "CREATE TABLE matriculas (\n  aluno_id INTEGER REFERENCES alunos(id),\n  curso_id INTEGER REFERENCES cursos(id),\n  nota INTEGER,\n  PRIMARY KEY (aluno_id, curso_id)\n);"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Como representar um relacionamento N:N?",
+                "options": [
+                    "Com uma tabela intermediária com duas chaves estrangeiras",
+                    "Com uma lista de ids separados por vírgula",
+                    "Com uma coluna curso_id em alunos",
+                    "Repetindo o aluno para cada curso na tabela alunos"
+                ],
+                "explanation": "Cada linha da tabela intermediária representa uma ligação."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada relação ao tipo.",
+                "pairs": [
+                    { "left": "Pessoa e seu CPF", "right": "1:1" },
+                    { "left": "Cliente e seus pedidos", "right": "1:N" },
+                    { "left": "Livros e autores (coautoria)", "right": "N:N" }
+                ],
+                "explanation": "O tipo diz quantas linhas de um lado se ligam a quantas do outro."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a tabela intermediária:",
+                "template": "CREATE TABLE livro_autor (livro_id INTEGER ___ livros(id), autor_id INTEGER REFERENCES autores(id), ___ KEY (livro_id, autor_id));",
+                "blanks": ["REFERENCES", "PRIMARY"],
+                "extra": ["JOIN", "UNIQUE"],
+                "explanation": "Cada coluna referencia um lado, e o par forma a chave primária."
+            },
+            {
+                "kind": "choice",
+                "prompt": "A tabela pedidos guarda cliente_id, cliente_nome e cliente_cidade. Qual o problema?",
+                "options": [
+                    "Os dados do cliente se repetem e podem ficar diferentes",
+                    "Falta um ORDER BY na tabela",
+                    "Uma tabela não pode ter três colunas",
+                    "cliente_id deveria ser texto"
+                ],
+                "explanation": "Nome e cidade dependem do cliente e devem ficar em clientes (3FN)."
+            },
+            {
+                "kind": "query",
+                "prompt": "Mostre o nome dos alunos matriculados no curso de titulo 'SQL', passando pela tabela intermediária. Retorne apenas nome. Use alunos(id, nome), cursos(id, titulo) e matriculas(aluno_id, curso_id).",
+                "dataset": "escola",
+                "starter": "SELECT a.nome\nFROM alunos a\n",
+                "solution": "SELECT a.nome FROM alunos a JOIN matriculas m ON m.aluno_id = a.id JOIN cursos c ON c.id = m.curso_id WHERE c.titulo = 'SQL';",
+                "hint": "Junte alunos, matriculas e cursos e filtre o titulo.",
+                "explanation": "Em um N:N, o caminho sempre passa pela tabela intermediária."
+            }
+        ]
+    },
+    {
+        "id": "modelagem-desafio",
+        "intro": "Desafio: altere tabelas, escolha entre tipos de view e modele relacionamentos.",
+        "theory": [
+            {
+                "title": "Planeje a mudança",
+                "text": "No PostgreSQL, ALTER TABLE pode ficar dentro de uma transação e ser desfeito com ROLLBACK antes do COMMIT.",
+                "code": "BEGIN;\nALTER TABLE cursos ADD COLUMN nivel TEXT;\nROLLBACK;"
+            },
+            {
+                "title": "Dependências",
+                "text": "O PostgreSQL impede apagar uma coluna usada por uma view. Com CASCADE, a view é apagada junto, por isso use com cuidado."
+            },
+            {
+                "title": "Integridade",
+                "text": "A chave estrangeira impede ligações com registros que não existem. ON DELETE CASCADE apaga as ligações quando o registro principal é apagado.",
+                "code": "ALTER TABLE matriculas\n  ADD FOREIGN KEY (aluno_id)\n  REFERENCES alunos(id) ON DELETE CASCADE;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Um relatório pesado pode mostrar dados de ontem. O que ajuda mais na leitura?",
+                "options": [
+                    "Uma view materializada atualizada uma vez por dia",
+                    "Uma view comum",
+                    "Uma CTE recursiva",
+                    "Uma coluna a mais em cada tabela"
+                ],
+                "explanation": "O resultado já fica calculado, e um REFRESH diário basta."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Um aluno pode participar de várias turmas. Ache o erro.",
+                "lines": [
+                    "CREATE TABLE aluno_turma (",
+                    "  aluno_id INTEGER REFERENCES alunos(id),",
+                    "  turma_id INTEGER REFERENCES turmas(id),",
+                    "  PRIMARY KEY (aluno_id)",
+                    ");"
+                ],
+                "bug": 4,
+                "fix": "PRIMARY KEY (aluno_id, turma_id)",
+                "explanation": "Só com aluno_id, cada aluno entraria em uma única turma."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para tornar o preço obrigatório:",
+                "template": "ALTER TABLE cursos ALTER ___ preco ___ NOT NULL;",
+                "blanks": ["COLUMN", "SET"],
+                "extra": ["TABLE", "ADD"],
+                "explanation": "A forma é ALTER COLUMN nome SET NOT NULL."
+            },
+            {
+                "kind": "order",
+                "prompt": "Uma tabela já tem linhas e precisa da coluna obrigatória nivel. Ordene os passos:",
+                "items": [
+                    "ALTER TABLE cursos ADD COLUMN nivel TEXT;",
+                    "UPDATE cursos SET nivel = 'básico';",
+                    "ALTER TABLE cursos ALTER COLUMN nivel SET NOT NULL;"
+                ],
+                "explanation": "Cria a coluna, preenche os valores e só então exige o preenchimento."
+            },
+            {
+                "kind": "query",
+                "prompt": "Escreva o SELECT que uma view de resumo usaria: para todos os cursos, o titulo e o número de alunos matriculados (zero quando não houver). Retorne duas colunas. Use cursos(id, titulo) e matriculas(aluno_id, curso_id).",
+                "dataset": "escola",
+                "starter": "SELECT c.titulo, \nFROM cursos c\n",
+                "solution": "SELECT c.titulo, COUNT(m.aluno_id) FROM cursos c LEFT JOIN matriculas m ON m.curso_id = c.id GROUP BY c.id, c.titulo;",
+                "hint": "LEFT JOIN, GROUP BY e COUNT de uma coluna de matriculas.",
+                "explanation": "Essa consulta poderia ser salva com CREATE VIEW para ser reutilizada."
+            }
+        ]
+    }
+]

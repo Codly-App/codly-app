@@ -1,0 +1,290 @@
+[
+    {
+        "id": "funcoes-1",
+        "intro": "Funções de texto mudam maiúsculas, medem, cortam, substituem e juntam textos.",
+        "theory": [
+            {
+                "title": "Maiúsculas e tamanho",
+                "text": "UPPER deixa em maiúsculas, LOWER em minúsculas e LENGTH conta os caracteres.",
+                "query": "SELECT UPPER(nome), LOWER(cidade), LENGTH(nome) FROM alunos;"
+            },
+            {
+                "title": "Juntar e cortar",
+                "text": "O operador || concatena textos. SUBSTR(texto, início, tamanho) pega um pedaço, contando a partir de 1.",
+                "query": "SELECT nome || ' - ' || cidade, SUBSTR(nome, 1, 3) FROM alunos;"
+            },
+            {
+                "title": "Limpar e trocar",
+                "text": "TRIM remove espaços das pontas e REPLACE troca um trecho por outro. No PostgreSQL há ainda CONCAT, LEFT e ILIKE.",
+                "code": "SELECT TRIM('  oi  '), REPLACE('a-b', '-', '/');",
+                "output": "oi | a/b"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada função ao que faz.",
+                "pairs": [
+                    { "left": "UPPER", "right": "Converte para maiúsculas" },
+                    { "left": "LENGTH", "right": "Conta os caracteres" },
+                    { "left": "TRIM", "right": "Tira espaços das pontas" },
+                    { "left": "REPLACE", "right": "Troca um trecho por outro" }
+                ],
+                "explanation": "São funções de texto do dia a dia."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o resultado?",
+                "code": "SELECT SUBSTR('PostgreSQL', 5, 3);",
+                "options": ["gre", "tgr", "Pos", "greSQL"],
+                "explanation": "A contagem começa em 1: o quinto caractere é g, e são pegos 3."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para juntar nome e cidade:",
+                "template": "SELECT nome ___ ' (' || cidade || ')' FROM alunos;",
+                "blanks": ["||"],
+                "extra": ["+", "&"],
+                "explanation": "No PostgreSQL, textos são concatenados com ||."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro (PostgreSQL).",
+                "lines": [
+                    "SELECT UPPER(nome)",
+                    "FROM alunos",
+                    "WHERE LOWER(cidade) = \"recife\";"
+                ],
+                "bug": 3,
+                "fix": "WHERE LOWER(cidade) = 'recife';",
+                "explanation": "Aspas duplas indicam nomes de colunas e tabelas. Textos usam aspas simples."
+            },
+            {
+                "kind": "query",
+                "prompt": "Para cada aluno, mostre o nome em maiúsculas e a quantidade de letras do nome. Retorne duas colunas, nesta ordem. Use alunos(nome).",
+                "dataset": "escola",
+                "starter": "SELECT \nFROM alunos;",
+                "solution": "SELECT UPPER(nome), LENGTH(nome) FROM alunos;",
+                "hint": "Use UPPER(nome) e LENGTH(nome).",
+                "explanation": "As funções são aplicadas linha por linha."
+            }
+        ]
+    },
+    {
+        "id": "funcoes-2",
+        "intro": "Datas podem ser comparadas, somadas e resumidas. O PostgreSQL tem funções próprias para extrair partes delas.",
+        "theory": [
+            {
+                "title": "Comparando datas",
+                "text": "Escreva datas no formato 'AAAA-MM-DD'. Elas podem ser comparadas com <, > e BETWEEN.",
+                "query": "SELECT aluno_id, data FROM matriculas WHERE data BETWEEN '2026-02-01' AND '2026-02-28';"
+            },
+            {
+                "title": "Partes de uma data",
+                "text": "EXTRACT pega o ano, o mês ou o dia. DATE_TRUNC zera o que vem depois da unidade escolhida e devolve um timestamp.",
+                "code": "SELECT EXTRACT(MONTH FROM DATE '2026-03-15');\nSELECT DATE_TRUNC('month', TIMESTAMP '2026-03-15 10:30');",
+                "output": "3\n2026-03-01 00:00:00"
+            },
+            {
+                "title": "Hoje e intervalos",
+                "text": "CURRENT_DATE é a data de hoje. Somar um número a uma DATE soma dias, e INTERVAL permite somar meses ou anos (o resultado vira timestamp).",
+                "code": "SELECT DATE '2026-01-30' + 3;\nSELECT DATE '2026-01-30' + INTERVAL '1 month';",
+                "output": "2026-02-02\n2026-02-28 00:00:00"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada expressão ao resultado.",
+                "pairs": [
+                    { "left": "CURRENT_DATE", "right": "A data de hoje" },
+                    {
+                        "left": "EXTRACT(YEAR FROM d)",
+                        "right": "O ano da data d"
+                    },
+                    {
+                        "left": "d + 7",
+                        "right": "Uma semana depois de d (tipo DATE)"
+                    },
+                    {
+                        "left": "DATE_TRUNC('month', d)",
+                        "right": "O início do mês de d"
+                    }
+                ],
+                "explanation": "São as operações mais comuns com datas."
+            },
+            {
+                "kind": "choice",
+                "prompt": "No PostgreSQL, quanto é DATE '2026-03-10' - DATE '2026-03-01'?",
+                "options": ["9", "10", "2026-03-09", "Dá erro"],
+                "explanation": "A subtração de duas datas devolve o número de dias."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para pegar o ano das matrículas:",
+                "template": "SELECT ___(YEAR ___ data) FROM matriculas;",
+                "blanks": ["EXTRACT", "FROM"],
+                "extra": ["DATE_TRUNC", "OF"],
+                "explanation": "A sintaxe é EXTRACT(campo FROM data)."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro (a coluna data é do tipo DATE).",
+                "lines": [
+                    "SELECT aluno_id, data",
+                    "FROM matriculas",
+                    "WHERE data >= '01/32/2026';"
+                ],
+                "bug": 3,
+                "fix": "WHERE data >= '2026-02-01';",
+                "explanation": "A data precisa existir. O formato AAAA-MM-DD evita confusão entre dia e mês."
+            },
+            {
+                "kind": "query",
+                "prompt": "Mostre aluno_id, curso_id e data das matrículas feitas a partir de 1º de fevereiro de 2026, em ordem de data crescente. Use matriculas(aluno_id, curso_id, data), com datas no formato 'AAAA-MM-DD'.",
+                "dataset": "escola",
+                "starter": "SELECT aluno_id, curso_id, data\nFROM matriculas\n",
+                "solution": "SELECT aluno_id, curso_id, data FROM matriculas WHERE data >= '2026-02-01' ORDER BY data;",
+                "ordered": true,
+                "hint": "Filtre com data >= '2026-02-01' e ordene por data.",
+                "explanation": "O operador >= inclui o próprio dia 1º."
+            }
+        ]
+    },
+    {
+        "id": "funcoes-3",
+        "intro": "CASE cria condições dentro da consulta. COALESCE e NULLIF tratam valores NULL.",
+        "theory": [
+            {
+                "title": "CASE",
+                "text": "Testa as condições na ordem e devolve o valor da primeira verdadeira. Sem ELSE, o que sobra vira NULL.",
+                "query": "SELECT nota, CASE WHEN nota >= 9 THEN 'ótimo' WHEN nota >= 7 THEN 'bom' ELSE 'rever' END AS conceito FROM matriculas;"
+            },
+            {
+                "title": "COALESCE",
+                "text": "Devolve o primeiro valor que não é NULL.",
+                "query": "SELECT nome, COALESCE(indicado_por, 0) FROM alunos;"
+            },
+            {
+                "title": "NULLIF",
+                "text": "NULLIF(a, b) devolve NULL quando a é igual a b. Caso contrário, devolve a. É útil para evitar divisão por zero.",
+                "code": "SELECT 100 / NULLIF(0, 0);",
+                "output": "NULL"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que retorna COALESCE(NULL, NULL, 'a', 'b')?",
+                "options": ["a", "b", "NULL", "ab"],
+                "explanation": "É o primeiro valor não nulo da lista."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o CASE:",
+                "template": "SELECT nome, CASE ___ idade >= 25 THEN 'A' ELSE 'B' ___ FROM alunos;",
+                "blanks": ["WHEN", "END"],
+                "extra": ["IF", "STOP"],
+                "explanation": "A forma é CASE WHEN ... THEN ... ELSE ... END."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual o resultado para nota 10?",
+                "code": "CASE\n  WHEN nota >= 5 THEN 'passou'\n  WHEN nota = 10 THEN 'destaque'\nEND",
+                "options": ["passou", "destaque", "NULL", "Os dois valores"],
+                "explanation": "A primeira condição verdadeira vence. Coloque os casos mais específicos antes."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "SELECT titulo,",
+                    "  CASE",
+                    "    WHEN preco > 100 'caro'",
+                    "    ELSE 'barato'",
+                    "  END",
+                    "FROM cursos;"
+                ],
+                "bug": 3,
+                "fix": "WHEN preco > 100 THEN 'caro'",
+                "explanation": "Cada WHEN precisa de um THEN."
+            },
+            {
+                "kind": "query",
+                "prompt": "Mostre o nome de cada aluno e o nome de quem o indicou. Quando não houver indicação, mostre o texto 'ninguém'. Retorne duas colunas. Use alunos(id, nome, indicado_por).",
+                "dataset": "escola",
+                "starter": "SELECT a.nome, \nFROM alunos a\n",
+                "solution": "SELECT a.nome, COALESCE(i.nome, 'ninguém') FROM alunos a LEFT JOIN alunos i ON i.id = a.indicado_por;",
+                "hint": "Faça um LEFT JOIN de alunos com alunos e use COALESCE.",
+                "explanation": "O LEFT JOIN deixa i.nome vazio, e o COALESCE o substitui."
+            }
+        ]
+    },
+    {
+        "id": "funcoes-desafio",
+        "intro": "Desafio: combine funções de texto, datas e condições.",
+        "theory": [
+            {
+                "title": "Funções dentro de funções",
+                "text": "O resultado de uma função pode ser a entrada de outra. Elas são resolvidas de dentro para fora.",
+                "query": "SELECT UPPER(SUBSTR(cidade, 1, 3)) FROM alunos;"
+            },
+            {
+                "title": "CASE com agregação",
+                "text": "Um CASE dentro de SUM conta situações diferentes. No PostgreSQL, FILTER faz o mesmo de forma mais direta.",
+                "query": "SELECT SUM(CASE WHEN nota >= 7 THEN 1 ELSE 0 END) AS aprovados FROM matriculas;"
+            },
+            {
+                "title": "Formatando datas",
+                "text": "No PostgreSQL, TO_CHAR transforma uma data em texto com o formato que você escolher.",
+                "code": "SELECT TO_CHAR(DATE '2026-03-05', 'DD/MM/YYYY');",
+                "output": "05/03/2026"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual função transforma uma data em texto formatado no PostgreSQL?",
+                "options": ["TO_CHAR", "EXTRACT", "COALESCE", "NULLIF"],
+                "explanation": "TO_CHAR recebe a data e o modelo do formato."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para dividir sem erro quando o total for zero:",
+                "template": "SELECT ___(pontos / ___(total, 0), 0) FROM placar;",
+                "blanks": ["COALESCE", "NULLIF"],
+                "extra": ["ROUND", "TRIM"],
+                "explanation": "NULLIF evita a divisão por zero e COALESCE troca o NULL resultante por 0."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte a consulta que classifica os cursos:",
+                "items": [
+                    "SELECT titulo,",
+                    "CASE WHEN preco >= 120 THEN 'caro'",
+                    "ELSE 'em conta' END AS faixa",
+                    "FROM cursos;"
+                ],
+                "explanation": "O CASE termina com END e pode ganhar um apelido."
+            },
+            {
+                "kind": "query",
+                "prompt": "Para cada curso, mostre o titulo e o texto 'caro' se o preco for maior que 100 ou 'acessível' nos outros casos. Retorne duas colunas. Use cursos(titulo, preco).",
+                "dataset": "escola",
+                "starter": "SELECT titulo, CASE \nFROM cursos;",
+                "solution": "SELECT titulo, CASE WHEN preco > 100 THEN 'caro' ELSE 'acessível' END FROM cursos;",
+                "hint": "Use CASE WHEN preco > 100 THEN ... ELSE ... END.",
+                "explanation": "Um curso de exatamente 100 cai no ELSE."
+            },
+            {
+                "kind": "query",
+                "prompt": "Mostre uma única coluna com o nome em maiúsculas, um espaço, um hífen, outro espaço e a cidade (exemplo: ANA - Fortaleza), apenas dos alunos com 25 anos ou mais. Use alunos(nome, cidade, idade).",
+                "dataset": "escola",
+                "starter": "SELECT \nFROM alunos\n",
+                "solution": "SELECT UPPER(nome) || ' - ' || cidade FROM alunos WHERE idade >= 25;",
+                "hint": "Concatene com || e aplique UPPER só no nome.",
+                "explanation": "O || une a função, o separador e a coluna."
+            }
+        ]
+    }
+]

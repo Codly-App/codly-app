@@ -1,0 +1,283 @@
+[
+    {
+        "id": "tipos-1",
+        "intro": "Cada coluna tem um tipo. Para números, o PostgreSQL oferece inteiros, como INTEGER, e decimais, como NUMERIC.",
+        "theory": [
+            {
+                "title": "Números inteiros",
+                "text": "SMALLINT guarda inteiros pequenos (até 32767), INTEGER vai até cerca de 2,1 bilhões e BIGINT serve para números muito maiores. Na maioria dos casos, INTEGER basta.",
+                "code": "CREATE TABLE videos (\n    curtidas INTEGER,\n    visualizacoes BIGINT\n);",
+                "output": "CREATE TABLE"
+            },
+            {
+                "title": "Números com casas decimais",
+                "text": "NUMERIC(10,2) guarda valores exatos, com até 10 dígitos no total, sendo 2 depois da vírgula. É o indicado para dinheiro. REAL e DOUBLE PRECISION são aproximados. No SQL, a casa decimal é escrita com ponto.",
+                "code": "SELECT 19.90::NUMERIC(10,2) AS preco;",
+                "output": " preco\n-------\n 19.90\n(1 row)"
+            },
+            {
+                "title": "Divisão entre inteiros",
+                "text": "Quando os dois números são inteiros, o resultado também é inteiro e a parte decimal é descartada. O sinal % devolve o resto da divisão.",
+                "code": "SELECT 7 / 2 AS divisao, 7 % 2 AS resto;",
+                "output": " divisao | resto\n---------+-------\n       3 |     1\n(1 row)"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual tipo é o mais indicado para guardar o preço de um produto?",
+                "options": ["NUMERIC(10,2)", "INTEGER", "REAL", "TEXT"],
+                "explanation": "NUMERIC guarda o valor exato, com as casas decimais que você definir."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o resultado desta consulta?",
+                "code": "SELECT 9 / 4;",
+                "options": ["2", "2.25", "3", "1"],
+                "explanation": "Os dois números são inteiros, então a parte decimal é descartada."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para guardar valores exatos com 2 casas decimais e até 8 dígitos no total:",
+                "template": "salario ___(___, ___)",
+                "blanks": ["NUMERIC", "8", "2"],
+                "extra": ["INTEGER", "TEXT"],
+                "explanation": "Em NUMERIC(8, 2), o primeiro número é o total de dígitos e o segundo é a quantidade de casas decimais."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada tipo ao melhor uso.",
+                "pairs": [
+                    { "left": "SMALLINT", "right": "A idade de uma pessoa" },
+                    {
+                        "left": "BIGINT",
+                        "right": "Um contador que passa de 3 bilhões"
+                    },
+                    { "left": "NUMERIC(10,2)", "right": "Um valor em reais" },
+                    {
+                        "left": "DOUBLE PRECISION",
+                        "right": "Uma medida científica aproximada"
+                    }
+                ],
+                "explanation": "O tipo é escolhido pelo tamanho do número e pela precisão necessária."
+            }
+        ]
+    },
+    {
+        "id": "tipos-2",
+        "intro": "Textos usam TEXT ou VARCHAR e sempre vão entre aspas simples. O tipo BOOLEAN guarda verdadeiro ou falso.",
+        "theory": [
+            {
+                "title": "TEXT e VARCHAR",
+                "text": "TEXT aceita textos de qualquer tamanho. VARCHAR(n) aceita no máximo n caracteres e dá erro se o texto for maior.",
+                "code": "CREATE TABLE usuarios (\n    nome TEXT,\n    apelido VARCHAR(20)\n);",
+                "output": "CREATE TABLE"
+            },
+            {
+                "title": "Aspas simples e junção",
+                "text": "Valores de texto vão entre aspas simples. Aspas duplas servem para nomes de tabelas e colunas. Para escrever um apóstrofo, repita a aspa: 'copo d''água'. O operador || junta textos.",
+                "code": "SELECT 'Olá, ' || 'mundo' AS saudacao;",
+                "output": "  saudacao\n------------\n Olá, mundo\n(1 row)"
+            },
+            {
+                "title": "BOOLEAN",
+                "text": "Uma coluna BOOLEAN guarda TRUE (verdadeiro) ou FALSE (falso). No psql, eles aparecem como t e f. Se nenhum valor for informado, a coluna pode ficar vazia (NULL).",
+                "code": "SELECT 5 > 3 AS maior, 1 = 2 AS igual;",
+                "output": " maior | igual\n-------+-------\n t     | f\n(1 row)"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Como se escreve o texto Maria em SQL?",
+                "options": ["'Maria'", "\"Maria\"", "Maria", "`Maria`"],
+                "explanation": "Textos vão entre aspas simples. Aspas duplas indicam nomes de colunas ou tabelas."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a tabela: sigla com até 2 caracteres e um campo de verdadeiro ou falso.",
+                "template": "CREATE TABLE estados (\n    sigla ___(2),\n    ativo ___\n);",
+                "blanks": ["VARCHAR", "BOOLEAN"],
+                "extra": ["NUMERIC", "DATE"],
+                "explanation": "VARCHAR(2) limita o tamanho do texto e BOOLEAN guarda TRUE ou FALSE."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que esta consulta mostra?",
+                "code": "SELECT 'Post' || 'gres';",
+                "options": ["Postgres", "Post gres", "Post||gres", "Um erro"],
+                "explanation": "O operador || junta os textos sem acrescentar espaço."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "SELECT",
+                    "    'Ana' AS nome,",
+                    "    'copo d'água' AS item,",
+                    "    TRUE AS ativo;"
+                ],
+                "bug": 3,
+                "fix": "    'copo d''água' AS item,",
+                "explanation": "Dentro de um texto, o apóstrofo precisa ser escrito duas vezes."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada item ao seu significado.",
+                "pairs": [
+                    {
+                        "left": "VARCHAR(50)",
+                        "right": "Texto com até 50 caracteres"
+                    },
+                    { "left": "TEXT", "right": "Texto sem limite definido" },
+                    { "left": "BOOLEAN", "right": "Verdadeiro ou falso" },
+                    { "left": "||", "right": "Junta dois textos" }
+                ],
+                "explanation": "Esses são os recursos básicos para textos e valores lógicos."
+            }
+        ]
+    },
+    {
+        "id": "tipos-3",
+        "intro": "Para datas use DATE, para horários use TIME e para data com hora use TIMESTAMP ou TIMESTAMPTZ.",
+        "theory": [
+            {
+                "title": "Os tipos de tempo",
+                "text": "DATE guarda o dia, TIME guarda a hora e TIMESTAMP guarda os dois. TIMESTAMPTZ também leva em conta o fuso horário. Os valores vão entre aspas, no formato ano-mês-dia.",
+                "code": "SELECT DATE '2026-03-15' AS dia,\n       TIME '14:30' AS hora;",
+                "output": "    dia     |   hora\n------------+----------\n 2026-03-15 | 14:30:00\n(1 row)"
+            },
+            {
+                "title": "Hoje e agora",
+                "text": "CURRENT_DATE devolve a data de hoje e now() devolve a data e a hora atuais, com fuso.",
+                "code": "SELECT CURRENT_DATE, now();"
+            },
+            {
+                "title": "Contas com datas",
+                "text": "Somar um número a uma data avança essa quantidade de dias. Subtrair duas datas devolve a diferença em dias. O EXTRACT tira uma parte da data, como o ano.",
+                "code": "SELECT DATE '2026-03-10' - DATE '2026-03-01' AS dias,\n       EXTRACT(YEAR FROM DATE '2026-03-10') AS ano;",
+                "output": " dias | ano\n------+------\n    9 | 2026\n(1 row)"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Como escrever o dia 5 de abril de 2026 no formato recomendado?",
+                "options": [
+                    "'2026-04-05'",
+                    "'2026-05-04'",
+                    "2026-04-05",
+                    "'04-2026-05'"
+                ],
+                "explanation": "O formato é ano-mês-dia, entre aspas. Sem aspas, o banco faria uma subtração."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada tipo ao que ele guarda.",
+                "pairs": [
+                    { "left": "DATE", "right": "Só o dia, o mês e o ano" },
+                    { "left": "TIME", "right": "Só o horário" },
+                    { "left": "TIMESTAMP", "right": "Data e hora, sem fuso" },
+                    {
+                        "left": "TIMESTAMPTZ",
+                        "right": "Data e hora considerando o fuso"
+                    }
+                ],
+                "explanation": "Escolha o tipo pelo nível de detalhe que você precisa."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para descobrir o ano da data:",
+                "template": "SELECT ___(___ FROM DATE '2025-08-20');",
+                "blanks": ["EXTRACT", "YEAR"],
+                "extra": ["SELECT", "DATE"],
+                "explanation": "EXTRACT(YEAR FROM data) devolve o ano."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o resultado?",
+                "code": "SELECT DATE '2026-01-10' + 5;",
+                "options": [
+                    "2026-01-15",
+                    "2026-06-10",
+                    "2031-01-10",
+                    "2026-01-05"
+                ],
+                "explanation": "Somar um inteiro a uma data avança essa quantidade de dias."
+            }
+        ]
+    },
+    {
+        "id": "tipos-desafio",
+        "intro": "Desafio: escolha o tipo certo para cada informação.",
+        "theory": [
+            {
+                "title": "Revisão: números",
+                "text": "INTEGER para contagens, BIGINT para números muito grandes e NUMERIC para valores exatos, como dinheiro."
+            },
+            {
+                "title": "Revisão: textos e booleanos",
+                "text": "TEXT ou VARCHAR(n) para textos, sempre com aspas simples nos valores. BOOLEAN para TRUE ou FALSE."
+            },
+            {
+                "title": "Revisão: datas",
+                "text": "DATE para dias, TIME para horas e TIMESTAMPTZ para momentos exatos.",
+                "code": "CREATE TABLE eventos (\n    nome TEXT,\n    dia DATE,\n    preco NUMERIC(8,2),\n    lotado BOOLEAN\n);",
+                "output": "CREATE TABLE"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada informação ao melhor tipo de coluna.",
+                "pairs": [
+                    { "left": "Data de nascimento", "right": "DATE" },
+                    { "left": "Preço de um livro", "right": "NUMERIC(10,2)" },
+                    { "left": "E-mail aceito ou não", "right": "BOOLEAN" },
+                    { "left": "Comentário longo", "right": "TEXT" },
+                    { "left": "Quantidade em estoque", "right": "INTEGER" }
+                ],
+                "explanation": "Cada informação tem um tipo que a representa melhor e evita valores errados."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a tabela de consultas médicas:",
+                "template": "CREATE TABLE consultas (\n    paciente TEXT,\n    marcada_para ___,\n    valor ___(8,2),\n    confirmada ___\n);",
+                "blanks": ["TIMESTAMPTZ", "NUMERIC", "BOOLEAN"],
+                "extra": ["TEXT", "INTEGER"],
+                "explanation": "O momento usa TIMESTAMPTZ, o dinheiro usa NUMERIC e a confirmação usa BOOLEAN."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "SELECT",
+                    "    10 / 4 AS divisao,",
+                    "    DATE '2026-02-01' AS inicio,",
+                    "    \"Curso\" AS tipo;"
+                ],
+                "bug": 4,
+                "fix": "    'Curso' AS tipo;",
+                "explanation": "Com aspas duplas, o banco procura uma coluna chamada Curso. Textos usam aspas simples."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que esta consulta devolve?",
+                "code": "SELECT 17 % 5;",
+                "options": ["2", "3", "3.4", "85"],
+                "explanation": "O % devolve o resto da divisão: 17 dividido por 5 dá 3 e sobram 2."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Uma coluna é VARCHAR(3). O que acontece ao tentar inserir 'Brasil' nela?",
+                "options": [
+                    "O PostgreSQL dá um erro",
+                    "O texto é guardado inteiro",
+                    "A coluna passa a aceitar 6 caracteres",
+                    "O valor vira FALSE"
+                ],
+                "explanation": "O texto ultrapassa o limite, então o comando é recusado."
+            }
+        ]
+    }
+]

@@ -1,0 +1,289 @@
+[
+    {
+        "id": "agregacao-1",
+        "intro": "Funções de agregação resumem várias linhas em um único valor: quantas são, quanto somam, qual a média, o menor e o maior.",
+        "theory": [
+            {
+                "title": "COUNT",
+                "text": "COUNT(*) conta linhas. COUNT(coluna) conta só os valores que não são NULL. COUNT(DISTINCT coluna) conta valores diferentes.",
+                "query": "SELECT COUNT(*), COUNT(indicado_por), COUNT(DISTINCT cidade) FROM alunos;"
+            },
+            {
+                "title": "SUM e AVG",
+                "text": "SUM soma os valores e AVG calcula a média. As duas ignoram os valores NULL.",
+                "query": "SELECT SUM(preco), AVG(preco) FROM cursos;"
+            },
+            {
+                "title": "MIN e MAX",
+                "text": "Devolvem o menor e o maior valor. Funcionam com números, textos e datas.",
+                "query": "SELECT MIN(idade), MAX(idade) FROM alunos;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada função ao resultado.",
+                "pairs": [
+                    { "left": "COUNT(*)", "right": "Quantidade de linhas" },
+                    { "left": "SUM(preco)", "right": "Total dos preços" },
+                    { "left": "AVG(preco)", "right": "Média dos preços" },
+                    { "left": "MIN(preco)", "right": "Menor preço" },
+                    { "left": "MAX(preco)", "right": "Maior preço" }
+                ],
+                "explanation": "São as cinco agregações mais usadas."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Uma coluna tem os valores 4, NULL e 8. Quanto é AVG dela?",
+                "options": ["6", "4", "12", "NULL"],
+                "explanation": "O NULL é ignorado: a média é (4 + 8) / 2 = 6."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para contar quantas cidades diferentes existem:",
+                "template": "SELECT COUNT(___ cidade) ___ alunos;",
+                "blanks": ["DISTINCT", "FROM"],
+                "extra": ["UNIQUE", "WHERE"],
+                "explanation": "DISTINCT remove as repetições antes de contar."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "SELECT MAX(nota)",
+                    "FROM matriculas",
+                    "WHERE COUNT(*) > 0;"
+                ],
+                "bug": 3,
+                "fix": "WHERE nota >= 0;",
+                "explanation": "Funções de agregação não podem ser usadas no WHERE, que filtra linha por linha."
+            },
+            {
+                "kind": "query",
+                "prompt": "Mostre, em uma única linha e nesta ordem, a quantidade de matrículas, a menor nota e a maior nota. Use matriculas(aluno_id, curso_id, nota).",
+                "dataset": "escola",
+                "starter": "SELECT \nFROM matriculas;",
+                "solution": "SELECT COUNT(*), MIN(nota), MAX(nota) FROM matriculas;",
+                "hint": "Use COUNT(*), MIN(nota) e MAX(nota) no mesmo SELECT.",
+                "explanation": "Sem GROUP BY, a tabela inteira vira um único grupo."
+            }
+        ]
+    },
+    {
+        "id": "agregacao-2",
+        "intro": "O GROUP BY separa as linhas em grupos e calcula a agregação uma vez para cada grupo.",
+        "theory": [
+            {
+                "title": "Um resultado por grupo",
+                "text": "Cada valor diferente da coluna do GROUP BY vira uma linha no resultado.",
+                "query": "SELECT cidade, COUNT(*) AS total FROM alunos GROUP BY cidade;"
+            },
+            {
+                "title": "Regra do SELECT",
+                "text": "No PostgreSQL, uma coluna do SELECT que não está dentro de uma agregação precisa estar no GROUP BY. A exceção são as colunas de uma tabela cuja chave primária está agrupada."
+            },
+            {
+                "title": "Com JOIN",
+                "text": "Junte as tabelas e agrupe pela coluna que descreve cada grupo.",
+                "query": "SELECT c.titulo, COUNT(m.aluno_id) AS total FROM cursos c LEFT JOIN matriculas m ON m.curso_id = c.id GROUP BY c.titulo ORDER BY total DESC;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Quantas linhas retorna um GROUP BY cidade?",
+                "options": [
+                    "Uma para cada cidade diferente",
+                    "Uma para cada aluno",
+                    "Sempre uma só",
+                    "Uma para cada coluna"
+                ],
+                "explanation": "Cada grupo vira uma linha."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O PostgreSQL recusa esta consulta. Onde está o erro?",
+                "lines": [
+                    "SELECT cidade, nome, COUNT(*)",
+                    "FROM alunos",
+                    "GROUP BY cidade;"
+                ],
+                "bug": 1,
+                "fix": "SELECT cidade, COUNT(*)",
+                "explanation": "nome não está no GROUP BY nem dentro de uma agregação."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte a consulta:",
+                "items": [
+                    "SELECT curso_id, AVG(nota)",
+                    "FROM matriculas",
+                    "WHERE nota >= 6",
+                    "GROUP BY curso_id",
+                    "ORDER BY curso_id;"
+                ],
+                "explanation": "O WHERE filtra antes de agrupar, e o ORDER BY vem por último."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "SELECT cidade, ___(idade) AS mais_velho FROM alunos ___ BY cidade;",
+                "blanks": ["MAX", "GROUP"],
+                "extra": ["SUM", "ORDER"],
+                "explanation": "MAX pega a maior idade dentro de cada cidade."
+            },
+            {
+                "kind": "query",
+                "prompt": "Para cada cidade, mostre a cidade e a quantidade de alunos. Retorne essas duas colunas. Use alunos(id, nome, cidade).",
+                "dataset": "escola",
+                "starter": "SELECT cidade, \nFROM alunos\n",
+                "solution": "SELECT cidade, COUNT(*) FROM alunos GROUP BY cidade;",
+                "hint": "Agrupe por cidade e use COUNT(*).",
+                "explanation": "Cada cidade forma um grupo, contado separadamente."
+            }
+        ]
+    },
+    {
+        "id": "agregacao-3",
+        "intro": "HAVING filtra grupos já calculados, e FILTER escolhe quais linhas entram em cada agregação.",
+        "theory": [
+            {
+                "title": "HAVING",
+                "text": "O WHERE filtra linhas antes de agrupar. O HAVING filtra os grupos depois, e por isso pode usar agregações.",
+                "query": "SELECT cidade, COUNT(*) AS total FROM alunos GROUP BY cidade HAVING COUNT(*) > 1;"
+            },
+            {
+                "title": "WHERE junto com HAVING",
+                "text": "Os dois podem aparecer na mesma consulta. No PostgreSQL, o HAVING não enxerga apelidos do SELECT: repita a agregação.",
+                "query": "SELECT curso_id, COUNT(*) AS total FROM matriculas WHERE nota >= 7 GROUP BY curso_id HAVING COUNT(*) >= 2;"
+            },
+            {
+                "title": "FILTER",
+                "text": "FILTER (WHERE ...) restringe as linhas de uma única agregação, sem afetar as outras.",
+                "query": "SELECT COUNT(*) AS total, COUNT(*) FILTER (WHERE nota >= 7) AS aprovados FROM matriculas;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual cláusula filtra grupos pelo resultado de um COUNT?",
+                "options": ["HAVING", "WHERE", "ORDER BY", "LIMIT"],
+                "explanation": "O WHERE age antes do agrupamento, quando a contagem ainda não existe."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada cláusula ao que ela faz.",
+                "pairs": [
+                    {
+                        "left": "WHERE",
+                        "right": "Filtra linhas antes de agrupar"
+                    },
+                    { "left": "GROUP BY", "right": "Forma os grupos" },
+                    { "left": "HAVING", "right": "Filtra os grupos prontos" },
+                    {
+                        "left": "FILTER",
+                        "right": "Restringe uma única agregação"
+                    }
+                ],
+                "explanation": "Cada uma atua em um momento diferente."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para somar só as notas do curso 1:",
+                "template": "SELECT SUM(nota) ___ (___ curso_id = 1) FROM matriculas;",
+                "blanks": ["FILTER", "WHERE"],
+                "extra": ["HAVING", "ON"],
+                "explanation": "A sintaxe é agregação seguida de FILTER (WHERE condição)."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro (no PostgreSQL).",
+                "lines": [
+                    "SELECT curso_id, COUNT(*) AS total",
+                    "FROM matriculas",
+                    "GROUP BY curso_id",
+                    "HAVING total > 1;"
+                ],
+                "bug": 4,
+                "fix": "HAVING COUNT(*) > 1;",
+                "explanation": "O PostgreSQL não permite usar o apelido do SELECT no HAVING."
+            },
+            {
+                "kind": "query",
+                "prompt": "Mostre o curso_id e a média das notas apenas dos cursos com pelo menos 3 matrículas. Retorne curso_id e a média. Use matriculas(aluno_id, curso_id, nota).",
+                "dataset": "escola",
+                "starter": "SELECT curso_id, AVG(nota)\nFROM matriculas\n",
+                "solution": "SELECT curso_id, AVG(nota) FROM matriculas GROUP BY curso_id HAVING COUNT(*) >= 3;",
+                "hint": "GROUP BY curso_id e depois HAVING com COUNT(*).",
+                "explanation": "O HAVING descarta os grupos com menos de 3 matrículas."
+            }
+        ]
+    },
+    {
+        "id": "agregacao-desafio",
+        "intro": "Desafio: junte agregações, GROUP BY, HAVING e FILTER.",
+        "theory": [
+            {
+                "title": "Ordem de execução",
+                "text": "O banco processa FROM e JOIN, depois WHERE, GROUP BY, HAVING, SELECT, ORDER BY e LIMIT.",
+                "code": "SELECT cidade, COUNT(*) AS total\nFROM alunos\nWHERE idade >= 20\nGROUP BY cidade\nHAVING COUNT(*) >= 1\nORDER BY total DESC\nLIMIT 3;"
+            },
+            {
+                "title": "Várias agregações",
+                "text": "Uma mesma consulta pode calcular vários resumos por grupo.",
+                "query": "SELECT curso_id, COUNT(*) AS total, MIN(nota) AS menor, MAX(nota) AS maior FROM matriculas GROUP BY curso_id;"
+            },
+            {
+                "title": "Contagens lado a lado",
+                "text": "Com FILTER, cada coluna conta uma situação diferente.",
+                "query": "SELECT curso_id, COUNT(*) FILTER (WHERE nota >= 7) AS aprovados, COUNT(*) FILTER (WHERE nota < 7) AS reprovados FROM matriculas GROUP BY curso_id;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "order",
+                "prompt": "Coloque as etapas na ordem em que o banco as processa:",
+                "items": ["FROM", "WHERE", "GROUP BY", "HAVING", "ORDER BY"],
+                "explanation": "Primeiro as linhas são escolhidas, depois agrupadas, filtradas e ordenadas."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Há 8 matrículas e 6 têm nota 7 ou mais. O que retorna esta consulta?",
+                "code": "SELECT COUNT(*), COUNT(*) FILTER (WHERE nota >= 7)\nFROM matriculas;",
+                "options": [
+                    "8 e 6",
+                    "6 e 6",
+                    "8 e 8",
+                    "Duas linhas: 8 e depois 6"
+                ],
+                "explanation": "O FILTER vale só para a segunda contagem, e tudo sai em uma linha."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "SELECT cidade, AVG(idade) FROM alunos GROUP ___ cidade ___ AVG(idade) > 25;",
+                "blanks": ["BY", "HAVING"],
+                "extra": ["ON", "WHERE"],
+                "explanation": "A condição sobre a média do grupo vai no HAVING."
+            },
+            {
+                "kind": "query",
+                "prompt": "Para cada curso com matrículas, mostre o titulo, o total de matrículas e quantas têm nota maior ou igual a 8. Retorne três colunas, nesta ordem. Use cursos(id, titulo) e matriculas(aluno_id, curso_id, nota).",
+                "dataset": "escola",
+                "starter": "SELECT c.titulo, \nFROM cursos c\n",
+                "solution": "SELECT c.titulo, COUNT(*), COUNT(*) FILTER (WHERE m.nota >= 8) FROM cursos c JOIN matriculas m ON m.curso_id = c.id GROUP BY c.titulo;",
+                "hint": "JOIN, GROUP BY c.titulo e um COUNT(*) com FILTER.",
+                "explanation": "Cada curso vira um grupo com duas contagens."
+            },
+            {
+                "kind": "query",
+                "prompt": "Mostre o nome e a soma das notas dos alunos que têm mais de uma matrícula. Retorne nome e a soma. Use alunos(id, nome) e matriculas(aluno_id, curso_id, nota).",
+                "dataset": "escola",
+                "starter": "SELECT a.nome, SUM(m.nota)\nFROM alunos a\n",
+                "solution": "SELECT a.nome, SUM(m.nota) FROM alunos a JOIN matriculas m ON m.aluno_id = a.id GROUP BY a.id, a.nome HAVING COUNT(*) > 1;",
+                "hint": "Agrupe por aluno e use HAVING COUNT(*) > 1.",
+                "explanation": "Agrupar também pelo id evita misturar alunos com o mesmo nome."
+            }
+        ]
+    }
+]

@@ -1,0 +1,295 @@
+[
+    {
+        "id": "inicio-1",
+        "intro": "O PostgreSQL é um banco de dados: um programa que guarda informações em tabelas e responde a pedidos escritos em SQL.",
+        "theory": [
+            {
+                "title": "Para que serve um banco de dados",
+                "text": "Aplicativos precisam guardar cadastros, pedidos, mensagens e muito mais. O banco de dados guarda tudo isso de forma organizada e segura, mesmo depois que o aplicativo é fechado. O PostgreSQL (ou só Postgres) é um dos mais usados, é gratuito e de código aberto."
+            },
+            {
+                "title": "Tabelas, linhas e colunas",
+                "text": "Os dados ficam em tabelas. Cada coluna é um tipo de informação (nome, idade) e cada linha é um registro, como uma pessoa. Um servidor PostgreSQL pode ter vários bancos, e cada banco pode ter várias tabelas.",
+                "output": " id | nome  | idade\n----+-------+-------\n  1 | Ana   |    20\n  2 | Bruno |    25\n(2 rows)"
+            },
+            {
+                "title": "A linguagem SQL",
+                "text": "Para conversar com o banco usamos o SQL. O comando abaixo pede todas as colunas e linhas da tabela alunos. O ponto e vírgula marca o fim do comando.",
+                "code": "SELECT * FROM alunos;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que é o PostgreSQL?",
+                "options": [
+                    "Um sistema que gerencia bancos de dados",
+                    "Um editor de textos",
+                    "Um navegador de internet",
+                    "Um sistema operacional"
+                ],
+                "explanation": "O PostgreSQL é um sistema gerenciador de banco de dados: guarda, organiza e devolve informações."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada termo ao seu significado.",
+                "pairs": [
+                    {
+                        "left": "Tabela",
+                        "right": "Conjunto organizado em linhas e colunas"
+                    },
+                    {
+                        "left": "Coluna",
+                        "right": "Um tipo de informação, como o nome"
+                    },
+                    { "left": "Linha", "right": "Um registro, como um aluno" },
+                    {
+                        "left": "SQL",
+                        "right": "Linguagem usada para falar com o banco"
+                    }
+                ],
+                "explanation": "Tabelas têm colunas (os campos) e linhas (os registros), e usamos SQL para trabalhar com elas."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o comando que busca tudo da tabela alunos:",
+                "template": "___ * FROM alunos___",
+                "blanks": ["SELECT", ";"],
+                "extra": ["TABLE", ":"],
+                "explanation": "SELECT busca dados e o ponto e vírgula encerra o comando."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Em uma tabela de alunos, o que cada linha costuma representar?",
+                "options": [
+                    "Um aluno",
+                    "O nome de todas as colunas",
+                    "O banco de dados inteiro",
+                    "O tipo de uma informação"
+                ],
+                "explanation": "Cada linha é um registro completo, neste caso um aluno."
+            }
+        ]
+    },
+    {
+        "id": "inicio-2",
+        "intro": "O psql é o programa de terminal do PostgreSQL. Nele você digita SQL e também comandos próprios, que começam com barra invertida.",
+        "theory": [
+            {
+                "title": "Entrando no psql",
+                "text": "No terminal, informe o usuário com -U e o banco com -d. Depois de conectar, o psql mostra o nome do banco no começo da linha.",
+                "code": "psql -U postgres -d escola",
+                "output": "escola=#"
+            },
+            {
+                "title": "Comandos com barra invertida",
+                "text": "\\l lista os bancos, \\c troca de banco, \\dt lista as tabelas, \\d mostra as colunas de uma tabela e \\q sai. Eles são do psql, não são SQL, e não precisam de ponto e vírgula.",
+                "code": "\\l\n\\c escola\n\\dt\n\\d alunos\n\\q"
+            },
+            {
+                "title": "O ponto e vírgula no SQL",
+                "text": "Comandos SQL só são executados quando você digita o ponto e vírgula. Se esquecer, o psql espera o resto do comando e a linha passa a começar com -#. Basta digitar ; e apertar Enter.",
+                "code": "SELECT 2 + 3;",
+                "output": " ?column?\n----------\n        5\n(1 row)"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada comando do psql ao que ele faz.",
+                "pairs": [
+                    { "left": "\\l", "right": "Lista os bancos de dados" },
+                    {
+                        "left": "\\dt",
+                        "right": "Lista as tabelas do banco atual"
+                    },
+                    {
+                        "left": "\\c escola",
+                        "right": "Conecta ao banco escola"
+                    },
+                    {
+                        "left": "\\d alunos",
+                        "right": "Mostra as colunas da tabela alunos"
+                    },
+                    { "left": "\\q", "right": "Sai do psql" }
+                ],
+                "explanation": "Os comandos de barra invertida ajudam a navegar pelo banco sem escrever SQL."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Você digitou SELECT 1 e apertou Enter, mas nada foi executado. O que faltou?",
+                "options": [
+                    "O ponto e vírgula no final",
+                    "A barra invertida no começo",
+                    "O comando \\q",
+                    "Escrever tudo em letras minúsculas"
+                ],
+                "explanation": "Sem o ponto e vírgula, o psql entende que o comando ainda não terminou."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para entrar no banco loja com o usuário postgres:",
+                "template": "psql ___ postgres ___ loja",
+                "blanks": ["-U", "-d"],
+                "extra": ["-q", "\\c"],
+                "explanation": "-U informa o usuário e -d informa o banco (database)."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Uma destas linhas, digitadas no psql, está errada. Qual?",
+                "lines": ["\\c escola", "\\dt", "SELECT * FROM alunos;", "/q"],
+                "bug": 4,
+                "fix": "\\q",
+                "explanation": "Os comandos do psql usam a barra invertida (\\), não a barra comum (/)."
+            }
+        ]
+    },
+    {
+        "id": "inicio-3",
+        "intro": "O CREATE TABLE cria uma tabela. Você escolhe o nome dela, o nome de cada coluna e o tipo de dado que cada uma guarda.",
+        "theory": [
+            {
+                "title": "CREATE TABLE",
+                "text": "Depois do nome da tabela, as colunas ficam entre parênteses, separadas por vírgula. Cada coluna tem um nome e um tipo. INTEGER guarda números inteiros e TEXT guarda textos.",
+                "code": "CREATE TABLE alunos (\n    id INTEGER,\n    nome TEXT,\n    idade INTEGER\n);",
+                "output": "CREATE TABLE"
+            },
+            {
+                "title": "Conferindo o resultado",
+                "text": "No psql, o comando \\d seguido do nome mostra as colunas e os tipos da tabela criada.",
+                "code": "\\d alunos",
+                "output": " Column |  Type\n--------+---------\n id     | integer\n nome   | text\n idade  | integer"
+            },
+            {
+                "title": "Cuidados",
+                "text": "A última coluna não leva vírgula. Prefira nomes sem espaços e sem acentos, como data_nascimento. Para apagar uma tabela e tudo o que há nela, use DROP TABLE, com muita atenção.",
+                "code": "DROP TABLE alunos;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete o comando que cria a tabela livros:",
+                "template": "___ ___ livros (\n    titulo TEXT\n);",
+                "blanks": ["CREATE", "TABLE"],
+                "extra": ["SELECT", "FROM"],
+                "explanation": "CREATE TABLE é o comando que cria uma tabela nova."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "CREATE TABLE produtos (",
+                    "    id INTEGER,",
+                    "    nome TEXT,",
+                    "    estoque INTEGER,",
+                    ");"
+                ],
+                "bug": 4,
+                "fix": "    estoque INTEGER",
+                "explanation": "A última coluna não pode ter vírgula antes de fechar os parênteses."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte o comando na ordem certa:",
+                "items": [
+                    "CREATE",
+                    "TABLE",
+                    "cidades",
+                    "(",
+                    "nome",
+                    "TEXT",
+                    ");"
+                ],
+                "explanation": "A ordem é CREATE TABLE, o nome da tabela e, entre parênteses, o nome da coluna seguido do tipo."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Na linha abaixo, o que é a palavra TEXT?",
+                "code": "nome TEXT,",
+                "options": [
+                    "O tipo de dado da coluna",
+                    "O nome da coluna",
+                    "O nome da tabela",
+                    "O valor guardado na coluna"
+                ],
+                "explanation": "Primeiro vem o nome da coluna (nome) e depois o tipo (TEXT)."
+            }
+        ]
+    },
+    {
+        "id": "inicio-desafio",
+        "intro": "Desafio: junte o que você aprendeu sobre o PostgreSQL, o psql e a criação de tabelas.",
+        "theory": [
+            {
+                "title": "Revisão: o banco",
+                "text": "O PostgreSQL guarda dados em tabelas, formadas por linhas e colunas. Falamos com ele usando SQL."
+            },
+            {
+                "title": "Revisão: o psql",
+                "text": "\\l lista bancos, \\c conecta, \\dt lista tabelas, \\d descreve uma tabela e \\q sai.",
+                "code": "\\c escola\n\\dt"
+            },
+            {
+                "title": "Revisão: criar tabelas",
+                "text": "CREATE TABLE, o nome, e as colunas com seus tipos entre parênteses. O comando termina com ponto e vírgula.",
+                "code": "CREATE TABLE turmas (\n    id INTEGER,\n    nome TEXT\n);",
+                "output": "CREATE TABLE"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Você acabou de conectar a um banco e quer saber quais tabelas existem. O que digita?",
+                "options": ["\\dt", "\\l", "\\q", "\\c"],
+                "explanation": "\\dt lista as tabelas. O \\l lista os bancos."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a criação da tabela filmes, com um título em texto e um ano em número inteiro:",
+                "template": "CREATE TABLE filmes (\n    titulo ___,\n    ano ___\n);",
+                "blanks": ["TEXT", "INTEGER"],
+                "extra": ["TABLE", "SELECT"],
+                "explanation": "TEXT guarda textos e INTEGER guarda números inteiros."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene os passos, do terminal até ver as colunas de uma tabela nova:",
+                "items": [
+                    "psql -U postgres -d escola",
+                    "CREATE TABLE salas (numero INTEGER);",
+                    "\\d salas",
+                    "\\q"
+                ],
+                "explanation": "Primeiro conectamos, depois criamos a tabela, conferimos as colunas e saímos."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "CREATE TABLE animais (",
+                    "    id INTEGER",
+                    "    nome TEXT",
+                    ");"
+                ],
+                "bug": 2,
+                "fix": "    id INTEGER,",
+                "explanation": "As colunas precisam ser separadas por vírgula."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada comando ao seu efeito.",
+                "pairs": [
+                    { "left": "CREATE TABLE", "right": "Cria uma tabela" },
+                    {
+                        "left": "DROP TABLE",
+                        "right": "Apaga uma tabela e seus dados"
+                    },
+                    { "left": "SELECT", "right": "Busca dados" },
+                    { "left": "\\q", "right": "Encerra o psql" }
+                ],
+                "explanation": "CREATE TABLE, DROP TABLE e SELECT são SQL; \\q é um comando do psql."
+            }
+        ]
+    }
+]

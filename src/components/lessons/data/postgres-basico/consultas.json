@@ -1,0 +1,286 @@
+[
+    {
+        "id": "consultas-1",
+        "intro": "O SELECT busca dados. Você escolhe as colunas e diz, depois do FROM, de qual tabela elas vêm.",
+        "theory": [
+            {
+                "title": "Todas as colunas",
+                "text": "O asterisco (*) pede todas as colunas da tabela.",
+                "code": "SELECT * FROM alunos;",
+                "output": " id | nome  | cidade\n----+-------+--------\n  1 | Ana   | Recife\n  2 | Bruno | Natal\n(2 rows)"
+            },
+            {
+                "title": "Só o que você precisa",
+                "text": "Liste os nomes das colunas separados por vírgula. O resultado segue a ordem em que você escreveu.",
+                "code": "SELECT cidade, nome FROM alunos;",
+                "output": " cidade | nome\n--------+-------\n Recife | Ana\n Natal  | Bruno\n(2 rows)"
+            },
+            {
+                "title": "Apelidos com AS",
+                "text": "O AS muda o título da coluna apenas no resultado. A tabela continua igual.",
+                "code": "SELECT nome AS aluno FROM alunos;",
+                "output": " aluno\n-------\n Ana\n Bruno\n(2 rows)"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual consulta traz apenas o título e o preço dos livros?",
+                "options": [
+                    "SELECT titulo, preco FROM livros;",
+                    "SELECT * FROM livros;",
+                    "SELECT livros FROM titulo, preco;",
+                    "SELECT titulo preco, FROM livros;"
+                ],
+                "explanation": "As colunas vêm depois do SELECT, separadas por vírgula, e a tabela depois do FROM."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para mostrar o nome com o título produto:",
+                "template": "SELECT nome ___ produto ___ itens;",
+                "blanks": ["AS", "FROM"],
+                "extra": ["WHERE", "SET"],
+                "explanation": "AS cria o apelido e FROM indica a tabela."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte a consulta que mostra o título e depois o ano:",
+                "items": ["SELECT", "titulo,", "ano", "FROM", "filmes;"],
+                "explanation": "SELECT, as colunas com vírgula entre elas, FROM e a tabela."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": ["SELECT nome,", "       email,", "FROM usuarios;"],
+                "bug": 2,
+                "fix": "       email",
+                "explanation": "Não pode haver vírgula depois da última coluna."
+            }
+        ]
+    },
+    {
+        "id": "consultas-2",
+        "intro": "O WHERE filtra as linhas. Com AND, todas as condições precisam ser verdadeiras; com OR, basta uma.",
+        "theory": [
+            {
+                "title": "Filtrando com WHERE",
+                "text": "Só aparecem as linhas em que a condição é verdadeira. Os comparadores são = (igual), <> (diferente), >, <, >= e <=.",
+                "code": "SELECT nome, idade FROM alunos\nWHERE idade >= 18;",
+                "output": " nome  | idade\n-------+-------\n Ana   |    20\n Bruno |    25\n(2 rows)"
+            },
+            {
+                "title": "AND e OR",
+                "text": "AND exige as duas condições. OR aceita qualquer uma delas.",
+                "code": "SELECT nome FROM alunos\nWHERE cidade = 'Natal' OR cidade = 'Recife';\n\nSELECT nome FROM alunos\nWHERE cidade = 'Natal' AND idade > 18;"
+            },
+            {
+                "title": "Use parênteses",
+                "text": "O AND é avaliado antes do OR. Quando misturar os dois, coloque parênteses para deixar claro o que vem primeiro.",
+                "code": "SELECT nome FROM alunos\nWHERE (cidade = 'Natal' OR cidade = 'Recife')\n  AND idade > 18;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Quais produtos esta consulta retorna?",
+                "code": "SELECT * FROM produtos\nWHERE preco < 50 AND estoque > 0;",
+                "options": [
+                    "Os que custam menos de 50 e têm estoque",
+                    "Os que custam menos de 50 ou têm estoque",
+                    "Todos os que têm estoque",
+                    "Os que custam 50 ou mais"
+                ],
+                "explanation": "Com AND, a linha precisa cumprir as duas condições."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para trazer os filmes de 2020 ou de 2024:",
+                "template": "SELECT titulo FROM filmes\n___ ano = 2020 ___ ano = 2024;",
+                "blanks": ["WHERE", "OR"],
+                "extra": ["AND", "SET"],
+                "explanation": "Um filme não tem os dois anos ao mesmo tempo, então usamos OR."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro. Queremos pessoas de Belém com mais de 30 anos.",
+                "lines": [
+                    "SELECT nome FROM pessoas",
+                    "WHERE cidade = 'Belém'",
+                    "  OR idade > 30;"
+                ],
+                "bug": 3,
+                "fix": "  AND idade > 30;",
+                "explanation": "As duas condições precisam valer ao mesmo tempo, por isso o AND."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada operador ao seu significado.",
+                "pairs": [
+                    { "left": "=", "right": "Igual" },
+                    { "left": "<>", "right": "Diferente" },
+                    { "left": ">=", "right": "Maior ou igual" },
+                    { "left": "<", "right": "Menor" }
+                ],
+                "explanation": "Esses comparadores são usados nas condições do WHERE."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual linha entra no resultado?",
+                "code": "WHERE tipo = 'gato' OR tipo = 'cão' AND idade < 2",
+                "options": [
+                    "Um gato de 10 anos",
+                    "Um cão de 5 anos",
+                    "Um peixe de 1 ano",
+                    "Um cão de 2 anos"
+                ],
+                "explanation": "O AND vem antes: entram todos os gatos, ou os cães com menos de 2 anos."
+            }
+        ]
+    },
+    {
+        "id": "consultas-3",
+        "intro": "O LIKE procura padrões em textos, o ILIKE faz o mesmo ignorando maiúsculas e o IN compara com uma lista de valores.",
+        "theory": [
+            {
+                "title": "LIKE",
+                "text": "O sinal % representa qualquer sequência de caracteres, inclusive nenhum, e o _ representa exatamente um. O LIKE diferencia maiúsculas de minúsculas.",
+                "code": "SELECT nome FROM alunos\nWHERE nome LIKE 'A%';",
+                "output": " nome\n------\n Ana\n(1 row)"
+            },
+            {
+                "title": "ILIKE",
+                "text": "O ILIKE é um recurso do PostgreSQL que procura sem diferenciar maiúsculas de minúsculas.",
+                "code": "SELECT nome FROM alunos\nWHERE nome ILIKE '%AN%';",
+                "output": " nome\n------\n Ana\n(1 row)"
+            },
+            {
+                "title": "IN",
+                "text": "O IN aceita uma lista entre parênteses e é mais curto que vários OR. Com NOT IN, vêm os valores que não estão na lista.",
+                "code": "SELECT nome FROM alunos\nWHERE cidade IN ('Natal', 'Belém');",
+                "output": " nome\n-------\n Bruno\n(1 row)"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada padrão do LIKE ao que ele encontra.",
+                "pairs": [
+                    { "left": "'Ma%'", "right": "Textos que começam com Ma" },
+                    { "left": "'%ma'", "right": "Textos que terminam com ma" },
+                    {
+                        "left": "'%ma%'",
+                        "right": "Textos que contêm ma em qualquer lugar"
+                    },
+                    {
+                        "left": "'Ma_'",
+                        "right": "Ma seguido de exatamente um caractere"
+                    }
+                ],
+                "explanation": "O % vale por qualquer quantidade de caracteres e o _ por um só."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Existe o produto 'Mouse'. Qual condição o encontra quando a busca é escrita 'mouse'?",
+                "options": [
+                    "WHERE nome ILIKE 'mouse'",
+                    "WHERE nome LIKE 'mouse'",
+                    "WHERE nome = 'mouse'",
+                    "WHERE nome IN ('mouse')"
+                ],
+                "explanation": "Só o ILIKE ignora a diferença entre M e m."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para trazer os alunos das cidades da lista:",
+                "template": "SELECT nome FROM alunos\nWHERE cidade ___ ('Recife', 'Natal');",
+                "blanks": ["IN"],
+                "extra": ["LIKE", "="],
+                "explanation": "O IN compara a coluna com cada valor da lista."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro. Queremos os e-mails que terminam em .br.",
+                "lines": [
+                    "SELECT email",
+                    "FROM usuarios",
+                    "WHERE email = '%.br';"
+                ],
+                "bug": 3,
+                "fix": "WHERE email LIKE '%.br';",
+                "explanation": "O % só funciona como curinga com LIKE ou ILIKE. Com =, ele é um caractere comum."
+            }
+        ]
+    },
+    {
+        "id": "consultas-desafio",
+        "intro": "Desafio: escolha as colunas e filtre as linhas certas.",
+        "theory": [
+            {
+                "title": "Revisão: SELECT",
+                "text": "Liste as colunas depois do SELECT e a tabela depois do FROM. O AS dá apelidos."
+            },
+            {
+                "title": "Revisão: filtros",
+                "text": "WHERE filtra, AND exige tudo, OR aceita qualquer condição e os parênteses definem a prioridade."
+            },
+            {
+                "title": "Revisão: buscas",
+                "text": "LIKE e ILIKE procuram padrões com % e _. IN compara com uma lista.",
+                "code": "SELECT titulo AS livro\nFROM livros\nWHERE titulo ILIKE '%casa%'\n  AND ano IN (2022, 2024);"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete: nomes que começam com J, sem importar maiúsculas, e com idade acima de 17.",
+                "template": "SELECT nome FROM alunos\nWHERE nome ___ 'j%' ___ idade > 17;",
+                "blanks": ["ILIKE", "AND"],
+                "extra": ["LIKE", "OR"],
+                "explanation": "ILIKE ignora maiúsculas e AND exige as duas condições."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte a consulta dos títulos de livros de 2025:",
+                "items": [
+                    "SELECT titulo",
+                    "FROM livros",
+                    "WHERE ano",
+                    "=",
+                    "2025;"
+                ],
+                "explanation": "A ordem é SELECT, FROM e depois o WHERE com a condição."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "SELECT nome, preco",
+                    "FROM produtos",
+                    "WHERE categoria IN 'jogos', 'livros';"
+                ],
+                "bug": 3,
+                "fix": "WHERE categoria IN ('jogos', 'livros');",
+                "explanation": "A lista do IN precisa ficar entre parênteses."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual nome NÃO aparece no resultado?",
+                "code": "SELECT nome FROM alunos\nWHERE nome LIKE '_a%';",
+                "options": ["Ana", "Carla", "Paulo", "Sara"],
+                "explanation": "O padrão pede a letra a na segunda posição. Em Ana, a segunda letra é n."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual condição equivale a esta?",
+                "code": "WHERE uf IN ('PE', 'RN')",
+                "options": [
+                    "WHERE uf = 'PE' OR uf = 'RN'",
+                    "WHERE uf = 'PE' AND uf = 'RN'",
+                    "WHERE uf LIKE 'PE, RN'",
+                    "WHERE uf <> 'PE' OR uf <> 'RN'"
+                ],
+                "explanation": "O IN é uma forma curta de juntar igualdades com OR."
+            }
+        ]
+    }
+]

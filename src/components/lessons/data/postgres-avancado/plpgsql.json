@@ -1,0 +1,359 @@
+[
+    {
+        "id": "plpgsql-1",
+        "intro": "Funções podem ser escritas em SQL puro ou em PL/pgSQL, a linguagem procedural do PostgreSQL.",
+        "theory": [
+            {
+                "title": "Função SQL",
+                "text": "Indicada quando uma consulta resolve. O corpo vai entre $$ e a linguagem é informada com LANGUAGE.",
+                "code": "CREATE FUNCTION dobro(n int)\nRETURNS int\nLANGUAGE sql\nAS $$\n  SELECT n * 2;\n$$;\n\nSELECT dobro(21);",
+                "output": "42"
+            },
+            {
+                "title": "Função PL/pgSQL",
+                "text": "O corpo é um bloco BEGIN ... END e o valor sai com RETURN. Aqui o BEGIN abre um bloco, não uma transação.",
+                "code": "CREATE FUNCTION saudacao(nome text)\nRETURNS text\nLANGUAGE plpgsql\nAS $$\nBEGIN\n  RETURN 'Olá, ' || nome;\nEND;\n$$;"
+            },
+            {
+                "title": "Volatilidade",
+                "text": "IMMUTABLE: mesmo resultado para os mesmos argumentos. STABLE: não muda dentro de um comando e pode ler tabelas. VOLATILE (padrão): pode mudar a cada chamada.",
+                "code": "CREATE FUNCTION com_taxa(v numeric)\nRETURNS numeric\nLANGUAGE sql IMMUTABLE\nAS $$ SELECT v * 1.1 $$;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "order",
+                "prompt": "Ordene a criação de uma função PL/pgSQL:",
+                "items": [
+                    "CREATE FUNCTION triplo(n int)",
+                    "RETURNS int LANGUAGE plpgsql AS $$",
+                    "BEGIN",
+                    "RETURN n * 3;",
+                    "END;",
+                    "$$;"
+                ],
+                "explanation": "O cabeçalho declara o retorno e a linguagem, e o bloco fica entre os $$."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a função SQL:",
+                "template": "CREATE FUNCTION soma(a int, b int) ___ int LANGUAGE ___ AS $$ SELECT a + b $$;",
+                "blanks": ["RETURNS", "sql"],
+                "extra": ["RETURN", "plpgsql", "AS"],
+                "explanation": "No cabeçalho usa-se RETURNS, e um corpo com um SELECT puro é LANGUAGE sql."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A função dá erro ao ser criada. Encontre a linha.",
+                "lines": [
+                    "CREATE FUNCTION um() RETURNS int",
+                    "LANGUAGE plpgsql AS $$",
+                    "BEGIN",
+                    "RETURNS 1;",
+                    "END;",
+                    "$$;"
+                ],
+                "bug": 4,
+                "fix": "RETURN 1;",
+                "explanation": "Dentro do corpo o comando é RETURN. RETURNS é só do cabeçalho."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada categoria a um exemplo.",
+                "pairs": [
+                    {
+                        "left": "IMMUTABLE",
+                        "right": "Somar dois argumentos"
+                    },
+                    {
+                        "left": "STABLE",
+                        "right": "Consultar o preço em uma tabela"
+                    },
+                    {
+                        "left": "VOLATILE",
+                        "right": "Inserir uma linha de log"
+                    }
+                ],
+                "explanation": "Declarar a categoria correta ajuda o planejador e evita resultados errados."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Para que servem os $$ no corpo da função?",
+                "options": [
+                    "Delimitar o texto do corpo sem escapar aspas",
+                    "Marcar variáveis",
+                    "Iniciar uma transação",
+                    "Comentar o código"
+                ],
+                "explanation": "É a citação com cifrão: dentro dela, aspas simples podem ser usadas normalmente."
+            }
+        ]
+    },
+    {
+        "id": "plpgsql-2",
+        "intro": "PL/pgSQL tem variáveis, condições e laços.",
+        "theory": [
+            {
+                "title": "Variáveis",
+                "text": "São declaradas em DECLARE. := atribui um valor e SELECT ... INTO guarda o resultado de uma consulta. O prefixo v_ evita confusão com colunas.",
+                "code": "DECLARE\n  v_total numeric := 0;\nBEGIN\n  SELECT SUM(valor) INTO v_total\n  FROM pagamentos;\n  RETURN v_total;\nEND;"
+            },
+            {
+                "title": "IF",
+                "text": "A sintaxe é IF ... THEN, ELSIF, ELSE e END IF.",
+                "code": "IF v_nota >= 7 THEN\n  RETURN 'aprovado';\nELSIF v_nota >= 5 THEN\n  RETURN 'recuperação';\nELSE\n  RETURN 'reprovado';\nEND IF;"
+            },
+            {
+                "title": "Laços e avisos",
+                "text": "FOR i IN 1..n repete por um intervalo e WHILE repete enquanto a condição for verdadeira. RAISE NOTICE mostra mensagens; % é substituído pelo valor.",
+                "code": "DO $$\nBEGIN\n  FOR i IN 1..3 LOOP\n    RAISE NOTICE 'volta %', i;\n  END LOOP;\nEND;\n$$;",
+                "output": "NOTICE:  volta 1\nNOTICE:  volta 2\nNOTICE:  volta 3"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual valor a função devolve para n = 4?",
+                "code": "DECLARE\n  s int := 0;\nBEGIN\n  FOR i IN 1..n LOOP\n    s := s + i;\n  END LOOP;\n  RETURN s;\nEND;",
+                "options": ["10", "4", "6", "24"],
+                "explanation": "O laço soma 1 + 2 + 3 + 4."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o teste com duas alternativas:",
+                "template": "IF x > 0 ___ r := 'positivo'; ___ x < 0 THEN r := 'negativo'; END IF;",
+                "blanks": ["THEN", "ELSIF"],
+                "extra": ["ELSE IF", "DO", "LOOP"],
+                "explanation": "O IF exige THEN, e a condição seguinte usa ELSIF."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O bloco tem um erro de sintaxe. Encontre a linha.",
+                "lines": [
+                    "DECLARE v int := 3;",
+                    "BEGIN",
+                    "WHILE v > 0 LOOP",
+                    "v := v - 1;",
+                    "END WHILE;",
+                    "END;"
+                ],
+                "bug": 5,
+                "fix": "END LOOP;",
+                "explanation": "Todo laço termina com END LOOP."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o bloco que conta os clientes:",
+                "items": [
+                    "DECLARE v_qtd int;",
+                    "BEGIN",
+                    "SELECT COUNT(*) INTO v_qtd FROM clientes;",
+                    "RAISE NOTICE 'Total: %', v_qtd;",
+                    "END;"
+                ],
+                "explanation": "Primeiro declara, depois consulta guardando o valor e por fim o mostra."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Um SELECT ... INTO v (sem STRICT) não encontra nenhuma linha. O que acontece?",
+                "options": [
+                    "v fica NULL e FOUND fica falso",
+                    "É lançado um erro",
+                    "v mantém o valor anterior",
+                    "A função termina sozinha"
+                ],
+                "explanation": "Sem STRICT não há erro: a variável recebe NULL e FOUND indica que nada foi achado."
+            }
+        ]
+    },
+    {
+        "id": "plpgsql-3",
+        "intro": "Um trigger executa uma função automaticamente quando os dados mudam.",
+        "theory": [
+            {
+                "title": "Função e trigger",
+                "text": "A função retorna o tipo trigger. O CREATE TRIGGER diz quando e em qual tabela ela roda.",
+                "code": "CREATE FUNCTION marcar_hora()\nRETURNS trigger LANGUAGE plpgsql AS $$\nBEGIN\n  NEW.atualizado_em := now();\n  RETURN NEW;\nEND;\n$$;\n\nCREATE TRIGGER trg_hora\nBEFORE UPDATE ON produtos\nFOR EACH ROW\nEXECUTE FUNCTION marcar_hora();"
+            },
+            {
+                "title": "OLD e NEW",
+                "text": "NEW é a linha nova (INSERT e UPDATE) e OLD a anterior (UPDATE e DELETE). Em um trigger BEFORE por linha, retornar NULL cancela a operação naquela linha.",
+                "code": "IF NEW.preco < 0 THEN\n  RAISE EXCEPTION 'preço inválido';\nEND IF;\nRETURN NEW;"
+            },
+            {
+                "title": "AFTER e auditoria",
+                "text": "AFTER roda depois da mudança e é comum em registros de histórico. O trigger faz parte da mesma transação do comando.",
+                "code": "CREATE TRIGGER trg_auditoria\nAFTER UPDATE ON contas\nFOR EACH ROW\nWHEN (OLD.saldo IS DISTINCT FROM NEW.saldo)\nEXECUTE FUNCTION registrar_saldo();"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada operação aos registros disponíveis num trigger por linha.",
+                "pairs": [
+                    {
+                        "left": "INSERT",
+                        "right": "Somente NEW"
+                    },
+                    {
+                        "left": "UPDATE",
+                        "right": "OLD e NEW"
+                    },
+                    {
+                        "left": "DELETE",
+                        "right": "Somente OLD"
+                    }
+                ],
+                "explanation": "Só existe a versão da linha que faz sentido para a operação."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Um trigger BEFORE INSERT por linha retorna NULL. O que acontece?",
+                "options": [
+                    "A linha não é inserida",
+                    "É inserida uma linha com NULL",
+                    "O comando sempre dá erro",
+                    "Nada muda: a linha é inserida"
+                ],
+                "explanation": "Em BEFORE por linha, NULL manda ignorar a operação naquela linha."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o trigger:",
+                "template": "CREATE TRIGGER t BEFORE INSERT ON usuarios FOR EACH ___ EXECUTE ___ normalizar();",
+                "blanks": ["ROW", "FUNCTION"],
+                "extra": ["LINE", "CALL", "STATEMENT"],
+                "explanation": "FOR EACH ROW roda por linha, e EXECUTE FUNCTION indica a função."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A função deveria gravar o e-mail em minúsculas, mas a mudança se perde. Encontre a linha (o trigger é BEFORE INSERT).",
+                "lines": [
+                    "CREATE FUNCTION f() RETURNS trigger",
+                    "LANGUAGE plpgsql AS $$",
+                    "BEGIN",
+                    "NEW.email := lower(NEW.email);",
+                    "RETURN NULL;",
+                    "END;",
+                    "$$;"
+                ],
+                "bug": 5,
+                "fix": "RETURN NEW;",
+                "explanation": "Retornar NULL em BEFORE cancela a inserção. É preciso retornar NEW."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Um trigger AFTER lança uma exceção. O que ocorre com o UPDATE que o disparou?",
+                "options": [
+                    "É desfeito junto com a transação do comando",
+                    "Permanece gravado",
+                    "É repetido automaticamente",
+                    "Fica pendente para depois"
+                ],
+                "explanation": "O trigger roda dentro da mesma transação: o erro desfaz o comando."
+            }
+        ]
+    },
+    {
+        "id": "plpgsql-desafio",
+        "intro": "Desafio: funções com validação, retorno de linhas e triggers.",
+        "theory": [
+            {
+                "title": "Validar com EXCEPTION",
+                "text": "RAISE EXCEPTION interrompe a função e desfaz o comando em andamento.",
+                "code": "IF p_valor <= 0 THEN\n  RAISE EXCEPTION 'valor inválido: %', p_valor;\nEND IF;"
+            },
+            {
+                "title": "Devolver várias linhas",
+                "text": "RETURNS TABLE define as colunas, e RETURN QUERY envia o resultado de uma consulta.",
+                "code": "CREATE FUNCTION caros(p_min numeric)\nRETURNS TABLE (nome text, preco numeric)\nLANGUAGE plpgsql AS $$\nBEGIN\n  RETURN QUERY\n  SELECT p.nome, p.preco FROM produtos p\n  WHERE p.preco > p_min;\nEND;\n$$;\n\nSELECT * FROM caros(100);"
+            },
+            {
+                "title": "TG_OP",
+                "text": "Uma mesma função pode atender várias operações e descobrir qual foi por TG_OP.",
+                "code": "IF TG_OP = 'DELETE' THEN\n  RETURN OLD;\nEND IF;\nRETURN NEW;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete para devolver o resultado da consulta:",
+                "template": "BEGIN ___ ___ SELECT id FROM clientes; END;",
+                "blanks": ["RETURN", "QUERY"],
+                "extra": ["SELECT", "NEXT", "TABLE"],
+                "explanation": "RETURN QUERY acrescenta as linhas da consulta ao resultado."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a validação dentro da função de saque:",
+                "items": [
+                    "SELECT saldo INTO v_saldo FROM contas WHERE id = p_id FOR UPDATE;",
+                    "IF v_saldo < p_valor THEN",
+                    "RAISE EXCEPTION 'saldo insuficiente';",
+                    "END IF;",
+                    "UPDATE contas SET saldo = saldo - p_valor WHERE id = p_id;"
+                ],
+                "explanation": "A linha é travada e lida, validada e só então atualizada."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O trigger de exclusão está impedindo todos os DELETEs. Encontre a linha (o trigger é BEFORE DELETE).",
+                "lines": [
+                    "BEGIN",
+                    "INSERT INTO historico (pedido_id) VALUES (OLD.id);",
+                    "RETURN NEW;",
+                    "END;"
+                ],
+                "bug": 3,
+                "fix": "RETURN OLD;",
+                "explanation": "Em DELETE não há linha nova: NEW é nulo, e retornar nulo cancela a exclusão. Retorne OLD."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que esta chamada faz com p_qtd = -1?",
+                "code": "IF p_qtd < 0 THEN\n  RAISE EXCEPTION 'quantidade negativa';\nEND IF;\nINSERT INTO estoque (qtd) VALUES (p_qtd);",
+                "options": [
+                    "Gera um erro e interrompe a função",
+                    "Mostra um aviso e continua",
+                    "Devolve NULL",
+                    "Grava -1 normalmente"
+                ],
+                "explanation": "RAISE EXCEPTION interrompe a execução, diferente de RAISE NOTICE."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada recurso ao seu uso.",
+                "pairs": [
+                    {
+                        "left": "TG_OP",
+                        "right": "Saber qual operação disparou o trigger"
+                    },
+                    {
+                        "left": "FOUND",
+                        "right": "Saber se o último comando achou linhas"
+                    },
+                    {
+                        "left": "RAISE NOTICE",
+                        "right": "Mostrar uma mensagem sem interromper"
+                    },
+                    {
+                        "left": "RETURNS TABLE",
+                        "right": "Declarar as colunas devolvidas"
+                    }
+                ],
+                "explanation": "São recursos comuns em funções PL/pgSQL."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual tarefa dispensa um trigger, por haver um recurso mais simples?",
+                "options": [
+                    "Impedir preço negativo em uma coluna",
+                    "Registrar quem alterou um saldo",
+                    "Atualizar um total em outra tabela",
+                    "Guardar a versão antiga de uma linha"
+                ],
+                "explanation": "Uma restrição CHECK (preco >= 0) resolve sem função nem trigger."
+            }
+        ]
+    }
+]

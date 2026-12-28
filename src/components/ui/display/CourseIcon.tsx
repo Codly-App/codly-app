@@ -2,6 +2,7 @@
 import type { IconType } from "react-icons";
 import { FaCss3Alt, FaJava, FaJs, FaPython } from "react-icons/fa";
 import { FiBookOpen, FiCpu, FiDatabase } from "react-icons/fi";
+import { SiPostgresql } from "react-icons/si";
 
 const COURSE_ICONS: Record<string, IconType> = {
     logic: FiCpu,
@@ -10,6 +11,7 @@ const COURSE_ICONS: Record<string, IconType> = {
     python: FaPython,
     java: FaJava,
     web: FaCss3Alt,
+    postgresql: SiPostgresql,
 };
 
 interface CourseIconProps {

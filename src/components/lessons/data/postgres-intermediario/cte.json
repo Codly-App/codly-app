@@ -1,0 +1,270 @@
+[
+    {
+        "id": "cte-1",
+        "intro": "Uma CTE, criada com WITH, dá nome a uma consulta para usá-la logo em seguida. O código fica mais fácil de ler.",
+        "theory": [
+            {
+                "title": "WITH",
+                "text": "Escreva WITH, o nome, AS e a consulta entre parênteses. Depois, o SELECT principal usa o nome como se fosse uma tabela.",
+                "query": "WITH aprovadas AS (SELECT aluno_id, curso_id, nota FROM matriculas WHERE nota >= 7) SELECT * FROM aprovadas;"
+            },
+            {
+                "title": "Só existe no comando",
+                "text": "A CTE vale apenas para o comando em que foi declarada. Ela não cria nada no banco."
+            },
+            {
+                "title": "Resumir e depois usar",
+                "text": "É comum agregar dentro da CTE e juntar o resultado com outra tabela.",
+                "query": "WITH medias AS (SELECT aluno_id, AVG(nota) AS media FROM matriculas GROUP BY aluno_id) SELECT a.nome, m.media FROM medias m JOIN alunos a ON a.id = m.aluno_id;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Por quanto tempo uma CTE existe?",
+                "options": [
+                    "Somente durante o comando em que foi declarada",
+                    "Até o fim da conexão",
+                    "Até alguém apagar com DROP",
+                    "Para sempre, como uma tabela"
+                ],
+                "explanation": "Para guardar uma consulta no banco, usa-se uma view."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "___ caros ___ (SELECT titulo, preco FROM cursos WHERE preco > 100) SELECT titulo FROM caros;",
+                "blanks": ["WITH", "AS"],
+                "extra": ["VIEW", "ON"],
+                "explanation": "A forma é WITH nome AS (consulta)."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "WITH adultos AS (",
+                    "  SELECT nome, idade FROM alunos WHERE idade >= 25",
+                    ");",
+                    "SELECT nome FROM adultos;"
+                ],
+                "bug": 3,
+                "fix": ")",
+                "explanation": "O ponto e vírgula encerra o comando, e o SELECT seguinte não enxerga a CTE."
+            },
+            {
+                "kind": "query",
+                "prompt": "Crie uma CTE com o aluno_id e a quantidade de matrículas de cada aluno. Depois mostre o nome e a quantidade de quem tem 2 ou mais. Retorne nome e a quantidade. Use alunos(id, nome) e matriculas(aluno_id).",
+                "dataset": "escola",
+                "starter": "WITH totais AS (\n\n)\nSELECT ",
+                "solution": "WITH totais AS (SELECT aluno_id, COUNT(*) AS total FROM matriculas GROUP BY aluno_id) SELECT a.nome, t.total FROM totais t JOIN alunos a ON a.id = t.aluno_id WHERE t.total >= 2;",
+                "hint": "Agrupe por aluno_id na CTE e junte com alunos no SELECT principal.",
+                "explanation": "No SELECT principal o total já é uma coluna, então basta o WHERE."
+            }
+        ]
+    },
+    {
+        "id": "cte-2",
+        "intro": "Um único WITH pode declarar várias CTEs, separadas por vírgula, e uma pode usar as anteriores.",
+        "theory": [
+            {
+                "title": "Várias CTEs",
+                "text": "A palavra WITH aparece uma só vez. Depois de cada definição vem uma vírgula, menos depois da última.",
+                "query": "WITH a_recife AS (SELECT id, nome FROM alunos WHERE cidade = 'Recife'), notas AS (SELECT aluno_id, nota FROM matriculas) SELECT r.nome, n.nota FROM a_recife r JOIN notas n ON n.aluno_id = r.id;"
+            },
+            {
+                "title": "Em etapas",
+                "text": "Uma CTE pode consultar outra declarada antes dela. Assim o problema é resolvido passo a passo.",
+                "query": "WITH totais AS (SELECT curso_id, COUNT(*) AS total FROM matriculas GROUP BY curso_id), maior AS (SELECT MAX(total) AS total FROM totais) SELECT t.curso_id, t.total FROM totais t JOIN maior m ON m.total = t.total;"
+            },
+            {
+                "title": "Reaproveitamento",
+                "text": "A mesma CTE pode ser usada várias vezes na consulta principal, evitando repetir o SELECT."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Como declarar uma segunda CTE?",
+                "options": [
+                    "Com uma vírgula, sem repetir o WITH",
+                    "Escrevendo WITH de novo",
+                    "Com um ponto e vírgula",
+                    "Com a palavra AND"
+                ],
+                "explanation": "A forma é WITH a AS (...), b AS (...)."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte a consulta:",
+                "items": [
+                    "WITH totais AS (SELECT curso_id, COUNT(*) AS n FROM matriculas GROUP BY curso_id),",
+                    "cheios AS (SELECT curso_id FROM totais WHERE n >= 3)",
+                    "SELECT titulo FROM cursos",
+                    "WHERE id IN (SELECT curso_id FROM cheios);"
+                ],
+                "explanation": "A segunda CTE depende da primeira, e a consulta principal vem por último."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "WITH x AS (SELECT id FROM alunos),",
+                    "WITH y AS (SELECT id FROM cursos)",
+                    "SELECT COUNT(*) FROM x, y;"
+                ],
+                "bug": 2,
+                "fix": "y AS (SELECT id FROM cursos)",
+                "explanation": "O WITH aparece apenas uma vez."
+            },
+            {
+                "kind": "query",
+                "prompt": "Usando CTEs, mostre o titulo e a média das notas dos cursos cuja média é maior que a média de todas as matrículas. Retorne titulo e a média do curso. Use cursos(id, titulo) e matriculas(curso_id, nota).",
+                "dataset": "escola",
+                "starter": "WITH por_curso AS (\n\n),\ngeral AS (\n\n)\nSELECT ",
+                "solution": "WITH por_curso AS (SELECT curso_id, AVG(nota) AS media FROM matriculas GROUP BY curso_id), geral AS (SELECT AVG(nota) AS media FROM matriculas) SELECT c.titulo, p.media FROM por_curso p JOIN cursos c ON c.id = p.curso_id JOIN geral g ON p.media > g.media;",
+                "hint": "Uma CTE calcula a média por curso e outra a média geral.",
+                "explanation": "A CTE geral tem uma só linha, usada para comparar cada curso."
+            }
+        ]
+    },
+    {
+        "id": "cte-3",
+        "intro": "Uma CTE recursiva consulta a si mesma. Serve para sequências e hierarquias, como a cadeia de indicações.",
+        "theory": [
+            {
+                "title": "Duas partes",
+                "text": "Use WITH RECURSIVE. A primeira parte é o ponto de partida. Depois do UNION ALL vem a parte recursiva, que lê as linhas da rodada anterior.",
+                "query": "WITH RECURSIVE n(x) AS (SELECT 1 UNION ALL SELECT x + 1 FROM n WHERE x < 5) SELECT x FROM n;"
+            },
+            {
+                "title": "Condição de parada",
+                "text": "A recursão acaba quando a parte recursiva não gera linhas novas. Sem um limite, a consulta pode rodar sem fim."
+            },
+            {
+                "title": "Hierarquia",
+                "text": "Começando pela Ana (id 1), cada rodada acha quem foi indicado pelos alunos da rodada anterior.",
+                "query": "WITH RECURSIVE rede AS (SELECT id, nome, 0 AS nivel FROM alunos WHERE id = 1 UNION ALL SELECT a.id, a.nome, r.nivel + 1 FROM alunos a JOIN rede r ON a.indicado_por = r.id) SELECT nome, nivel FROM rede;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Quando a recursão termina?",
+                "options": [
+                    "Quando a parte recursiva não produz mais linhas",
+                    "Depois de exatamente 100 rodadas",
+                    "Quando aparece o primeiro NULL",
+                    "Depois de uma única rodada"
+                ],
+                "explanation": "Por isso é preciso uma condição que um dia deixe de gerar linhas."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a sequência de 1 a 3:",
+                "template": "WITH ___ n(x) AS (SELECT 1 UNION ___ SELECT x + 1 FROM n WHERE x < 3) SELECT x FROM n;",
+                "blanks": ["RECURSIVE", "ALL"],
+                "extra": ["LOOP", "JOIN"],
+                "explanation": "A forma é WITH RECURSIVE e as duas partes unidas por UNION ALL."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Esta consulta nunca termina. Qual linha corrigir?",
+                "lines": [
+                    "WITH RECURSIVE n(x) AS (",
+                    "  SELECT 1",
+                    "  UNION ALL",
+                    "  SELECT x + 1 FROM n",
+                    ")",
+                    "SELECT x FROM n;"
+                ],
+                "bug": 4,
+                "fix": "SELECT x + 1 FROM n WHERE x < 10",
+                "explanation": "Sem WHERE, a parte recursiva sempre gera uma nova linha."
+            },
+            {
+                "kind": "query",
+                "prompt": "Com WITH RECURSIVE, gere os números de 1 a 6. Retorne uma única coluna, em ordem crescente.",
+                "dataset": "escola",
+                "starter": "WITH RECURSIVE n(x) AS (\n\n)\nSELECT x FROM n ORDER BY x;",
+                "solution": "WITH RECURSIVE n(x) AS (SELECT 1 UNION ALL SELECT x + 1 FROM n WHERE x < 6) SELECT x FROM n ORDER BY x;",
+                "ordered": true,
+                "hint": "Comece com SELECT 1 e some 1 enquanto x for menor que 6.",
+                "explanation": "Cada rodada parte do número anterior até atingir o limite."
+            }
+        ]
+    },
+    {
+        "id": "cte-desafio",
+        "intro": "Desafio: organize consultas com CTEs, simples e recursivas.",
+        "theory": [
+            {
+                "title": "CTE ou subconsulta",
+                "text": "As duas podem dar o mesmo resultado. A CTE lê de cima para baixo e pode ser reaproveitada."
+            },
+            {
+                "title": "Nomeando colunas",
+                "text": "Os nomes das colunas podem vir logo depois do nome da CTE, entre parênteses.",
+                "query": "WITH resumo(curso, total) AS (SELECT curso_id, COUNT(*) FROM matriculas GROUP BY curso_id) SELECT curso, total FROM resumo ORDER BY curso;"
+            },
+            {
+                "title": "UNION e UNION ALL",
+                "text": "Na recursão, UNION ALL mantém todas as linhas. UNION remove as repetidas, o que também ajuda a parar em dados com ciclos, desde que as linhas se repitam exatamente."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada parte ao seu papel.",
+                "pairs": [
+                    { "left": "WITH", "right": "Começa a declaração das CTEs" },
+                    {
+                        "left": "RECURSIVE",
+                        "right": "Permite a CTE consultar a si mesma"
+                    },
+                    {
+                        "left": "Parte antes do UNION ALL",
+                        "right": "Ponto de partida"
+                    },
+                    {
+                        "left": "Parte depois do UNION ALL",
+                        "right": "Repete sobre a rodada anterior"
+                    }
+                ],
+                "explanation": "São as peças de uma CTE recursiva."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quantas linhas retorna?",
+                "code": "WITH RECURSIVE n(x) AS (\n  SELECT 2\n  UNION ALL\n  SELECT x * 2 FROM n WHERE x < 16\n)\nSELECT x FROM n;",
+                "options": ["4", "3", "5", "16"],
+                "explanation": "Saem 2, 4, 8 e 16."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a descida pela rede de indicações:",
+                "template": "WITH RECURSIVE rede AS (SELECT id FROM alunos WHERE id = 2 UNION ALL SELECT a.id FROM alunos a JOIN ___ r ON a.___ = r.id) SELECT id FROM rede;",
+                "blanks": ["rede", "indicado_por"],
+                "extra": ["alunos", "cidade"],
+                "explanation": "A parte recursiva junta alunos com o que a CTE já encontrou."
+            },
+            {
+                "kind": "query",
+                "prompt": "Mostre o nome de todos os alunos indicados direta ou indiretamente pelo aluno de id 1 (sem incluir o próprio). Retorne apenas nome. Use alunos(id, nome, indicado_por).",
+                "dataset": "escola",
+                "starter": "WITH RECURSIVE rede AS (\n\n)\nSELECT nome FROM rede;",
+                "solution": "WITH RECURSIVE rede AS (SELECT id, nome FROM alunos WHERE indicado_por = 1 UNION ALL SELECT a.id, a.nome FROM alunos a JOIN rede r ON a.indicado_por = r.id) SELECT nome FROM rede;",
+                "hint": "O ponto de partida são os alunos com indicado_por = 1.",
+                "explanation": "A recursão acha os indicados dos indicados até não sobrar ninguém."
+            },
+            {
+                "kind": "query",
+                "prompt": "Usando uma CTE, mostre o titulo dos cursos com mais receita: some o preco do curso uma vez para cada matrícula e retorne titulo e receita apenas dos cursos com receita maior que 200. Use cursos(id, titulo, preco) e matriculas(curso_id).",
+                "dataset": "escola",
+                "starter": "WITH receita AS (\n\n)\nSELECT ",
+                "solution": "WITH receita AS (SELECT c.titulo, SUM(c.preco) AS total FROM cursos c JOIN matriculas m ON m.curso_id = c.id GROUP BY c.titulo) SELECT titulo, total FROM receita WHERE total > 200;",
+                "hint": "Na CTE, junte, agrupe por titulo e use SUM(c.preco).",
+                "explanation": "A CTE calcula a receita e o SELECT principal filtra o resultado."
+            }
+        ]
+    }
+]

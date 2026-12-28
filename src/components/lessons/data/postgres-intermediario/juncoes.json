@@ -1,0 +1,297 @@
+[
+    {
+        "id": "juncoes-1",
+        "intro": "O INNER JOIN combina linhas de duas tabelas e mantém só as que têm correspondência. Vamos usá-lo para cruzar alunos, cursos e matrículas.",
+        "theory": [
+            {
+                "title": "Combinando linhas",
+                "text": "O INNER JOIN compara as linhas das duas tabelas usando a condição do ON. Só sai no resultado o par em que a condição é verdadeira.",
+                "query": "SELECT alunos.nome, matriculas.curso_id, matriculas.nota FROM alunos INNER JOIN matriculas ON matriculas.aluno_id = alunos.id;"
+            },
+            {
+                "title": "Apelidos de tabela",
+                "text": "Você pode dar um apelido curto a cada tabela e usá-lo no resto da consulta. JOIN sozinho significa INNER JOIN.",
+                "query": "SELECT a.nome, m.nota FROM alunos AS a JOIN matriculas AS m ON m.aluno_id = a.id;"
+            },
+            {
+                "title": "Filtrando o resultado",
+                "text": "Depois de juntar, o WHERE filtra normalmente e pode usar colunas de qualquer uma das tabelas.",
+                "query": "SELECT a.nome, m.nota FROM alunos a JOIN matriculas m ON m.aluno_id = a.id WHERE m.nota >= 9;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Um curso sem nenhuma matrícula aparece num INNER JOIN entre cursos e matriculas?",
+                "options": [
+                    "Não, porque não há linha correspondente",
+                    "Sim, com a nota igual a zero",
+                    "Sim, com a nota NULL",
+                    "Só se houver um ORDER BY"
+                ],
+                "explanation": "O INNER JOIN descarta as linhas sem par."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete usando apelidos de tabela:",
+                "template": "SELECT c.titulo, m.nota FROM cursos ___ c JOIN matriculas m ___ m.curso_id = c.id;",
+                "blanks": ["AS", "ON"],
+                "extra": ["BY", "HAVING"],
+                "explanation": "AS dá o apelido (é opcional) e ON define a ligação."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "SELECT a.nome, m.nota",
+                    "FROM alunos a",
+                    "JOIN matriculas m",
+                    "ON m.curso_id = a.id;"
+                ],
+                "bug": 4,
+                "fix": "ON m.aluno_id = a.id;",
+                "explanation": "A chave que aponta para alunos.id é aluno_id, e não curso_id."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte a consulta das notas acima de 8:",
+                "items": [
+                    "SELECT a.nome, m.nota",
+                    "FROM alunos a",
+                    "JOIN matriculas m ON m.aluno_id = a.id",
+                    "WHERE m.nota > 8;"
+                ],
+                "explanation": "A ordem é SELECT, FROM, JOIN e depois WHERE."
+            },
+            {
+                "kind": "query",
+                "prompt": "Mostre o nome do aluno e a nota de cada matrícula do curso de id 1. Retorne as colunas nome e nota. Use alunos(id, nome) e matriculas(aluno_id, curso_id, nota).",
+                "dataset": "escola",
+                "starter": "SELECT a.nome, m.nota\nFROM alunos a\n",
+                "solution": "SELECT a.nome, m.nota FROM alunos a JOIN matriculas m ON m.aluno_id = a.id WHERE m.curso_id = 1;",
+                "hint": "Junte com ON m.aluno_id = a.id e filtre m.curso_id no WHERE.",
+                "explanation": "O JOIN traz o nome para cada matrícula e o WHERE deixa só as do curso 1."
+            }
+        ]
+    },
+    {
+        "id": "juncoes-2",
+        "intro": "As junções externas mantêm linhas sem par: LEFT guarda as da esquerda, RIGHT as da direita e FULL as dos dois lados.",
+        "theory": [
+            {
+                "title": "LEFT JOIN",
+                "text": "Todas as linhas da tabela da esquerda aparecem. Quando não há par, as colunas da direita vêm como NULL.",
+                "query": "SELECT c.titulo, m.aluno_id FROM cursos c LEFT JOIN matriculas m ON m.curso_id = c.id;"
+            },
+            {
+                "title": "RIGHT e FULL JOIN",
+                "text": "RIGHT JOIN mantém todas as linhas da tabela da direita. FULL JOIN mantém as linhas dos dois lados, preenchendo com NULL o que faltar.",
+                "code": "SELECT a.nome, m.curso_id\nFROM matriculas m\nRIGHT JOIN alunos a ON a.id = m.aluno_id;\n\nSELECT c.titulo, m.aluno_id\nFROM cursos c\nFULL JOIN matriculas m ON m.curso_id = c.id;"
+            },
+            {
+                "title": "Achando quem não tem par",
+                "text": "Faça um LEFT JOIN e filtre com IS NULL uma coluna da direita. Sobram só as linhas sem correspondência.",
+                "query": "SELECT c.titulo FROM cursos c LEFT JOIN matriculas m ON m.curso_id = c.id WHERE m.curso_id IS NULL;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada junção ao que ela mantém.",
+                "pairs": [
+                    {
+                        "left": "INNER JOIN",
+                        "right": "Somente os pares que combinam"
+                    },
+                    {
+                        "left": "LEFT JOIN",
+                        "right": "Tudo da tabela da esquerda"
+                    },
+                    {
+                        "left": "RIGHT JOIN",
+                        "right": "Tudo da tabela da direita"
+                    },
+                    { "left": "FULL JOIN", "right": "Tudo dos dois lados" }
+                ],
+                "explanation": "As externas preenchem com NULL o lado que não tem par."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual consulta devolve as mesmas linhas que esta?",
+                "code": "SELECT * FROM a RIGHT JOIN b ON a.id = b.a_id;",
+                "options": [
+                    "SELECT * FROM b LEFT JOIN a ON a.id = b.a_id;",
+                    "SELECT * FROM a LEFT JOIN b ON a.id = b.a_id;",
+                    "SELECT * FROM b INNER JOIN a ON a.id = b.a_id;",
+                    "SELECT * FROM a FULL JOIN b ON a.id = b.a_id;"
+                ],
+                "explanation": "Trocar as tabelas de lado transforma RIGHT em LEFT, com as mesmas linhas."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para listar os cursos sem matrícula:",
+                "template": "SELECT c.titulo FROM cursos c ___ JOIN matriculas m ON m.curso_id = c.id WHERE m.aluno_id ___ NULL;",
+                "blanks": ["LEFT", "IS"],
+                "extra": ["INNER", "="],
+                "explanation": "NULL se testa com IS NULL. A comparação = NULL nunca é verdadeira."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A consulta deveria manter todos os cursos, mesmo os sem nota 10. Ache o erro.",
+                "lines": [
+                    "SELECT c.titulo, m.nota",
+                    "FROM cursos c",
+                    "LEFT JOIN matriculas m ON m.curso_id = c.id",
+                    "WHERE m.nota = 10;"
+                ],
+                "bug": 4,
+                "fix": "AND m.nota = 10;",
+                "explanation": "No WHERE, o filtro elimina as linhas com NULL e desfaz o LEFT JOIN. Como parte do ON, todos os cursos permanecem."
+            },
+            {
+                "kind": "query",
+                "prompt": "Mostre o titulo de cada curso e o aluno_id das matrículas com nota maior ou igual a 9. Cursos sem nenhuma nota assim também devem aparecer, com aluno_id vazio. Retorne titulo e aluno_id. Use cursos(id, titulo) e matriculas(aluno_id, curso_id, nota).",
+                "dataset": "escola",
+                "starter": "SELECT c.titulo, m.aluno_id\nFROM cursos c\n",
+                "solution": "SELECT c.titulo, m.aluno_id FROM cursos c LEFT JOIN matriculas m ON m.curso_id = c.id AND m.nota >= 9;",
+                "hint": "Use LEFT JOIN e coloque o filtro da nota dentro do ON, com AND.",
+                "explanation": "O filtro no ON escolhe quais matrículas fazem par sem remover nenhum curso."
+            }
+        ]
+    },
+    {
+        "id": "juncoes-3",
+        "intro": "Uma tabela pode ser juntada com ela mesma (self join), e uma consulta pode encadear várias junções.",
+        "theory": [
+            {
+                "title": "Self join",
+                "text": "A coluna indicado_por de alunos guarda o id de outro aluno. Usando dois apelidos, a mesma tabela faz o papel de aluno e de quem indicou.",
+                "query": "SELECT a.nome AS aluno, i.nome AS indicador FROM alunos a JOIN alunos i ON i.id = a.indicado_por;"
+            },
+            {
+                "title": "Sem indicação",
+                "text": "Com LEFT JOIN, quem não foi indicado por ninguém também aparece, com o indicador vazio.",
+                "query": "SELECT a.nome AS aluno, i.nome AS indicador FROM alunos a LEFT JOIN alunos i ON i.id = a.indicado_por;"
+            },
+            {
+                "title": "Várias tabelas",
+                "text": "Cada JOIN acrescenta uma tabela e tem o seu próprio ON. A tabela matriculas liga alunos a cursos.",
+                "query": "SELECT a.nome, c.titulo, m.nota FROM matriculas m JOIN alunos a ON a.id = m.aluno_id JOIN cursos c ON c.id = m.curso_id;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Por que os apelidos são obrigatórios num self join?",
+                "options": [
+                    "Para distinguir as duas cópias da mesma tabela",
+                    "Para a consulta rodar mais rápido",
+                    "Para criar uma tabela nova no banco",
+                    "Para remover linhas repetidas"
+                ],
+                "explanation": "Sem apelidos, o banco não saberia de qual cópia é cada coluna."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o self join:",
+                "template": "SELECT a.nome, i.nome FROM alunos a JOIN ___ i ON i.id = a.___;",
+                "blanks": ["alunos", "indicado_por"],
+                "extra": ["matriculas", "id"],
+                "explanation": "A mesma tabela entra de novo e a ligação é pela coluna indicado_por."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte a consulta que une as três tabelas:",
+                "items": [
+                    "SELECT a.nome, c.titulo",
+                    "FROM alunos a",
+                    "JOIN matriculas m ON m.aluno_id = a.id",
+                    "JOIN cursos c ON c.id = m.curso_id;"
+                ],
+                "explanation": "A tabela m precisa entrar antes de ser usada no ON de cursos."
+            },
+            {
+                "kind": "query",
+                "prompt": "Mostre os alunos que foram indicados por alguém. Retorne duas colunas: o nome do aluno e o nome de quem o indicou, nesta ordem. Use alunos(id, nome, indicado_por).",
+                "dataset": "escola",
+                "starter": "SELECT a.nome, i.nome\nFROM alunos a\n",
+                "solution": "SELECT a.nome, i.nome FROM alunos a JOIN alunos i ON i.id = a.indicado_por;",
+                "hint": "Junte alunos com alunos, ligando i.id a a.indicado_por.",
+                "explanation": "O INNER JOIN deixa de fora quem tem indicado_por vazio."
+            }
+        ]
+    },
+    {
+        "id": "juncoes-desafio",
+        "intro": "Desafio: combine os tipos de junção para responder perguntas sobre a escola.",
+        "theory": [
+            {
+                "title": "Escolha a junção",
+                "text": "Precisa só do que tem par? INNER. Precisa de tudo de uma tabela, mesmo sem par? LEFT, com essa tabela no FROM."
+            },
+            {
+                "title": "Filtro no ON ou no WHERE",
+                "text": "No INNER JOIN, o resultado é o mesmo. No LEFT JOIN, o ON escolhe os pares e o WHERE elimina linhas do resultado.",
+                "query": "SELECT c.titulo, m.nota FROM cursos c LEFT JOIN matriculas m ON m.curso_id = c.id AND m.nota > 8;"
+            },
+            {
+                "title": "Junções externas em cadeia",
+                "text": "Se começar com LEFT JOIN, mantenha LEFT nas junções seguintes. Um INNER JOIN depois pode descartar as linhas com NULL.",
+                "query": "SELECT c.titulo, a.nome FROM cursos c LEFT JOIN matriculas m ON m.curso_id = c.id LEFT JOIN alunos a ON a.id = m.aluno_id;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que acontece com o curso sem matrículas nesta consulta?",
+                "code": "SELECT c.titulo, a.nome\nFROM cursos c\nLEFT JOIN matriculas m ON m.curso_id = c.id\nJOIN alunos a ON a.id = m.aluno_id;",
+                "options": [
+                    "Some, porque o segundo JOIN exige um aluno",
+                    "Aparece com o nome NULL",
+                    "Aparece uma vez para cada aluno",
+                    "A consulta dá erro"
+                ],
+                "explanation": "m.aluno_id é NULL para esse curso, e o INNER JOIN não encontra par."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro nesta consulta de três tabelas.",
+                "lines": [
+                    "SELECT a.nome, c.titulo",
+                    "FROM matriculas m",
+                    "JOIN alunos a ON a.id = m.aluno_id",
+                    "JOIN cursos c ON c.id = m.aluno_id;"
+                ],
+                "bug": 4,
+                "fix": "JOIN cursos c ON c.id = m.curso_id;",
+                "explanation": "A ligação com cursos é feita por curso_id."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para listar todos os alunos e quem os indicou:",
+                "template": "SELECT a.nome, i.nome FROM alunos a ___ JOIN alunos i ON ___.id = a.indicado_por;",
+                "blanks": ["LEFT", "i"],
+                "extra": ["INNER", "a"],
+                "explanation": "LEFT mantém os não indicados, e i é a cópia que representa o indicador."
+            },
+            {
+                "kind": "query",
+                "prompt": "Mostre o nome do aluno, o titulo do curso e a nota de cada matrícula de alunos da cidade Recife. Retorne nome, titulo e nota. Use alunos(id, nome, cidade), cursos(id, titulo) e matriculas(aluno_id, curso_id, nota).",
+                "dataset": "escola",
+                "starter": "SELECT a.nome, c.titulo, m.nota\nFROM matriculas m\n",
+                "solution": "SELECT a.nome, c.titulo, m.nota FROM matriculas m JOIN alunos a ON a.id = m.aluno_id JOIN cursos c ON c.id = m.curso_id WHERE a.cidade = 'Recife';",
+                "hint": "Dois JOINs a partir de matriculas e um WHERE na cidade.",
+                "explanation": "Cada matrícula ganha o nome e o título, e o WHERE fica só com Recife."
+            },
+            {
+                "kind": "query",
+                "prompt": "Mostre o titulo dos cursos que não têm nenhuma matrícula. Retorne apenas titulo. Use cursos(id, titulo) e matriculas(aluno_id, curso_id).",
+                "dataset": "escola",
+                "starter": "SELECT c.titulo\nFROM cursos c\n",
+                "solution": "SELECT c.titulo FROM cursos c LEFT JOIN matriculas m ON m.curso_id = c.id WHERE m.curso_id IS NULL;",
+                "hint": "LEFT JOIN e depois filtre as linhas sem par com IS NULL.",
+                "explanation": "Só o curso sem matrículas fica com as colunas de m vazias."
+            }
+        ]
+    }
+]

@@ -1,0 +1,313 @@
+[
+    {
+        "id": "regras-1",
+        "intro": "A chave primária identifica cada linha de forma única. O PostgreSQL pode gerar esses números sozinho, com SERIAL ou IDENTITY.",
+        "theory": [
+            {
+                "title": "PRIMARY KEY",
+                "text": "Uma coluna marcada como PRIMARY KEY não aceita valores repetidos nem vazios. Cada tabela tem no máximo uma chave primária.",
+                "code": "CREATE TABLE alunos (\n    id INTEGER PRIMARY KEY,\n    nome TEXT\n);",
+                "output": "CREATE TABLE"
+            },
+            {
+                "title": "IDENTITY",
+                "text": "Com GENERATED ALWAYS AS IDENTITY, o banco numera as linhas sozinho. É a forma do padrão SQL, recomendada em tabelas novas. Basta não informar o id no INSERT.",
+                "code": "CREATE TABLE cursos (\n    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n    titulo TEXT\n);\n\nINSERT INTO cursos (titulo) VALUES ('SQL') RETURNING id;",
+                "output": "CREATE TABLE\n id\n----\n  1\n(1 row)\n\nINSERT 0 1"
+            },
+            {
+                "title": "SERIAL",
+                "text": "SERIAL é a forma mais antiga e ainda muito usada: cria um número inteiro que aumenta sozinho. Ele sozinho não torna a coluna uma chave primária.",
+                "code": "CREATE TABLE turmas (\n    id SERIAL PRIMARY KEY,\n    nome TEXT\n);",
+                "output": "CREATE TABLE"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que uma chave primária garante?",
+                "options": [
+                    "Que cada linha tenha um valor único e preenchido",
+                    "Que a tabela fique sempre em ordem alfabética",
+                    "Que a coluna aceite valores repetidos",
+                    "Que os dados sejam apagados automaticamente"
+                ],
+                "explanation": "A chave primária é o identificador de cada linha."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para criar um id numerado automaticamente e usado como chave:",
+                "template": "id ___ ___ KEY",
+                "blanks": ["SERIAL", "PRIMARY"],
+                "extra": ["TEXT", "FOREIGN"],
+                "explanation": "SERIAL gera os números e PRIMARY KEY define a chave."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte a definição de um id numerado automaticamente:",
+                "items": [
+                    "id INTEGER",
+                    "GENERATED",
+                    "ALWAYS",
+                    "AS",
+                    "IDENTITY"
+                ],
+                "explanation": "Vêm o nome e o tipo da coluna, seguidos de GENERATED ALWAYS AS IDENTITY."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A chave da tabela deve ser o id. Encontre a linha com erro.",
+                "lines": [
+                    "CREATE TABLE pets (",
+                    "    id SERIAL PRIMARY KEY,",
+                    "    nome TEXT PRIMARY KEY",
+                    ");"
+                ],
+                "bug": 3,
+                "fix": "    nome TEXT",
+                "explanation": "Uma tabela não pode ter duas chaves primárias definidas separadamente."
+            }
+        ]
+    },
+    {
+        "id": "regras-2",
+        "intro": "Restrições protegem os dados: NOT NULL exige um valor, UNIQUE impede repetição e DEFAULT preenche quando nada é informado.",
+        "theory": [
+            {
+                "title": "NOT NULL",
+                "text": "NULL significa sem valor. Com NOT NULL, o banco recusa uma linha que deixe a coluna vazia.",
+                "code": "CREATE TABLE usuarios (\n    nome TEXT NOT NULL,\n    email TEXT UNIQUE,\n    ativo BOOLEAN DEFAULT TRUE\n);\n\nINSERT INTO usuarios (email) VALUES ('a@ex.com');",
+                "output": "CREATE TABLE\nERROR:  null value in column \"nome\" of relation \"usuarios\" violates not-null constraint"
+            },
+            {
+                "title": "UNIQUE",
+                "text": "UNIQUE impede dois valores iguais, como o mesmo e-mail em duas contas. Por padrão, várias linhas ainda podem ficar com NULL nessa coluna.",
+                "code": "INSERT INTO usuarios (nome, email) VALUES ('Ana', 'a@ex.com');\nINSERT INTO usuarios (nome, email) VALUES ('Bia', 'a@ex.com');",
+                "output": "INSERT 0 1\nERROR:  duplicate key value violates unique constraint \"usuarios_email_key\""
+            },
+            {
+                "title": "DEFAULT",
+                "text": "O DEFAULT é usado quando a coluna não aparece no INSERT.",
+                "code": "SELECT nome, ativo FROM usuarios;",
+                "output": " nome | ativo\n------+-------\n Ana  | t\n(1 row)"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada restrição ao que ela faz.",
+                "pairs": [
+                    {
+                        "left": "NOT NULL",
+                        "right": "Exige que haja um valor"
+                    },
+                    {
+                        "left": "UNIQUE",
+                        "right": "Impede valores repetidos"
+                    },
+                    {
+                        "left": "DEFAULT",
+                        "right": "Define o valor usado na falta de outro"
+                    },
+                    {
+                        "left": "PRIMARY KEY",
+                        "right": "Identifica cada linha da tabela"
+                    }
+                ],
+                "explanation": "Essas regras são conferidas pelo banco a cada gravação."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete: o login é obrigatório e único, e os pontos começam em zero.",
+                "template": "login TEXT ___ NULL ___,\npontos INTEGER ___ 0",
+                "blanks": ["NOT", "UNIQUE", "DEFAULT"],
+                "extra": ["SET", "VALUES"],
+                "explanation": "NOT NULL torna obrigatório, UNIQUE impede repetição e DEFAULT define o valor inicial."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual valor fica em status?",
+                "code": "-- status TEXT DEFAULT 'novo'\nINSERT INTO pedidos (cliente) VALUES ('Lia');",
+                "options": [
+                    "'novo'",
+                    "NULL",
+                    "'Lia'",
+                    "Nenhum, o comando dá erro"
+                ],
+                "explanation": "Como status não foi informado, o banco usa o valor padrão."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A tabela tem sku TEXT UNIQUE. Qual linha causa o erro?",
+                "lines": [
+                    "INSERT INTO itens (sku) VALUES ('A1');",
+                    "INSERT INTO itens (sku) VALUES ('B2');",
+                    "INSERT INTO itens (sku) VALUES ('A1');"
+                ],
+                "bug": 3,
+                "fix": "INSERT INTO itens (sku) VALUES ('C3');",
+                "explanation": "O valor 'A1' já foi usado, e a coluna não aceita repetidos."
+            }
+        ]
+    },
+    {
+        "id": "regras-3",
+        "intro": "A chave estrangeira liga uma tabela a outra e impede referências a linhas que não existem.",
+        "theory": [
+            {
+                "title": "Ligando tabelas",
+                "text": "Cada pedido pertence a um cliente. A coluna cliente_id guarda o id do cliente, e o REFERENCES diz qual tabela e coluna são apontadas.",
+                "code": "CREATE TABLE clientes (\n    id SERIAL PRIMARY KEY,\n    nome TEXT\n);\n\nCREATE TABLE pedidos (\n    id SERIAL PRIMARY KEY,\n    cliente_id INTEGER REFERENCES clientes (id)\n);",
+                "output": "CREATE TABLE\nCREATE TABLE"
+            },
+            {
+                "title": "O banco protege a ligação",
+                "text": "Tentar criar um pedido para um cliente que não existe gera erro. Também não é possível apagar um cliente que ainda tem pedidos.",
+                "code": "INSERT INTO pedidos (cliente_id) VALUES (99);",
+                "output": "ERROR:  insert or update on table \"pedidos\" violates foreign key constraint \"pedidos_cliente_id_fkey\""
+            },
+            {
+                "title": "ON DELETE CASCADE",
+                "text": "Se fizer sentido apagar os filhos junto com o pai, use ON DELETE CASCADE. Use com atenção, pois uma exclusão pode remover muitas linhas.",
+                "code": "cliente_id INTEGER\n    REFERENCES clientes (id) ON DELETE CASCADE"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete para ligar o livro ao autor:",
+                "template": "autor_id INTEGER ___ autores (___)",
+                "blanks": ["REFERENCES", "id"],
+                "extra": ["DEFAULT", "autor_id"],
+                "explanation": "REFERENCES aponta para a tabela autores e, nela, para a coluna id."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Só existem os autores de id 1 e 2. O que acontece ao inserir um livro com autor_id 7, sendo autor_id uma chave estrangeira?",
+                "options": [
+                    "O PostgreSQL recusa e mostra um erro",
+                    "O autor 7 é criado automaticamente",
+                    "O livro é gravado com autor_id 2",
+                    "O livro é gravado normalmente"
+                ],
+                "explanation": "A chave estrangeira só aceita valores que existam na tabela apontada."
+            },
+            {
+                "kind": "order",
+                "prompt": "Crie as duas tabelas, depois insira os dados e consulte no final:",
+                "items": [
+                    "CREATE TABLE times (id INTEGER PRIMARY KEY);",
+                    "CREATE TABLE atletas (time_id INTEGER REFERENCES times (id));",
+                    "INSERT INTO times (id) VALUES (1);",
+                    "INSERT INTO atletas (time_id) VALUES (1);",
+                    "SELECT * FROM atletas;"
+                ],
+                "explanation": "A tabela apontada é criada antes, e o time precisa existir antes do atleta."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Com ON DELETE CASCADE nos comentários, o que acontece ao apagar uma publicação?",
+                "options": [
+                    "Os comentários dela também são apagados",
+                    "A exclusão é sempre recusada",
+                    "Os comentários passam para outra publicação",
+                    "A tabela de comentários é removida"
+                ],
+                "explanation": "O CASCADE apaga as linhas que dependiam da linha removida."
+            }
+        ]
+    },
+    {
+        "id": "regras-desafio",
+        "intro": "Desafio final: monte tabelas com regras que protegem os dados.",
+        "theory": [
+            {
+                "title": "Revisão: chave primária",
+                "text": "PRIMARY KEY identifica cada linha. SERIAL e IDENTITY geram os números sozinhos."
+            },
+            {
+                "title": "Revisão: restrições",
+                "text": "NOT NULL exige valor, UNIQUE impede repetição e DEFAULT preenche o que não foi informado."
+            },
+            {
+                "title": "Revisão: tudo junto",
+                "text": "A chave estrangeira usa REFERENCES para ligar as tabelas.",
+                "code": "CREATE TABLE matriculas (\n    id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n    aluno_id INTEGER NOT NULL REFERENCES alunos (id),\n    feita_em DATE NOT NULL DEFAULT CURRENT_DATE\n);"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete a tabela de livros:",
+                "template": "CREATE TABLE livros (\n    id SERIAL ___ KEY,\n    isbn TEXT ___,\n    autor_id INTEGER ___ autores (id)\n);",
+                "blanks": ["PRIMARY", "UNIQUE", "REFERENCES"],
+                "extra": ["FROM", "VALUES"],
+                "explanation": "A chave primária identifica o livro, o ISBN não se repete e o autor vem de outra tabela."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "CREATE TABLE contas (",
+                    "    id SERIAL PRIMARY KEY,",
+                    "    email TEXT NOT EMPTY,",
+                    "    criada_em TIMESTAMPTZ DEFAULT now()",
+                    ");"
+                ],
+                "bug": 3,
+                "fix": "    email TEXT NOT NULL,",
+                "explanation": "A restrição que exige um valor se chama NOT NULL."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada necessidade à solução.",
+                "pairs": [
+                    {
+                        "left": "Número gerado para cada linha",
+                        "right": "IDENTITY"
+                    },
+                    {
+                        "left": "CPF que não pode repetir",
+                        "right": "UNIQUE"
+                    },
+                    {
+                        "left": "Nome obrigatório",
+                        "right": "NOT NULL"
+                    },
+                    {
+                        "left": "Status inicial automático",
+                        "right": "DEFAULT"
+                    },
+                    {
+                        "left": "Ligação com outra tabela",
+                        "right": "REFERENCES"
+                    }
+                ],
+                "explanation": "Cada regra resolve um problema diferente de consistência."
+            },
+            {
+                "kind": "choice",
+                "prompt": "A coluna é nivel INTEGER NOT NULL DEFAULT 1. O que acontece neste comando?",
+                "code": "INSERT INTO jogadores (nivel) VALUES (NULL);",
+                "options": [
+                    "Dá erro, porque NULL foi informado explicitamente",
+                    "Grava 1, o valor padrão",
+                    "Grava NULL sem problema",
+                    "Grava 0"
+                ],
+                "explanation": "O DEFAULT só vale quando a coluna é omitida. O NULL escrito à mão viola o NOT NULL."
+            },
+            {
+                "kind": "order",
+                "prompt": "Crie as duas tabelas e só depois cadastre a categoria e o produto dela:",
+                "items": [
+                    "CREATE TABLE categorias (id INTEGER PRIMARY KEY);",
+                    "CREATE TABLE produtos (categoria_id INTEGER REFERENCES categorias);",
+                    "INSERT INTO categorias (id) VALUES (5);",
+                    "INSERT INTO produtos (categoria_id) VALUES (5);"
+                ],
+                "explanation": "A categoria precisa existir antes do produto que aponta para ela."
+            }
+        ]
+    }
+]

@@ -1,0 +1,349 @@
+[
+    {
+        "id": "seguranca-1",
+        "intro": "Roles representam usuários e grupos. GRANT e REVOKE controlam o que cada uma pode fazer.",
+        "theory": [
+            {
+                "title": "Roles",
+                "text": "Uma role com LOGIN pode se conectar. Sem LOGIN, costuma servir de grupo, do qual outras roles são membros.",
+                "code": "CREATE ROLE leitura NOLOGIN;\nCREATE ROLE ana LOGIN;\nGRANT leitura TO ana;"
+            },
+            {
+                "title": "GRANT",
+                "text": "Para ler uma tabela, a role precisa de USAGE no schema e SELECT na tabela. ALL TABLES vale só para as que já existem.",
+                "code": "GRANT USAGE ON SCHEMA vendas TO leitura;\nGRANT SELECT ON ALL TABLES\n  IN SCHEMA vendas TO leitura;"
+            },
+            {
+                "title": "REVOKE e padrões",
+                "text": "REVOKE retira permissões. ALTER DEFAULT PRIVILEGES define o que vale para objetos criados no futuro pela role que o executa (ou indicada em FOR ROLE).",
+                "code": "REVOKE DELETE ON pedidos FROM app;\n\nALTER DEFAULT PRIVILEGES IN SCHEMA vendas\n  GRANT SELECT ON TABLES TO leitura;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete para permitir ler e inserir, sem alterar nem apagar:",
+                "template": "___ SELECT, INSERT ___ pedidos TO app;",
+                "blanks": ["GRANT", "ON"],
+                "extra": ["REVOKE", "IN", "ALLOW"],
+                "explanation": "A forma é GRANT privilégios ON objeto TO role."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o princípio do menor privilégio?",
+                "options": [
+                    "Dar a cada role só o que ela precisa",
+                    "Usar o superusuário na aplicação",
+                    "Criar uma única role para todos",
+                    "Dar ALL e revogar quando houver problema"
+                ],
+                "explanation": "Assim, um erro ou invasão causa menos estrago."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O comando deveria retirar o UPDATE da role, mas dá erro. Encontre a linha.",
+                "lines": ["REVOKE UPDATE", "ON clientes", "TO suporte;"],
+                "bug": 3,
+                "fix": "FROM suporte;",
+                "explanation": "GRANT usa TO e REVOKE usa FROM."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene os comandos para criar um grupo de leitura e incluir um usuário:",
+                "items": [
+                    "CREATE ROLE relatorios NOLOGIN;",
+                    "GRANT SELECT ON vendas TO relatorios;",
+                    "CREATE ROLE bia LOGIN;",
+                    "GRANT relatorios TO bia;"
+                ],
+                "explanation": "O grupo é criado e recebe a permissão; depois o usuário é criado e entra no grupo."
+            },
+            {
+                "kind": "choice",
+                "prompt": "A role tem SELECT na tabela fin.notas, mas recebe \"permission denied for schema fin\". O que falta?",
+                "options": [
+                    "GRANT USAGE ON SCHEMA fin",
+                    "GRANT CREATE ON DATABASE",
+                    "Tornar a role superusuária",
+                    "Criar um índice na tabela"
+                ],
+                "explanation": "Sem USAGE no schema não é possível acessar os objetos dele."
+            }
+        ]
+    },
+    {
+        "id": "seguranca-2",
+        "intro": "Row Level Security (RLS) controla quais linhas cada role pode ver ou alterar.",
+        "theory": [
+            {
+                "title": "Ligar o RLS",
+                "text": "Com RLS ligado e sem política, nada é visível para quem está sujeito a ele. O dono da tabela fica de fora, a não ser com FORCE.",
+                "code": "ALTER TABLE notas\n  ENABLE ROW LEVEL SECURITY;\n\nALTER TABLE notas\n  FORCE ROW LEVEL SECURITY;"
+            },
+            {
+                "title": "USING",
+                "text": "A política diz quais linhas existentes a role enxerga ou pode afetar.",
+                "code": "CREATE POLICY notas_do_dono ON notas\n  FOR SELECT TO app\n  USING (dono = current_user);"
+            },
+            {
+                "title": "WITH CHECK",
+                "text": "Valida a linha nova em INSERT e UPDATE, impedindo gravar em nome de outra pessoa. Superusuários e roles com BYPASSRLS ignoram o RLS.",
+                "code": "CREATE POLICY notas_inserir ON notas\n  FOR INSERT TO app\n  WITH CHECK (dono = current_user);"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O RLS foi ligado em uma tabela sem nenhuma política. O que um usuário comum com SELECT vê?",
+                "options": [
+                    "Nenhuma linha",
+                    "Todas as linhas",
+                    "Um erro de sintaxe",
+                    "Só a primeira linha"
+                ],
+                "explanation": "O padrão é negar: sem política, nenhuma linha passa."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada item ao seu papel.",
+                "pairs": [
+                    {
+                        "left": "USING",
+                        "right": "Filtra linhas já existentes"
+                    },
+                    {
+                        "left": "WITH CHECK",
+                        "right": "Valida linhas novas"
+                    },
+                    {
+                        "left": "ENABLE ROW LEVEL SECURITY",
+                        "right": "Liga o controle por linha"
+                    },
+                    {
+                        "left": "BYPASSRLS",
+                        "right": "Permite ignorar as políticas"
+                    }
+                ],
+                "explanation": "As políticas combinam filtro de leitura e validação de escrita."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para que cada usuário veja só os próprios pedidos:",
+                "template": "CREATE ___ p ON pedidos FOR SELECT ___ (cliente = current_user);",
+                "blanks": ["POLICY", "USING"],
+                "extra": ["RULE", "WHERE", "GRANT"],
+                "explanation": "A política é criada com CREATE POLICY, e a condição de leitura vai em USING."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A política de inserção dá erro ao ser criada. Encontre a linha.",
+                "lines": [
+                    "CREATE POLICY inserir ON posts",
+                    "FOR INSERT",
+                    "USING (autor = current_user);"
+                ],
+                "bug": 3,
+                "fix": "WITH CHECK (autor = current_user);",
+                "explanation": "Políticas FOR INSERT só aceitam WITH CHECK, porque não há linha anterior a filtrar."
+            },
+            {
+                "kind": "choice",
+                "prompt": "A política permite ler a linha. A role ainda precisa de GRANT SELECT na tabela?",
+                "options": [
+                    "Sim, o RLS não concede privilégios",
+                    "Não, a política substitui o GRANT",
+                    "Só se a tabela tiver índice",
+                    "Só para superusuários"
+                ],
+                "explanation": "Primeiro vem a permissão na tabela; o RLS apenas restringe as linhas."
+            }
+        ]
+    },
+    {
+        "id": "seguranca-3",
+        "intro": "SQL injection acontece quando um texto digitado vira parte do comando. A defesa é enviar valores como parâmetros.",
+        "theory": [
+            {
+                "title": "O problema",
+                "text": "Concatenar a entrada permite que ela mude a lógica da consulta.",
+                "code": "const sql = \"SELECT * FROM users \" +\n  \"WHERE email = '\" + email + \"'\";\n// email = \"' OR '1'='1\"",
+                "output": "SELECT * FROM users WHERE email = '' OR '1'='1'"
+            },
+            {
+                "title": "Parâmetros",
+                "text": "Com $1, $2..., o comando e os valores seguem separados. O valor nunca é interpretado como SQL.",
+                "code": "await client.query(\n  \"SELECT * FROM users WHERE email = $1\",\n  [email],\n);"
+            },
+            {
+                "title": "Nomes de colunas",
+                "text": "Parâmetros só substituem valores, não nomes de tabela ou coluna. Para eles, use uma lista de opções permitidas; em PL/pgSQL, format com %I e valores via USING.",
+                "code": "EXECUTE format(\n  'SELECT count(*) FROM %I WHERE cidade = $1',\n  p_tabela)\nINTO v_total\nUSING p_cidade;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual código está protegido contra SQL injection?",
+                "options": [
+                    "query('SELECT * FROM u WHERE id = $1', [id])",
+                    "query('SELECT * FROM u WHERE id = ' + id)",
+                    "query(`SELECT * FROM u WHERE id = ${id}`)",
+                    "query(\"SELECT * FROM u WHERE id = '\" + id + \"'\")"
+                ],
+                "explanation": "Só a primeira envia o valor separado do comando."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a consulta parametrizada com dois valores:",
+                "template": "client.query(\"SELECT * FROM contas WHERE email = ___ AND ativa = ___\", [email, ativa]);",
+                "blanks": ["$1", "$2"],
+                "extra": ["?", "%s", "$0"],
+                "explanation": "No PostgreSQL os parâmetros são numerados a partir de $1, na ordem do array."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Uma linha abre brecha para SQL injection. Encontre-a.",
+                "lines": [
+                    "const nome = req.query.nome;",
+                    "const sql = \"SELECT * FROM produtos WHERE nome = '\" + nome + \"'\";",
+                    "const res = await client.query(sql);"
+                ],
+                "bug": 2,
+                "fix": "const sql = { text: \"SELECT * FROM produtos WHERE nome = $1\", values: [nome] };",
+                "explanation": "O texto do usuário foi concatenado no comando. Ele deve ir como parâmetro."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O usuário escolhe a coluna de ordenação. Qual é a forma segura?",
+                "options": [
+                    "Aceitar só nomes de uma lista fixa",
+                    "Passar o nome como $1 no ORDER BY",
+                    "Concatenar depois de remover espaços",
+                    "Confiar na validação do navegador"
+                ],
+                "explanation": "Um parâmetro no ORDER BY seria tratado como valor, não como coluna. A lista de permitidos resolve."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada recurso ao que ele protege em SQL dinâmico.",
+                "pairs": [
+                    {
+                        "left": "$1 com USING",
+                        "right": "Valores enviados separados"
+                    },
+                    {
+                        "left": "format com %I",
+                        "right": "Nomes de tabelas e colunas"
+                    },
+                    {
+                        "left": "format com %L",
+                        "right": "Valores citados como literais"
+                    }
+                ],
+                "explanation": "%I cita identificadores e %L cita literais. Para valores, prefira parâmetros."
+            }
+        ]
+    },
+    {
+        "id": "seguranca-desafio",
+        "intro": "Desafio: combine permissões, RLS e consultas seguras.",
+        "theory": [
+            {
+                "title": "Usuário da aplicação",
+                "text": "Nas aplicações web, todos costumam usar a mesma role. O usuário atual pode ser informado em uma configuração local da transação, definida só pelo servidor.",
+                "code": "BEGIN;\nSELECT set_config('app.usuario_id', $1, true);\nSELECT * FROM tarefas;\nCOMMIT;"
+            },
+            {
+                "title": "Política com a configuração",
+                "text": "A política lê o valor com current_setting. O true faz devolver NULL, e não erro, se a configuração não existir.",
+                "code": "CREATE POLICY so_minhas ON tarefas\n  USING (usuario_id::text =\n    current_setting('app.usuario_id', true));"
+            },
+            {
+                "title": "SECURITY DEFINER",
+                "text": "A função roda com os privilégios do dono. Fixe o search_path e limite quem pode executá-la.",
+                "code": "CREATE FUNCTION total_vendas()\nRETURNS numeric LANGUAGE sql\nSECURITY DEFINER\nSET search_path = public, pg_temp\nAS $$ SELECT SUM(valor) FROM vendas $$;\n\nREVOKE EXECUTE ON FUNCTION total_vendas()\n  FROM PUBLIC;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "A política usa app.usuario_id e a configuração não foi definida. O que a consulta devolve?",
+                "code": "USING (usuario_id::text =\n  current_setting('app.usuario_id', true))",
+                "options": [
+                    "Nenhuma linha",
+                    "Todas as linhas",
+                    "As linhas do usuário 1",
+                    "As linhas do superusuário"
+                ],
+                "explanation": "current_setting devolve NULL, a comparação não é verdadeira e nada passa."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o que o servidor faz a cada requisição autenticada:",
+                "items": [
+                    "Validar o token de login",
+                    "Abrir a transação com BEGIN",
+                    "Definir app.usuario_id com set_config",
+                    "Executar as consultas",
+                    "Encerrar com COMMIT"
+                ],
+                "explanation": "A identidade é verificada antes e vale somente dentro da transação."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para retirar de todos o direito de executar a função:",
+                "template": "___ EXECUTE ON FUNCTION apagar_conta(int) FROM ___;",
+                "blanks": ["REVOKE", "PUBLIC"],
+                "extra": ["GRANT", "DROP", "ALL"],
+                "explanation": "Por padrão, PUBLIC pode executar funções novas, por isso se revoga."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A política permite gravar tarefas em nome de outra pessoa. Encontre a linha.",
+                "lines": [
+                    "CREATE POLICY editar ON tarefas",
+                    "FOR UPDATE",
+                    "USING (dono = current_user)",
+                    "WITH CHECK (true);"
+                ],
+                "bug": 4,
+                "fix": "WITH CHECK (dono = current_user);",
+                "explanation": "WITH CHECK (true) aceita qualquer linha nova, inclusive com outro dono."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada risco à defesa principal.",
+                "pairs": [
+                    {
+                        "left": "Entrada virando parte do comando",
+                        "right": "Consulta parametrizada"
+                    },
+                    {
+                        "left": "Usuário vendo linhas alheias",
+                        "right": "Row Level Security"
+                    },
+                    {
+                        "left": "Aplicação podendo apagar tabelas",
+                        "right": "Role com privilégios mínimos"
+                    },
+                    {
+                        "left": "Função privilegiada usando objetos falsos",
+                        "right": "search_path fixo"
+                    }
+                ],
+                "explanation": "Segurança se faz em camadas."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Por que a aplicação não deve se conectar como superusuário?",
+                "options": [
+                    "Ele ignora o RLS e tem acesso total",
+                    "Ele não consegue fazer SELECT",
+                    "Ele não aceita parâmetros",
+                    "Ele não pode abrir transações"
+                ],
+                "explanation": "Uma falha na aplicação daria controle total do banco, sem as políticas por linha."
+            }
+        ]
+    }
+]

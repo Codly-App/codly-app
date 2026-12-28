@@ -1,0 +1,288 @@
+[
+    {
+        "id": "ordem-1",
+        "intro": "O ORDER BY ordena o resultado. ASC é crescente (o padrão) e DESC é decrescente.",
+        "theory": [
+            {
+                "title": "Ordenando",
+                "text": "Sem ORDER BY, o banco não garante nenhuma ordem. Informe a coluna que deve guiar a ordenação.",
+                "code": "SELECT nome, idade FROM alunos\nORDER BY idade;",
+                "output": " nome  | idade\n-------+-------\n Carla |    19\n Ana   |    20\n Bruno |    25\n(3 rows)"
+            },
+            {
+                "title": "Do maior para o menor",
+                "text": "Acrescente DESC depois da coluna. Em textos, a ordem crescente é a alfabética.",
+                "code": "SELECT nome, idade FROM alunos\nORDER BY idade DESC;",
+                "output": " nome  | idade\n-------+-------\n Bruno |    25\n Ana   |    20\n Carla |    19\n(3 rows)"
+            },
+            {
+                "title": "Mais de uma coluna",
+                "text": "A segunda coluna desempata quando a primeira tem valores iguais. Cada uma pode ter sua própria direção. O ORDER BY vem depois do WHERE.",
+                "code": "SELECT nome, cidade, idade FROM alunos\nWHERE idade > 18\nORDER BY cidade ASC, idade DESC;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual consulta mostra os produtos do mais caro para o mais barato?",
+                "options": [
+                    "SELECT * FROM produtos ORDER BY preco DESC;",
+                    "SELECT * FROM produtos ORDER BY preco ASC;",
+                    "SELECT * FROM produtos ORDER BY preco;",
+                    "SELECT * FROM produtos WHERE preco DESC;"
+                ],
+                "explanation": "DESC ordena do maior valor para o menor."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para listar os nomes em ordem alfabética invertida:",
+                "template": "SELECT nome FROM alunos\n___ ___ nome ___;",
+                "blanks": ["ORDER", "BY", "DESC"],
+                "extra": ["ASC", "WHERE"],
+                "explanation": "ORDER BY nome DESC vai de Z até A."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "SELECT titulo, ano",
+                    "FROM filmes",
+                    "WHERE ano > 2000",
+                    "ORDER BY ano DOWN;"
+                ],
+                "bug": 4,
+                "fix": "ORDER BY ano DESC;",
+                "explanation": "A ordem decrescente se escreve com DESC. Não existe DOWN no ORDER BY."
+            },
+            {
+                "kind": "choice",
+                "prompt": "As idades são 30, 15 e 22. Em que ordem elas aparecem?",
+                "code": "SELECT idade FROM pessoas ORDER BY idade;",
+                "options": [
+                    "15, 22, 30",
+                    "30, 22, 15",
+                    "30, 15, 22",
+                    "15, 30, 22"
+                ],
+                "explanation": "Sem DESC, a ordem é crescente."
+            }
+        ]
+    },
+    {
+        "id": "ordem-2",
+        "intro": "O LIMIT define quantas linhas trazer e o OFFSET pula linhas do começo. Juntos, eles permitem dividir o resultado em páginas.",
+        "theory": [
+            {
+                "title": "LIMIT",
+                "text": "Traz no máximo a quantidade pedida. Combinado com ORDER BY, serve para rankings, como os 3 maiores.",
+                "code": "SELECT nome, pontos FROM jogadores\nORDER BY pontos DESC\nLIMIT 3;",
+                "output": " nome | pontos\n------+--------\n Lia  |     90\n Noa  |     75\n Iara |     60\n(3 rows)"
+            },
+            {
+                "title": "OFFSET",
+                "text": "Pula as primeiras linhas antes de começar a mostrar. Aqui pulamos a primeira colocação.",
+                "code": "SELECT nome, pontos FROM jogadores\nORDER BY pontos DESC\nLIMIT 2 OFFSET 1;",
+                "output": " nome | pontos\n------+--------\n Noa  |     75\n Iara |     60\n(2 rows)"
+            },
+            {
+                "title": "Páginas",
+                "text": "Com 10 itens por página, a página 1 usa OFFSET 0, a página 2 usa OFFSET 10 e a página 3 usa OFFSET 20. Use sempre ORDER BY para as páginas não se misturarem.",
+                "code": "SELECT titulo FROM livros\nORDER BY titulo\nLIMIT 10 OFFSET 20;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete para trazer os 5 produtos mais baratos:",
+                "template": "SELECT nome FROM produtos\nORDER BY preco ___\n___ 5;",
+                "blanks": ["ASC", "LIMIT"],
+                "extra": ["DESC", "OFFSET"],
+                "explanation": "A ordem crescente coloca os mais baratos primeiro e o LIMIT corta em 5."
+            },
+            {
+                "kind": "choice",
+                "prompt": "A tabela numeros tem os valores de 1 a 10. O que esta consulta mostra?",
+                "code": "SELECT n FROM numeros\nORDER BY n\nLIMIT 3 OFFSET 4;",
+                "options": ["5, 6 e 7", "4, 5 e 6", "3, 4, 5 e 6", "1, 2 e 3"],
+                "explanation": "O OFFSET pula 1, 2, 3 e 4. O LIMIT pega os 3 seguintes."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Cada página tem 20 itens. Qual trecho busca a terceira página?",
+                "options": [
+                    "LIMIT 20 OFFSET 40",
+                    "LIMIT 20 OFFSET 60",
+                    "LIMIT 3 OFFSET 20",
+                    "LIMIT 40 OFFSET 20"
+                ],
+                "explanation": "É preciso pular as duas primeiras páginas, ou seja, 40 itens."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro. Queremos as 10 notícias mais recentes.",
+                "lines": [
+                    "SELECT titulo",
+                    "FROM noticias",
+                    "ORDER BY publicada_em ASC",
+                    "LIMIT 10;"
+                ],
+                "bug": 3,
+                "fix": "ORDER BY publicada_em DESC",
+                "explanation": "Para ver as mais recentes primeiro, a data precisa estar em ordem decrescente."
+            }
+        ]
+    },
+    {
+        "id": "ordem-3",
+        "intro": "O DISTINCT remove linhas repetidas do resultado, sem alterar a tabela.",
+        "theory": [
+            {
+                "title": "O problema das repetições",
+                "text": "Ao pedir só a cidade, ela aparece uma vez para cada aluno.",
+                "code": "SELECT cidade FROM alunos;",
+                "output": " cidade\n--------\n Natal\n Recife\n Natal\n(3 rows)"
+            },
+            {
+                "title": "DISTINCT",
+                "text": "Escreva DISTINCT logo depois do SELECT para ver cada valor uma única vez. Combine com ORDER BY para organizar.",
+                "code": "SELECT DISTINCT cidade FROM alunos\nORDER BY cidade;",
+                "output": " cidade\n--------\n Natal\n Recife\n(2 rows)"
+            },
+            {
+                "title": "Várias colunas",
+                "text": "Com mais de uma coluna, o DISTINCT considera a combinação: a linha só é repetida se todos os valores forem iguais.",
+                "code": "SELECT DISTINCT cidade, idade FROM alunos;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete para listar cada categoria uma só vez:",
+                "template": "SELECT ___ categoria ___ produtos;",
+                "blanks": ["DISTINCT", "FROM"],
+                "extra": ["LIMIT", "WHERE"],
+                "explanation": "DISTINCT vem logo depois do SELECT e remove as repetições."
+            },
+            {
+                "kind": "choice",
+                "prompt": "A coluna cor tem: azul, verde, azul, azul, verde. Quantas linhas voltam?",
+                "code": "SELECT DISTINCT cor FROM carros;",
+                "options": ["2", "5", "3", "1"],
+                "explanation": "Só existem dois valores diferentes: azul e verde."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte a consulta das cidades sem repetição, em ordem alfabética:",
+                "items": [
+                    "SELECT",
+                    "DISTINCT",
+                    "cidade",
+                    "FROM clientes",
+                    "ORDER BY",
+                    "cidade;"
+                ],
+                "explanation": "DISTINCT acompanha o SELECT e o ORDER BY fica no final."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "SELECT autor DISTINCT",
+                    "FROM livros",
+                    "ORDER BY autor;"
+                ],
+                "bug": 1,
+                "fix": "SELECT DISTINCT autor",
+                "explanation": "O DISTINCT vem antes das colunas."
+            }
+        ]
+    },
+    {
+        "id": "ordem-desafio",
+        "intro": "Desafio: ordene, limite e remova repetições.",
+        "theory": [
+            {
+                "title": "Revisão: ORDER BY",
+                "text": "ASC é crescente e é o padrão. DESC é decrescente. Uma segunda coluna desempata."
+            },
+            {
+                "title": "Revisão: LIMIT e OFFSET",
+                "text": "LIMIT diz quantas linhas trazer e OFFSET quantas pular."
+            },
+            {
+                "title": "A ordem das partes",
+                "text": "Uma consulta completa segue esta sequência: SELECT, FROM, WHERE, ORDER BY, LIMIT e OFFSET.",
+                "code": "SELECT DISTINCT ano\nFROM filmes\nWHERE ano >= 2000\nORDER BY ano DESC\nLIMIT 5;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "order",
+                "prompt": "Coloque as partes da consulta na ordem correta:",
+                "items": [
+                    "SELECT nome",
+                    "FROM alunos",
+                    "WHERE idade > 17",
+                    "ORDER BY nome",
+                    "LIMIT 10;"
+                ],
+                "explanation": "A sequência é SELECT, FROM, WHERE, ORDER BY e LIMIT."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para descobrir o segundo maior salário diferente:",
+                "template": "SELECT ___ salario FROM equipe\nORDER BY salario ___\nLIMIT 1 ___ 1;",
+                "blanks": ["DISTINCT", "DESC", "OFFSET"],
+                "extra": ["ASC", "WHERE"],
+                "explanation": "Removemos repetidos, ordenamos do maior para o menor e pulamos o primeiro."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada trecho ao seu efeito.",
+                "pairs": [
+                    {
+                        "left": "ORDER BY preco",
+                        "right": "Do menor preço para o maior"
+                    },
+                    {
+                        "left": "ORDER BY preco DESC",
+                        "right": "Do maior preço para o menor"
+                    },
+                    {
+                        "left": "LIMIT 4",
+                        "right": "No máximo 4 linhas"
+                    },
+                    {
+                        "left": "OFFSET 4",
+                        "right": "Pula as 4 primeiras linhas"
+                    },
+                    {
+                        "left": "DISTINCT",
+                        "right": "Tira resultados repetidos"
+                    }
+                ],
+                "explanation": "Cada recurso controla um aspecto do resultado."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "SELECT nome, pontos",
+                    "FROM ranking",
+                    "ORDER pontos DESC",
+                    "LIMIT 3;"
+                ],
+                "bug": 3,
+                "fix": "ORDER BY pontos DESC",
+                "explanation": "O comando completo é ORDER BY."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Os pontos são 40, 90, 70 e 10. O que aparece?",
+                "code": "SELECT pontos FROM ranking\nORDER BY pontos DESC\nLIMIT 2;",
+                "options": ["90 e 70", "10 e 40", "40 e 90", "70 e 40"],
+                "explanation": "Em ordem decrescente fica 90, 70, 40, 10, e o LIMIT pega os dois primeiros."
+            }
+        ]
+    }
+]
