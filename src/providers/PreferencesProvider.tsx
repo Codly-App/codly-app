@@ -4,6 +4,7 @@
 import { MotionConfig } from "framer-motion";
 import { type ReactNode, useEffect } from "react";
 import { OfflineBanner } from "@/components/ui/display/OfflineBanner";
+import { useAccentSync } from "@/hooks/useAccentSync";
 import { useHomeWidgetSync } from "@/hooks/useHomeWidgetSync";
 import { usePendingLessons } from "@/hooks/usePendingLessons";
 import { usePushRegistration } from "@/hooks/usePushRegistration";
@@ -17,6 +18,7 @@ interface PreferencesProviderProps {
 export function PreferencesProvider({ children }: PreferencesProviderProps) {
     const reduceMotion = useReduceMotion();
 
+    useAccentSync();
     useStudyReminder();
     usePushRegistration();
     usePendingLessons();

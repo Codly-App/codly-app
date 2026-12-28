@@ -31,6 +31,7 @@ const FILES = [
     OFFLINE_URL,
     "/icons/icon-192.png",
     "/sql-wasm.wasm",
+    "/accent.js",
     "/manifest.webmanifest",
 ];
 const PYODIDE = "https://cdn.jsdelivr.net/pyodide/";

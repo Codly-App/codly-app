@@ -17,6 +17,7 @@ export const DEFAULT_SETTINGS: UserSettings = {
         dailyGoalXp: 50,
         soundEffects: true,
         reduceMotion: false,
+        colorTheme: "purple",
     },
     onboarding: { completed: true, goal: "career", experience: "none" },
     notifications: {

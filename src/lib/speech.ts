@@ -5,7 +5,6 @@ import { Capacitor } from "@capacitor/core";
 import { TextToSpeech } from "@capacitor-community/text-to-speech";
 import { chooseVoice } from "@/lib/speech-voice";
 
-const RATE = 0.95;
 const current = { request: 0 };
 
 const isNative = () => Capacitor.isNativePlatform();
@@ -26,27 +25,25 @@ export function prepareVoices() {
     if (!isNative() && canSpeak()) window.speechSynthesis.getVoices();
 }
 
-async function speakNative(sentences: string[], request: number) {
+async function speakNative(paragraphs: string[], request: number) {
     const { voices } = await TextToSpeech.getSupportedVoices();
-    const { voice, pitch } = chooseVoice(voices);
+    const voice = chooseVoice(voices);
 
     await TextToSpeech.stop();
 
-    for (const text of sentences) {
+    for (const text of paragraphs) {
         if (request !== current.request) return;
 
         await TextToSpeech.speak({
             text,
             lang: "pt-BR",
-            rate: RATE,
-            pitch,
             voice: voice ? voices.indexOf(voice) : undefined,
         });
     }
 }
 
 function speakWeb(sentences: string[]) {
-    const { voice, pitch } = chooseVoice(window.speechSynthesis.getVoices());
+    const voice = chooseVoice(window.speechSynthesis.getVoices());
 
     window.speechSynthesis.cancel();
 
@@ -55,8 +52,6 @@ function speakWeb(sentences: string[]) {
 
         utterance.lang = "pt-BR";
         utterance.voice = voice ?? null;
-        utterance.rate = RATE;
-        utterance.pitch = pitch;
         window.speechSynthesis.speak(utterance);
     }
 }
@@ -66,7 +61,9 @@ export function speak(text: string) {
 
     if (!isNative()) return speakWeb(sentencesOf(text));
 
-    speakNative(sentencesOf(text), current.request).catch(() => undefined);
+    const paragraphs = text.split(/\n+/).filter((part) => part.trim());
+
+    speakNative(paragraphs, current.request).catch(() => undefined);
 }
 
 export function stopSpeaking() {

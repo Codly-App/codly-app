@@ -3,6 +3,7 @@
 
 import { PLAN_LABELS } from "@/components/profile/data/plan-labels";
 import { ProfileAchievements } from "@/components/profile/sections/ProfileAchievements";
+import { ProfileColorTheme } from "@/components/profile/sections/ProfileColorTheme";
 import { ProfileHeader } from "@/components/profile/sections/ProfileHeader";
 import { ProfileLearningGoal } from "@/components/profile/sections/ProfileLearningGoal";
 import { ProfileLevelCard } from "@/components/profile/sections/ProfileLevelCard";
@@ -63,6 +64,7 @@ export function ProfileMain() {
                 <ProfileLearningGoal settings={settings} />
             )}
 
+            <ProfileColorTheme />
             <ProfileMenu />
             <LogoutButton />
         </AppShell>

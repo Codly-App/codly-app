@@ -122,6 +122,10 @@ Use apenas classes de cor desta tabela. Classes como `text-muted` só podem ser 
 - Botão de sair é sempre o `LogoutButton` de `ui/buttons/` (`variant="card"` ou `"nav"`, e `className` só para ajustes como `mt-auto`). Não crie outro.
 - Sombras e brilhos usam as cores do tema (`shadow-primary/20`), nunca `rgba(...)`. O ícone do Google vem do `react-icons` (`FcGoogle`): não se desenha em SVG com cores soltas.
 
+## Temas de cor
+
+- A pessoa escolhe no perfil a cor do Codly (roxo, azul, verde, cinza ou amarelo), gravada em `settings.preferences.colorTheme`. As cores de cada tema ficam só no `globals.css` (`:root[data-color=...]`), e as classes da tabela valem em todos: por isso nunca escreva uma cor fixa numa tela. `lib/accent.ts` aplica a cor, o ícone da aba e, no Android, o ícone do app (um `activity-alias` por cor, trocado pelo `AppIconPlugin`). Os ícones de cada cor saem de `node scripts/generate-theme-icons.mjs`.
+
 ## Código
 
 - Comentários: não deixe comentários soltos no código. Cada arquivo começa com um comentário de até 3 linhas, em linguagem simples, dizendo o que ele é. Vale para todo arquivo novo ou alterado (arquivos em `.json` ficam sem comentário).

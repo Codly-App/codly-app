@@ -41,7 +41,109 @@
     --on-primary: #ffffff;
 }
 
+/* temas de cor escolhidos no perfil (o roxo é o padrão acima) */
+:root[data-color="blue"] {
+    --background: #f5f8ff;
+    --foreground: #0f1b35;
+    --surface: #dbeafe;
+    --selection: #dbeafe;
+    --title: #1e40af;
+    --primary: #2563eb;
+    --primary-strong: #1e40af;
+    --on-primary: #ffffff;
+}
+
+:root.dark[data-color="blue"] {
+    --background: #080d1a;
+    --foreground: #eef4ff;
+    --surface: #111a30;
+    --selection: #1e40af;
+    --title: #dbeafe;
+    --primary: #2563eb;
+    --primary-strong: #1e40af;
+    --on-primary: #ffffff;
+}
+
+:root[data-color="green"] {
+    --background: #f4fbf7;
+    --foreground: #0d2418;
+    --surface: #d1fae5;
+    --selection: #d1fae5;
+    --title: #065f46;
+    --primary: #047857;
+    --primary-strong: #065f46;
+    --on-primary: #ffffff;
+}
+
+:root.dark[data-color="green"] {
+    --background: #07130e;
+    --foreground: #ecfdf5;
+    --surface: #0f2219;
+    --selection: #065f46;
+    --title: #d1fae5;
+    --primary: #047857;
+    --primary-strong: #065f46;
+    --on-primary: #ffffff;
+}
+
+:root[data-color="gray"] {
+    --background: #f7f7f8;
+    --foreground: #18181b;
+    --surface: #e5e7eb;
+    --selection: #e5e7eb;
+    --title: #1f2937;
+    --primary: #4b5563;
+    --primary-strong: #374151;
+    --on-primary: #ffffff;
+}
+
+:root.dark[data-color="gray"] {
+    --background: #0d0d0f;
+    --foreground: #f4f4f5;
+    --surface: #1b1b1f;
+    --selection: #3f3f46;
+    --title: #f4f4f5;
+    --primary: #71717a;
+    --primary-strong: #52525b;
+    --on-primary: #ffffff;
+}
+
+:root[data-color="yellow"] {
+    --background: #fffbeb;
+    --foreground: #2a1f05;
+    --surface: #fef3c7;
+    --selection: #fde68a;
+    --title: #854d0e;
+    --primary: #a16207;
+    --primary-strong: #854d0e;
+    --on-primary: #ffffff;
+}
+
+:root.dark[data-color="yellow"] {
+    --background: #141005;
+    --foreground: #fefce8;
+    --surface: #241c08;
+    --selection: #854d0e;
+    --title: #fef3c7;
+    --primary: #facc15;
+    --primary-strong: #eab308;
+    --on-primary: #1c1400;
+}
+
+:root {
+    --swatch-purple: #7c3aed;
+    --swatch-blue: #2563eb;
+    --swatch-green: #047857;
+    --swatch-gray: #4b5563;
+    --swatch-yellow: #eab308;
+}
+
 @theme inline {
+    --color-swatch-purple: var(--swatch-purple);
+    --color-swatch-blue: var(--swatch-blue);
+    --color-swatch-green: var(--swatch-green);
+    --color-swatch-gray: var(--swatch-gray);
+    --color-swatch-yellow: var(--swatch-yellow);
     --color-background: var(--background);
     --color-foreground: var(--foreground);
     --color-surface: var(--surface);

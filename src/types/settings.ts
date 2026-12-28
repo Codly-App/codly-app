@@ -9,7 +9,10 @@ export interface PrivacySettings {
     allowFriendRequests: boolean;
 }
 
+export type ColorTheme = "purple" | "blue" | "green" | "gray" | "yellow";
+
 export interface PreferenceSettings {
+    colorTheme: ColorTheme;
     dailyGoalXp: DailyGoalXp;
     soundEffects: boolean;
     reduceMotion: boolean;

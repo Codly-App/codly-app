@@ -1,6 +1,7 @@
 // Estrutura base de todas as páginas: fontes, tema e informações do app.
 import type { Metadata, Viewport } from "next";
 import { Poppins } from "next/font/google";
+import Script from "next/script";
 import type { ReactNode } from "react";
 import "./globals.css";
 import { Providers } from "@/providers/Providers";
@@ -69,6 +70,7 @@ export default function RootLayout({
             className={`${poppins.variable} h-full antialiased`}
         >
             <body className="min-h-full flex flex-col">
+                <Script src="/accent.js" strategy="beforeInteractive" />
                 <Providers>{children}</Providers>
             </body>
         </html>
