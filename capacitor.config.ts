@@ -12,7 +12,7 @@ const config: CapacitorConfig = {
         androidScheme: "https",
     },
     plugins: {
-        // O plugin só abre a tela do Google; quem termina o login é o Firebase do app
+        // O plugin só abre a tela do Google; quem termina o login é o Supabase
         FirebaseAuthentication: {
             skipNativeAuth: true,
             providers: ["google.com"],

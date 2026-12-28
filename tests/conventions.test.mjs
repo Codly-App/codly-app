@@ -78,7 +78,7 @@ const RULES = [
     {
         id: "sem-firestore",
         title: "O app não pode acessar o Firestore",
-        hint: "Leia e grave pela API (src/lib/api.ts). O Firebase no app serve só para o login.",
+        hint: "Leia e grave pela API (src/lib/api.ts). O Firebase no app serve só para as notificações.",
         files: () => codeFiles,
         find: ({ clean }) =>
             linesMatching(

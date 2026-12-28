@@ -1,7 +1,7 @@
 // Notificações na versão web e no app instalado pelo navegador (PWA), usando o Firebase.
 // O pedido de permissão precisa partir de um toque da pessoa, principalmente no iPhone.
 import { Capacitor } from "@capacitor/core";
-import { getApp } from "firebase/app";
+import { getFirebaseApp } from "@/lib/firebase";
 
 const VAPID_KEY = process.env.NEXT_PUBLIC_FIREBASE_VAPID_KEY;
 
@@ -33,7 +33,7 @@ export async function askWebPushPermission() {
 async function messaging() {
     const firebase = await import("firebase/messaging");
 
-    return { ...firebase, instance: firebase.getMessaging(getApp()) };
+    return { ...firebase, instance: firebase.getMessaging(getFirebaseApp()) };
 }
 
 export async function getWebToken() {

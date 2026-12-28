@@ -1,24 +1,12 @@
 // Ações de login e cadastro: e-mail e senha, Google e recuperação de senha.
-import { FirebaseError } from "firebase/app";
-import {
-    createUserWithEmailAndPassword,
-    sendEmailVerification,
-    sendPasswordResetEmail,
-    signInWithEmailAndPassword,
-    updateProfile,
-} from "firebase/auth";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { getErrorMessage } from "@/components/login/data/auth-errors";
 import { validateRegister } from "@/components/login/schemas/register-validation";
 import type { AuthMode, EmailAuthValues } from "@/components/login/types";
-import { auth } from "@/lib/firebase";
 import { signInWithGoogle } from "@/lib/google-login";
-
-const SILENT_ERRORS = [
-    "auth/popup-closed-by-user",
-    "auth/cancelled-popup-request",
-];
+import { siteUrl } from "@/lib/site-url";
+import { supabase } from "@/lib/supabase/client";
 
 export function useAuthActions() {
     const router = useRouter();
@@ -39,11 +27,7 @@ export function useAuthActions() {
         try {
             await action();
         } catch (err) {
-            const silent =
-                err instanceof FirebaseError &&
-                SILENT_ERRORS.includes(err.code);
-
-            if (!silent) setError(getErrorMessage(err));
+            setError(getErrorMessage(err));
         } finally {
             setLoading(false);
         }
@@ -53,49 +37,43 @@ export function useAuthActions() {
         clearMessages();
 
         await run(async () => {
-            await signInWithGoogle();
-            router.replace("/");
+            if (await signInWithGoogle()) router.replace("/");
         });
     }
 
     async function emailAuth(mode: AuthMode, values: EmailAuthValues) {
         clearMessages();
 
-        if (mode === "register") {
-            const message = validateRegister(values);
+        const invalid = mode === "register" ? validateRegister(values) : null;
 
-            if (message) {
-                setError(message);
-                return;
-            }
+        if (invalid) {
+            setError(invalid);
+            return;
         }
 
         const email = values.email.trim().toLowerCase();
+        const { password } = values;
 
         await run(async () => {
-            if (mode === "register") {
-                const credential = await createUserWithEmailAndPassword(
-                    auth,
-                    email,
-                    values.password,
-                );
+            const result =
+                mode === "register"
+                    ? await supabase.auth.signUp({
+                          email,
+                          password,
+                          options: {
+                              data: { full_name: values.name.trim() },
+                              emailRedirectTo: siteUrl(),
+                          },
+                      })
+                    : await supabase.auth.signInWithPassword({
+                          email,
+                          password,
+                      });
 
-                await updateProfile(credential.user, {
-                    displayName: values.name.trim(),
-                });
+            if (result.error) throw result.error;
 
-                try {
-                    await sendEmailVerification(credential.user);
-                } catch {
-                    console.warn(
-                        "Não foi possível enviar o e-mail de verificação.",
-                    );
-                }
-            } else {
-                await signInWithEmailAndPassword(auth, email, values.password);
-            }
-
-            router.replace("/");
+            if (result.data.session) router.replace("/");
+            else setNotice("Enviamos um link para confirmar seu e-mail.");
         });
     }
 
@@ -110,7 +88,13 @@ export function useAuthActions() {
         clearMessages();
 
         await run(async () => {
-            await sendPasswordResetEmail(auth, email);
+            const { error: failure } =
+                await supabase.auth.resetPasswordForEmail(email, {
+                    redirectTo: siteUrl("/reset-password/"),
+                });
+
+            if (failure) throw failure;
+
             setNotice(
                 "Se o e-mail estiver cadastrado, você receberá instruções para redefinir sua senha.",
             );

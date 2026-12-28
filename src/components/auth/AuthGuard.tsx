@@ -1,11 +1,10 @@
 // Protege as telas: só deixa entrar quem está logado e aplica as preferências.
 "use client";
 
-import { onAuthStateChanged, type User } from "firebase/auth";
 import { motion, useReducedMotion } from "motion/react";
 import { useRouter } from "next/navigation";
 import { type ReactNode, useEffect, useState } from "react";
-import { auth } from "@/lib/firebase";
+import { type AuthUser, watchAuth } from "@/lib/auth";
 import { PreferencesProvider } from "@/providers/PreferencesProvider";
 
 type AuthGuardProps = { children: ReactNode };
@@ -14,11 +13,11 @@ export function AuthGuard({ children }: AuthGuardProps) {
     const router = useRouter();
     const reduceMotion = useReducedMotion();
 
-    const [user, setUser] = useState<User | null>(null);
+    const [user, setUser] = useState<AuthUser | null>(null);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+        return watchAuth((currentUser) => {
             setUser(currentUser);
             setLoading(false);
 
@@ -26,8 +25,6 @@ export function AuthGuard({ children }: AuthGuardProps) {
                 router.replace("/login");
             }
         });
-
-        return () => unsubscribe();
     }, [router]);
 
     if (loading || !user) {

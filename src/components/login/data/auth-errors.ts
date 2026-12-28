@@ -1,22 +1,23 @@
-import { FirebaseError } from "firebase/app";
+// Mensagens em português para os erros de login e cadastro.
+import { isAuthError } from "@supabase/supabase-js";
 
 const MESSAGES: Record<string, string> = {
-    "auth/email-already-in-use": "Este e-mail já está cadastrado.",
-    "auth/invalid-email": "Informe um e-mail válido.",
-    "auth/weak-password": "Escolha uma senha mais forte.",
-    "auth/invalid-credential": "E-mail ou senha inválidos.",
-    "auth/too-many-requests": "Muitas tentativas. Tente novamente mais tarde.",
-    "auth/network-request-failed": "Verifique sua conexão com a internet.",
-    "auth/popup-blocked": "Permita pop-ups para continuar com Google.",
-    "auth/unauthorized-domain": "Domínio não autorizado no Firebase.",
-    "auth/account-exists-with-different-credential":
-        "Utilize o método de login original.",
+    user_already_exists: "Este e-mail já está cadastrado.",
+    email_address_invalid: "Informe um e-mail válido.",
+    weak_password: "Escolha uma senha mais forte.",
+    same_password: "A nova senha precisa ser diferente da atual.",
+    invalid_credentials: "E-mail ou senha inválidos.",
+    email_not_confirmed: "Confirme seu e-mail pelo link que enviamos.",
+    over_request_rate_limit: "Muitas tentativas. Tente novamente mais tarde.",
+    over_email_send_rate_limit: "Muitos e-mails enviados. Tente mais tarde.",
 };
 
 export function getErrorMessage(error: unknown): string {
-    if (!(error instanceof FirebaseError)) {
+    if (!isAuthError(error)) {
         return "Ocorreu um erro inesperado. Tente novamente.";
     }
 
-    return MESSAGES[error.code] ?? "Não foi possível concluir a operação.";
+    return (
+        MESSAGES[error.code ?? ""] ?? "Não foi possível concluir a operação."
+    );
 }

@@ -1,5 +1,5 @@
 // Pega o nome, e-mail e foto da pessoa que está logada.
-import { auth } from "@/lib/firebase";
+import { getCurrentUser } from "@/lib/auth";
 
 export interface AuthUserInfo {
     name: string;
@@ -8,11 +8,11 @@ export interface AuthUserInfo {
 }
 
 export function getAuthUserInfo(): AuthUserInfo {
-    const user = auth.currentUser;
+    const user = getCurrentUser();
 
     return {
-        name: user?.displayName || user?.email?.split("@")[0] || "Estudante",
+        name: user?.name || user?.email?.split("@")[0] || "Estudante",
         email: user?.email ?? "",
-        picture: user?.photoURL ?? null,
+        picture: user?.picture ?? null,
     };
 }

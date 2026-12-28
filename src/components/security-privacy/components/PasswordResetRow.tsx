@@ -1,10 +1,11 @@
 // Linha para pedir por e-mail o link de troca de senha.
 "use client";
 
-import { sendPasswordResetEmail } from "firebase/auth";
 import { useState } from "react";
 import { FiKey } from "react-icons/fi";
-import { auth } from "@/lib/firebase";
+import { getCurrentUser } from "@/lib/auth";
+import { siteUrl } from "@/lib/site-url";
+import { supabase } from "@/lib/supabase/client";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -17,13 +18,10 @@ const MESSAGES: Record<Status, string> = {
 
 export function PasswordResetRow() {
     const [status, setStatus] = useState<Status>("idle");
-    const user = auth.currentUser;
+    const user = getCurrentUser();
     const email = user?.email;
-    const usesPassword = user?.providerData.some(
-        (p) => p.providerId === "password",
-    );
 
-    if (!email || !usesPassword) {
+    if (!email || !user?.usesPassword) {
         return (
             <p className="p-4 text-sm text-foreground/70">
                 Você entra com o Google. A senha é gerenciada pela sua conta
@@ -34,12 +32,11 @@ export function PasswordResetRow() {
 
     const handleReset = async () => {
         setStatus("sending");
-        try {
-            await sendPasswordResetEmail(auth, email);
-            setStatus("sent");
-        } catch {
-            setStatus("error");
-        }
+        const { error } = await supabase.auth.resetPasswordForEmail(email, {
+            redirectTo: siteUrl("/reset-password/"),
+        });
+
+        setStatus(error ? "error" : "sent");
     };
 
     return (

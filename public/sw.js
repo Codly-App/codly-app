@@ -5,6 +5,7 @@ const OFFLINE_URL = "/offline.html";
 const PAGES = [
     "/",
     "/courses/",
+    "/reset-password/",
     "/trail/",
     "/lessons/",
     "/profile/",

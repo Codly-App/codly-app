@@ -19,8 +19,8 @@ export const SHARING_TOPICS: PolicyTopic[] = [
             "Usamos serviços de terceiros para o Codly funcionar. Eles podem guardar dados fora do Brasil e seguem as próprias políticas de segurança:",
         ],
         items: [
-            "Google Firebase: login, banco de dados e notificações.",
-            "Supabase: cadastro e armazenamento das fotos de perfil.",
+            "Google Firebase: envio das notificações.",
+            "Supabase: login, banco de dados e armazenamento das fotos de perfil.",
             "Vercel: hospedagem do site e do servidor.",
             "Sentry: relatórios de erro, quando ativado, sem nome nem e-mail.",
             "jsDelivr: entrega o Python que roda no seu aparelho e recebe seu endereço IP nesse download.",

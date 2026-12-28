@@ -2,7 +2,7 @@
 import { isAxiosError } from "axios";
 import { useState } from "react";
 import { useCompleteLesson } from "@/hooks/useCompleteLesson";
-import { auth } from "@/lib/firebase";
+import { getCurrentUser } from "@/lib/auth";
 import { addPending, type PendingLesson } from "@/lib/pending-lessons";
 
 export function useLessonSave() {
@@ -10,7 +10,7 @@ export function useLessonSave() {
     const [queued, setQueued] = useState(false);
 
     function queue(lesson: Omit<PendingLesson, "userId">) {
-        const userId = auth.currentUser?.uid;
+        const userId = getCurrentUser()?.id;
 
         if (!userId) return;
 

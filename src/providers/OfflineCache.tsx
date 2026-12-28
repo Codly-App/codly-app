@@ -2,9 +2,8 @@
 "use client";
 
 import { useQueryClient } from "@tanstack/react-query";
-import { onAuthStateChanged } from "firebase/auth";
 import { useEffect } from "react";
-import { auth } from "@/lib/firebase";
+import { watchAuth } from "@/lib/auth";
 import { restoreCache, saveCache } from "@/lib/offline-cache";
 
 export function OfflineCache() {
@@ -15,19 +14,21 @@ export function OfflineCache() {
         let timer: ReturnType<typeof setTimeout> | undefined;
         let current: string | null = null;
 
-        const unsubscribe = onAuthStateChanged(auth, (user) => {
+        const unsubscribe = watchAuth((user) => {
+            if ((user?.id ?? null) === current) return;
+
             stop();
             clearTimeout(timer);
 
-            if (current && current !== user?.uid) client.clear();
-            current = user?.uid ?? null;
+            if (current) client.clear();
+            current = user?.id ?? null;
 
             if (!user) return;
 
-            restoreCache(client, user.uid);
+            restoreCache(client, user.id);
             stop = client.getQueryCache().subscribe(() => {
                 clearTimeout(timer);
-                timer = setTimeout(() => saveCache(client, user.uid), 1000);
+                timer = setTimeout(() => saveCache(client, user.id), 1000);
             });
         });
 

@@ -3,10 +3,10 @@
 
 import clsx from "clsx";
 import { FiAlertCircle, FiCheckCircle } from "react-icons/fi";
-import { auth } from "@/lib/firebase";
+import { getCurrentUser } from "@/lib/auth";
 
 export function EmailStatusRow() {
-    const user = auth.currentUser;
+    const user = getCurrentUser();
     const verified = user?.emailVerified ?? false;
 
     return (

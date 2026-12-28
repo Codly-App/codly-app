@@ -29,7 +29,7 @@ export const COLLECTED_TOPICS: PolicyTopic[] = [
         title: "O que não fazemos",
         paragraphs: [
             "Não pedimos CPF, endereço, telefone, localização, contatos nem dados de pagamento. Não temos anúncios, não vendemos seus dados e não usamos ferramentas de rastreamento publicitário.",
-            "Sua senha é tratada pelo serviço de login (Firebase). O Codly não a vê nem a guarda.",
+            "Sua senha é tratada pelo serviço de login (Supabase). O Codly não a vê nem a guarda.",
         ],
     },
     {

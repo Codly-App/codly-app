@@ -4,13 +4,13 @@ import { isAxiosError } from "axios";
 import { useEffect } from "react";
 import { useOnline } from "@/hooks/useOnline";
 import { api } from "@/lib/api";
-import { auth } from "@/lib/firebase";
+import { getCurrentUser } from "@/lib/auth";
 import { listPending, removePending } from "@/lib/pending-lessons";
 
 const sending: { busy: boolean } = { busy: false };
 
 async function send() {
-    const userId = auth.currentUser?.uid;
+    const userId = getCurrentUser()?.id;
     const mine = listPending().filter((item) => item.userId === userId);
 
     for (const item of mine) {
