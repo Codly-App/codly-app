@@ -1,0 +1,284 @@
+[
+    {
+        "id": "listas-1",
+        "intro": "map transforma cada item e filter escolhe quais ficam. Ambos devolvem uma nova lista.",
+        "theory": [
+            {
+                "title": "map",
+                "text": "A nova lista tem o mesmo tamanho, com cada item transformado.",
+                "code": "const n = [1, 2, 3];\nconst dobro = n.map((x) => x * 2);\nconsole.log(dobro.join());",
+                "output": "2,4,6"
+            },
+            {
+                "title": "filter",
+                "text": "Ficam os itens para os quais a função devolve true.",
+                "code": "const idades = [12, 20, 35];\nconst adultos = idades.filter((i) => i >= 18);\nconsole.log(adultos.join());",
+                "output": "20,35"
+            },
+            {
+                "title": "Encadeando",
+                "text": "Como o resultado é uma lista, os métodos podem ser encadeados.",
+                "code": "const r = [1, 2, 3, 4]\n    .filter((x) => x % 2 === 0)\n    .map((x) => x * 10);\nconsole.log(r.join());",
+                "output": "20,40"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é o tipo de r?",
+                "code": "const r = [1, 2].map((n) => `item ${n}`);",
+                "options": ["string[]", "number[]", "string", "boolean[]"],
+                "explanation": "O map devolve uma lista com o tipo retornado pela função."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete: pegue os preços acima de 50 e aplique 10% de desconto.",
+                "template": "const r = precos\n    .___((p) => p > 50)\n    .___((p) => p * 0.9);",
+                "blanks": ["filter", "map"],
+                "extra": ["find", "forEach"],
+                "explanation": "filter seleciona e map transforma."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "const a = [1, 2, 3];\nconst b = a.map((x) => x > 1);\nconsole.log(a.length, b.length);",
+                "options": ["3 3", "3 2", "2 3", "1 3"],
+                "explanation": "map não altera o original nem muda o tamanho."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A ideia é obter os dobros. Encontre a linha com erro.",
+                "lines": [
+                    "const v = [1, 2];",
+                    "const d = v.map((x) => {",
+                    "    x * 2;",
+                    "});"
+                ],
+                "bug": 3,
+                "fix": "    return x * 2;",
+                "explanation": "Com chaves, a arrow function precisa de return."
+            }
+        ]
+    },
+    {
+        "id": "listas-2",
+        "intro": "Para procurar e testar itens existem find, some e every.",
+        "theory": [
+            {
+                "title": "find",
+                "text": "Devolve o primeiro item que atende à condição, ou undefined.",
+                "code": "const u = [{ nome: \"Ana\", id: 1 }, { nome: \"Beto\", id: 2 }];\nconst achado = u.find((x) => x.id === 2);\nconsole.log(achado?.nome);",
+                "output": "Beto"
+            },
+            {
+                "title": "some",
+                "text": "true se pelo menos um item atender.",
+                "code": "console.log([1, 3, 4].some((n) => n % 2 === 0));",
+                "output": "true"
+            },
+            {
+                "title": "every",
+                "text": "true somente se todos atenderem. Em uma lista vazia o resultado é true.",
+                "code": "console.log([1, 3, 4].every((n) => n > 1));\nconsole.log([].every(() => false));",
+                "output": "false\ntrue"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada método ao que ele devolve.",
+                "pairs": [
+                    {
+                        "left": "find",
+                        "right": "O primeiro item ou undefined"
+                    },
+                    {
+                        "left": "findIndex",
+                        "right": "A posição ou -1"
+                    },
+                    {
+                        "left": "some",
+                        "right": "true se ao menos um passar"
+                    },
+                    {
+                        "left": "every",
+                        "right": "true se todos passarem"
+                    }
+                ],
+                "explanation": "Escolha pelo tipo de resposta que você precisa."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o tipo de x?",
+                "code": "const x = [1, 2, 3].find((n) => n > 5);",
+                "options": [
+                    "number | undefined",
+                    "number",
+                    "number[]",
+                    "boolean"
+                ],
+                "explanation": "Pode não existir item que atenda à condição."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete: há algum produto esgotado? E todos têm preço?",
+                "template": "const falta = produtos.___((p) => p.estoque === 0);\nconst ok = produtos.___((p) => p.preco > 0);",
+                "blanks": ["some", "every"],
+                "extra": ["find", "map"],
+                "explanation": "some pergunta se algum passa e every se todos passam."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "const nomes = [\"Lu\", \"Pedro\"];",
+                    "const longo = nomes.find((n) => n.length > 3);",
+                    "console.log(longo.toUpperCase());"
+                ],
+                "bug": 3,
+                "fix": "console.log(longo?.toUpperCase());",
+                "explanation": "find pode devolver undefined, então o acesso precisa ser seguro."
+            }
+        ]
+    },
+    {
+        "id": "listas-3",
+        "intro": "reduce percorre a lista e acumula um único resultado.",
+        "theory": [
+            {
+                "title": "Acumulador",
+                "text": "A função recebe o acumulado e o item atual. O segundo argumento do reduce é o valor inicial.",
+                "code": "const total = [5, 10, 15].reduce((ac, n) => ac + n, 0);\nconsole.log(total);",
+                "output": "30"
+            },
+            {
+                "title": "Tipando o acumulador",
+                "text": "O acumulado pode ser de outro tipo. Informe-o entre < > ou pelo valor inicial.",
+                "code": "const contagem = [\"a\", \"b\", \"a\"].reduce<Record<string, number>>(\n    (ac, letra) => {\n        ac[letra] = (ac[letra] ?? 0) + 1;\n        return ac;\n    },\n    {},\n);\nconsole.log(contagem.a);",
+                "output": "2"
+            },
+            {
+                "title": "Cuidado com lista vazia",
+                "text": "Sem valor inicial, reduce em uma lista vazia lança um erro. Prefira sempre informar o inicial."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "const r = [2, 3, 4].reduce((ac, n) => ac * n, 1);\nconsole.log(r);",
+                "options": ["24", "10", "9", "0"],
+                "explanation": "Multiplicando a partir de 1: 2, 3 e 4 dão 24."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a soma do carrinho:",
+                "template": "const total = itens.___((soma, i) => soma + i.preco, ___);",
+                "blanks": ["reduce", "0"],
+                "extra": ["map", "\"\""],
+                "explanation": "reduce acumula a partir do valor inicial 0."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para encontrar o maior número com reduce.",
+                "items": [
+                    "const maior = numeros.reduce(",
+                    "    (atual, n) => (n > atual ? n : atual),",
+                    "    0,",
+                    ");"
+                ],
+                "explanation": "A função vem primeiro e o valor inicial depois."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que acontece com [].reduce((a, b) => a + b)?",
+                "options": [
+                    "Lança um TypeError",
+                    "Devolve 0",
+                    "Devolve undefined",
+                    "Devolve uma lista vazia"
+                ],
+                "explanation": "Sem valor inicial não há o que devolver."
+            }
+        ]
+    },
+    {
+        "id": "listas-desafio",
+        "intro": "Desafio: transformar, buscar e acumular.",
+        "theory": [
+            {
+                "title": "Revisão: nova lista",
+                "text": "map transforma e filter seleciona."
+            },
+            {
+                "title": "Revisão: busca",
+                "text": "find devolve o item, some e every devolvem boolean."
+            },
+            {
+                "title": "Revisão: resumo",
+                "text": "reduce chega a um único valor."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "const r = [1, 2, 3]\n    .filter((n) => n % 2 === 1)\n    .map((n) => n * n)\n    .reduce((a, n) => a + n, 3);\nconsole.log(r);",
+                "options": ["13", "14", "5", "9"],
+                "explanation": "Os quadrados dos ímpares 1 e 3 são 1 e 9, somados dão 10, mais o 3 inicial."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para obter os nomes dos alunos aprovados:",
+                "template": "const nomes = alunos\n    .___((a) => a.nota >= 6)\n    .___((a) => a.nome);",
+                "blanks": ["filter", "map"],
+                "extra": ["some", "reduce"],
+                "explanation": "Primeiro filtra, depois extrai o nome."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "const n = [3, 8];",
+                    "const soma = n.reduce(",
+                    "    (a, x) => a + x,",
+                    "    \"\",",
+                    ");",
+                    "const metade: number = soma / 2;"
+                ],
+                "bug": 4,
+                "fix": "    0,",
+                "explanation": "Com texto inicial, o resultado seria uma string."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada objetivo ao método.",
+                "pairs": [
+                    {
+                        "left": "Converter cada item",
+                        "right": "map"
+                    },
+                    {
+                        "left": "Remover os indesejados",
+                        "right": "filter"
+                    },
+                    {
+                        "left": "Achar um item",
+                        "right": "find"
+                    },
+                    {
+                        "left": "Somar tudo",
+                        "right": "reduce"
+                    }
+                ],
+                "explanation": "Cada método expressa uma intenção."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o resultado de [4, 6].every((n) => n % 2 === 0)?",
+                "options": ["true", "false", "[4, 6]", "2"],
+                "explanation": "Todos são pares."
+            }
+        ]
+    }
+]

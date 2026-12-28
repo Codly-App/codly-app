@@ -1,0 +1,286 @@
+[
+    {
+        "id": "contexto-1",
+        "intro": "O pacote context carrega sinais de cancelamento entre funções e goroutines.",
+        "theory": [
+            {
+                "title": "A raiz",
+                "text": "context.Background() é o contexto inicial, sem prazo nem cancelamento."
+            },
+            {
+                "title": "WithCancel",
+                "text": "Devolve um contexto filho e uma função para cancelá-lo.",
+                "code": "ctx, cancel := context.WithCancel(context.Background())\ncancel()\nfmt.Println(ctx.Err())",
+                "output": "context canceled"
+            },
+            {
+                "title": "Done",
+                "text": "ctx.Done() é um canal fechado quando há cancelamento.",
+                "code": "for {\n    select {\n    case <-ctx.Done():\n        return\n    case j := <-jobs:\n        fazer(j)\n    }\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual contexto costuma ser a raiz?",
+                "options": [
+                    "context.Background()",
+                    "context.New()",
+                    "context.Root()",
+                    "context.Start()"
+                ],
+                "explanation": "Os demais derivam dele."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "ctx, cancel := context.___(context.Background())\ndefer ___()",
+                "blanks": ["WithCancel", "cancel"],
+                "extra": ["Cancel", "ctx"],
+                "explanation": "O defer libera os recursos do contexto."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "ctx, cancel := context.WithCancel(context.Background())\ncancel()\nfmt.Println(ctx.Err() == context.Canceled)",
+                "options": ["true", "false", "nil", "Deadlock"],
+                "explanation": "Após cancel, Err deixa de ser nil."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O worker precisa parar ao cancelar. Ache o erro.",
+                "lines": [
+                    "select {",
+                    "case <-ctx.Err():",
+                    "    return",
+                    "case j := <-jobs:",
+                    "    fazer(j)",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "case <-ctx.Done():",
+                "explanation": "Done é o canal. Err devolve um error."
+            }
+        ]
+    },
+    {
+        "id": "contexto-2",
+        "intro": "Contextos podem expirar sozinhos.",
+        "theory": [
+            {
+                "title": "WithTimeout",
+                "text": "Cancela após uma duração.",
+                "code": "ctx, cancel := context.WithTimeout(ctx, 2*time.Second)\ndefer cancel()"
+            },
+            {
+                "title": "WithDeadline",
+                "text": "Cancela em um instante específico, um time.Time."
+            },
+            {
+                "title": "O motivo",
+                "text": "ctx.Err() diz se foi cancelamento ou prazo.",
+                "code": "ctx, cancel := context.WithTimeout(context.Background(), time.Millisecond)\ndefer cancel()\n<-ctx.Done()\nfmt.Println(ctx.Err())",
+                "output": "context deadline exceeded"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue a função ao comportamento.",
+                "pairs": [
+                    {
+                        "left": "WithCancel",
+                        "right": "Cancela quando você pedir"
+                    },
+                    {
+                        "left": "WithTimeout",
+                        "right": "Expira após uma duração"
+                    },
+                    {
+                        "left": "WithDeadline",
+                        "right": "Expira em um horário"
+                    },
+                    {
+                        "left": "WithValue",
+                        "right": "Anexa um valor"
+                    }
+                ],
+                "explanation": "Todas derivam de um contexto pai."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete um prazo de 500 ms:",
+                "template": "ctx, cancel := context.___(parent, 500*time.___)\ndefer cancel()",
+                "blanks": ["WithTimeout", "Millisecond"],
+                "extra": ["WithDeadline", "Second"],
+                "explanation": "WithTimeout recebe uma duração."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que acontece com os filhos quando o pai é cancelado?",
+                "options": [
+                    "São cancelados também",
+                    "Continuam normalmente",
+                    "Viram Background",
+                    "Ganham mais prazo"
+                ],
+                "explanation": "O cancelamento se propaga para baixo."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro que vaza recursos.",
+                "lines": [
+                    "ctx, _ := context.WithTimeout(parent, time.Second)",
+                    "buscar(ctx)"
+                ],
+                "bug": 1,
+                "fix": "ctx, cancel := context.WithTimeout(parent, time.Second); defer cancel()",
+                "explanation": "Sempre chame a função de cancelamento."
+            }
+        ]
+    },
+    {
+        "id": "contexto-3",
+        "intro": "Em servidores, o contexto acompanha cada requisição.",
+        "theory": [
+            {
+                "title": "Convenção",
+                "text": "O context.Context é o primeiro parâmetro, chamado ctx. Não o guarde em structs sem um bom motivo.",
+                "code": "func Buscar(ctx context.Context, id int) (Usuario, error)"
+            },
+            {
+                "title": "HTTP",
+                "text": "r.Context() é cancelado quando o cliente desconecta. Passe-o adiante.",
+                "code": "req, err := http.NewRequestWithContext(ctx, http.MethodGet, url, nil)"
+            },
+            {
+                "title": "Valores",
+                "text": "WithValue serve para dados da requisição, como um id de rastreio, e não para parâmetros comuns."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual assinatura segue a convenção?",
+                "options": [
+                    "func Ler(ctx context.Context, id int) error",
+                    "func Ler(id int, ctx context.Context) error",
+                    "func Ler(id int) (context.Context, int)",
+                    "func (ctx context.Context) Ler(id int)"
+                ],
+                "explanation": "ctx é o primeiro parâmetro."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete no handler:",
+                "template": "func h(w http.ResponseWriter, r *http.___) {\n    dados, err := buscar(r.___())\n}",
+                "blanks": ["Request", "Context"],
+                "extra": ["Response", "Background"],
+                "explanation": "O contexto da requisição vem de r.Context()."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A busca precisa parar se o cliente sair. Ache o erro.",
+                "lines": [
+                    "func h(w http.ResponseWriter, r *http.Request) {",
+                    "    u, err := buscar(context.Background(), 1)",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "    u, err := buscar(r.Context(), 1)",
+                "explanation": "Background ignora o cancelamento da requisição."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que é um bom uso de WithValue?",
+                "options": [
+                    "Id de rastreio da requisição",
+                    "Conexão global do banco",
+                    "Argumentos obrigatórios da função",
+                    "Configuração fixa do programa"
+                ],
+                "explanation": "Apenas dados que acompanham a requisição."
+            }
+        ]
+    },
+    {
+        "id": "contexto-desafio",
+        "intro": "Use contexto para controlar o ciclo de vida.",
+        "theory": [
+            {
+                "title": "Espera cancelável",
+                "text": "Em vez de time.Sleep, use select com ctx.Done().",
+                "code": "select {\ncase <-time.After(time.Second):\ncase <-ctx.Done():\n    return ctx.Err()\n}"
+            },
+            {
+                "title": "Verificação em laços",
+                "text": "Em trabalho longo de CPU, cheque ctx.Err() de tempos em tempos."
+            },
+            {
+                "title": "Causa",
+                "text": "errors.Is funciona com context.Canceled e context.DeadlineExceeded.",
+                "code": "if errors.Is(err, context.DeadlineExceeded) {\n    fmt.Println(\"tempo esgotado\")\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Como saber se a falha foi por prazo?",
+                "options": [
+                    "errors.Is(err, context.DeadlineExceeded)",
+                    "err == nil",
+                    "errors.New(\"timeout\") == err",
+                    "ctx.Done() == nil"
+                ],
+                "explanation": "Compare com o erro sentinela do pacote."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a espera cancelável:",
+                "template": "select {\ncase <-time.___(d):\n    return nil\ncase <-ctx.___():\n    return ctx.Err()\n}",
+                "blanks": ["After", "Done"],
+                "extra": ["Sleep", "Value"],
+                "explanation": "O primeiro canal pronto vence."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O laço deve parar quando o contexto acabar. Ache o erro.",
+                "lines": [
+                    "for _, item := range itens {",
+                    "    if ctx.Err() == nil {",
+                    "        return ctx.Err()",
+                    "    }",
+                    "    processar(item)",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "    if ctx.Err() != nil {",
+                "explanation": "Só há o que devolver quando o erro não é nil."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a chamada HTTP com prazo.",
+                "items": [
+                    "ctx, cancel := context.WithTimeout(context.Background(), time.Second)",
+                    "defer cancel()",
+                    "req, err := http.NewRequestWithContext(ctx, \"GET\", url, nil)",
+                    "if err != nil { return err }",
+                    "res, err := http.DefaultClient.Do(req)"
+                ],
+                "explanation": "O contexto é criado antes da requisição que o usa."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "pai, cancelar := context.WithCancel(context.Background())\nfilho, c := context.WithTimeout(pai, time.Hour)\ndefer c()\ncancelar()\n<-filho.Done()\nfmt.Println(filho.Err())",
+                "options": [
+                    "context canceled",
+                    "context deadline exceeded",
+                    "<nil>",
+                    "Deadlock"
+                ],
+                "explanation": "Cancelar o pai cancela o filho antes do prazo."
+            }
+        ]
+    }
+]

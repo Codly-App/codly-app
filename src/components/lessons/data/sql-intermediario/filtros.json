@@ -1,0 +1,301 @@
+[
+    {
+        "id": "filtros-1",
+        "intro": "BETWEEN filtra uma faixa de valores, incluindo os dois extremos. Serve para números e para datas no formato AAAA-MM-DD.",
+        "theory": [
+            {
+                "title": "Uma faixa",
+                "text": "idade BETWEEN 20 AND 30 é o mesmo que idade >= 20 AND idade <= 30. Os limites entram no resultado.",
+                "query": "SELECT nome, idade FROM alunos WHERE idade BETWEEN 25 AND 30;"
+            },
+            {
+                "title": "Fora da faixa",
+                "text": "NOT BETWEEN traz quem está abaixo do início ou acima do fim.",
+                "query": "SELECT nome, idade FROM alunos WHERE idade NOT BETWEEN 20 AND 30;"
+            },
+            {
+                "title": "Datas",
+                "text": "Datas em texto no formato AAAA-MM-DD ficam em ordem, então a faixa funciona.",
+                "query": "SELECT aluno_id, data FROM matriculas WHERE data BETWEEN '2026-02-01' AND '2026-02-28';"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Quais idades entram em idade BETWEEN 20 AND 25?",
+                "options": [
+                    "De 20 a 25, incluindo as duas",
+                    "De 21 a 24",
+                    "De 20 a 24",
+                    "Só 20 e 25"
+                ],
+                "explanation": "Os dois extremos fazem parte da faixa."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para trazer os cursos com preço de 100 a 130:",
+                "template": "SELECT titulo FROM cursos WHERE preco ___ 100 ___ 130;",
+                "blanks": ["BETWEEN", "AND"],
+                "extra": ["OR", "IN"],
+                "explanation": "A forma é BETWEEN inicio AND fim."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Uma linha está errada. Qual?",
+                "lines": [
+                    "SELECT nome",
+                    "FROM alunos",
+                    "WHERE idade BETWEEN 20 OR 30;"
+                ],
+                "bug": 3,
+                "fix": "WHERE idade BETWEEN 20 AND 30;",
+                "explanation": "BETWEEN usa AND entre os limites."
+            },
+            {
+                "kind": "query",
+                "prompt": "Tabela matriculas (aluno_id, curso_id, nota, data). Mostre aluno_id e nota das matrículas com nota de 7 a 9.",
+                "dataset": "escola",
+                "starter": "",
+                "solution": "SELECT aluno_id, nota FROM matriculas WHERE nota BETWEEN 7 AND 9;",
+                "ordered": false,
+                "hint": "Use nota BETWEEN ... AND ...",
+                "explanation": "As notas 7 e 9 também entram."
+            }
+        ]
+    },
+    {
+        "id": "filtros-2",
+        "intro": "NULL significa sem valor. Ele não é zero nem texto vazio, e não se compara com =.",
+        "theory": [
+            {
+                "title": "O que é NULL",
+                "text": "Na tabela alunos, indicado_por fica NULL para quem não foi indicado por ninguém.",
+                "query": "SELECT nome, indicado_por FROM alunos;"
+            },
+            {
+                "title": "IS NULL",
+                "text": "Para achar valores vazios, use IS NULL. Usar = NULL não traz linha nenhuma.",
+                "query": "SELECT nome FROM alunos WHERE indicado_por IS NULL;"
+            },
+            {
+                "title": "IS NOT NULL",
+                "text": "Traz só as linhas que têm algum valor na coluna.",
+                "query": "SELECT nome, indicado_por FROM alunos WHERE indicado_por IS NOT NULL;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Como achar os alunos sem indicação?",
+                "options": [
+                    "WHERE indicado_por IS NULL",
+                    "WHERE indicado_por = NULL",
+                    "WHERE indicado_por = 0",
+                    "WHERE indicado_por = ''"
+                ],
+                "explanation": "Só IS NULL testa a falta de valor."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quantas linhas esta consulta devolve?",
+                "code": "SELECT nome FROM alunos WHERE indicado_por = NULL;",
+                "options": ["Nenhuma", "Duas", "Quatro", "Seis"],
+                "explanation": "Comparar com = NULL nunca é verdadeiro."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para listar quem foi indicado:",
+                "template": "SELECT nome FROM alunos WHERE indicado_por ___ ___ NULL;",
+                "blanks": ["IS", "NOT"],
+                "extra": ["=", "IN"],
+                "explanation": "IS NOT NULL pega os preenchidos."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada condição ao que ela traz.",
+                "pairs": [
+                    {
+                        "left": "IS NULL",
+                        "right": "Linhas sem valor"
+                    },
+                    {
+                        "left": "IS NOT NULL",
+                        "right": "Linhas com valor"
+                    },
+                    {
+                        "left": "= 0",
+                        "right": "Linhas com o número zero"
+                    }
+                ],
+                "explanation": "Zero é um valor, NULL é a falta dele."
+            },
+            {
+                "kind": "query",
+                "prompt": "Tabela alunos (id, nome, cidade, idade, indicado_por). Mostre o nome e a cidade dos alunos que foram indicados por alguém.",
+                "dataset": "escola",
+                "starter": "",
+                "solution": "SELECT nome, cidade FROM alunos WHERE indicado_por IS NOT NULL;",
+                "ordered": false,
+                "hint": "Teste a coluna indicado_por com IS NOT NULL.",
+                "explanation": "Só quem tem um id de indicação aparece."
+            }
+        ]
+    },
+    {
+        "id": "filtros-3",
+        "intro": "No LIKE, o sinal _ vale exatamente um caractere e % vale qualquer quantidade. Parênteses deixam claro o que vai junto no filtro.",
+        "theory": [
+            {
+                "title": "Um caractere",
+                "text": "O _ ocupa uma posição. 'A__' casa com nomes de 3 letras que começam com A.",
+                "query": "SELECT nome FROM alunos WHERE nome LIKE 'A__';"
+            },
+            {
+                "title": "AND vem antes",
+                "text": "O banco resolve AND antes de OR. Use parênteses para mudar essa ordem.",
+                "query": "SELECT nome, cidade, idade FROM alunos WHERE (cidade = 'Recife' OR cidade = 'Natal') AND idade > 27;"
+            },
+            {
+                "title": "NOT LIKE",
+                "text": "Inverte o padrão: traz o que não casa.",
+                "query": "SELECT nome FROM alunos WHERE nome NOT LIKE '%a';"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual nome casa com LIKE '_iego'?",
+                "options": ["Diego", "Santiago", "iego", "Dieg"],
+                "explanation": "O _ exige exatamente uma letra antes de iego."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada padrão ao que ele encontra.",
+                "pairs": [
+                    {
+                        "left": "'a%'",
+                        "right": "Começa com a"
+                    },
+                    {
+                        "left": "'%a'",
+                        "right": "Termina com a"
+                    },
+                    {
+                        "left": "'_a%'",
+                        "right": "Tem a na segunda letra"
+                    },
+                    {
+                        "left": "'%a%'",
+                        "right": "Tem a em qualquer lugar"
+                    }
+                ],
+                "explanation": "% é qualquer quantidade, _ é um só."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Sem parênteses, como o banco lê a condição?",
+                "code": "cidade = 'Natal' OR cidade = 'Recife' AND idade > 27",
+                "options": [
+                    "cidade = 'Natal' OR (cidade = 'Recife' AND idade > 27)",
+                    "(cidade = 'Natal' OR cidade = 'Recife') AND idade > 27",
+                    "Ignora o OR",
+                    "Dá erro de sintaxe"
+                ],
+                "explanation": "AND tem prioridade sobre OR."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para achar nomes com r na segunda letra:",
+                "template": "SELECT nome FROM alunos WHERE nome LIKE '___r___';",
+                "blanks": ["_", "%"],
+                "extra": ["*", "?"],
+                "explanation": "Uma letra qualquer, o r e depois o que vier."
+            },
+            {
+                "kind": "query",
+                "prompt": "Tabela alunos (id, nome, cidade, idade, indicado_por). Mostre nome e idade de quem mora em Fortaleza ou Recife e tem menos de 26 anos.",
+                "dataset": "escola",
+                "starter": "",
+                "solution": "SELECT nome, idade FROM alunos WHERE (cidade = 'Fortaleza' OR cidade = 'Recife') AND idade < 26;",
+                "ordered": false,
+                "hint": "Coloque as duas cidades entre parênteses.",
+                "explanation": "Sem parênteses, o filtro de idade valeria só para Recife."
+            }
+        ]
+    },
+    {
+        "id": "filtros-desafio",
+        "intro": "Junte faixas, valores vazios, padrões e parênteses.",
+        "theory": [
+            {
+                "title": "Faixas e vazios",
+                "text": "BETWEEN inclui os limites e IS NULL testa a falta de valor.",
+                "query": "SELECT nome FROM alunos WHERE indicado_por IS NULL AND idade BETWEEN 30 AND 40;"
+            },
+            {
+                "title": "Padrões",
+                "text": "% vale vários caracteres e _ vale um só.",
+                "query": "SELECT titulo FROM cursos WHERE titulo LIKE '%n';"
+            },
+            {
+                "title": "Prioridade",
+                "text": "AND é resolvido antes de OR. Na dúvida, use parênteses.",
+                "code": "WHERE (a OR b) AND c"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual condição traz preços fora de 100 a 120?",
+                "options": [
+                    "preco NOT BETWEEN 100 AND 120",
+                    "preco BETWEEN 120 AND 100",
+                    "preco <> 100 AND 120",
+                    "preco IS NOT 100"
+                ],
+                "explanation": "NOT BETWEEN inverte a faixa."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "SELECT nome FROM alunos WHERE indicado_por ___ NULL AND idade ___ 20 AND 35;",
+                "blanks": ["IS", "BETWEEN"],
+                "extra": ["=", "LIKE"],
+                "explanation": "IS NULL e BETWEEN juntos no mesmo filtro."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte a consulta:",
+                "items": [
+                    "SELECT nome",
+                    "FROM alunos",
+                    "WHERE cidade = 'Recife'",
+                    "AND indicado_por IS NOT NULL;"
+                ],
+                "explanation": "Primeiro a condição com WHERE, depois a que usa AND."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha impede o resultado esperado (quem não tem indicação)?",
+                "lines": [
+                    "SELECT nome",
+                    "FROM alunos",
+                    "WHERE indicado_por = NULL;"
+                ],
+                "bug": 3,
+                "fix": "WHERE indicado_por IS NULL;",
+                "explanation": "NULL se testa com IS."
+            },
+            {
+                "kind": "query",
+                "prompt": "Tabela matriculas (aluno_id, curso_id, nota, data). Mostre aluno_id, nota e data das matrículas feitas entre '2026-01-01' e '2026-02-05' com nota a partir de 8.",
+                "dataset": "escola",
+                "starter": "",
+                "solution": "SELECT aluno_id, nota, data FROM matriculas WHERE data BETWEEN '2026-01-01' AND '2026-02-05' AND nota >= 8;",
+                "ordered": false,
+                "hint": "Combine BETWEEN nas datas com AND na nota.",
+                "explanation": "As duas condições precisam ser verdadeiras."
+            }
+        ]
+    }
+]

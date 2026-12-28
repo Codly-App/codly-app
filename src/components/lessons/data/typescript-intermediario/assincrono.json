@@ -1,0 +1,282 @@
+[
+    {
+        "id": "assincrono-1",
+        "intro": "Uma Promise representa um resultado que chegará depois.",
+        "theory": [
+            {
+                "title": "Estados",
+                "text": "Ela começa pendente e termina cumprida (com um valor) ou rejeitada (com um erro). O tipo Promise<string> promete uma string."
+            },
+            {
+                "title": "then",
+                "text": "then registra o que fazer com o valor. O código abaixo continua rodando antes.",
+                "code": "const p: Promise<number> = Promise.resolve(5);\np.then((v) => console.log(v));\nconsole.log(\"antes\");",
+                "output": "antes\n5"
+            },
+            {
+                "title": "Criando",
+                "text": "resolve entrega o valor e reject informa a falha.",
+                "code": "const esperar = (ms: number) =>\n    new Promise<string>((resolve) => {\n        setTimeout(() => resolve(\"pronto\"), ms);\n    });\nesperar(10).then((r) => console.log(r));",
+                "output": "pronto"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada item ao significado.",
+                "pairs": [
+                    {
+                        "left": "pendente",
+                        "right": "Ainda sem resultado"
+                    },
+                    {
+                        "left": "resolve",
+                        "right": "Cumpre com um valor"
+                    },
+                    {
+                        "left": "reject",
+                        "right": "Falha com um erro"
+                    },
+                    {
+                        "left": "then",
+                        "right": "Reage ao valor"
+                    }
+                ],
+                "explanation": "São os conceitos básicos das Promises."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece primeiro na tela?",
+                "code": "Promise.resolve(\"A\").then((v) => console.log(v));\nconsole.log(\"B\");",
+                "options": ["B", "A", "Nada", "A e B juntos"],
+                "explanation": "O then só roda depois que o código atual termina."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a Promise de número:",
+                "template": "const p = new Promise<___>((resolve) => {\n    ___(42);\n});",
+                "blanks": ["number", "resolve"],
+                "extra": ["string", "return"],
+                "explanation": "O tipo vai entre < > e resolve entrega o valor."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o tipo de r?",
+                "code": "const r = Promise.resolve(1).then((n) => `n=${n}`);",
+                "options": ["Promise<string>", "string", "void", "number"],
+                "explanation": "then devolve uma nova Promise com o tipo retornado."
+            }
+        ]
+    },
+    {
+        "id": "assincrono-2",
+        "intro": "async e await deixam o código assíncrono parecido com o comum.",
+        "theory": [
+            {
+                "title": "async",
+                "text": "Uma função async sempre devolve uma Promise.",
+                "code": "async function dobro(n: number): Promise<number> {\n    return n * 2;\n}\ndobro(4).then((r) => console.log(r));",
+                "output": "8"
+            },
+            {
+                "title": "await",
+                "text": "Pausa a função até a Promise terminar e devolve o valor.",
+                "code": "async function main() {\n    const v = await Promise.resolve(3);\n    console.log(v + 1);\n}\nmain();",
+                "output": "4"
+            },
+            {
+                "title": "Em paralelo",
+                "text": "Promise.all espera várias Promises ao mesmo tempo e devolve os valores na ordem em que foram passadas.",
+                "code": "async function main() {\n    const [a, b] = await Promise.all([\n        Promise.resolve(1),\n        Promise.resolve(\"x\"),\n    ]);\n    console.log(a, b);\n}\nmain();",
+                "output": "1 x"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete a função:",
+                "template": "___ function nome(): ___<string> {\n    const u = ___ buscarUsuario();\n    return u.nome;\n}",
+                "blanks": ["async", "Promise", "await"],
+                "extra": ["then", "string"],
+                "explanation": "async marca a função, o retorno é Promise e await espera o valor."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "async function idade(): Promise<number> {",
+                    "    return 30;",
+                    "}",
+                    "function f() {",
+                    "    const x = await idade();",
+                    "}"
+                ],
+                "bug": 4,
+                "fix": "async function f() {",
+                "explanation": "await dentro de uma função exige que ela seja async."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o tipo de retorno de async function f() { return 1; }?",
+                "options": [
+                    "Promise<number>",
+                    "number",
+                    "Promise<void>",
+                    "void"
+                ],
+                "explanation": "Funções async embrulham o retorno em uma Promise."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para esperar o pedido e mostrar o total.",
+                "items": [
+                    "async function mostrar() {",
+                    "    const pedido = await buscarPedido();",
+                    "    console.log(pedido.total);",
+                    "}"
+                ],
+                "explanation": "O valor precisa ser esperado antes de ser usado."
+            }
+        ]
+    },
+    {
+        "id": "assincrono-3",
+        "intro": "Falhas são tratadas com try, catch e finally.",
+        "theory": [
+            {
+                "title": "throw e catch",
+                "text": "throw lança um erro e o catch o captura.",
+                "code": "try {\n    throw new Error(\"falhou\");\n} catch (e) {\n    if (e instanceof Error) console.log(e.message);\n}",
+                "output": "falhou"
+            },
+            {
+                "title": "unknown no catch",
+                "text": "No modo estrito, o erro capturado é unknown, pois qualquer valor pode ser lançado. Refine antes de usar."
+            },
+            {
+                "title": "Com await",
+                "text": "Uma Promise rejeitada vira uma exceção no await. finally roda sempre.",
+                "code": "async function main() {\n    try {\n        await Promise.reject(new Error(\"sem rede\"));\n    } catch {\n        console.log(\"erro\");\n    } finally {\n        console.log(\"fim\");\n    }\n}\nmain();",
+                "output": "erro\nfim"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é o tipo de e no modo estrito?",
+                "code": "try {\n    executar();\n} catch (e) {\n    e;\n}",
+                "options": ["unknown", "Error", "string", "never"],
+                "explanation": "Qualquer valor pode ser lançado."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "try {",
+                    "    salvar();",
+                    "} catch (e) {",
+                    "    console.log(e.message);",
+                    "}"
+                ],
+                "bug": 4,
+                "fix": "    console.log(e instanceof Error ? e.message : e);",
+                "explanation": "Como e é unknown, é preciso refinar antes de ler message."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o tratamento:",
+                "template": "___ {\n    await enviar();\n} ___ (e) {\n    console.log(\"falhou\");\n} ___ {\n    fechar();\n}",
+                "blanks": ["try", "catch", "finally"],
+                "extra": ["throw", "then"],
+                "explanation": "try tenta, catch captura e finally sempre roda."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "try {\n    console.log(1);\n    throw new Error();\n    console.log(2);\n} catch {\n    console.log(3);\n}",
+                "options": ["1\n3", "1\n2\n3", "3", "1\n2"],
+                "explanation": "O throw interrompe o try e salta para o catch."
+            }
+        ]
+    },
+    {
+        "id": "assincrono-desafio",
+        "intro": "Desafio: Promises, await e erros.",
+        "theory": [
+            {
+                "title": "Revisão: Promise",
+                "text": "Um valor futuro, com tipo Promise<T>."
+            },
+            {
+                "title": "Revisão: await",
+                "text": "Só faz a função atual esperar, sem travar o resto do programa."
+            },
+            {
+                "title": "Revisão: erros",
+                "text": "try e catch tratam exceções e rejeições."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "async function f() {\n    console.log(\"início\");\n    await null;\n    console.log(\"dentro\");\n}\nf();\nconsole.log(\"fora\");",
+                "options": [
+                    "início\nfora\ndentro",
+                    "início\ndentro\nfora",
+                    "fora\ninício\ndentro",
+                    "dentro\nfora\ninício"
+                ],
+                "explanation": "A função roda até o await, devolve o controle e continua depois."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para buscar as duas coisas ao mesmo tempo:",
+                "template": "const [u, p] = ___ Promise.___([\n    buscarUsuario(),\n    buscarPedidos(),\n]);",
+                "blanks": ["await", "all"],
+                "extra": ["async", "then"],
+                "explanation": "Promise.all reúne as Promises e await espera todas."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "async function total(): Promise<number> {",
+                    "    return 10;",
+                    "}",
+                    "async function main() {",
+                    "    const t: number = total();",
+                    "}"
+                ],
+                "bug": 5,
+                "fix": "    const t: number = await total();",
+                "explanation": "Sem await, o valor é uma Promise, não um número."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que Promise.all faz se uma das Promises for rejeitada?",
+                "options": [
+                    "É rejeitada com esse erro",
+                    "Devolve só as que deram certo",
+                    "Devolve undefined no lugar",
+                    "Espera para sempre"
+                ],
+                "explanation": "Para receber todos os resultados, existe Promise.allSettled."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a função que trata a falha.",
+                "items": [
+                    "async function carregar() {",
+                    "    try {",
+                    "        return await buscar();",
+                    "    } catch {",
+                    "        return null;",
+                    "    }",
+                    "}"
+                ],
+                "explanation": "O await fica dentro do try para que a rejeição seja capturada."
+            }
+        ]
+    }
+]

@@ -1,0 +1,305 @@
+[
+    {
+        "id": "interfaces-1",
+        "intro": "Uma interface lista métodos. Qualquer tipo que os tenha a satisfaz.",
+        "theory": [
+            {
+                "title": "Declarando",
+                "text": "A interface descreve comportamento, sem dados.",
+                "code": "type Forma interface {\n    Area() float64\n}"
+            },
+            {
+                "title": "Implementação implícita",
+                "text": "Não existe a palavra implements. Basta o tipo ter os métodos.",
+                "code": "type Quad struct{ L float64 }\n\nfunc (q Quad) Area() float64 {\n    return q.L * q.L\n}"
+            },
+            {
+                "title": "Usando",
+                "text": "Uma variável da interface aceita qualquer tipo compatível.",
+                "code": "var f Forma = Quad{3}\nfmt.Println(f.Area())",
+                "output": "9"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Como um tipo implementa uma interface em Go?",
+                "options": [
+                    "Tendo todos os métodos dela",
+                    "Declarando implements",
+                    "Herdando de uma classe",
+                    "Registrando o tipo no pacote"
+                ],
+                "explanation": "A satisfação é implícita."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a interface:",
+                "template": "type Falante ___ {\n    Falar() ___\n}",
+                "blanks": ["interface", "string"],
+                "extra": ["struct", "func"],
+                "explanation": "A interface lista as assinaturas dos métodos."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Gato deveria implementar Falante, cujo método é Falar() string. Ache o erro.",
+                "lines": [
+                    "type Gato struct{}",
+                    "func (Gato) Fala() string {",
+                    "    return \"miau\"",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "func (Gato) Falar() string {",
+                "explanation": "O nome e a assinatura precisam ser iguais aos da interface."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte uma interface com dois métodos, Abrir antes de Fechar.",
+                "items": ["type Porta interface {", "Abrir()", "Fechar()", "}"],
+                "explanation": "Cada método em sua linha."
+            }
+        ]
+    },
+    {
+        "id": "interfaces-2",
+        "intro": "Funções que recebem interfaces funcionam com muitos tipos diferentes.",
+        "theory": [
+            {
+                "title": "Polimorfismo",
+                "text": "O método chamado é o do valor concreto.",
+                "code": "func mostra(fs []Falante) {\n    for _, f := range fs {\n        fmt.Println(f.Falar())\n    }\n}"
+            },
+            {
+                "title": "Interfaces pequenas",
+                "text": "A biblioteca padrão usa interfaces curtas, como fmt.Stringer (String) e io.Writer (Write)."
+            },
+            {
+                "title": "Receptor ponteiro",
+                "text": "Se o método usa receptor *T, somente *T satisfaz a interface, e não T.",
+                "code": "type Zer interface{ Zerar() }\ntype N struct{ v int }\n\nfunc (n *N) Zerar() { n.v = 0 }\n\nvar z Zer = &N{}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "for _, f := range []Falante{Cao{}, Gato{}} {\n    fmt.Println(f.Falar()) // Cao: \"au\", Gato: \"miau\"\n}",
+                "options": [
+                    "au\nmiau",
+                    "miau\nau",
+                    "au au",
+                    "Erro de compilação"
+                ],
+                "explanation": "Cada valor usa o próprio método, na ordem do slice."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue a interface ao método.",
+                "pairs": [
+                    {
+                        "left": "fmt.Stringer",
+                        "right": "String() string"
+                    },
+                    {
+                        "left": "error",
+                        "right": "Error() string"
+                    },
+                    {
+                        "left": "io.Writer",
+                        "right": "Write(p []byte) (int, error)"
+                    },
+                    {
+                        "left": "io.Reader",
+                        "right": "Read(p []byte) (int, error)"
+                    }
+                ],
+                "explanation": "São as interfaces mais comuns de Go."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Salvar tem receptor ponteiro (func (d *Doc) Salvar()). Ache o erro.",
+                "lines": [
+                    "type Salvador interface{ Salvar() }",
+                    "var s Salvador",
+                    "s = Doc{}",
+                    "s.Salvar()"
+                ],
+                "bug": 3,
+                "fix": "s = &Doc{}",
+                "explanation": "Apenas *Doc tem o método no seu conjunto."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para aceitar qualquer forma:",
+                "template": "func total(formas []___) float64 {\n    t := 0.0\n    for _, f := range formas {\n        t += f.___()\n    }\n    return t\n}",
+                "blanks": ["Forma", "Area"],
+                "extra": ["Quad", "Size"],
+                "explanation": "O parâmetro usa a interface e chama o método dela."
+            }
+        ]
+    },
+    {
+        "id": "interfaces-3",
+        "intro": "any aceita qualquer valor. Para recuperar o tipo concreto, há asserção e type switch.",
+        "theory": [
+            {
+                "title": "any",
+                "text": "any é um apelido para interface{}, a interface sem métodos.",
+                "code": "var x any = 10\nx = \"dez\"\nfmt.Println(x)",
+                "output": "dez"
+            },
+            {
+                "title": "Asserção de tipo",
+                "text": "v.(T) recupera o tipo. Com dois retornos não há pânico se errar.",
+                "code": "var x any = \"oi\"\nn, ok := x.(int)\nfmt.Println(n, ok)",
+                "output": "0 false"
+            },
+            {
+                "title": "type switch",
+                "text": "Escolhe o case pelo tipo do valor.",
+                "code": "switch v := x.(type) {\ncase int:\n    fmt.Println(\"int\", v)\ncase string:\n    fmt.Println(\"texto\", v)\n}",
+                "output": "texto oi"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que é any?",
+                "options": [
+                    "Um apelido de interface{}",
+                    "Um tipo numérico",
+                    "Uma struct vazia",
+                    "Um ponteiro genérico"
+                ],
+                "explanation": "Todo tipo satisfaz a interface vazia."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que acontece em v := x.(int) quando x guarda um texto?",
+                "options": [
+                    "Ocorre um pânico",
+                    "v vale 0",
+                    "v vale nil",
+                    "O texto é convertido"
+                ],
+                "explanation": "Sem o segundo retorno, a asserção errada causa pânico."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o type switch:",
+                "template": "switch v := x.(___) {\n___ bool:\n    fmt.Println(v)\n}",
+                "blanks": ["type", "case"],
+                "extra": ["kind", "if"],
+                "explanation": "A forma especial .(type) só existe no switch."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Deveria evitar pânico. Ache o erro.",
+                "lines": ["var x any = 3", "s := x.(string)", "fmt.Println(s)"],
+                "bug": 2,
+                "fix": "s, _ := x.(string)",
+                "explanation": "Com dois retornos, a asserção falha em silêncio."
+            }
+        ]
+    },
+    {
+        "id": "interfaces-desafio",
+        "intro": "Use interfaces para desacoplar o código.",
+        "theory": [
+            {
+                "title": "Injeção simples",
+                "text": "Receba a interface e a chamada pode usar uma implementação real ou de teste.",
+                "code": "type Envio interface{ Enviar(msg string) }\n\nfunc avisar(e Envio) {\n    e.Enviar(\"pronto\")\n}"
+            },
+            {
+                "title": "Compondo interfaces",
+                "text": "Uma interface pode embutir outras.",
+                "code": "type ReadWriter interface {\n    io.Reader\n    io.Writer\n}"
+            },
+            {
+                "title": "Interface nil",
+                "text": "Uma interface só é nil quando não tem tipo nem valor. Guardar um ponteiro nil nela a torna diferente de nil.",
+                "code": "var p *int\nvar x any = p\nfmt.Println(x == nil)",
+                "output": "false"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "var x any\nfmt.Println(x == nil)",
+                "options": ["true", "false", "nil", "Pânico"],
+                "explanation": "A interface vazia, sem tipo nem valor, é nil."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Por que receber uma interface em vez de um tipo concreto?",
+                "options": [
+                    "Permite trocar a implementação",
+                    "Deixa o programa sem tipos",
+                    "Dispensa declarar métodos",
+                    "Faz os valores serem globais"
+                ],
+                "explanation": "A função depende apenas do comportamento."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para compor interfaces:",
+                "template": "type LeFecha interface {\n    io.___\n    io.___\n}",
+                "blanks": ["Reader", "Closer"],
+                "extra": ["Writer", "Seeker"],
+                "explanation": "Ler e fechar correspondem a Reader e Closer."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro: interfaces não têm campos.",
+                "lines": [
+                    "type Veiculo interface {",
+                    "    Rodas int",
+                    "    Mover()",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "    Rodas() int",
+                "explanation": "Só métodos (ou tipos) podem aparecer em uma interface."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o type switch, com o case nil antes do default.",
+                "items": [
+                    "switch x.(type) {",
+                    "case nil:",
+                    "fmt.Println(\"nada\")",
+                    "default:",
+                    "fmt.Println(\"algo\")",
+                    "}"
+                ],
+                "explanation": "O case nil vem antes do default neste exemplo."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o valor ao case do type switch.",
+                "pairs": [
+                    {
+                        "left": "x = 1",
+                        "right": "case int"
+                    },
+                    {
+                        "left": "x = 1.5",
+                        "right": "case float64"
+                    },
+                    {
+                        "left": "x = \"1\"",
+                        "right": "case string"
+                    },
+                    {
+                        "left": "x = true",
+                        "right": "case bool"
+                    }
+                ],
+                "explanation": "O tipo do valor guardado decide o caso."
+            }
+        ]
+    }
+]

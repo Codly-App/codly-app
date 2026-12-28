@@ -1,0 +1,319 @@
+[
+    {
+        "id": "listas-1",
+        "intro": "Arrays têm métodos prontos para saber se um item está lá e onde.",
+        "theory": [
+            {
+                "title": "includes",
+                "text": "Responde true ou false.",
+                "code": "const cores = [\"azul\", \"verde\"];\nconsole.log(cores.includes(\"verde\"));",
+                "output": "true"
+            },
+            {
+                "title": "indexOf",
+                "text": "Devolve a posição ou -1 quando não acha.",
+                "code": "const n = [5, 8, 9];\nconsole.log(n.indexOf(8));\nconsole.log(n.indexOf(1));",
+                "output": "1\n-1"
+            },
+            {
+                "title": "Início da lista",
+                "text": "unshift adiciona no começo e shift remove o primeiro.",
+                "code": "const fila = [\"b\"];\nfila.unshift(\"a\");\nconsole.log(fila[0]);\nconsole.log(fila.shift());\nconsole.log(fila.length);",
+                "output": "a\na\n1"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "console.log([1, 2].indexOf(3));",
+                "options": ["-1", "0", "false", "undefined"],
+                "explanation": "Quando não acha, indexOf dá -1."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada método ao efeito.",
+                "pairs": [
+                    {
+                        "left": "push",
+                        "right": "Adiciona no fim"
+                    },
+                    {
+                        "left": "pop",
+                        "right": "Remove o último"
+                    },
+                    {
+                        "left": "unshift",
+                        "right": "Adiciona no começo"
+                    },
+                    {
+                        "left": "shift",
+                        "right": "Remove o primeiro"
+                    }
+                ],
+                "explanation": "Cada ponta da lista tem seu par."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para adicionar só se ainda não existir:",
+                "template": "if (!lista.___('uva')) {\n  lista.___('uva');\n}",
+                "blanks": ["includes", "push"],
+                "extra": ["indexOf", "pop"],
+                "explanation": "Primeiro verifique, depois adicione."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "const l = [\"a\", \"b\", \"c\"];\nl.shift();\nconsole.log(l[0]);",
+                "options": ["b", "a", "c", "undefined"],
+                "explanation": "shift tira o a, e o b vira o primeiro."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Com const fila = [\"Ana\", \"Bia\"], coloque \"Zé\" no começo, retire o primeiro e mostre quem saiu e depois a lista juntada com vírgula.",
+                "starter": "const fila = [\"Ana\", \"Bia\"];\n",
+                "solution": "const fila = [\"Ana\", \"Bia\"];\nfila.unshift(\"Zé\");\nconsole.log(fila.shift());\nconsole.log(fila.join(\",\"));",
+                "hint": "unshift, depois shift dentro do console.log, depois join.",
+                "explanation": "Zé entra e sai primeiro."
+            }
+        ]
+    },
+    {
+        "id": "listas-2",
+        "intro": "slice copia um trecho sem mudar a lista. splice remove ou insere na própria lista.",
+        "theory": [
+            {
+                "title": "slice",
+                "text": "Funciona como no texto: o fim não entra.",
+                "code": "const n = [1, 2, 3, 4];\nconsole.log(n.slice(1, 3).join());\nconsole.log(n.length);",
+                "output": "2,3\n4"
+            },
+            {
+                "title": "splice",
+                "text": "splice(início, quantos) remove na lista original.",
+                "code": "const n = [1, 2, 3, 4];\nn.splice(1, 2);\nconsole.log(n.join());",
+                "output": "1,4"
+            },
+            {
+                "title": "Cópia segura",
+                "text": "Copie com spread antes de métodos que mudam a lista, como reverse.",
+                "code": "const a = [1, 2, 3];\nconst b = [...a].reverse();\nconsole.log(a.join());\nconsole.log(b.join());",
+                "output": "1,2,3\n3,2,1"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual método altera a lista original?",
+                "options": ["splice", "slice", "concat", "includes"],
+                "explanation": "slice e concat devolvem listas novas."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "const l = [\"a\", \"b\", \"c\"];\nl.splice(1, 1);\nconsole.log(l.join());",
+                "options": ["a,c", "a,b,c", "b", "a"],
+                "explanation": "Remove 1 item a partir da posição 1."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "console.log([1, 2, 3, 4].slice(-2).length);",
+                "options": ["2", "4", "0", "1"],
+                "explanation": "slice(-2) pega os 2 últimos."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para juntar duas listas sem mudar nenhuma:",
+                "template": "const todos = a.___(b);",
+                "blanks": ["concat"],
+                "extra": ["splice", "push"],
+                "explanation": "concat cria uma lista nova."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Com const n = [10, 20, 30, 40, 50], mostre os três primeiros juntados com \"-\". Depois remova o primeiro item com splice e mostre a lista juntada com \"-\".",
+                "starter": "const n = [10, 20, 30, 40, 50];\n",
+                "solution": "const n = [10, 20, 30, 40, 50];\nconsole.log(n.slice(0, 3).join(\"-\"));\nn.splice(0, 1);\nconsole.log(n.join(\"-\"));",
+                "hint": "slice(0, 3) e splice(0, 1).",
+                "explanation": "slice não muda a lista; splice muda."
+            }
+        ]
+    },
+    {
+        "id": "listas-3",
+        "intro": "for...of percorre os valores. forEach chama uma função para cada item.",
+        "theory": [
+            {
+                "title": "for...of",
+                "text": "Entrega um item por vez, sem índice.",
+                "code": "for (const fruta of [\"uva\", \"kiwi\"]) {\n  console.log(fruta);\n}",
+                "output": "uva\nkiwi"
+            },
+            {
+                "title": "forEach",
+                "text": "A função recebe o item e a posição.",
+                "code": "[\"a\", \"b\"].forEach((letra, i) => {\n  console.log(i + \" \" + letra);\n});",
+                "output": "0 a\n1 b"
+            },
+            {
+                "title": "Sair do laço",
+                "text": "break funciona no for...of, mas não no forEach.",
+                "code": "for (const n of [1, 2, 3]) {\n  if (n === 2) break;\n  console.log(n);\n}",
+                "output": "1"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que forEach devolve?",
+                "options": [
+                    "undefined",
+                    "Uma lista nova",
+                    "O último item",
+                    "A quantidade"
+                ],
+                "explanation": "Para criar lista nova use map."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "for (const item ___ lista) {\n  console.log(item);\n}",
+                "blanks": ["of"],
+                "extra": ["in", "at"],
+                "explanation": "of percorre os valores."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para somar os preços:",
+                "items": [
+                    "let soma = 0;",
+                    "for (const p of [5, 10]) {",
+                    "  soma += p;",
+                    "}",
+                    "console.log(soma);"
+                ],
+                "explanation": "Acumule dentro do laço e mostre depois."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Deveria parar no 2. Qual linha está errada?",
+                "lines": [
+                    "[1, 2, 3].forEach((n) => {",
+                    "  if (n === 2) break;",
+                    "  console.log(n);",
+                    "});"
+                ],
+                "bug": 2,
+                "fix": "  if (n === 2) return;",
+                "explanation": "break não funciona no forEach; return pula o item."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Com const tarefas = [\"ler\", \"treinar\", \"dormir\"], mostre uma linha por item no formato 1. ler.",
+                "starter": "const tarefas = [\"ler\", \"treinar\", \"dormir\"];\n",
+                "solution": "const tarefas = [\"ler\", \"treinar\", \"dormir\"];\ntarefas.forEach((tarefa, i) => {\n  console.log(i + 1 + \". \" + tarefa);\n});",
+                "hint": "O índice começa em 0, então some 1.",
+                "explanation": "forEach entrega item e posição."
+            }
+        ]
+    },
+    {
+        "id": "listas-desafio",
+        "intro": "Procure, recorte e percorra.",
+        "theory": [
+            {
+                "title": "Procurar",
+                "text": "includes e indexOf localizam itens.",
+                "code": "console.log([1, 2].includes(2));",
+                "output": "true"
+            },
+            {
+                "title": "Recortar",
+                "text": "slice copia e splice altera.",
+                "code": "console.log([1, 2, 3].slice(1).join());",
+                "output": "2,3"
+            },
+            {
+                "title": "Percorrer",
+                "text": "for...of e forEach visitam cada item.",
+                "code": "for (const x of [7]) console.log(x);",
+                "output": "7"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "const l = [1, 2];\nconsole.log(l.push(9));",
+                "options": ["3", "2", "4", "1"],
+                "explanation": "push devolve o novo tamanho."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "const a = [1, 2, 3];\nconst b = a.slice().reverse();\nconsole.log(a.join());",
+                "options": ["1,2,3", "3,2,1", "1,2", "erro"],
+                "explanation": "A cópia é invertida, não a original."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada método ao retorno.",
+                "pairs": [
+                    {
+                        "left": "includes",
+                        "right": "true ou false"
+                    },
+                    {
+                        "left": "indexOf",
+                        "right": "Uma posição"
+                    },
+                    {
+                        "left": "slice",
+                        "right": "Uma lista nova"
+                    },
+                    {
+                        "left": "forEach",
+                        "right": "undefined"
+                    }
+                ],
+                "explanation": "Saber o retorno evita erros."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para remover o item feito:",
+                "items": [
+                    "const t = [\"a\", \"b\"];",
+                    "const i = t.indexOf(\"a\");",
+                    "t.splice(i, 1);",
+                    "console.log(t.join());"
+                ],
+                "explanation": "Ache a posição e remova."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Deveria remover só o segundo item. Qual linha está errada?",
+                "lines": [
+                    "const l = [1, 2, 3];",
+                    "l.splice(1);",
+                    "console.log(l.join());"
+                ],
+                "bug": 2,
+                "fix": "l.splice(1, 1);",
+                "explanation": "Sem a quantidade, remove tudo dali em diante."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Com const nomes = [\"Ana\", \"Bia\", \"Ana\", \"Caio\"], crie uma lista sem repetidos, usando for...of e includes, e mostre juntada com vírgula.",
+                "starter": "const nomes = [\"Ana\", \"Bia\", \"Ana\", \"Caio\"];\n",
+                "solution": "const nomes = [\"Ana\", \"Bia\", \"Ana\", \"Caio\"];\nconst unicos = [];\nfor (const nome of nomes) {\n  if (!unicos.includes(nome)) unicos.push(nome);\n}\nconsole.log(unicos.join(\",\"));",
+                "hint": "Adicione só quando ainda não estiver na lista nova.",
+                "explanation": "O resultado é Ana,Bia,Caio."
+            }
+        ]
+    }
+]

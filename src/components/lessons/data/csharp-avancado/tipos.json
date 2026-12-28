@@ -1,0 +1,296 @@
+[
+    {
+        "id": "tipos-1",
+        "intro": "Records são tipos feitos para representar dados, com igualdade por valor.",
+        "theory": [
+            {
+                "title": "Declarar",
+                "text": "Uma linha cria propriedades, construtor e uma boa representação em texto.",
+                "code": "record Pessoa(string Nome, int Idade);\n// uso:\n// var p = new Pessoa(\"Eva\", 40);"
+            },
+            {
+                "title": "Igualdade",
+                "text": "Dois records com os mesmos valores são iguais, mesmo sendo objetos diferentes.",
+                "code": "var a = new Pessoa(\"Eva\", 40);\nvar b = new Pessoa(\"Eva\", 40);\nConsole.WriteLine(a == b);",
+                "output": "True"
+            },
+            {
+                "title": "with",
+                "text": "Cria uma cópia alterando só o que for indicado. As propriedades de um record posicional são init.",
+                "code": "var c = a with { Idade = 41 };\nConsole.WriteLine(a.Idade);\nConsole.WriteLine(c.Idade);",
+                "output": "40\n41"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete a cópia com alteração:",
+                "template": "record Ponto(int X, int Y);\nvar b = a ___ { Y = 5 };",
+                "blanks": ["with"],
+                "extra": ["new", "set"],
+                "explanation": "with preserva os demais valores."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída, com record R(int V);?",
+                "code": "var a = new R(1);\nvar b = new R(1);\nConsole.WriteLine($\"{a == b} {ReferenceEquals(a, b)}\");",
+                "options": [
+                    "True False",
+                    "False False",
+                    "True True",
+                    "False True"
+                ],
+                "explanation": "== compara os valores e ReferenceEquals compara os objetos."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que acontece com p.Nome = \"Lu\", sendo record Pet(string Nome);?",
+                "options": [
+                    "Erro de compilação",
+                    "O nome é alterado",
+                    "É criada uma cópia",
+                    "Lança uma exceção"
+                ],
+                "explanation": "A propriedade posicional de um record class só aceita init."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene: declarar, copiar e comparar.",
+                "items": [
+                    "var x = new Item(\"a\", 1);",
+                    "var y = x with { Qtd = 2 };",
+                    "Console.WriteLine(x == y);",
+                    "record Item(string Nome, int Qtd);"
+                ],
+                "explanation": "Em um arquivo, as declarações de tipos vêm depois das instruções."
+            }
+        ]
+    },
+    {
+        "id": "tipos-2",
+        "intro": "Um struct é um tipo de valor: atribuir copia os dados.",
+        "theory": [
+            {
+                "title": "Cópia",
+                "text": "Alterar a cópia não muda o original.",
+                "code": "struct P { public int X; }\n// ...\nvar a = new P { X = 1 };\nvar b = a;\nb.X = 9;\nConsole.WriteLine(a.X);",
+                "output": "1"
+            },
+            {
+                "title": "Quando usar",
+                "text": "Structs combinam com valores pequenos e, de preferência, imutáveis, como coordenadas."
+            },
+            {
+                "title": "record struct e readonly",
+                "text": "record struct une cópia por valor e igualdade gerada. readonly struct impede mudanças após a criação.",
+                "code": "readonly record struct Cor(byte R, byte G, byte B);"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada tipo à característica.",
+                "pairs": [
+                    {
+                        "left": "class",
+                        "right": "Referência, igualdade por referência"
+                    },
+                    {
+                        "left": "record",
+                        "right": "Referência, igualdade por valor"
+                    },
+                    {
+                        "left": "struct",
+                        "right": "Copiado ao ser atribuído"
+                    },
+                    {
+                        "left": "readonly struct",
+                        "right": "Valor que não pode mudar"
+                    }
+                ],
+                "explanation": "Cada forma atende a uma necessidade."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída, com struct S { public int N; }?",
+                "code": "void Mudar(S s) => s.N = 4;\nvar v = new S { N = 3 };\nMudar(v);\nConsole.WriteLine(v.N);",
+                "options": ["3", "4", "7", "0"],
+                "explanation": "O método recebe uma cópia do struct."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para o método alterar o original:",
+                "template": "void Zerar(___ S s) => s.N = 0;\nZerar(___ v);",
+                "blanks": ["ref", "ref"],
+                "extra": ["in", "new"],
+                "explanation": "ref passa a própria variável, na declaração e na chamada."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "var m = new Medida(2);",
+                    "m.Valor = 3;",
+                    "readonly record struct Medida(int Valor);"
+                ],
+                "bug": 2,
+                "fix": "m = m with { Valor = 3 };",
+                "explanation": "Em um readonly record struct, a propriedade não pode ser alterada."
+            }
+        ]
+    },
+    {
+        "id": "tipos-3",
+        "intro": "Com tipos de referência anuláveis, o compilador ajuda a evitar null.",
+        "theory": [
+            {
+                "title": "? no tipo",
+                "text": "string não deve ser nulo; string? pode ser. São avisos de análise em projetos com o recurso ativado.",
+                "code": "string nome = \"Rui\";\nstring? apelido = null;"
+            },
+            {
+                "title": "Operadores",
+                "text": "?. só acessa se não for nulo, ?? dá um valor alternativo e ??= atribui apenas quando é nulo.",
+                "code": "Console.WriteLine(apelido?.Length ?? 0);\napelido ??= \"Ru\";\nConsole.WriteLine(apelido);",
+                "output": "0\nRu"
+            },
+            {
+                "title": "Valores anuláveis",
+                "text": "int? é um Nullable<int>, com HasValue e Value.",
+                "code": "int? n = null;\nConsole.WriteLine(n.HasValue);",
+                "output": "False"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada operador ao efeito.",
+                "pairs": [
+                    {
+                        "left": "a?.B",
+                        "right": "Acessa B só se a não for nulo"
+                    },
+                    {
+                        "left": "a ?? b",
+                        "right": "Usa b se a for nulo"
+                    },
+                    {
+                        "left": "a ??= b",
+                        "right": "Atribui b se a for nulo"
+                    },
+                    {
+                        "left": "a!",
+                        "right": "Silencia o aviso de nulo"
+                    }
+                ],
+                "explanation": "O ! não faz verificação em tempo de execução."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "string? s = null;\nConsole.WriteLine(s?.Length ?? -1);",
+                "options": ["-1", "0", "null", "Uma exceção"],
+                "explanation": "s é nulo, então ?. devolve nulo e ?? usa -1."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para usar um padrão quando não houver nome:",
+                "template": "string exibido = nome ___ \"visitante\";",
+                "blanks": ["??"],
+                "extra": ["?.", "||"],
+                "explanation": "?? fornece a alternativa para null."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual declaração permite guardar ausência de um número?",
+                "options": [
+                    "int? idade = null;",
+                    "int idade = null;",
+                    "var idade = null;",
+                    "Nullable idade = 0;"
+                ],
+                "explanation": "O ? torna o tipo de valor anulável."
+            }
+        ]
+    },
+    {
+        "id": "tipos-desafio",
+        "intro": "Desafio: modele dados sem surpresas.",
+        "theory": [
+            {
+                "title": "Revisão: records",
+                "text": "Igualdade por valor e with."
+            },
+            {
+                "title": "Revisão: structs",
+                "text": "Atribuição copia."
+            },
+            {
+                "title": "Revisão: nulos",
+                "text": "?, ?., ?? e ??=.",
+                "code": "cor ??= \"azul\";"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída, com record L(string T);?",
+                "code": "var x = new L(\"a\");\nvar y = x with { T = \"b\" };\nConsole.WriteLine($\"{y.T} {x.T}\");",
+                "options": ["b a", "b b", "a a", "a b"],
+                "explanation": "with não altera o original; y recebe o novo texto."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "int? n = null;\nn ??= 5;\nConsole.Write(n);\nn ??= 7;\nConsole.Write(n);",
+                "options": ["55", "57", "77", "0"],
+                "explanation": "??= só atribui quando a variável é nula."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete um tipo de valor com igualdade gerada:",
+                "template": "public ___ ___ Coord(int X, int Y);",
+                "blanks": ["record", "struct"],
+                "extra": ["class", "new"],
+                "explanation": "record struct é um tipo de valor."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "string? email = Buscar();",
+                    "if (email is null)",
+                    "{",
+                    "    Console.WriteLine(email.Length);",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "if (email is not null)",
+                "explanation": "O tamanho só pode ser lido quando existe um valor."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada declaração ao que é.",
+                "pairs": [
+                    {
+                        "left": "record A(int V);",
+                        "right": "Record por referência"
+                    },
+                    {
+                        "left": "record struct B(int V);",
+                        "right": "Record por valor"
+                    },
+                    {
+                        "left": "class C;",
+                        "right": "Classe comum"
+                    },
+                    {
+                        "left": "int? d;",
+                        "right": "Inteiro anulável"
+                    }
+                ],
+                "explanation": "A palavra-chave determina a semântica."
+            }
+        ]
+    }
+]

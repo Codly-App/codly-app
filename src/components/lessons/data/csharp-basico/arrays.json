@@ -1,0 +1,272 @@
+[
+    {
+        "id": "arrays-1",
+        "intro": "Um array guarda vários valores do mesmo tipo, em posições numeradas.",
+        "theory": [
+            {
+                "title": "Criar",
+                "text": "Os colchetes depois do tipo indicam um array. Os valores iniciais podem ser listados entre colchetes.",
+                "code": "int[] notas = [7, 9, 5];\nstring[] dias = [\"seg\", \"ter\"];"
+            },
+            {
+                "title": "Índices",
+                "text": "A primeira posição é a 0. Para ler ou trocar um valor, use o índice entre colchetes.",
+                "code": "int[] n = [10, 20, 30];\nConsole.WriteLine(n[0]);\nn[2] = 99;\nConsole.WriteLine(n[2]);",
+                "output": "10\n99"
+            },
+            {
+                "title": "Tamanho",
+                "text": "Length informa quantos itens há. O tamanho é fixo, e acessar fora dele causa erro.",
+                "code": "int[] n = new int[4];\nConsole.WriteLine(n.Length);\nConsole.WriteLine(n[0]);",
+                "output": "4\n0"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece?",
+                "code": "string[] cores = [\"azul\", \"verde\", \"roxo\"];\nConsole.WriteLine(cores[1]);",
+                "options": ["verde", "azul", "roxo", "1"],
+                "explanation": "O índice 1 é o segundo item."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para criar um array de inteiros e mostrar o primeiro:",
+                "template": "int___ idades = [15, 22];\nConsole.WriteLine(idades[___]);",
+                "blanks": ["[]", "0"],
+                "extra": ["()", "1"],
+                "explanation": "[] indica array e o primeiro índice é 0."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o último índice de um array com 8 itens?",
+                "options": ["7", "8", "9", "0"],
+                "explanation": "Os índices vão de 0 até o tamanho menos 1."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "int[] v = [1, 2, 3];",
+                    "Console.WriteLine(v[0]);",
+                    "Console.WriteLine(v[3]);"
+                ],
+                "bug": 3,
+                "fix": "Console.WriteLine(v[2]);",
+                "explanation": "Com três itens, o maior índice é 2."
+            }
+        ]
+    },
+    {
+        "id": "arrays-2",
+        "intro": "Laços e arrays andam juntos para visitar todos os itens.",
+        "theory": [
+            {
+                "title": "Com for",
+                "text": "Vá de 0 até antes de Length.",
+                "code": "int[] v = [4, 5, 6];\nfor (int i = 0; i < v.Length; i++)\n{\n    Console.Write(v[i]);\n}",
+                "output": "456"
+            },
+            {
+                "title": "Com foreach",
+                "text": "O foreach entrega um item por vez, sem índice.",
+                "code": "string[] nomes = [\"Ana\", \"Rui\"];\nforeach (string nome in nomes)\n{\n    Console.WriteLine(nome);\n}",
+                "output": "Ana\nRui"
+            },
+            {
+                "title": "Qual usar",
+                "text": "Use foreach para apenas ler cada item. Use for quando precisar do índice ou alterar posições."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete o foreach:",
+                "template": "___ (int valor ___ valores)\n{\n    Console.WriteLine(valor);\n}",
+                "blanks": ["foreach", "in"],
+                "extra": ["for", "of"],
+                "explanation": "A forma é foreach (tipo nome in coleção)."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Por que usar i < v.Length e não i <= v.Length?",
+                "options": [
+                    "Porque o índice Length não existe",
+                    "Porque Length começa em 1 negativo",
+                    "Porque o for não aceita <=",
+                    "Porque o último item deve ser ignorado"
+                ],
+                "explanation": "O último índice válido é Length - 1."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o código que mostra cada preço.",
+                "items": [
+                    "int[] precos = [3, 8];",
+                    "foreach (int p in precos)",
+                    "{",
+                    "    Console.WriteLine(p);",
+                    "}"
+                ],
+                "explanation": "Primeiro o array, depois o laço e o bloco."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "int[] v = [2, 4, 6];\nfor (int i = v.Length - 1; i >= 0; i--)\n{\n    Console.Write(v[i]);\n}",
+                "options": ["642", "246", "64", "210"],
+                "explanation": "O laço percorre do último índice ao primeiro."
+            }
+        ]
+    },
+    {
+        "id": "arrays-3",
+        "intro": "Com um laço e uma variável auxiliar, você soma, conta e acha o maior valor.",
+        "theory": [
+            {
+                "title": "Somar",
+                "text": "Comece a soma em 0 e acrescente cada item.",
+                "code": "int[] v = [3, 4, 5];\nint soma = 0;\nforeach (int x in v) soma += x;\nConsole.WriteLine(soma);",
+                "output": "12"
+            },
+            {
+                "title": "Maior valor",
+                "text": "Comece com o primeiro item e troque quando achar um maior.",
+                "code": "int[] v = [8, 15, 2];\nint maior = v[0];\nforeach (int x in v)\n{\n    if (x > maior) maior = x;\n}\nConsole.WriteLine(maior);",
+                "output": "15"
+            },
+            {
+                "title": "Contar",
+                "text": "Some 1 toda vez que o item atender à condição.",
+                "code": "int pares = 0;\nforeach (int x in v)\n{\n    if (x % 2 == 0) pares++;\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete para achar o menor:",
+                "template": "int menor = v[0];\nforeach (int x in v)\n{\n    if (x ___ menor) menor = ___;\n}",
+                "blanks": ["<", "x"],
+                "extra": [">", "v"],
+                "explanation": "Quando x é menor, ele passa a ser o menor conhecido."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece?",
+                "code": "int[] v = [6, 1, 9];\nint q = 0;\nforeach (int x in v)\n{\n    if (x > 5) q++;\n}\nConsole.WriteLine(q);",
+                "options": ["2", "3", "5", "16"],
+                "explanation": "Apenas 6 e 9 são maiores que 5."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "int[] v = [2, 3];",
+                    "int soma = 0;",
+                    "foreach (int x in v) soma = x;",
+                    "Console.WriteLine(soma);"
+                ],
+                "bug": 3,
+                "fix": "foreach (int x in v) soma += x;",
+                "explanation": "Com =, cada volta apaga o total anterior."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o cálculo da média inteira.",
+                "items": [
+                    "int[] v = [4, 8];",
+                    "int soma = 0;",
+                    "foreach (int x in v) soma += x;",
+                    "int media = soma / v.Length;",
+                    "Console.WriteLine(media);"
+                ],
+                "explanation": "Só é possível dividir depois de somar."
+            }
+        ]
+    },
+    {
+        "id": "arrays-desafio",
+        "intro": "Desafio: trabalhe com listas de valores.",
+        "theory": [
+            {
+                "title": "Revisão: índices",
+                "text": "Começam em 0 e vão até Length - 1."
+            },
+            {
+                "title": "Revisão: percorrer",
+                "text": "for quando precisar do índice, foreach para ler."
+            },
+            {
+                "title": "Revisão: acumular",
+                "text": "Somas e contagens começam em 0.",
+                "code": "int[] v = [1, 2];\nConsole.WriteLine(v.Length);",
+                "output": "2"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "int[] v = [10, 20, 40];\nConsole.WriteLine(v[0] + v[2]);",
+                "options": ["50", "20", "30", "40"],
+                "explanation": "v[0] + v[2] é 10 + 40."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que new string[3] cria?",
+                "options": [
+                    "Um array com 3 posições",
+                    "Um texto com 3 letras",
+                    "Um array com 4 posições",
+                    "Três arrays vazios"
+                ],
+                "explanation": "O número entre colchetes é a quantidade de posições."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para dobrar cada posição:",
+                "template": "for (int i = 0; i < v.___; i++)\n{\n    v[___] *= 2;\n}",
+                "blanks": ["Length", "i"],
+                "extra": ["Size", "v"],
+                "explanation": "Length dá o tamanho e i é a posição atual."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada expressão ao valor, sendo int[] v = [5, 7, 9].",
+                "pairs": [
+                    {
+                        "left": "v[0]",
+                        "right": "5"
+                    },
+                    {
+                        "left": "v[2]",
+                        "right": "9"
+                    },
+                    {
+                        "left": "v.Length",
+                        "right": "3"
+                    },
+                    {
+                        "left": "v[1] + 1",
+                        "right": "8"
+                    }
+                ],
+                "explanation": "Índices começam em 0."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "int[] v = [1, 2, 3];",
+                    "for (int i = 0; i <= v.Length; i++)",
+                    "{",
+                    "    Console.WriteLine(v[i]);",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "for (int i = 0; i < v.Length; i++)",
+                "explanation": "Com <=, o laço tentaria ler uma posição que não existe."
+            }
+        ]
+    }
+]

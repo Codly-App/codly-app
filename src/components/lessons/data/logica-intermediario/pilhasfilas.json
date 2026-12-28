@@ -1,0 +1,324 @@
+[
+    {
+        "id": "pilhasfilas-1",
+        "intro": "Numa pilha, o último a entrar é o primeiro a sair, como pratos empilhados.",
+        "theory": [
+            {
+                "title": "push e pop",
+                "text": "push põe no topo e pop tira do topo.",
+                "code": "let p = [];\np.push('a');\np.push('b');\nconsole.log(p.pop());\nconsole.log(p);",
+                "output": "b\n[\"a\"]"
+            },
+            {
+                "title": "Olhar o topo",
+                "text": "O topo é o último item da lista.",
+                "code": "let p = [1, 2, 3];\nconsole.log(p[p.length - 1]);",
+                "output": "3"
+            },
+            {
+                "title": "Pilha vazia",
+                "text": "pop em uma pilha vazia devolve undefined.",
+                "code": "console.log([].pop());",
+                "output": "undefined"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let p = [];\np.push(1);\np.push(2);\np.push(3);\np.pop();\nconsole.log(p);",
+                "options": ["[1,2]", "[2,3]", "[1,2,3]", "[3]"],
+                "explanation": "pop remove o último que entrou."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual situação funciona como uma pilha?",
+                "options": [
+                    "Desfazer ações em um editor",
+                    "Fila de banco",
+                    "Ordem alfabética",
+                    "Sorteio de nomes"
+                ],
+                "explanation": "Desfazer volta primeiro a ação mais recente."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para empilhar e desempilhar.",
+                "template": "let p = [];\np.___('livro');\nlet topo = p.___();\nconsole.log(topo);",
+                "blanks": ["push", "pop"],
+                "extra": ["find", "add"],
+                "explanation": "push entra e pop sai pelo mesmo lado."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para empilhar A e depois B, e então desempilhar tudo.",
+                "items": [
+                    "let p = [];",
+                    "p.push('A');",
+                    "p.push('B');",
+                    "while (p.length > 0) console.log(p.pop());"
+                ],
+                "explanation": "O último empilhado sai primeiro."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O programa deveria mostrar o topo sem remover. Qual linha tem o erro?",
+                "lines": [
+                    "let p = [4, 5, 6];",
+                    "console.log(p[0]);",
+                    "console.log(p.length);"
+                ],
+                "bug": 2,
+                "fix": "console.log(p[p.length - 1]);",
+                "explanation": "O topo é o último item."
+            }
+        ]
+    },
+    {
+        "id": "pilhasfilas-2",
+        "intro": "Numa fila, o primeiro a chegar é o primeiro a sair.",
+        "theory": [
+            {
+                "title": "push e shift",
+                "text": "push entra no fim e shift tira do começo.",
+                "code": "let f = ['Ana'];\nf.push('Bia');\nconsole.log(f.shift());\nconsole.log(f);",
+                "output": "Ana\n[\"Bia\"]"
+            },
+            {
+                "title": "Quem é o próximo",
+                "text": "O próximo da fila está no índice 0.",
+                "code": "let f = ['x', 'y'];\nconsole.log(f[0]);",
+                "output": "x"
+            },
+            {
+                "title": "Esvaziando",
+                "text": "Um while atende até a fila acabar.",
+                "code": "let f = [1, 2];\nwhile (f.length > 0) {\n  console.log('atendi', f.shift());\n}",
+                "output": "atendi 1\natendi 2"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let f = [1, 2, 3];\nf.shift();\nf.push(4);\nconsole.log(f);",
+                "options": ["[2,3,4]", "[1,2,3]", "[4,2,3]", "[1,2,4]"],
+                "explanation": "Sai o 1 da frente e o 4 entra no fim."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o método à ação.",
+                "pairs": [
+                    {
+                        "left": "push",
+                        "right": "Entra no fim"
+                    },
+                    {
+                        "left": "pop",
+                        "right": "Sai do fim"
+                    },
+                    {
+                        "left": "shift",
+                        "right": "Sai do começo"
+                    },
+                    {
+                        "left": "unshift",
+                        "right": "Entra no começo"
+                    }
+                ],
+                "explanation": "Pilha usa push e pop; fila usa push e shift."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o atendimento da fila.",
+                "template": "let f = ['Lia', 'Teo'];\nwhile (f.___ > 0) {\n  console.log(f.___());\n}",
+                "blanks": ["length", "shift"],
+                "extra": ["size", "pop"],
+                "explanation": "Atende pela frente até esvaziar."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual situação funciona como uma fila?",
+                "options": [
+                    "Impressora recebendo documentos",
+                    "Botão voltar do navegador",
+                    "Pilha de pratos",
+                    "Desfazer um desenho"
+                ],
+                "explanation": "O primeiro documento enviado é impresso primeiro."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Deveria atender quem chegou primeiro. Qual linha tem o erro?",
+                "lines": [
+                    "let fila = ['A', 'B'];",
+                    "fila.push('C');",
+                    "console.log(fila.pop());"
+                ],
+                "bug": 3,
+                "fix": "console.log(fila.shift());",
+                "explanation": "pop tira o último que chegou."
+            }
+        ]
+    },
+    {
+        "id": "pilhasfilas-3",
+        "intro": "Pilhas e filas resolvem problemas de ordem, como conferir parênteses.",
+        "theory": [
+            {
+                "title": "Invertendo",
+                "text": "Empilhar tudo e desempilhar inverte a ordem.",
+                "code": "let p = ['a', 'b', 'c'];\nlet r = '';\nwhile (p.length > 0) r += p.pop();\nconsole.log(r);",
+                "output": "cba"
+            },
+            {
+                "title": "Parênteses",
+                "text": "Cada ( entra na pilha e cada ) tira um. No final, ela deve estar vazia.",
+                "code": "let p = [];\nfor (const c of '(())') {\n  if (c === '(') p.push(c);\n  else p.pop();\n}\nconsole.log(p.length === 0);",
+                "output": "true"
+            },
+            {
+                "title": "Fechou demais",
+                "text": "Um ) com a pilha vazia já indica erro."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let p = [];\nfor (const c of '(()') {\n  if (c === '(') p.push(c);\n  else p.pop();\n}\nconsole.log(p.length);",
+                "options": ["1", "0", "2", "3"],
+                "explanation": "Sobrou um parêntese sem fechar."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para inverter o texto com uma pilha.",
+                "items": [
+                    "let p = [];",
+                    "for (const c of 'lua') p.push(c);",
+                    "while (p.length > 0) console.log(p.pop());"
+                ],
+                "explanation": "Primeiro empilha tudo, depois desempilha."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a verificação de parênteses.",
+                "template": "let p = [], ok = true;\nfor (const c of '())') {\n  if (c === '(') p.___(c);\n  else if (p.pop() === ___) ok = false;\n}\nconsole.log(ok && p.length === 0);",
+                "blanks": ["push", "undefined"],
+                "extra": ["shift", "true"],
+                "explanation": "Tirar de pilha vazia devolve undefined."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Numa fila com A, B e C, atendemos o primeiro e ele volta ao fim. Como fica?",
+                "options": ["B, C, A", "A, B, C", "C, B, A", "B, A, C"],
+                "explanation": "A sai da frente e entra no final."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O programa deveria passar o primeiro para o fim. Qual linha tem o erro?",
+                "lines": [
+                    "let f = [1, 2, 3];",
+                    "f.unshift(f.shift());",
+                    "console.log(f);"
+                ],
+                "bug": 2,
+                "fix": "f.push(f.shift());",
+                "explanation": "unshift devolve o item para o começo."
+            }
+        ]
+    },
+    {
+        "id": "pilhasfilas-desafio",
+        "intro": "Desafio do módulo: escolha entre pilha e fila.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "Pilha: push e pop. Fila: push e shift."
+            },
+            {
+                "title": "Prioridade",
+                "text": "Duas filas permitem atender a prioritária antes. O ? : escolhe um de dois valores.",
+                "code": "let pri = ['Vera'], com = ['Davi'];\nlet prox = pri.length > 0 ? pri.shift() : com.shift();\nconsole.log(prox);",
+                "output": "Vera"
+            },
+            {
+                "title": "Histórico",
+                "text": "O botão voltar guarda as páginas em uma pilha.",
+                "code": "let h = ['início', 'cursos', 'lição'];\nh.pop();\nconsole.log(h[h.length - 1]);",
+                "output": "cursos"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let h = ['a', 'b', 'c', 'd'];\nh.pop();\nh.pop();\nconsole.log(h[h.length - 1]);",
+                "options": ["b", "c", "a", "d"],
+                "explanation": "Voltar duas vezes deixa b no topo."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let f = [5, 6];\nlet p = [];\nwhile (f.length > 0) p.push(f.shift());\nconsole.log(p.pop());",
+                "options": ["6", "5", "[5,6]", "undefined"],
+                "explanation": "O 6 foi o último a entrar na pilha."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para atender primeiro os prioritários.",
+                "template": "let pri = [], com = ['Ivo'];\nlet n = pri.length ___ 0 ? pri.shift() : com.___();\nconsole.log(n);",
+                "blanks": [">", "shift"],
+                "extra": ["<", "push"],
+                "explanation": "Sem prioritários, atende a fila comum."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para atender todos na ordem de chegada.",
+                "items": [
+                    "let fila = ['1', '2'];",
+                    "while (fila.length > 0) {",
+                    "  let atual = fila.shift();",
+                    "  console.log(atual);",
+                    "}"
+                ],
+                "explanation": "Retire da frente e depois mostre."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O botão voltar deveria remover a última página. Qual linha tem o erro?",
+                "lines": [
+                    "let h = ['home', 'perfil'];",
+                    "h.shift();",
+                    "console.log(h[h.length - 1]);"
+                ],
+                "bug": 2,
+                "fix": "h.pop();",
+                "explanation": "Histórico é pilha: sai a última página."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue a situação à estrutura.",
+                "pairs": [
+                    {
+                        "left": "Senhas do mercado",
+                        "right": "Fila"
+                    },
+                    {
+                        "left": "Voltar no navegador",
+                        "right": "Pilha"
+                    },
+                    {
+                        "left": "Tabuleiro de xadrez",
+                        "right": "Matriz"
+                    },
+                    {
+                        "left": "Ficha de um cliente",
+                        "right": "Registro"
+                    }
+                ],
+                "explanation": "Cada problema pede uma estrutura."
+            }
+        ]
+    }
+]

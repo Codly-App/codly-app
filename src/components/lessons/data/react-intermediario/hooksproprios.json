@@ -1,0 +1,287 @@
+[
+    {
+        "id": "hooksproprios-1",
+        "intro": "Um hook próprio é uma função que começa com use e pode usar outros hooks.",
+        "theory": [
+            {
+                "title": "Extraindo lógica",
+                "text": "Quando dois componentes repetem a mesma lógica com estado, mova-a para um hook.",
+                "code": "function useAlternar(inicial = false) {\n  const [ligado, setLigado] = useState(inicial);\n  const alternar = () => setLigado((v) => !v);\n  return [ligado, alternar];\n}"
+            },
+            {
+                "title": "Usando",
+                "text": "Chame o hook como qualquer outro.",
+                "code": "const [aberto, alternar] = useAlternar();"
+            },
+            {
+                "title": "Lógica, não estado",
+                "text": "Cada chamada cria o próprio estado. Hooks compartilham o código, não os dados."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é um nome válido para um hook?",
+                "options": [
+                    "useContador",
+                    "contadorHook",
+                    "UseContador",
+                    "getContador"
+                ],
+                "explanation": "Hooks começam com use seguido de maiúscula."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Dois componentes chamam useAlternar. Eles dividem o mesmo estado?",
+                "options": [
+                    "Não, cada chamada tem o seu",
+                    "Sim, sempre",
+                    "Só se forem irmãos",
+                    "Só com o mesmo valor inicial"
+                ],
+                "explanation": "O hook reaproveita a lógica."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o hook:",
+                "template": "function useContador() {\n  const [n, setN] = ___(0);\n  const somar = () => setN((v) => v + 1);\n  ___ { n, somar };\n}",
+                "blanks": ["useState", "return"],
+                "extra": ["useRef", "export"],
+                "explanation": "O hook devolve o que o componente precisa."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "function useNome() {",
+                    "  const [nome, setNome] = useState(\"\");",
+                    "  return { nome, setNome };",
+                    "}",
+                    "const { nome } = useState();"
+                ],
+                "bug": 5,
+                "fix": "const { nome } = useNome();",
+                "explanation": "É o hook próprio que devolve o objeto."
+            }
+        ]
+    },
+    {
+        "id": "hooksproprios-2",
+        "intro": "Hooks só podem ser chamados no topo de componentes ou de outros hooks.",
+        "theory": [
+            {
+                "title": "Sempre na mesma ordem",
+                "text": "Nada de hooks dentro de condições, laços ou após um return antecipado."
+            },
+            {
+                "title": "Só em componentes e hooks",
+                "text": "Funções comuns e manipuladores de evento não podem chamar hooks."
+            },
+            {
+                "title": "Condição dentro do hook",
+                "text": "Se algo é condicional, coloque a condição dentro do efeito ou do hook.",
+                "code": "useEffect(() => {\n  if (!ativo) return;\n  const id = setInterval(tick, 1000);\n  return () => clearInterval(id);\n}, [ativo]);"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que quebra as regras dos hooks aqui?",
+                "code": "if (!id) return null;\nconst [dados, setDados] = useState(null);",
+                "options": [
+                    "Há um return antes do useState",
+                    "O estado começa com null",
+                    "O componente recebe id por prop",
+                    "O p mostra o estado"
+                ],
+                "explanation": "O retorno antecipado faz o hook ser chamado só às vezes."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Onde é permitido chamar um hook?",
+                "options": [
+                    "No topo de um hook próprio",
+                    "Dentro de um onClick",
+                    "Dentro de um for",
+                    "Numa função utilitária comum"
+                ],
+                "explanation": "Componentes e hooks próprios podem."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Como executar um efeito só quando ativo for true?",
+                "options": [
+                    "Colocar o if dentro do efeito",
+                    "Colocar o useEffect dentro do if",
+                    "Chamar o efeito no onClick",
+                    "Tirar a lista de dependências"
+                ],
+                "explanation": "A chamada do hook continua incondicional."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o efeito condicional:",
+                "template": "useEffect(() => {\n  if (!ativo) ___;\n  iniciar();\n  return () => parar();\n}, [___]);",
+                "blanks": ["return", "ativo"],
+                "extra": ["break", "iniciar"],
+                "explanation": "Sair cedo dentro do efeito é permitido."
+            }
+        ]
+    },
+    {
+        "id": "hooksproprios-3",
+        "intro": "Um hook pode reunir carregamento, erro e resultado de uma busca.",
+        "theory": [
+            {
+                "title": "Três situações",
+                "text": "Toda busca pode estar carregando, falhar ou ter dados. Mostre as três."
+            },
+            {
+                "title": "Respostas fora de ordem",
+                "text": "Se a url muda, a resposta antiga pode chegar depois. Ignore-a na limpeza.",
+                "code": "useEffect(() => {\n  let ignorar = false;\n  setDados(null);\n  fetch(url)\n    .then((r) => r.json())\n    .then((d) => { if (!ignorar) setDados(d); });\n  return () => { ignorar = true; };\n}, [url]);"
+            },
+            {
+                "title": "Na prática",
+                "text": "Apps maiores usam bibliotecas como o TanStack Query, que cuidam de cache e repetições. fetch só rejeita em falha de rede, então confira r.ok."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete para ignorar respostas antigas:",
+                "template": "let ignorar = ___;\nbuscar(id).then((d) => { if (!ignorar) setD(d); });\nreturn () => { ignorar = ___; };",
+                "blanks": ["false", "true"],
+                "extra": ["null", "id"],
+                "explanation": "A limpeza marca a busca antiga."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O servidor responde 404. O que fetch faz?",
+                "options": [
+                    "Resolve a promessa com ok igual a false",
+                    "Rejeita a promessa",
+                    "Tenta de novo sozinho",
+                    "Devolve null"
+                ],
+                "explanation": "Erros HTTP precisam ser conferidos em r.ok."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o hook.",
+                "items": [
+                    "function useDados(url) {",
+                    "const [dados, setDados] = useState(null);",
+                    "useEffect(() => { carregar(url).then(setDados); }, [url]);",
+                    "return dados;",
+                    "}"
+                ],
+                "explanation": "Estado, efeito e retorno."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue a situação ao que mostrar.",
+                "pairs": [
+                    {
+                        "left": "Ainda buscando",
+                        "right": "Um indicador de carregamento"
+                    },
+                    {
+                        "left": "Falha na rede",
+                        "right": "Uma mensagem de erro"
+                    },
+                    {
+                        "left": "Lista vazia recebida",
+                        "right": "Um estado vazio"
+                    },
+                    {
+                        "left": "Dados recebidos",
+                        "right": "O conteúdo"
+                    }
+                ],
+                "explanation": "Cubra todos os casos."
+            }
+        ]
+    },
+    {
+        "id": "hooksproprios-desafio",
+        "intro": "Desafio: hooks próprios e suas regras.",
+        "theory": [
+            {
+                "title": "Revisão: criar",
+                "text": "Nome com use e hooks no topo."
+            },
+            {
+                "title": "Revisão: regras",
+                "text": "Sem condições, laços ou eventos."
+            },
+            {
+                "title": "Revisão: limpeza",
+                "text": "O hook também pode limpar o que abriu.",
+                "code": "function useLargura() {\n  const [l, setL] = useState(window.innerWidth);\n  useEffect(() => {\n    const medir = () => setL(window.innerWidth);\n    window.addEventListener(\"resize\", medir);\n    return () => window.removeEventListener(\"resize\", medir);\n  }, []);\n  return l;\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete o uso:",
+                "template": "function Barra() {\n  const largura = ___();\n  return <p>{largura < 600 ___ \"celular\" : \"computador\"}</p>;\n}",
+                "blanks": ["useLargura", "?"],
+                "extra": ["largura", "&&"],
+                "explanation": "O ternário escolhe o texto."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "function useOnline() {",
+                    "  const [on, setOn] = useState(true);",
+                    "  useEffect(() => {",
+                    "    const off = () => setOn(false);",
+                    "    window.addEventListener(\"offline\", off);",
+                    "    return () => window.removeEventListener(\"online\", off);",
+                    "  }, []);",
+                    "  return on;",
+                    "}"
+                ],
+                "bug": 6,
+                "fix": "    return () => window.removeEventListener(\"offline\", off);",
+                "explanation": "Remova o mesmo evento que foi adicionado."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual chamada é inválida?",
+                "options": [
+                    "onClick={() => useState(0)}",
+                    "const x = useContador();",
+                    "const r = useRef(null);",
+                    "useEffect(f, []);"
+                ],
+                "explanation": "Hooks não são chamados em eventos."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Um hook próprio precisa devolver um array?",
+                "options": [
+                    "Não, pode devolver qualquer valor",
+                    "Sim, sempre",
+                    "Só objetos",
+                    "Não pode devolver nada"
+                ],
+                "explanation": "Devolva o formato mais prático."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o hook de título.",
+                "items": [
+                    "function useTitulo(texto) {",
+                    "useEffect(() => {",
+                    "document.title = texto;",
+                    "}, [texto]);",
+                    "}"
+                ],
+                "explanation": "O efeito depende do texto recebido."
+            }
+        ]
+    }
+]

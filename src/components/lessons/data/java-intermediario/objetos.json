@@ -1,0 +1,256 @@
+[
+    {
+        "id": "objetos-1",
+        "intro": "static pertence à classe; final impede nova atribuição.",
+        "theory": [
+            {
+                "title": "static",
+                "text": "Um atributo static é um só, compartilhado por todos os objetos.",
+                "code": "class Conta {\n    static int total = 0;\n    Conta() { total++; }\n}"
+            },
+            {
+                "title": "Método static",
+                "text": "Chamado pela classe, sem objeto. Não usa this.",
+                "code": "Math.max(3, 7) // 7"
+            },
+            {
+                "title": "final",
+                "text": "Um final recebe valor uma vez. Constantes são static final.",
+                "code": "static final double PI = 3.14;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "class Conta {\n    static int total = 0;\n    Conta() { total++; }\n}\nnew Conta();\nnew Conta();\nSystem.out.println(Conta.total);",
+                "options": ["2", "1", "0", "Erro"],
+                "explanation": "total é compartilhado entre os dois objetos."
+            },
+            {
+                "kind": "code",
+                "prompt": "Declare uma constante.",
+                "template": "___ ___ int MAXIMO = 10;",
+                "blanks": ["static", "final"],
+                "extra": ["void", "const"],
+                "explanation": "A convenção é static final, nessa ordem."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "final int limite = 5;",
+                    "int x = limite + 1;",
+                    "limite = x;"
+                ],
+                "bug": 3,
+                "fix": "int novo = x;",
+                "explanation": "final não aceita nova atribuição."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "class A {",
+                    "    int v = 1;",
+                    "    static int f() { return this.v; }",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "    static int f() { return 1; }",
+                "explanation": "Método static não tem this."
+            }
+        ]
+    },
+    {
+        "id": "objetos-2",
+        "intro": "Todo objeto herda de Object os métodos equals, hashCode e toString.",
+        "theory": [
+            {
+                "title": "toString",
+                "text": "É usado ao imprimir o objeto. Sem sobrescrever, aparece o nome da classe e um código.",
+                "code": "@Override\npublic String toString() { return nome; }"
+            },
+            {
+                "title": "equals",
+                "text": "Por padrão compara referências. Sobrescreva para comparar conteúdo.",
+                "code": "@Override\npublic boolean equals(Object o) {\n    return o instanceof Ponto p && p.x == x;\n}"
+            },
+            {
+                "title": "hashCode",
+                "text": "Objetos iguais por equals precisam ter o mesmo hashCode, ou HashSet e HashMap falham.",
+                "code": "@Override\npublic int hashCode() { return Objects.hash(x); }"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Se a.equals(b) é true, o que é obrigatório?",
+                "options": [
+                    "a.hashCode() == b.hashCode()",
+                    "a == b",
+                    "a.toString() ser vazio",
+                    "hashCodes diferentes"
+                ],
+                "explanation": "É o contrato entre equals e hashCode."
+            },
+            {
+                "kind": "code",
+                "prompt": "Personalize a impressão.",
+                "template": "@___\npublic String ___() {\n    return \"Aluno \" + nome;\n}",
+                "blanks": ["Override", "toString"],
+                "extra": ["Static", "print"],
+                "explanation": "println chama toString()."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "class P {",
+                    "    int x;",
+                    "    @Override public boolean equals(P o) { return o.x == x; }",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "    public boolean equals(Object o) { return o instanceof P p && p.x == x; }",
+                "explanation": "O parâmetro de equals é Object; com P não é sobrescrita."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o método ao uso.",
+                "pairs": [
+                    {
+                        "left": "toString",
+                        "right": "representação em texto"
+                    },
+                    {
+                        "left": "equals",
+                        "right": "igualdade de conteúdo"
+                    },
+                    {
+                        "left": "hashCode",
+                        "right": "posição em estruturas hash"
+                    }
+                ],
+                "explanation": "Os três vêm de Object."
+            }
+        ]
+    },
+    {
+        "id": "objetos-3",
+        "intro": "enum lista valores fixos; record cria classes de dados em uma linha.",
+        "theory": [
+            {
+                "title": "enum",
+                "text": "Cada constante é um objeto único, comparável com ==.",
+                "code": "enum Cor { VERDE, AMARELO }\nCor c = Cor.VERDE;"
+            },
+            {
+                "title": "record",
+                "text": "Gera construtor, acessores, equals, hashCode e toString.",
+                "code": "record Ponto(int x, int y) { }\nvar p = new Ponto(1, 2);\nSystem.out.println(p.x());",
+                "output": "1"
+            },
+            {
+                "title": "Imutável",
+                "text": "Os campos de um record são finais.",
+                "code": "System.out.println(p);",
+                "output": "Ponto[x=1, y=2]"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Como ler o nome de um record Pessoa(String nome) em p?",
+                "options": ["p.nome()", "p.getNome()", "p->nome", "p[nome]"],
+                "explanation": "O acessor tem o nome do componente."
+            },
+            {
+                "kind": "code",
+                "prompt": "Declare os dois tipos.",
+                "template": "___ Nivel { BAIXO, ALTO }\n___ Item(String nome, int qtd) { }",
+                "blanks": ["enum", "record"],
+                "extra": ["class", "interface"],
+                "explanation": "enum para opções fixas, record para dados."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "record P(int x) { }\n// ...\nSystem.out.println(new P(1).equals(new P(1)));",
+                "options": ["true", "false", "Erro de compilação", "null"],
+                "explanation": "record compara o conteúdo no equals."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": ["record R(int v) { }", "R r = new R(1);", "r.v = 2;"],
+                "bug": 3,
+                "fix": "r = new R(2);",
+                "explanation": "Campos de record não mudam; crie outro."
+            }
+        ]
+    },
+    {
+        "id": "objetos-desafio",
+        "intro": "Misture static, final, igualdade, enum e record.",
+        "theory": [
+            {
+                "title": "enum em switch",
+                "text": "switch funciona bem com enum.",
+                "code": "switch (c) {\n    case VERDE -> System.out.println(\"siga\");\n    default -> System.out.println(\"pare\");\n}"
+            },
+            {
+                "title": "values e ordinal",
+                "text": "values() lista as constantes; ordinal() é a posição, a partir de 0."
+            },
+            {
+                "title": "Validação",
+                "text": "Um record pode validar no construtor compacto.",
+                "code": "record Idade(int v) {\n    Idade {\n        if (v < 0) throw new IllegalArgumentException();\n    }\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "enum L { A, B, C }\n// ...\nSystem.out.println(L.B.ordinal());",
+                "options": ["1", "0", "B", "2"],
+                "explanation": "ordinal começa em 0."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "enum Cor { VERDE, VERMELHO }\nCor c = Cor.VERDE;\nswitch (c) {\n    case VERDE -> System.out.println(\"siga\");\n    default -> System.out.println(\"pare\");\n}",
+                "options": ["siga", "pare", "sigapare", "Nada"],
+                "explanation": "A seta do switch não continua para o próximo caso."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "record P(int x) { }\n// ...\nSet<P> s = new HashSet<>();\ns.add(new P(5));\ns.add(new P(5));\nSystem.out.println(s.size());",
+                "options": ["1", "2", "0", "Erro"],
+                "explanation": "Os records iguais contam uma vez no HashSet."
+            },
+            {
+                "kind": "code",
+                "prompt": "Percorra todas as constantes.",
+                "template": "for (Cor c : Cor.___()) {\n    System.out.println(c);\n}",
+                "blanks": ["values"],
+                "extra": ["list", "all"],
+                "explanation": "values() devolve um array."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "enum Dia { SEG, TER }",
+                    "Dia d = new Dia();",
+                    "System.out.println(d);"
+                ],
+                "bug": 2,
+                "fix": "Dia d = Dia.SEG;",
+                "explanation": "Não se cria enum com new."
+            }
+        ]
+    }
+]

@@ -1,0 +1,336 @@
+[
+    {
+        "id": "objetos-1",
+        "intro": "Um registro, ou objeto, reúne informações diferentes sobre a mesma coisa.",
+        "theory": [
+            {
+                "title": "Chave e valor",
+                "text": "Entre chaves, cada informação tem um nome (chave) e um valor.",
+                "code": "let aluno = { nome: 'Bia', idade: 15 };\nconsole.log(aluno.nome);",
+                "output": "Bia"
+            },
+            {
+                "title": "Ponto e colchetes",
+                "text": "Use o ponto quando souber o nome. Use colchetes quando o nome estiver em uma variável.",
+                "code": "let p = { cor: 'azul' };\nlet campo = 'cor';\nconsole.log(p[campo]);",
+                "output": "azul"
+            },
+            {
+                "title": "Chave que não existe",
+                "text": "Ler uma chave inexistente devolve undefined.",
+                "code": "let p = { nome: 'Gato' };\nconsole.log(p.peso);",
+                "output": "undefined"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let livro = { titulo: 'Mar', paginas: 90 };\nconsole.log(livro.paginas);",
+                "options": ["90", "Mar", "paginas", "undefined"],
+                "explanation": "O ponto lê o valor da chave."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let c = { x: 3 };\nconsole.log(c.y);",
+                "options": ["undefined", "3", "0", "y"],
+                "explanation": "A chave y não existe."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para criar o registro e mostrar o preço.",
+                "template": "let item = { nome: 'pão', preco___ 2 };\nconsole.log(item___preco);",
+                "blanks": [":", "."],
+                "extra": ["=", ","],
+                "explanation": "Na criação usa-se dois pontos e na leitura, o ponto."
+            },
+            {
+                "kind": "match",
+                "prompt": "Para let pet = { nome: 'Rex', idade: 4, tipo: 'cão' }, ligue o trecho ao valor.",
+                "pairs": [
+                    {
+                        "left": "pet.nome",
+                        "right": "Rex"
+                    },
+                    {
+                        "left": "pet.idade",
+                        "right": "4"
+                    },
+                    {
+                        "left": "pet['tipo']",
+                        "right": "cão"
+                    },
+                    {
+                        "left": "pet.cor",
+                        "right": "undefined"
+                    }
+                ],
+                "explanation": "Ponto e colchetes leem a mesma estrutura."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O programa deveria mostrar a cidade. Qual linha tem o erro?",
+                "lines": [
+                    "let end = { cidade: 'Natal' };",
+                    "let chave = 'cidade';",
+                    "console.log(end.chave);"
+                ],
+                "bug": 3,
+                "fix": "console.log(end[chave]);",
+                "explanation": "end.chave procura uma chave chamada chave."
+            }
+        ]
+    },
+    {
+        "id": "objetos-2",
+        "intro": "Registros podem mudar: valores são trocados e chaves novas podem entrar.",
+        "theory": [
+            {
+                "title": "Trocando um valor",
+                "text": "Atribua à chave para mudar o valor.",
+                "code": "let j = { pontos: 10 };\nj.pontos += 5;\nconsole.log(j.pontos);",
+                "output": "15"
+            },
+            {
+                "title": "Nova chave",
+                "text": "Atribuir a uma chave que não existe cria essa chave.",
+                "code": "let j = { nome: 'Lu' };\nj.nivel = 1;\nconsole.log(j);",
+                "output": "{\"nome\":\"Lu\",\"nivel\":1}"
+            },
+            {
+                "title": "Mesma caixa",
+                "text": "Duas variáveis podem apontar para o mesmo registro. Mudar por uma afeta a outra.",
+                "code": "let a = { n: 1 };\nlet b = a;\nb.n = 2;\nconsole.log(a.n);",
+                "output": "2"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let conta = { saldo: 50 };\nconta.saldo -= 20;\nconsole.log(conta.saldo);",
+                "options": ["30", "50", "20", "70"],
+                "explanation": "Subtrai 20 do saldo."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let x = { v: 5 };\nlet y = x;\ny.v = 9;\nconsole.log(x.v);",
+                "options": ["9", "5", "14", "undefined"],
+                "explanation": "x e y apontam para o mesmo registro."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para criar o jogador, somar pontos e mostrar o total.",
+                "items": [
+                    "let j = { pontos: 0 };",
+                    "j.pontos += 3;",
+                    "console.log(j.pontos);"
+                ],
+                "explanation": "Criar, alterar e mostrar."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para adicionar a chave email.",
+                "template": "let u = { nome: 'Davi' };\nu.___ ___ 'davi@site.com';\nconsole.log(u.email);",
+                "blanks": ["email", "="],
+                "extra": [":", "nome"],
+                "explanation": "Atribuir a uma chave nova cria a chave."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O gol deveria somar 1. Qual linha tem o erro?",
+                "lines": [
+                    "let time = { gols: 2 };",
+                    "time.gols + 1;",
+                    "console.log(time.gols);"
+                ],
+                "bug": 2,
+                "fix": "time.gols += 1;",
+                "explanation": "Sem atribuir, o resultado da soma é perdido."
+            }
+        ]
+    },
+    {
+        "id": "objetos-3",
+        "intro": "Juntando listas e registros, representamos cadastros inteiros.",
+        "theory": [
+            {
+                "title": "Lista de objetos",
+                "text": "Cada item da lista é um registro.",
+                "code": "let l = [{ nome: 'Ana' }, { nome: 'Igor' }];\nconsole.log(l[1].nome);",
+                "output": "Igor"
+            },
+            {
+                "title": "Percorrendo",
+                "text": "O laço entrega um registro por vez.",
+                "code": "for (const p of [{ n: 'uva' }, { n: 'figo' }]) {\n  console.log(p.n);\n}",
+                "output": "uva\nfigo"
+            },
+            {
+                "title": "Filtrando",
+                "text": "Use if para escolher só os registros que interessam.",
+                "code": "let l = [{ n: 'Ana', nota: 8 }, { n: 'Rui', nota: 5 }];\nfor (const a of l) {\n  if (a.nota >= 7) console.log(a.n);\n}",
+                "output": "Ana"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let l = [{ v: 3 }, { v: 4 }];\nlet s = 0;\nfor (const i of l) s += i.v;\nconsole.log(s);",
+                "options": ["7", "34", "2", "4"],
+                "explanation": "Soma o campo v de cada registro."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para contar os maiores de idade.",
+                "items": [
+                    "let n = 0;",
+                    "for (const x of [{ idade: 20 }, { idade: 12 }]) {",
+                    "  if (x.idade >= 18) n++;",
+                    "}",
+                    "console.log(n);"
+                ],
+                "explanation": "Contador antes e resultado depois."
+            },
+            {
+                "kind": "match",
+                "prompt": "Para let l = [{ n: 'A', q: 1 }, { n: 'B', q: 2 }], ligue o trecho ao valor.",
+                "pairs": [
+                    {
+                        "left": "l[0].n",
+                        "right": "A"
+                    },
+                    {
+                        "left": "l[1].n",
+                        "right": "B"
+                    },
+                    {
+                        "left": "l[1].q + 1",
+                        "right": "3"
+                    },
+                    {
+                        "left": "l.length + 2",
+                        "right": "4"
+                    }
+                ],
+                "explanation": "Primeiro escolha o item, depois a chave."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para mostrar os produtos sem estoque.",
+                "template": "let p = [{ nome: 'cola', qtd: 0 }, { nome: 'giz', qtd: 3 }];\nfor (const i of p) {\n  if (i.___ === 0) console.log(i.___);\n}",
+                "blanks": ["qtd", "nome"],
+                "extra": ["length", "preco"],
+                "explanation": "Testa a quantidade e mostra o nome."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O programa deveria mostrar o nome do primeiro. Qual linha tem o erro?",
+                "lines": [
+                    "let t = [{ nome: 'Eva' }, { nome: 'Noé' }];",
+                    "console.log(t.nome);"
+                ],
+                "bug": 2,
+                "fix": "console.log(t[0].nome);",
+                "explanation": "t é a lista; escolha primeiro um item."
+            }
+        ]
+    },
+    {
+        "id": "objetos-desafio",
+        "intro": "Desafio do módulo: registros, alterações e listas de registros.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "Ponto lê uma chave conhecida, colchetes usam uma variável. Listas de registros são percorridas com laço."
+            },
+            {
+                "title": "O melhor registro",
+                "text": "Guarde o registro inteiro, não só o número.",
+                "code": "let l = [{ n: 'Ana', p: 7 }, { n: 'Bia', p: 9 }];\nlet top = l[0];\nfor (const x of l) if (x.p > top.p) top = x;\nconsole.log(top.n);",
+                "output": "Bia"
+            },
+            {
+                "title": "Funções com registros",
+                "text": "Uma função pode receber um registro e devolver um texto.",
+                "code": "function ficha(a) {\n  return a.nome + ' (' + a.idade + ')';\n}\nconsole.log(ficha({ nome: 'Leo', idade: 9 }));",
+                "output": "Leo (9)"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let l = [{ n: 'x', p: 2 }, { n: 'y', p: 8 }, { n: 'z', p: 5 }];\nlet t = l[0];\nfor (const i of l) if (i.p > t.p) t = i;\nconsole.log(t.n);",
+                "options": ["y", "x", "z", "8"],
+                "explanation": "O maior p é 8, do registro y."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a função que aniversaria a pessoa.",
+                "template": "function aniversario(p) {\n  p.___++;\n}\nlet ana = { idade: 14 };\naniversario(___);\nconsole.log(ana.idade);",
+                "blanks": ["idade", "ana"],
+                "extra": ["nome", "p"],
+                "explanation": "A função altera o próprio registro recebido."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a função que soma os preços.",
+                "items": [
+                    "function total(itens) {",
+                    "  let s = 0;",
+                    "  for (const i of itens) s += i.preco;",
+                    "  return s;",
+                    "}"
+                ],
+                "explanation": "Criar o acumulador, percorrer os itens e devolver a soma."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O programa deveria contar os aprovados. Qual linha tem o erro?",
+                "lines": [
+                    "let a = [{ nota: 7 }, { nota: 9 }];",
+                    "let n = 0;",
+                    "for (const x of a) if (x >= 7) n++;",
+                    "console.log(n);"
+                ],
+                "bug": 3,
+                "fix": "for (const x of a) if (x.nota >= 7) n++;",
+                "explanation": "A comparação é com o campo nota, não com o registro."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let p = { a: 1, b: 2 };\nlet k = 'b';\np[k] = p.a + p[k];\nconsole.log(p.b);",
+                "options": ["3", "2", "1", "12"],
+                "explanation": "p.b recebe 1 + 2."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue a notação ao uso.",
+                "pairs": [
+                    {
+                        "left": "obj.nome",
+                        "right": "Ler uma chave de nome conhecido"
+                    },
+                    {
+                        "left": "obj[chave]",
+                        "right": "Ler a chave guardada em uma variável"
+                    },
+                    {
+                        "left": "lista[0]",
+                        "right": "Pegar o primeiro registro"
+                    },
+                    {
+                        "left": "obj.nova = 1",
+                        "right": "Criar uma chave"
+                    }
+                ],
+                "explanation": "Cada forma tem o seu papel."
+            }
+        ]
+    }
+]

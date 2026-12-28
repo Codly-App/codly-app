@@ -1,0 +1,290 @@
+[
+    {
+        "id": "textos-1",
+        "intro": "Strings têm vários métodos úteis e nunca mudam: cada operação devolve um novo texto.",
+        "theory": [
+            {
+                "title": "Consultar",
+                "text": "Length, Contains, StartsWith e IndexOf informam sobre o texto.",
+                "code": "string s = \"Codly\";\nConsole.WriteLine(s.Length);\nConsole.WriteLine(s.IndexOf('d'));",
+                "output": "5\n2"
+            },
+            {
+                "title": "Transformar",
+                "text": "ToUpper, ToLower, Trim e Replace devolvem uma cópia modificada.",
+                "code": "string s = \"  oi  \";\nConsole.WriteLine(s.Trim().ToUpper());",
+                "output": "OI"
+            },
+            {
+                "title": "Dividir e juntar",
+                "text": "Split quebra em um array e string.Join une os itens.",
+                "code": "string[] p = \"a;b;c\".Split(';');\nConsole.WriteLine(string.Join(\"-\", p));",
+                "output": "a-b-c"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "string n = \"ana\";\nn.ToUpper();\nConsole.WriteLine(n);",
+                "options": ["ana", "ANA", "Ana", "um erro"],
+                "explanation": "ToUpper devolve outro texto, que foi descartado."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada método ao resultado para \"casa\".",
+                "pairs": [
+                    {
+                        "left": "Contains(\"as\")",
+                        "right": "True"
+                    },
+                    {
+                        "left": "IndexOf(\"s\")",
+                        "right": "2"
+                    },
+                    {
+                        "left": "Replace(\"c\", \"m\")",
+                        "right": "masa"
+                    },
+                    {
+                        "left": "Substring(1, 2)",
+                        "right": "as"
+                    }
+                ],
+                "explanation": "Os índices começam em 0."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para separar por vírgula e unir com espaço:",
+                "template": "var partes = linha.___(',');\nvar texto = string.___(\" \", partes);",
+                "blanks": ["Split", "Join"],
+                "extra": ["Cut", "Add"],
+                "explanation": "Split divide e Join une."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece?",
+                "code": "Console.WriteLine(\"um dois três\".Split(' ').Length);",
+                "options": ["3", "1", "2", "5"],
+                "explanation": "A divisão por espaço gera três partes."
+            }
+        ]
+    },
+    {
+        "id": "textos-2",
+        "intro": "Para montar textos em muitas etapas, use StringBuilder.",
+        "theory": [
+            {
+                "title": "Por quê",
+                "text": "Como string é imutável, concatenar em um laço cria muitos objetos. StringBuilder altera um buffer."
+            },
+            {
+                "title": "Usar",
+                "text": "Ele fica no namespace System.Text. Append acrescenta e ToString gera o texto final.",
+                "code": "using System.Text;\n\nvar sb = new StringBuilder();\nsb.Append(\"a\");\nsb.Append(\"b\");\nConsole.WriteLine(sb.ToString());",
+                "output": "ab"
+            },
+            {
+                "title": "Outros métodos",
+                "text": "AppendLine acrescenta com quebra de linha, e é possível encadear chamadas.",
+                "code": "sb.Clear().Append(\"x\").Append(1);"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete para montar e obter o texto:",
+                "template": "var sb = new ___();\nsb.___(\"olá\");\nstring r = sb.ToString();",
+                "blanks": ["StringBuilder", "Append"],
+                "extra": ["String", "Add"],
+                "explanation": "Append acrescenta ao buffer."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual namespace precisa do using?",
+                "options": [
+                    "System.Text",
+                    "System.IO",
+                    "System.Linq",
+                    "System.Net"
+                ],
+                "explanation": "StringBuilder está em System.Text."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "var sb = new StringBuilder();\nfor (int i = 0; i < 3; i++) sb.Append(i);\nConsole.WriteLine(sb);",
+                "options": ["012", "0 1 2", "3", "210"],
+                "explanation": "Cada número é acrescentado em sequência."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para montar uma lista com marcadores.",
+                "items": [
+                    "var sb = new StringBuilder();",
+                    "foreach (var item in itens)",
+                    "{",
+                    "    sb.AppendLine($\"- {item}\");",
+                    "}",
+                    "Console.Write(sb);"
+                ],
+                "explanation": "Cria o buffer, acrescenta no laço e mostra no fim."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "var sb = new StringBuilder();",
+                    "sb.Append(\"fim\");",
+                    "string s = sb;"
+                ],
+                "bug": 3,
+                "fix": "string s = sb.ToString();",
+                "explanation": "StringBuilder não se converte sozinho em string."
+            }
+        ]
+    },
+    {
+        "id": "textos-3",
+        "intro": "Dados digitados chegam como texto e precisam ser convertidos com cuidado.",
+        "theory": [
+            {
+                "title": "TryParse",
+                "text": "Devolve false em vez de gerar erro quando o texto é inválido.",
+                "code": "if (int.TryParse(\"12a\", out int n))\n    Console.WriteLine(n);\nelse\n    Console.WriteLine(\"inválido\");",
+                "output": "inválido"
+            },
+            {
+                "title": "Formatos",
+                "text": "Na interpolação, dois-pontos aplicam um formato: D3 completa com zeros, F2 fixa duas casas e C usa moeda. Separadores e símbolo dependem da cultura do computador.",
+                "code": "int n = 7;\nConsole.WriteLine($\"{n:D3}\");",
+                "output": "007"
+            },
+            {
+                "title": "Alinhamento",
+                "text": "Uma vírgula define a largura: positiva alinha à direita e negativa à esquerda.",
+                "code": "Console.WriteLine($\"[{42,5}]\");",
+                "output": "[   42]"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete a conversão segura:",
+                "template": "if (int.___(entrada, ___ int valor)) Console.WriteLine(valor);",
+                "blanks": ["TryParse", "out"],
+                "extra": ["Parse", "ref"],
+                "explanation": "TryParse usa um parâmetro out."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "Console.WriteLine($\"{42:D4}\");",
+                "options": ["0042", "42", "4200", "42.00"],
+                "explanation": "D4 completa o inteiro com zeros até 4 dígitos."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada formato ao efeito.",
+                "pairs": [
+                    {
+                        "left": "{x:D3}",
+                        "right": "Inteiro com zeros à esquerda"
+                    },
+                    {
+                        "left": "{x:F2}",
+                        "right": "Duas casas decimais"
+                    },
+                    {
+                        "left": "{x:C}",
+                        "right": "Valor em moeda"
+                    },
+                    {
+                        "left": "{x,8}",
+                        "right": "Ocupa 8 posições à direita"
+                    }
+                ],
+                "explanation": "Formatos e alinhamento ficam dentro das chaves."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que acontece com int.Parse(\"abc\")?",
+                "options": [
+                    "Lança uma FormatException",
+                    "Devolve 0",
+                    "Devolve null",
+                    "Devolve -1"
+                ],
+                "explanation": "Só TryParse indica a falha sem exceção."
+            }
+        ]
+    },
+    {
+        "id": "textos-desafio",
+        "intro": "Desafio: trate textos vindos de fora.",
+        "theory": [
+            {
+                "title": "Revisão: imutabilidade",
+                "text": "Guarde o resultado dos métodos de string."
+            },
+            {
+                "title": "Revisão: montagem",
+                "text": "StringBuilder para muitas junções."
+            },
+            {
+                "title": "Revisão: conversão",
+                "text": "TryParse valida e os formatos apresentam.",
+                "code": "string s = \" 5 \".Trim();"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "var p = \"10,5\".Split(',');\nConsole.WriteLine(int.Parse(p[0]) + int.Parse(p[1]));",
+                "options": ["15", "105", "10 + 5", "0"],
+                "explanation": "As partes são convertidas e somadas."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "string e = \"  ADA@X.COM \";",
+                    "e = e.Trim();",
+                    "e.ToLower();",
+                    "Console.WriteLine(e);"
+                ],
+                "bug": 3,
+                "fix": "e = e.ToLower();",
+                "explanation": "O resultado precisa ser guardado."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para checar o começo do texto sem espaços:",
+                "template": "bool ok = url.___().___(\"https\");",
+                "blanks": ["Trim", "StartsWith"],
+                "extra": ["Split", "EndsWith"],
+                "explanation": "Trim limpa e StartsWith confere o início."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o valor de n quando TryParse falha em int.TryParse(\"x\", out int n)?",
+                "options": ["0", "null", "-1", "\"x\""],
+                "explanation": "Na falha, o out recebe o valor padrão do tipo."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para somar apenas os textos numéricos.",
+                "items": [
+                    "int soma = 0;",
+                    "foreach (var t in textos)",
+                    "{",
+                    "    if (int.TryParse(t, out int n))",
+                    "        soma += n;",
+                    "}"
+                ],
+                "explanation": "Inicia o total e soma só o que converter."
+            }
+        ]
+    }
+]

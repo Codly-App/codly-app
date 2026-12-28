@@ -1,0 +1,268 @@
+[
+    {
+        "id": "funcoes-1",
+        "intro": "Uma função é um bloco de código com nome, que você pode chamar quantas vezes quiser.",
+        "theory": [
+            {
+                "title": "Declarando",
+                "text": "Use func, o nome, parênteses e o bloco entre chaves.",
+                "code": "func saudar() {\n    fmt.Println(\"Olá\")\n}"
+            },
+            {
+                "title": "Chamando",
+                "text": "Declarar não executa nada. A função roda quando é chamada pelo nome, seguido de parênteses.",
+                "code": "func main() {\n    saudar()\n    saudar()\n}",
+                "output": "Olá\nOlá"
+            },
+            {
+                "title": "Para que servem",
+                "text": "Funções evitam repetição e dão nomes claros a partes do programa."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Como chamar a função avisar?",
+                "options": [
+                    "avisar()",
+                    "call avisar",
+                    "func avisar",
+                    "avisar[]"
+                ],
+                "explanation": "A chamada usa o nome seguido de parênteses."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a declaração:",
+                "template": "___ despedir___ {\n    fmt.Println(\"Tchau\")\n}",
+                "blanks": ["func", "()"],
+                "extra": ["def", "[]"],
+                "explanation": "func, nome e parênteses."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este programa mostra?",
+                "code": "func a() {\n    fmt.Println(\"A\")\n}\n\nfunc main() {\n    fmt.Println(\"B\")\n    a()\n}",
+                "options": ["B\nA", "A\nB", "A", "B"],
+                "explanation": "main mostra B e só depois chama a."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte a função linha.",
+                "items": ["func linha() {", "fmt.Println(\"----\")", "}"],
+                "explanation": "Declaração, corpo e fechamento."
+            }
+        ]
+    },
+    {
+        "id": "funcoes-2",
+        "intro": "Parâmetros levam valores para dentro da função, e o return devolve um resultado.",
+        "theory": [
+            {
+                "title": "Parâmetros",
+                "text": "Cada parâmetro tem nome e tipo.",
+                "code": "func ola(nome string) {\n    fmt.Println(\"Oi,\", nome)\n}"
+            },
+            {
+                "title": "Retorno",
+                "text": "O tipo do resultado vem depois dos parênteses. return devolve o valor e encerra a função.",
+                "code": "func dobro(n int) int {\n    return n * 2\n}"
+            },
+            {
+                "title": "Usando o resultado",
+                "text": "O valor devolvido pode ser guardado ou usado direto.",
+                "code": "x := dobro(4)\nfmt.Println(x, dobro(x))",
+                "output": "8 16"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "func quadrado(n int) int {\n    return n * n\n}\n\nfunc main() {\n    fmt.Println(quadrado(3))\n}",
+                "options": ["9", "6", "3", "33"],
+                "explanation": "A função multiplica o número por ele mesmo."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a função de soma:",
+                "template": "func somar(a, b int) ___ {\n    ___ a + b\n}",
+                "blanks": ["int", "return"],
+                "extra": ["string", "print"],
+                "explanation": "O tipo do retorno vem depois dos parâmetros."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "func metade(n int) int {",
+                    "    r := n / 2",
+                    "    return",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "    return r",
+                "explanation": "A função promete um int, então o return precisa do valor."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada assinatura à descrição.",
+                "pairs": [
+                    {
+                        "left": "func f()",
+                        "right": "Sem parâmetro e sem retorno"
+                    },
+                    {
+                        "left": "func f(n int)",
+                        "right": "Recebe um inteiro"
+                    },
+                    {
+                        "left": "func f() int",
+                        "right": "Devolve um inteiro"
+                    },
+                    {
+                        "left": "func f(n int) bool",
+                        "right": "Recebe inteiro e devolve lógico"
+                    }
+                ],
+                "explanation": "A assinatura mostra o que entra e o que sai."
+            }
+        ]
+    },
+    {
+        "id": "funcoes-3",
+        "intro": "Funções em Go podem devolver mais de um valor. Cada variável tem um lugar onde existe.",
+        "theory": [
+            {
+                "title": "Dois retornos",
+                "text": "Liste os tipos entre parênteses e devolva os valores separados por vírgula.",
+                "code": "func dividir(a, b int) (int, int) {\n    return a / b, a % b\n}\n\nq, r := dividir(7, 2)\n// q = 3, r = 1"
+            },
+            {
+                "title": "Ignorando um valor",
+                "text": "Use _ para descartar um retorno que não interessa.",
+                "code": "q, _ := dividir(9, 2)\nfmt.Println(q)",
+                "output": "4"
+            },
+            {
+                "title": "Escopo",
+                "text": "Uma variável declarada dentro de um bloco só existe ali. Parâmetros são cópias: mudá-los não altera a variável original.",
+                "code": "func zerar(n int) {\n    n = 0\n}\n\nx := 5\nzerar(x)\nfmt.Println(x)",
+                "output": "5"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "func trocar(x, y string) (string, string) {\n    return y, x\n}\n\nfunc main() {\n    p, q := trocar(\"a\", \"b\")\n    fmt.Println(p, q)\n}",
+                "options": ["b a", "a b", "a a", "b b"],
+                "explanation": "A função devolve os valores na ordem trocada."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para pegar só o segundo retorno de dividir:",
+                "template": "___, resto := dividir(10, 3)",
+                "blanks": ["_"],
+                "extra": ["*", "&"],
+                "explanation": "O _ descarta o valor."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "func somaUm(n int) {\n    n++\n}\n\nfunc main() {\n    v := 10\n    somaUm(v)\n    fmt.Println(v)\n}",
+                "options": ["10", "11", "1", "Erro de compilação"],
+                "explanation": "A função recebe uma cópia de v."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A variável total não existe fora do bloco. Ache a linha que causa o erro.",
+                "lines": [
+                    "if true {",
+                    "    total := 3",
+                    "    fmt.Println(\"ok\", total)",
+                    "}",
+                    "fmt.Println(total)"
+                ],
+                "bug": 5,
+                "fix": "fmt.Println(\"fim\")",
+                "explanation": "total só vive dentro do bloco do if."
+            }
+        ]
+    },
+    {
+        "id": "funcoes-desafio",
+        "intro": "Use tudo sobre funções para resolver pequenos problemas.",
+        "theory": [
+            {
+                "title": "Funções que respondem sim ou não",
+                "text": "Uma função pode devolver um bool direto da comparação.",
+                "code": "func ehPar(n int) bool {\n    return n%2 == 0\n}"
+            },
+            {
+                "title": "Funções que chamam funções",
+                "text": "O resultado de uma função pode ser a entrada de outra.",
+                "code": "fmt.Println(dobro(dobro(3)))",
+                "output": "12"
+            },
+            {
+                "title": "Retorno antecipado",
+                "text": "Um return dentro de um if encerra a função antes do fim.",
+                "code": "func sinal(n int) string {\n    if n < 0 {\n        return \"negativo\"\n    }\n    return \"não negativo\"\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "func ehPar(n int) bool {\n    return n%2 == 0\n}\n\nfunc main() {\n    fmt.Println(ehPar(4), ehPar(7))\n}",
+                "options": [
+                    "true false",
+                    "false true",
+                    "true true",
+                    "false false"
+                ],
+                "explanation": "4 é par e 7 não é."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a função que devolve o maior:",
+                "template": "func maior(a, b int) int {\n    if a ___ b {\n        return a\n    }\n    return ___\n}",
+                "blanks": [">", "b"],
+                "extra": ["<", "a"],
+                "explanation": "Se a não for maior, o resultado é b."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "func area(l, a float64) int {",
+                    "    return l * a",
+                    "}"
+                ],
+                "bug": 1,
+                "fix": "func area(l, a float64) float64 {",
+                "explanation": "O produto é float64, então o retorno declarado precisa ser float64."
+            },
+            {
+                "kind": "order",
+                "prompt": "Declare triplo antes da main e use a função.",
+                "items": [
+                    "func triplo(n int) int { return n * 3 }",
+                    "func main() {",
+                    "v := triplo(2)",
+                    "fmt.Println(v)",
+                    "}"
+                ],
+                "explanation": "Aqui a função foi declarada antes da main."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "func inc(n int) int { return n + 1 }\nfunc dobro(n int) int { return n * 2 }\n\nfunc main() {\n    fmt.Println(dobro(inc(2)))\n}",
+                "options": ["6", "5", "7", "9"],
+                "explanation": "inc(2) dá 3 e o dobro de 3 é 6."
+            }
+        ]
+    }
+]

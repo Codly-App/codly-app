@@ -1,0 +1,268 @@
+[
+    {
+        "id": "primeiros-1",
+        "intro": "Programar é dar instruções ao computador. Em C#, a primeira instrução que você vai usar mostra um texto na tela.",
+        "theory": [
+            {
+                "title": "O que é um programa",
+                "text": "Um programa é uma lista de instruções que o computador segue de cima para baixo. Cada instrução do C# termina com ponto e vírgula."
+            },
+            {
+                "title": "Console.WriteLine",
+                "text": "Console é a tela de texto e WriteLine quer dizer escrever uma linha. O texto vai entre aspas duplas, dentro dos parênteses.",
+                "code": "Console.WriteLine(\"Olá, mundo!\");",
+                "output": "Olá, mundo!"
+            },
+            {
+                "title": "Ordem das instruções",
+                "text": "As instruções são executadas uma por vez, na ordem em que aparecem.",
+                "code": "Console.WriteLine(\"Primeiro\");\nConsole.WriteLine(\"Segundo\");",
+                "output": "Primeiro\nSegundo"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual instrução mostra Oi na tela?",
+                "options": [
+                    "Console.WriteLine(\"Oi\");",
+                    "Console.WriteLine(Oi);",
+                    "console.writeline(\"Oi\");",
+                    "Mostrar(\"Oi\");"
+                ],
+                "explanation": "O texto vai entre aspas e os nomes precisam das maiúsculas corretas."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para mostrar uma saudação:",
+                "template": "___.___(\"Bom dia\");",
+                "blanks": ["Console", "WriteLine"],
+                "extra": ["Tela", "Print"],
+                "explanation": "Console.WriteLine escreve uma linha na tela."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "Console.WriteLine(\"Café\");",
+                "options": ["Café", "\"Café\"", "Console.WriteLine", "Nada"],
+                "explanation": "As aspas marcam onde o texto começa e termina, mas não são mostradas."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para mostrar Um, Dois e Três, nesta ordem.",
+                "items": [
+                    "Console.WriteLine(\"Um\");",
+                    "Console.WriteLine(\"Dois\");",
+                    "Console.WriteLine(\"Três\");"
+                ],
+                "explanation": "O computador executa de cima para baixo."
+            }
+        ]
+    },
+    {
+        "id": "primeiros-2",
+        "intro": "Nem toda saída precisa pular de linha, e você pode deixar anotações no código para quem for ler.",
+        "theory": [
+            {
+                "title": "Write e WriteLine",
+                "text": "Write escreve e continua na mesma linha. WriteLine escreve e passa para a linha de baixo.",
+                "code": "Console.Write(\"Bom \");\nConsole.WriteLine(\"dia\");\nConsole.WriteLine(\"Tchau\");",
+                "output": "Bom dia\nTchau"
+            },
+            {
+                "title": "Comentários",
+                "text": "O que vem depois de // é ignorado pelo computador. Serve para explicar o código. Para comentar várias linhas, use /* e */.",
+                "code": "// Mostra o título\nConsole.WriteLine(\"Menu\");",
+                "output": "Menu"
+            },
+            {
+                "title": "Quebra de linha no texto",
+                "text": "Dentro de um texto, \\n quebra a linha e \\t dá um espaço de tabulação.",
+                "code": "Console.WriteLine(\"Linha 1\\nLinha 2\");",
+                "output": "Linha 1\nLinha 2"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "Console.Write(\"A\");\nConsole.Write(\"B\");",
+                "options": ["AB", "A B", "A e B em linhas separadas", "BA"],
+                "explanation": "Write não pula linha nem coloca espaço."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada item ao que ele faz.",
+                "pairs": [
+                    {
+                        "left": "Console.Write",
+                        "right": "Escreve sem pular linha"
+                    },
+                    {
+                        "left": "Console.WriteLine",
+                        "right": "Escreve e pula linha"
+                    },
+                    {
+                        "left": "//",
+                        "right": "Comenta até o fim da linha"
+                    },
+                    {
+                        "left": "\\n",
+                        "right": "Quebra a linha dentro do texto"
+                    }
+                ],
+                "explanation": "São os recursos básicos para organizar a saída."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete: a primeira linha é uma anotação e o texto fica em duas linhas.",
+                "template": "___ Lista de compras\nConsole.WriteLine(\"Arroz___Feijão\");",
+                "blanks": ["//", "\\n"],
+                "extra": ["\\t", "##"],
+                "explanation": "// cria um comentário e \\n quebra a linha."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quantas linhas aparecem na tela?",
+                "code": "// Console.WriteLine(\"um\");\nConsole.WriteLine(\"dois\");",
+                "options": ["1", "2", "3", "0"],
+                "explanation": "A instrução comentada não é executada."
+            }
+        ]
+    },
+    {
+        "id": "primeiros-3",
+        "intro": "Errar é normal. O compilador lê o código antes de rodar e avisa onde há problemas.",
+        "theory": [
+            {
+                "title": "Compilador",
+                "text": "Antes de executar, o compilador confere o código e o transforma em algo que o computador roda. Se houver um erro, o programa não roda."
+            },
+            {
+                "title": "Maiúsculas importam",
+                "text": "Para o C#, Console e console são nomes diferentes. Escreva Console e WriteLine exatamente assim.",
+                "code": "Console.WriteLine(\"certo\");",
+                "output": "certo"
+            },
+            {
+                "title": "Sinais que abrem e fecham",
+                "text": "Toda aspa, parêntese e chave que abre precisa ser fechado. A instrução termina com ponto e vírgula."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "Console.WriteLine(\"Início\");",
+                    "Console.WriteLine(\"Meio\")",
+                    "Console.WriteLine(\"Fim\");"
+                ],
+                "bug": 2,
+                "fix": "Console.WriteLine(\"Meio\");",
+                "explanation": "Faltava o ponto e vírgula."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "console.WriteLine(\"Nome\");",
+                    "Console.WriteLine(\"Idade\");",
+                    "Console.WriteLine(\"Cidade\");"
+                ],
+                "bug": 1,
+                "fix": "Console.WriteLine(\"Nome\");",
+                "explanation": "Console começa com C maiúsculo."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quando um erro de compilação aparece?",
+                "options": [
+                    "Antes de o programa rodar",
+                    "Só depois de o programa terminar",
+                    "Apenas quando o computador reinicia",
+                    "Nunca, o erro é ignorado"
+                ],
+                "explanation": "O compilador confere o código antes da execução."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete os sinais que faltam:",
+                "template": "Console.WriteLine(___Oi\"___;",
+                "blanks": ["\"", ")"],
+                "extra": ["'", "]"],
+                "explanation": "O texto abre com aspas e o parêntese aberto precisa ser fechado."
+            }
+        ]
+    },
+    {
+        "id": "primeiros-desafio",
+        "intro": "Desafio: junte o que aprendeu sobre mostrar textos.",
+        "theory": [
+            {
+                "title": "Revisão: saída",
+                "text": "Write continua na mesma linha e WriteLine pula para a próxima."
+            },
+            {
+                "title": "Revisão: textos",
+                "text": "Textos vão entre aspas duplas e \\n quebra a linha."
+            },
+            {
+                "title": "Revisão: regras",
+                "text": "Respeite maiúsculas, feche o que abriu e termine com ponto e vírgula. Comentários com // não são executados.",
+                "code": "// exemplo\nConsole.WriteLine(\"Pronto\");",
+                "output": "Pronto"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "Console.Write(\"1\");\nConsole.WriteLine(\"2\");\nConsole.Write(\"3\");",
+                "options": ["12\n3", "123", "1\n2\n3", "1 2 3"],
+                "explanation": "Os dois primeiros ficam na mesma linha; o WriteLine pula antes do 3."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "// Cartão de visita",
+                    "Console.WriteLine(\"Ana\");",
+                    "Console.WriteLine(\"Programadora);"
+                ],
+                "bug": 3,
+                "fix": "Console.WriteLine(\"Programadora\");",
+                "explanation": "Faltava fechar as aspas."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para a tela mostrar o título, o item e o fim.",
+                "items": [
+                    "Console.WriteLine(\"=== Título ===\");",
+                    "Console.WriteLine(\"- item\");",
+                    "Console.WriteLine(\"=== Fim ===\");"
+                ],
+                "explanation": "Título primeiro, fim por último."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para os dois textos ficarem na mesma linha:",
+                "template": "Console.___(\"Olá, \");\nConsole.___(\"Bia\");",
+                "blanks": ["Write", "WriteLine"],
+                "extra": ["ReadLine", "Line"],
+                "explanation": "Write mantém a linha e WriteLine encerra."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual destes é um comentário?",
+                "options": [
+                    "// isto é uma nota",
+                    "\"isto é uma nota\"",
+                    "** isto é uma nota",
+                    "## isto é uma nota"
+                ],
+                "explanation": "Em C#, comentários de uma linha começam com //."
+            }
+        ]
+    }
+]

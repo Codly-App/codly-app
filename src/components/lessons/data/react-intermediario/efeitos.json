@@ -1,0 +1,284 @@
+[
+    {
+        "id": "efeitos-1",
+        "intro": "useEffect roda um código depois que o React atualiza a tela, para sincronizar com algo externo.",
+        "theory": [
+            {
+                "title": "Para sistemas externos",
+                "text": "Título da aba, temporizadores, conexões e APIs do navegador são sistemas fora do React.",
+                "code": "useEffect(() => {\n  document.title = `Olá, ${nome}`;\n}, [nome]);"
+            },
+            {
+                "title": "Depois do desenho",
+                "text": "O efeito não roda durante o desenho. O componente continua puro, só calculando o JSX."
+            },
+            {
+                "title": "Nem tudo é efeito",
+                "text": "Para calcular dados, faça a conta no desenho. Para reagir a um clique, use o próprio evento."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual caso pede um useEffect?",
+                "options": [
+                    "Conectar a um servidor de chat",
+                    "Somar os preços de uma lista",
+                    "Responder a um clique",
+                    "Juntar nome e sobrenome"
+                ],
+                "explanation": "A conexão é um sistema externo."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quando o efeito é executado?",
+                "options": [
+                    "Depois que a tela é atualizada",
+                    "Antes do primeiro desenho",
+                    "Durante o return",
+                    "Só quando a página fecha"
+                ],
+                "explanation": "O React aplica o JSX e depois roda os efeitos."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o efeito:",
+                "template": "___(() => {\n  document.title = titulo;\n}, [___]);",
+                "blanks": ["useEffect", "titulo"],
+                "extra": ["useState", "document"],
+                "explanation": "O valor usado dentro vai na lista de dependências."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Este efeito é necessário?",
+                "code": "const [total, setTotal] = useState(0);\nuseEffect(() => setTotal(itens.length), [itens]);",
+                "options": [
+                    "Não, total pode ser calculado no desenho",
+                    "Sim, todo cálculo pede efeito",
+                    "Sim, mas sem lista de dependências",
+                    "Não, porque length não muda nunca"
+                ],
+                "explanation": "Um valor derivado não precisa de estado nem de efeito."
+            }
+        ]
+    },
+    {
+        "id": "efeitos-2",
+        "intro": "A lista de dependências diz quando o efeito deve rodar de novo.",
+        "theory": [
+            {
+                "title": "Três formas",
+                "text": "Sem lista, roda a cada desenho. Com [], só na montagem. Com [a, b], quando a ou b mudam.",
+                "code": "useEffect(() => {});          // sempre\nuseEffect(() => {}, []);      // na montagem\nuseEffect(() => {}, [id]);    // quando id muda"
+            },
+            {
+                "title": "Liste o que usa",
+                "text": "Toda prop ou estado lido pelo efeito deve estar na lista, ou o efeito trabalhará com valores antigos."
+            },
+            {
+                "title": "Modo estrito",
+                "text": "Em desenvolvimento, o StrictMode monta, desmonta e monta de novo para revelar efeitos sem limpeza."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue a forma ao momento.",
+                "pairs": [
+                    {
+                        "left": "useEffect(f)",
+                        "right": "Depois de todo desenho"
+                    },
+                    {
+                        "left": "useEffect(f, [])",
+                        "right": "Na montagem"
+                    },
+                    {
+                        "left": "useEffect(f, [x])",
+                        "right": "Na montagem e quando x muda"
+                    }
+                ],
+                "explanation": "A lista controla a repetição."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O efeito usa roomId. O que deve ir na lista?",
+                "options": [
+                    "[roomId]",
+                    "[]",
+                    "Nada, sem lista é obrigatório",
+                    "[useEffect]"
+                ],
+                "explanation": "Valores reativos usados são dependências."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": ["useEffect(() => {", "  buscar(userId);", "}, []);"],
+                "bug": 3,
+                "fix": "}, [userId]);",
+                "explanation": "Com lista vazia, mudar userId não busca de novo."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Em desenvolvimento com StrictMode, por que o efeito roda duas vezes na montagem?",
+                "options": [
+                    "Para testar se a limpeza está correta",
+                    "Porque há um erro no React",
+                    "Para carregar mais rápido",
+                    "Porque faltam dependências"
+                ],
+                "explanation": "Isso não acontece em produção."
+            }
+        ]
+    },
+    {
+        "id": "efeitos-3",
+        "intro": "A função devolvida pelo efeito desfaz o que ele fez.",
+        "theory": [
+            {
+                "title": "Devolva uma função",
+                "text": "Ela roda antes do próximo efeito e quando o componente sai da tela.",
+                "code": "useEffect(() => {\n  const id = setInterval(tick, 1000);\n  return () => clearInterval(id);\n}, []);"
+            },
+            {
+                "title": "Eventos da janela",
+                "text": "Todo addEventListener precisa de um removeEventListener com a mesma função.",
+                "code": "useEffect(() => {\n  window.addEventListener(\"resize\", medir);\n  return () => window.removeEventListener(\"resize\", medir);\n}, []);"
+            },
+            {
+                "title": "Conexões",
+                "text": "Ao mudar a sala, a conexão antiga é encerrada antes de abrir a nova.",
+                "code": "useEffect(() => {\n  const c = conectar(sala);\n  return () => c.desconectar();\n}, [sala]);"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete o temporizador:",
+                "template": "useEffect(() => {\n  const id = ___(tick, 1000);\n  return () => ___(id);\n}, []);",
+                "blanks": ["setInterval", "clearInterval"],
+                "extra": ["setTimeout", "clearTimeout"],
+                "explanation": "O intervalo se repete e é cancelado na limpeza."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o que ocorre quando sala muda de A para B.",
+                "items": [
+                    "O componente é desenhado com a sala B",
+                    "A limpeza desconecta a sala A",
+                    "O efeito conecta à sala B"
+                ],
+                "explanation": "Primeiro a limpeza antiga e depois o novo efeito."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "useEffect(() => {",
+                    "  window.addEventListener(\"keydown\", ouvir);",
+                    "  return () => window.addEventListener(\"keydown\", ouvir);",
+                    "}, []);"
+                ],
+                "bug": 3,
+                "fix": "  return () => window.removeEventListener(\"keydown\", ouvir);",
+                "explanation": "A limpeza precisa remover o ouvinte."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quando a limpeza de um efeito com [] roda em produção?",
+                "options": [
+                    "Quando o componente sai da tela",
+                    "Logo após a montagem",
+                    "A cada desenho",
+                    "Nunca"
+                ],
+                "explanation": "Sem dependências que mudem, só resta a desmontagem."
+            }
+        ]
+    },
+    {
+        "id": "efeitos-desafio",
+        "intro": "Desafio: dependências e limpeza.",
+        "theory": [
+            {
+                "title": "Revisão: quando usar",
+                "text": "Efeitos sincronizam com sistemas externos."
+            },
+            {
+                "title": "Revisão: dependências",
+                "text": "Liste todos os valores reativos usados."
+            },
+            {
+                "title": "Revisão: limpeza",
+                "text": "Devolva uma função que desfaça o efeito.",
+                "code": "useEffect(() => {\n  const t = setTimeout(salvar, 500);\n  return () => clearTimeout(t);\n}, [texto]);"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Na digitação rápida, o que o efeito com setTimeout e limpeza faz?",
+                "code": "useEffect(() => {\n  const t = setTimeout(() => salvar(texto), 500);\n  return () => clearTimeout(t);\n}, [texto]);",
+                "options": [
+                    "Salva só depois de uma pausa",
+                    "Salva a cada tecla",
+                    "Nunca salva",
+                    "Salva duas vezes por tecla"
+                ],
+                "explanation": "Cada tecla cancela o temporizador anterior."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "useEffect(() => {",
+                    "  const id = setInterval(() => setS((s) => s + 1), 1000);",
+                    "  return clearInterval(id);",
+                    "}, []);"
+                ],
+                "bug": 3,
+                "fix": "  return () => clearInterval(id);",
+                "explanation": "É preciso devolver uma função, não cancelar na hora."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "useEffect(___ => {\n  const c = conectar(sala);\n  return () => c.fechar();\n}, [___]);",
+                "blanks": ["()", "sala"],
+                "extra": ["{}", "c"],
+                "explanation": "O efeito depende da sala."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue a situação à solução.",
+                "pairs": [
+                    {
+                        "left": "Filtrar uma lista",
+                        "right": "Calcular no desenho"
+                    },
+                    {
+                        "left": "Enviar pedido ao clicar",
+                        "right": "Manipulador de evento"
+                    },
+                    {
+                        "left": "Ouvir o tamanho da janela",
+                        "right": "Efeito com limpeza"
+                    }
+                ],
+                "explanation": "Escolha o efeito só quando houver sistema externo."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual efeito entra em laço infinito?",
+                "options": [
+                    "useEffect(() => setN(n + 1));",
+                    "useEffect(() => setN(1), []);",
+                    "useEffect(() => log(n), [n]);",
+                    "useEffect(() => setT(n), [n]);"
+                ],
+                "explanation": "Sem lista, cada atualização dispara outra."
+            }
+        ]
+    }
+]

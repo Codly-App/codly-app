@@ -1,0 +1,333 @@
+[
+    {
+        "id": "recursao-1",
+        "intro": "Recursão é quando uma função chama a si mesma para resolver um pedaço menor do problema.",
+        "theory": [
+            {
+                "title": "Duas partes",
+                "text": "Toda recursão precisa de um caso base, que para, e de um passo, que se aproxima dele.",
+                "code": "function contar(n) {\n  if (n === 0) return;\n  console.log(n);\n  contar(n - 1);\n}\ncontar(3);",
+                "output": "3\n2\n1"
+            },
+            {
+                "title": "Sem caso base",
+                "text": "Se nada interrompe as chamadas, a memória de chamadas estoura e o programa falha."
+            },
+            {
+                "title": "Antes e depois",
+                "text": "O que vem depois da chamada só roda quando ela termina.",
+                "code": "function f(n) {\n  if (n === 0) return;\n  f(n - 1);\n  console.log(n);\n}\nf(3);",
+                "output": "1\n2\n3"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Para que serve o caso base?",
+                "options": [
+                    "Para encerrar as chamadas",
+                    "Para repetir mais vezes",
+                    "Para criar variáveis",
+                    "Para ordenar a saída"
+                ],
+                "explanation": "É a condição que não chama a função de novo."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "function f(n) {\n  if (n === 0) return;\n  console.log(n);\n  f(n - 1);\n}\nf(2);",
+                "options": ["2\n1", "1\n2", "2\n1\n0", "2"],
+                "explanation": "Mostra antes de chamar e para no zero."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a contagem regressiva.",
+                "template": "function r(n) {\n  if (n ___ 0) return;\n  console.log(n);\n  r(n ___ 1);\n}\nr(3);",
+                "blanks": ["===", "-"],
+                "extra": ["!==", "+"],
+                "explanation": "Cada chamada se aproxima de zero."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a função que mostra de n até 1.",
+                "items": [
+                    "function descer(n) {",
+                    "  if (n === 0) return;",
+                    "  console.log(n);",
+                    "  descer(n - 1);",
+                    "}"
+                ],
+                "explanation": "Testa o caso base, mostra e só então chama de novo."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A recursão nunca chega ao fim. Qual linha tem o erro?",
+                "lines": [
+                    "function f(n) {",
+                    "  if (n === 0) return;",
+                    "  console.log(n);",
+                    "  f(n);",
+                    "}",
+                    "f(2);"
+                ],
+                "bug": 4,
+                "fix": "  f(n - 1);",
+                "explanation": "O valor precisa diminuir a cada chamada."
+            }
+        ]
+    },
+    {
+        "id": "recursao-2",
+        "intro": "Pense assim: se eu já soubesse resolver o problema menor, como montaria a resposta?",
+        "theory": [
+            {
+                "title": "Soma até n",
+                "text": "A soma até n é n mais a soma até n - 1.",
+                "code": "function soma(n) {\n  if (n === 0) return 0;\n  return n + soma(n - 1);\n}\nconsole.log(soma(4));",
+                "output": "10"
+            },
+            {
+                "title": "Fatorial",
+                "text": "fat(n) é n vezes fat(n - 1), e fat(1) é 1.",
+                "code": "function fat(n) {\n  if (n <= 1) return 1;\n  return n * fat(n - 1);\n}\nconsole.log(fat(4));",
+                "output": "24"
+            },
+            {
+                "title": "A volta",
+                "text": "As chamadas ficam esperando em uma pilha. Os resultados são calculados na volta: 2 * 1, depois 3 * 2."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "function s(n) {\n  if (n === 0) return 0;\n  return n + s(n - 1);\n}\nconsole.log(s(3));",
+                "options": ["6", "3", "0", "10"],
+                "explanation": "3 + 2 + 1 + 0."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "function p(n) {\n  if (n === 0) return 1;\n  return 2 * p(n - 1);\n}\nconsole.log(p(4));",
+                "options": ["16", "8", "24", "2"],
+                "explanation": "Calcula 2 elevado a 4."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o fatorial.",
+                "template": "function fat(n) {\n  if (n <= 1) return ___;\n  return n * fat(___);\n}\nconsole.log(fat(5));",
+                "blanks": ["1", "n - 1"],
+                "extra": ["0", "n"],
+                "explanation": "O caso base devolve 1 e o passo diminui n."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue a chamada ao resultado, sendo fat o fatorial.",
+                "pairs": [
+                    {
+                        "left": "fat(1)",
+                        "right": "1"
+                    },
+                    {
+                        "left": "fat(2)",
+                        "right": "2"
+                    },
+                    {
+                        "left": "fat(3)",
+                        "right": "6"
+                    },
+                    {
+                        "left": "fat(4)",
+                        "right": "24"
+                    }
+                ],
+                "explanation": "Cada um é n vezes o anterior."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A soma deveria usar o resultado menor. Qual linha tem o erro?",
+                "lines": [
+                    "function s(n) {",
+                    "  if (n === 0) return 0;",
+                    "  return n + s(0);",
+                    "}",
+                    "console.log(s(3));"
+                ],
+                "bug": 3,
+                "fix": "  return n + s(n - 1);",
+                "explanation": "O problema menor é n - 1."
+            }
+        ]
+    },
+    {
+        "id": "recursao-3",
+        "intro": "Uma lista pode ser vista como o primeiro item mais o resto da lista.",
+        "theory": [
+            {
+                "title": "Primeiro e resto",
+                "text": "slice(1) devolve a lista sem o primeiro item.",
+                "code": "console.log([7, 8, 9].slice(1));",
+                "output": "[8,9]"
+            },
+            {
+                "title": "Somando",
+                "text": "O caso base é a lista vazia, cuja soma é 0.",
+                "code": "function s(l) {\n  if (l.length === 0) return 0;\n  return l[0] + s(l.slice(1));\n}\nconsole.log(s([2, 5, 1]));",
+                "output": "8"
+            },
+            {
+                "title": "Listas dentro de listas",
+                "text": "Recursão lida bem com níveis que não sabemos quantos são.",
+                "code": "function n(l) {\n  let t = 0;\n  for (const x of l) t += Array.isArray(x) ? n(x) : 1;\n  return t;\n}\nconsole.log(n([1, [2, [3, 4]]]));",
+                "output": "4"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "function t(l) {\n  if (l.length === 0) return 0;\n  return 1 + t(l.slice(1));\n}\nconsole.log(t([5, 5, 5]));",
+                "options": ["3", "15", "0", "5"],
+                "explanation": "Cada chamada conta um item."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a função que soma uma lista.",
+                "items": [
+                    "function soma(l) {",
+                    "  if (l.length === 0) return 0;",
+                    "  return l[0] + soma(l.slice(1));",
+                    "}"
+                ],
+                "explanation": "Primeiro o caso base, depois o passo."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para achar o maior.",
+                "template": "function maior(l) {\n  if (l.length === 1) return l[___];\n  let r = maior(l.slice(___));\n  return l[0] > r ? l[0] : r;\n}\nconsole.log(maior([3, 9, 4]));",
+                "blanks": ["0", "1"],
+                "extra": ["2", "-1"],
+                "explanation": "Compara o primeiro com o maior do resto."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A função deveria devolver 6. Qual linha tem o erro?",
+                "lines": [
+                    "function s(l) {",
+                    "  if (l.length === 0) return 0;",
+                    "  return l[0] + s(l.slice(0));",
+                    "}",
+                    "console.log(s([1, 2, 3]));"
+                ],
+                "bug": 3,
+                "fix": "  return l[0] + s(l.slice(1));",
+                "explanation": "slice(0) devolve a lista inteira de novo."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o caso base natural ao somar uma lista?",
+                "options": [
+                    "A lista vazia",
+                    "A lista com dez itens",
+                    "Um número negativo",
+                    "A lista ordenada"
+                ],
+                "explanation": "Sem itens, a soma é zero."
+            }
+        ]
+    },
+    {
+        "id": "recursao-desafio",
+        "intro": "Desafio do módulo: caso base, passo e listas.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "Caso base para, passo reduz o problema e o resultado volta pelas chamadas."
+            },
+            {
+                "title": "Palíndromo",
+                "text": "Compare as pontas e repita com o miolo.",
+                "code": "function pal(t) {\n  if (t.length < 2) return true;\n  if (t[0] !== t[t.length - 1]) return false;\n  return pal(t.slice(1, -1));\n}\nconsole.log(pal('radar'));",
+                "output": "true"
+            },
+            {
+                "title": "Fibonacci",
+                "text": "Cada termo é a soma dos dois anteriores.",
+                "code": "function fib(n) {\n  if (n < 2) return n;\n  return fib(n - 1) + fib(n - 2);\n}\nconsole.log(fib(6));",
+                "output": "8"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "function fib(n) {\n  if (n < 2) return n;\n  return fib(n - 1) + fib(n - 2);\n}\nconsole.log(fib(5));",
+                "options": ["5", "8", "3", "4"],
+                "explanation": "A sequência é 0, 1, 1, 2, 3, 5."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "function f(t) {\n  if (t === '') return '';\n  return f(t.slice(1)) + t[0];\n}\nconsole.log(f('abc'));",
+                "options": ["cba", "abc", "c", "bca"],
+                "explanation": "A primeira letra vai para o final."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a potência.",
+                "template": "function pot(b, e) {\n  if (e === 0) return ___;\n  return b * pot(b, e ___ 1);\n}\nconsole.log(pot(3, 3));",
+                "blanks": ["1", "-"],
+                "extra": ["0", "+"],
+                "explanation": "Qualquer base elevada a zero é 1."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a função que conta os dígitos.",
+                "items": [
+                    "function dig(n) {",
+                    "  if (n < 10) return 1;",
+                    "  return 1 + dig(Math.floor(n / 10));",
+                    "}"
+                ],
+                "explanation": "Um dígito é o caso base."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O caso base está errado para fat(0). Qual linha tem o erro?",
+                "lines": [
+                    "function fat(n) {",
+                    "  if (n === 0) return 0;",
+                    "  return n * fat(n - 1);",
+                    "}",
+                    "console.log(fat(3));"
+                ],
+                "bug": 2,
+                "fix": "  if (n === 0) return 1;",
+                "explanation": "Com 0 no caso base, todo o produto vira 0."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o termo ao significado.",
+                "pairs": [
+                    {
+                        "left": "Caso base",
+                        "right": "Condição que para"
+                    },
+                    {
+                        "left": "Passo recursivo",
+                        "right": "Chamada com problema menor"
+                    },
+                    {
+                        "left": "Pilha de chamadas",
+                        "right": "Onde as chamadas esperam"
+                    },
+                    {
+                        "left": "Estouro de pilha",
+                        "right": "Chamadas demais"
+                    }
+                ],
+                "explanation": "São as peças da recursão."
+            }
+        ]
+    }
+]

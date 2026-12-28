@@ -1,0 +1,283 @@
+[
+    {
+        "id": "operadores-1",
+        "intro": "keyof produz a união das chaves de um tipo.",
+        "theory": [
+            {
+                "title": "Chaves como união",
+                "text": "Se o tipo mudar, a união acompanha.",
+                "code": "interface Config {\n    tema: string;\n    som: boolean;\n}\ntype Chave = keyof Config; // \"tema\" | \"som\""
+            },
+            {
+                "title": "Em funções",
+                "text": "Garante que só nomes existentes sejam passados.",
+                "code": "interface U { nome: string; idade: number; }\nfunction mostrar(u: U, k: keyof U) {\n    console.log(u[k]);\n}\nmostrar({ nome: \"Ari\", idade: 5 }, \"nome\");",
+                "output": "Ari"
+            },
+            {
+                "title": "Assinaturas de índice",
+                "text": "Em um tipo com índice de string, keyof resulta em string | number, pois chaves numéricas viram texto.",
+                "code": "type Mapa = { [k: string]: boolean };\ntype C = keyof Mapa; // string | number"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é o tipo K?",
+                "code": "type P = { x: number; y: number };\ntype K = keyof P;",
+                "options": [
+                    "\"x\" | \"y\"",
+                    "number",
+                    "\"x\" & \"y\"",
+                    "[number, number]"
+                ],
+                "explanation": "keyof devolve os nomes das propriedades, não os tipos delas."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o tipo das chaves:",
+                "template": "interface Carro { marca: string; ano: number; }\ntype Campo = ___ Carro;",
+                "blanks": ["keyof"],
+                "extra": ["typeof", "valueof"],
+                "explanation": "keyof extrai as chaves."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "type T = { a: number; b: number };",
+                    "const x: keyof T = \"a\";",
+                    "const y: keyof T = \"c\";"
+                ],
+                "bug": 3,
+                "fix": "const y: keyof T = \"b\";",
+                "explanation": "c não é uma chave de T."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o resultado de keyof para { [id: string]: number }?",
+                "options": ["string | number", "string", "number", "never"],
+                "explanation": "Chaves numéricas também são aceitas em índices de texto."
+            }
+        ]
+    },
+    {
+        "id": "operadores-2",
+        "intro": "Em posição de tipo, typeof obtém o tipo de um valor já existente.",
+        "theory": [
+            {
+                "title": "Do valor para o tipo",
+                "text": "Evita escrever o formato duas vezes.",
+                "code": "const padrao = { largura: 10, altura: 20 };\ntype Caixa = typeof padrao;\nconst outra: Caixa = { largura: 1, altura: 2 };"
+            },
+            {
+                "title": "keyof typeof",
+                "text": "Combina os dois para obter as chaves de um objeto.",
+                "code": "const cores = { roxo: 1, azul: 2 };\ntype Cor = keyof typeof cores; // \"roxo\" | \"azul\""
+            },
+            {
+                "title": "Dois typeof",
+                "text": "Em uma expressão, typeof roda e devolve um texto. Em um tipo, ele só é usado pelo compilador.",
+                "code": "const n = 1;\nconsole.log(typeof n);\ntype N = typeof n;",
+                "output": "number"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete para obter as chaves do objeto:",
+                "template": "const rotas = { inicio: \"/\", perfil: \"/eu\" };\ntype Rota = ___ ___ rotas;",
+                "blanks": ["keyof", "typeof"],
+                "extra": ["valueof", "instanceof"],
+                "explanation": "typeof obtém o tipo do objeto e keyof as chaves."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o tipo T?",
+                "code": "const f = (a: number) => `${a}`;\ntype T = typeof f;",
+                "options": [
+                    "(a: number) => string",
+                    "string",
+                    "number",
+                    "Function"
+                ],
+                "explanation": "typeof de uma função dá a assinatura inteira."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "const user = { id: 1, nome: \"A\" };",
+                    "type U = typeof user;",
+                    "const v: U = { id: \"2\", nome: \"B\" };"
+                ],
+                "bug": 3,
+                "fix": "const v: U = { id: 2, nome: \"B\" };",
+                "explanation": "id foi inferido como number."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada escrita ao resultado.",
+                "pairs": [
+                    {
+                        "left": "typeof x (em tipo)",
+                        "right": "O tipo da variável"
+                    },
+                    {
+                        "left": "typeof x (em expressão)",
+                        "right": "Um texto em execução"
+                    },
+                    {
+                        "left": "keyof T",
+                        "right": "União das chaves"
+                    },
+                    {
+                        "left": "keyof typeof x",
+                        "right": "Chaves de um objeto"
+                    }
+                ],
+                "explanation": "A posição no código muda o significado de typeof."
+            }
+        ]
+    },
+    {
+        "id": "operadores-3",
+        "intro": "T[\"chave\"] acessa o tipo de uma propriedade.",
+        "theory": [
+            {
+                "title": "Uma propriedade",
+                "text": "A sintaxe parece acesso a objeto, mas opera em tipos.",
+                "code": "interface Pedido {\n    id: number;\n    itens: { nome: string }[];\n}\ntype Id = Pedido[\"id\"]; // number"
+            },
+            {
+                "title": "Itens de array",
+                "text": "Com [number] você obtém o tipo dos elementos.",
+                "code": "type Itens = { nome: string }[];\ntype Item = Itens[number]; // { nome: string }"
+            },
+            {
+                "title": "Valores de um objeto",
+                "text": "Indexar com keyof reúne todos os tipos de valor. Com as const, os literais são preservados.",
+                "code": "const papeis = [\"admin\", \"leitor\"] as const;\ntype Papel = (typeof papeis)[number]; // \"admin\" | \"leitor\""
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é o tipo V?",
+                "code": "type T = { a: string; b: boolean };\ntype V = T[keyof T];",
+                "options": [
+                    "string | boolean",
+                    "\"a\" | \"b\"",
+                    "string & boolean",
+                    "object"
+                ],
+                "explanation": "Indexar com todas as chaves reúne os tipos dos valores."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para derivar a união dos dias:",
+                "template": "const dias = [\"sab\", \"dom\"] as ___;\ntype Dia = (___ dias)[___];",
+                "blanks": ["const", "typeof", "number"],
+                "extra": ["keyof", "string"],
+                "explanation": "as const preserva os literais e [number] os reúne."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "type Post = { titulo: string; votos: number };",
+                    "type A = Post[\"titulo\"];",
+                    "type B = Post[\"autor\"];"
+                ],
+                "bug": 3,
+                "fix": "type B = Post[\"votos\"];",
+                "explanation": "autor não existe em Post."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o tipo E?",
+                "code": "type L = number[];\ntype E = L[number];",
+                "options": ["number", "number[]", "number[][]", "never"],
+                "explanation": "[number] extrai o tipo de um elemento."
+            }
+        ]
+    },
+    {
+        "id": "operadores-desafio",
+        "intro": "Desafio: keyof, typeof e índices juntos.",
+        "theory": [
+            {
+                "title": "Revisão: chaves",
+                "text": "keyof T é a união das chaves."
+            },
+            {
+                "title": "Revisão: valores",
+                "text": "typeof traz o tipo de um valor."
+            },
+            {
+                "title": "Revisão: índice",
+                "text": "T[K] traz o tipo da propriedade.",
+                "code": "const precos = { cafe: 5, suco: 8 } as const;\ntype Preco = (typeof precos)[keyof typeof precos]; // 5 | 8"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é o tipo P?",
+                "code": "const m = { cafe: 5, suco: 8 } as const;\ntype P = (typeof m)[keyof typeof m];",
+                "options": ["5 | 8", "number", "\"cafe\" | \"suco\"", "13"],
+                "explanation": "as const preserva os literais dos valores."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o tipo do nome do usuário:",
+                "template": "const u = { nome: \"Z\", ativo: true };\ntype Nome = (___ u)[___];",
+                "blanks": ["typeof", "\"nome\""],
+                "extra": ["keyof", "nome"],
+                "explanation": "Primeiro o tipo do valor, depois o índice com o literal da chave."
+            },
+            {
+                "kind": "match",
+                "prompt": "Dado const o = { a: 1 }, ligue cada tipo ao resultado.",
+                "pairs": [
+                    {
+                        "left": "typeof o",
+                        "right": "{ a: number }"
+                    },
+                    {
+                        "left": "keyof typeof o",
+                        "right": "\"a\""
+                    },
+                    {
+                        "left": "(typeof o)[\"a\"]",
+                        "right": "number"
+                    }
+                ],
+                "explanation": "Cada operador extrai uma parte diferente."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "const langs = [\"ts\", \"go\"] as const;",
+                    "type L = (typeof langs)[number];",
+                    "const x: L = \"py\";"
+                ],
+                "bug": 3,
+                "fix": "const x: L = \"go\";",
+                "explanation": "py não está na lista."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que acontece sem as const em const t = [\"a\", \"b\"]; type T = (typeof t)[number]?",
+                "options": [
+                    "T é string",
+                    "T é \"a\" | \"b\"",
+                    "T é never",
+                    "T é string[]"
+                ],
+                "explanation": "Sem as const os literais são ampliados para string."
+            }
+        ]
+    }
+]

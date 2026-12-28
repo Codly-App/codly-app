@@ -1,0 +1,273 @@
+[
+    {
+        "id": "padroes-1",
+        "intro": "A expressão switch devolve um valor conforme o padrão.",
+        "theory": [
+            {
+                "title": "Forma",
+                "text": "O valor vem antes de switch; cada braço tem padrão => resultado, separado por vírgula. _ é o caso geral.",
+                "code": "string Nome(int d) => d switch\n{\n    1 => \"um\",\n    2 => \"dois\",\n    _ => \"outro\"\n};"
+            },
+            {
+                "title": "Padrões relacionais",
+                "text": "Dá para comparar e combinar com and, or e not. O primeiro braço que combina vence.",
+                "code": "string Faixa(int i) => i switch\n{\n    < 13 => \"criança\",\n    >= 13 and < 18 => \"jovem\",\n    _ => \"adulto\"\n};\nConsole.WriteLine(Faixa(15));",
+                "output": "jovem"
+            },
+            {
+                "title": "Padrão de tipo",
+                "text": "Também testa o tipo e cria uma variável. when acrescenta condições.",
+                "code": "string Ver(object o) => o switch\n{\n    int n when n < 0 => \"negativo\",\n    int n => $\"número {n}\",\n    string s => s,\n    _ => \"?\"\n};"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete a expressão:",
+                "template": "var r = nota ___\n{\n    >= 6 => \"ok\",\n    ___ => \"não\"\n};",
+                "blanks": ["switch", "_"],
+                "extra": ["case", "default"],
+                "explanation": "A expressão usa switch e o descarte _."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "int n = 7;\nvar r = n switch { >= 9 => \"A\", >= 5 => \"B\", _ => \"C\" };\nConsole.WriteLine(r);",
+                "options": ["B", "A", "C", "AB"],
+                "explanation": "7 não é >= 9, mas é >= 5."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual padrão aceita só de 1 a 10?",
+                "options": [
+                    ">= 1 and <= 10",
+                    ">= 1 or <= 10",
+                    "> 1 and < 10",
+                    "not 1 and 10"
+                ],
+                "explanation": "and exige os dois limites, incluídos."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "var t = x switch",
+                    "{",
+                    "    0 => \"zero\";",
+                    "    _ => \"outro\"",
+                    "};"
+                ],
+                "bug": 3,
+                "fix": "    0 => \"zero\",",
+                "explanation": "Os braços são separados por vírgula."
+            }
+        ]
+    },
+    {
+        "id": "padroes-2",
+        "intro": "Padrões de propriedade olham dentro do objeto.",
+        "theory": [
+            {
+                "title": "Chaves",
+                "text": "Entre { } você exige valores de propriedades.",
+                "code": "record Pedido(decimal Total, bool Vip);\n// ...\nif (p is { Vip: true, Total: > 100 })\n    Console.WriteLine(\"Frete grátis\");"
+            },
+            {
+                "title": "Padrão posicional",
+                "text": "Records podem ser desmontados em parênteses, e tuplas combinam vários valores.",
+                "code": "var r = (x, y) switch\n{\n    (0, 0) => \"origem\",\n    (_, 0) => \"eixo X\",\n    (0, _) => \"eixo Y\",\n    _ => \"plano\"\n};"
+            },
+            {
+                "title": "is not null",
+                "text": "Padrões também servem para testar nulo de forma clara.",
+                "code": "if (p is not null) Console.WriteLine(p.Total);"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete o teste de propriedades:",
+                "template": "bool ativoAdulto = u ___ { Ativo: true, Idade: ___ 18 };",
+                "blanks": ["is", ">="],
+                "extra": ["==", "="],
+                "explanation": "is aplica o padrão e >= é um padrão relacional."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "var (x, y) = (0, 4);\nConsole.WriteLine((x, y) switch\n{\n    (0, 0) => \"origem\",\n    (_, 0) => \"eixo X\",\n    (0, _) => \"eixo Y\",\n    _ => \"plano\"\n});",
+                "options": ["eixo Y", "origem", "eixo X", "plano"],
+                "explanation": "x é 0 e y não, então vale (0, _)."
+            },
+            {
+                "kind": "choice",
+                "prompt": "p is { Nome.Length: > 3 } quando p é null devolve:",
+                "options": ["False", "True", "null", "Uma exceção"],
+                "explanation": "Um padrão de propriedade nunca combina com null."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada padrão ao que aceita.",
+                "pairs": [
+                    {
+                        "left": "null",
+                        "right": "Referência nula"
+                    },
+                    {
+                        "left": "not null",
+                        "right": "Qualquer valor existente"
+                    },
+                    {
+                        "left": "{ Total: 0 }",
+                        "right": "Objeto com total zero"
+                    },
+                    {
+                        "left": "_",
+                        "right": "Qualquer coisa, inclusive nulo"
+                    }
+                ],
+                "explanation": "Cada padrão descreve um formato."
+            }
+        ]
+    },
+    {
+        "id": "padroes-3",
+        "intro": "Padrões de lista testam os elementos de arrays e listas.",
+        "theory": [
+            {
+                "title": "Formato exato",
+                "text": "Os colchetes descrevem os itens em ordem.",
+                "code": "int[] v = [1, 2, 3];\nConsole.WriteLine(v is [1, 2, 3]);",
+                "output": "True"
+            },
+            {
+                "title": "Descarte e fatia",
+                "text": "_ aceita um item qualquer e .. aceita zero ou mais.",
+                "code": "Console.WriteLine(v is [1, ..]);\nConsole.WriteLine(v is [_, _]);",
+                "output": "True\nFalse"
+            },
+            {
+                "title": "Capturar",
+                "text": "var guarda partes encontradas.",
+                "code": "if (v is [var primeiro, .. var resto])\n    Console.WriteLine($\"{primeiro} {resto.Length}\");",
+                "output": "1 2"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada padrão ao array aceito.",
+                "pairs": [
+                    {
+                        "left": "[]",
+                        "right": "Array vazio"
+                    },
+                    {
+                        "left": "[_]",
+                        "right": "Exatamente um item"
+                    },
+                    {
+                        "left": "[0, ..]",
+                        "right": "Começa com zero"
+                    },
+                    {
+                        "left": "[.., 9]",
+                        "right": "Termina com nove"
+                    }
+                ],
+                "explanation": "A fatia .. cobre o restante."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "int[] v = [4, 5, 6];\nConsole.WriteLine(v switch\n{\n    [] => \"nenhum\",\n    [_] => \"um\",\n    [_, _] => \"dois\",\n    _ => \"muitos\"\n});",
+                "options": ["muitos", "um", "nenhum", "dois"],
+                "explanation": "O array tem três itens e só o último braço combina."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para pegar o último item:",
+                "template": "if (v is [___, var ultimo])\n    Console.WriteLine(ultimo);",
+                "blanks": [".."],
+                "extra": ["_", "var"],
+                "explanation": "A fatia aceita qualquer quantidade antes do último."
+            },
+            {
+                "kind": "choice",
+                "prompt": "[] is [..] devolve:",
+                "code": "int[] e = [];\nConsole.WriteLine(e is [..]);",
+                "options": ["True", "False", "null", "Erro"],
+                "explanation": "A fatia também aceita zero itens."
+            }
+        ]
+    },
+    {
+        "id": "padroes-desafio",
+        "intro": "Desafio: descreva os dados com padrões.",
+        "theory": [
+            {
+                "title": "Revisão: switch",
+                "text": "O primeiro braço compatível vence e _ cobre o resto."
+            },
+            {
+                "title": "Revisão: propriedades",
+                "text": "{ Prop: padrão } olha dentro do objeto."
+            },
+            {
+                "title": "Revisão: listas",
+                "text": "_ é um item e .. é uma fatia.",
+                "code": "v is [var a, ..]"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "int n = 0;\nConsole.WriteLine(n switch\n{\n    0 => \"zero\",\n    var x when x % 2 == 0 => \"par\",\n    _ => \"outro\"\n});",
+                "options": ["par", "zero", "outro", "ímpar"],
+                "explanation": "0 combina primeiro com o braço zero."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "int[] v = [1, 2, 3, 4];\nConsole.WriteLine(v switch { [var a, .., var b] => a + b, _ => 0 });",
+                "options": ["5", "1", "9", "0"],
+                "explanation": "Com dois ou mais itens, soma o primeiro e o último: 1 + 4."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para os números grandes não caírem no braço dos positivos.",
+                "items": [
+                    "var r = n switch {",
+                    "    > 100 => \"grande\",",
+                    "    > 0 => \"positivo\",",
+                    "    _ => \"outro\" };"
+                ],
+                "explanation": "> 100 precisa vir antes de > 0, e _ fica por último."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o padrão para objetos não nulos e ativos:",
+                "template": "if (conta is ___ Ativa: ___ })",
+                "blanks": ["{", "true"],
+                "extra": ["(", "1"],
+                "explanation": "O padrão de propriedade fica entre chaves."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "string R(int n) => n switch",
+                    "{",
+                    "    > 0 => \"positivo\",",
+                    "    > 10 => \"grande\",",
+                    "    _ => \"outro\"",
+                    "};"
+                ],
+                "bug": 4,
+                "fix": "    < 0 => \"negativo\",",
+                "explanation": "O braço > 10 é inalcançável depois de > 0, e o compilador acusa erro."
+            }
+        ]
+    }
+]

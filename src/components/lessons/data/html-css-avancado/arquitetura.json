@@ -1,0 +1,340 @@
+[
+    {
+        "id": "arquitetura-1",
+        "intro": "O CSS atual permite aninhar regras umas dentro das outras, sem ferramentas extras. O & representa o seletor de fora.",
+        "theory": [
+            {
+                "title": "Aninhando",
+                "text": "A regra de dentro vale para descendentes do seletor de fora.",
+                "code": ".card {\n  padding: 16px;\n  h2 { margin: 0; }\n}"
+            },
+            {
+                "title": "O &",
+                "text": "Use & para juntar estados e classes ao próprio elemento.",
+                "code": ".botao {\n  &:hover { opacity: 0.8; }\n  &.grande { padding: 16px; }\n}"
+            },
+            {
+                "title": "Sem exagero",
+                "text": "Muitos níveis geram seletores longos e específicos, difíceis de sobrescrever. Dois ou três níveis costumam bastar.",
+                "code": "/* evite */\n.a { .b { .c { .d { } } } }"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Dentro de .botao, o que &:hover significa?",
+                "options": [
+                    ".botao:hover",
+                    ".botao :hover",
+                    ":hover em qualquer elemento",
+                    ".hover .botao"
+                ],
+                "explanation": "O & é substituído pelo seletor de fora."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O CSS .card { h2 { color: red; } } equivale a:",
+                "options": [
+                    ".card h2",
+                    ".card > h2 apenas",
+                    "h2.card",
+                    ".card, h2"
+                ],
+                "explanation": "O aninhamento sem & é descendente."
+            },
+            {
+                "kind": "code",
+                "prompt": "Aninhe o estado de foco no link.",
+                "template": "a {\n  ___:focus-visible { outline: 2px solid; }\n}",
+                "blanks": ["&"],
+                "extra": ["$", "@"],
+                "explanation": "& liga a pseudo-classe ao próprio a."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O fundo deveria mudar no .item.ativo. Qual linha está errada?",
+                "lines": [
+                    ".item {",
+                    "  color: black;",
+                    "  & .ativo { background: #ede9fe; }",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "  &.ativo { background: #ede9fe; }",
+                "explanation": "Com espaço, o seletor vira descendente."
+            }
+        ]
+    },
+    {
+        "id": "arquitetura-2",
+        "intro": "BEM é um padrão de nomes: bloco, elemento e modificador. Ele deixa claro a que cada classe pertence e mantém a especificidade baixa.",
+        "theory": [
+            {
+                "title": "Bloco e elemento",
+                "text": "O bloco é o componente; o elemento é uma parte dele, ligada com dois sublinhados.",
+                "code": ".card { }\n.card__titulo { }"
+            },
+            {
+                "title": "Modificador",
+                "text": "Uma variação usa dois traços.",
+                "code": ".card--destaque { }\n.card__botao--grande { }"
+            },
+            {
+                "title": "No HTML",
+                "text": "O modificador é usado junto da classe base, não no lugar dela.",
+                "code": "<div class=\"card card--destaque\">\n  <h2 class=\"card__titulo\">CSS</h2>\n</div>"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue o nome ao tipo.",
+                "pairs": [
+                    {
+                        "left": ".menu",
+                        "right": "Bloco"
+                    },
+                    {
+                        "left": ".menu__item",
+                        "right": "Elemento"
+                    },
+                    {
+                        "left": ".menu--escuro",
+                        "right": "Modificador de bloco"
+                    },
+                    {
+                        "left": ".menu__item--ativo",
+                        "right": "Modificador de elemento"
+                    }
+                ],
+                "explanation": "__ marca elemento e -- marca variação."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual HTML usa o modificador corretamente?",
+                "options": [
+                    "class=\"botao botao--primario\"",
+                    "class=\"botao--primario\"",
+                    "class=\"botao primario--\"",
+                    "class=\"botao__primario--\""
+                ],
+                "explanation": "A classe base continua presente."
+            },
+            {
+                "kind": "code",
+                "prompt": "Escreva a classe do título dentro do bloco card.",
+                "template": ".card___titulo { font-size: 20px; }",
+                "blanks": ["__"],
+                "extra": ["--", "-"],
+                "explanation": "Elementos usam dois sublinhados."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Uma vantagem do BEM é:",
+                "options": [
+                    "Seletores simples e de baixa especificidade",
+                    "O navegador carregar mais rápido sozinho",
+                    "Dispensar o HTML",
+                    "Criar animações"
+                ],
+                "explanation": "Uma classe por regra evita disputas de especificidade."
+            }
+        ]
+    },
+    {
+        "id": "arquitetura-3",
+        "intro": "Tokens de design são variáveis que guardam as decisões do visual: cores, espaços e raios. Com eles, trocar o tema é só trocar valores.",
+        "theory": [
+            {
+                "title": "Tokens",
+                "text": "Dê nomes pelo uso, não pela cor.",
+                "code": ":root {\n  --cor-fundo: white;\n  --cor-texto: black;\n  --espaco-2: 8px;\n}"
+            },
+            {
+                "title": "Tema escuro",
+                "text": "Redefina as variáveis quando o sistema estiver no modo escuro, ou quando houver uma classe.",
+                "code": "@media (prefers-color-scheme: dark) {\n  :root { --cor-fundo: black; }\n}\n.escuro { --cor-fundo: black; }"
+            },
+            {
+                "title": "light-dark()",
+                "text": "Com color-scheme definido, light-dark() escolhe entre o valor claro e o escuro em uma linha.",
+                "code": ":root { color-scheme: light dark; }\nbody { color: light-dark(black, white); }"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é o melhor nome de token?",
+                "options": ["--cor-texto", "--roxo", "--valor1", "--x"],
+                "explanation": "O nome pelo uso continua certo se a cor mudar."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Em light-dark(black, white), quando se usa white?",
+                "options": [
+                    "No esquema escuro",
+                    "No esquema claro",
+                    "Sempre",
+                    "Na impressão"
+                ],
+                "explanation": "O primeiro valor é o claro, o segundo o escuro."
+            },
+            {
+                "kind": "code",
+                "prompt": "Detecte o tema escuro do sistema.",
+                "template": "@media (prefers-___: ___) { }",
+                "blanks": ["color-scheme", "dark"],
+                "extra": ["theme", "night"],
+                "explanation": "prefers-color-scheme: dark."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene os passos para criar um tema.",
+                "items": [
+                    "Declarar os tokens em :root",
+                    "Usar var() nos componentes",
+                    "Redefinir os tokens na classe .escuro"
+                ],
+                "explanation": "Primeiro os valores, depois o uso e a variação."
+            },
+            {
+                "kind": "page",
+                "prompt": "Os tokens estão em :root. Redefina --fundo como black e --texto como white dentro de .escuro. Não mude o resto.",
+                "starter": "<style>\n:root { --fundo: white; --texto: black; }\n.tema { background-color: var(--fundo); color: var(--texto); }\n</style>\n<div class=\"tema\" id=\"claro\">Claro</div>\n<div class=\"tema escuro\" id=\"escuro\">Escuro</div>",
+                "solution": "<style>\n:root { --fundo: white; --texto: black; }\n.tema { background-color: var(--fundo); color: var(--texto); }\n.escuro { --fundo: black; --texto: white; }\n</style>\n<div class=\"tema\" id=\"claro\">Claro</div>\n<div class=\"tema escuro\" id=\"escuro\">Escuro</div>",
+                "checks": [
+                    {
+                        "label": "Fundo escuro",
+                        "selector": "#escuro",
+                        "property": "background-color"
+                    },
+                    {
+                        "label": "Texto claro",
+                        "selector": "#escuro",
+                        "property": "color"
+                    },
+                    {
+                        "label": "Tema claro intacto",
+                        "selector": "#claro",
+                        "property": "background-color"
+                    }
+                ],
+                "hint": "Só as variáveis mudam.",
+                "explanation": "O componente é o mesmo; os tokens decidem as cores."
+            }
+        ]
+    },
+    {
+        "id": "arquitetura-desafio",
+        "intro": "Aninhamento, BEM e tokens formam um mini design system.",
+        "theory": [
+            {
+                "title": "Revisão: aninhar",
+                "text": "& representa o seletor de fora.",
+                "code": ".botao { &:hover { } }"
+            },
+            {
+                "title": "Revisão: nomes",
+                "text": "bloco__elemento--modificador.",
+                "code": ".card__botao--secundario"
+            },
+            {
+                "title": "Revisão: tokens",
+                "text": "Variáveis nomeadas pelo uso e redefinidas por tema.",
+                "code": "--cor-acao: #7c3aed;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual nome segue o BEM para o preço de um produto?",
+                "options": [
+                    ".produto__preco",
+                    ".produto-preco--",
+                    ".preco__produto--de",
+                    ".produto.preco"
+                ],
+                "explanation": "preco é um elemento do bloco produto."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Dentro de .a, o seletor & + & equivale a:",
+                "options": [".a + .a", ".a.a", ".a .a", ".a > .a"],
+                "explanation": "Cada & vira o seletor de fora."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue a ideia ao exemplo.",
+                "pairs": [
+                    {
+                        "left": "Token",
+                        "right": "--espaco-2: 8px"
+                    },
+                    {
+                        "left": "Elemento BEM",
+                        "right": ".nav__link"
+                    },
+                    {
+                        "left": "Modificador BEM",
+                        "right": ".nav--fixa"
+                    },
+                    {
+                        "left": "Aninhamento",
+                        "right": "&:hover { }"
+                    }
+                ],
+                "explanation": "Cada peça tem seu papel."
+            },
+            {
+                "kind": "code",
+                "prompt": "Use o token com um valor reserva.",
+                "template": "color: ___(--cor-acao, ___);",
+                "blanks": ["var", "purple"],
+                "extra": ["calc", "--purple"],
+                "explanation": "var aceita um valor reserva."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha está errada?",
+                "lines": [
+                    ":root { --raio: 8px; }",
+                    ".card { border-radius: var(--raio); }",
+                    ".card--reto { --raio = 0; }"
+                ],
+                "bug": 3,
+                "fix": ".card--reto { --raio: 0; }",
+                "explanation": "Declarações usam dois-pontos."
+            },
+            {
+                "kind": "page",
+                "prompt": "Crie o token --acao: #7c3aed em :root. Na .botao use background-color var(--acao) e color white. Na .botao--secundario use background-color white e color var(--acao).",
+                "starter": "<style>\n</style>\n<button class=\"botao\" id=\"a\">Salvar</button>\n<button class=\"botao botao--secundario\" id=\"b\">Voltar</button>",
+                "solution": "<style>\n:root { --acao: #7c3aed; }\n.botao { background-color: var(--acao); color: white; }\n.botao--secundario { background-color: white; color: var(--acao); }\n</style>\n<button class=\"botao\" id=\"a\">Salvar</button>\n<button class=\"botao botao--secundario\" id=\"b\">Voltar</button>",
+                "checks": [
+                    {
+                        "label": "Primário com fundo",
+                        "selector": "#a",
+                        "property": "background-color"
+                    },
+                    {
+                        "label": "Primário com texto branco",
+                        "selector": "#a",
+                        "property": "color"
+                    },
+                    {
+                        "label": "Secundário com fundo branco",
+                        "selector": "#b",
+                        "property": "background-color"
+                    },
+                    {
+                        "label": "Secundário com texto de ação",
+                        "selector": "#b",
+                        "property": "color"
+                    }
+                ],
+                "hint": "A regra do modificador vem depois da base.",
+                "explanation": "O modificador sobrescreve só o que muda."
+            }
+        ]
+    }
+]

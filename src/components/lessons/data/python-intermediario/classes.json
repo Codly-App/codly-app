@@ -1,0 +1,333 @@
+[
+    {
+        "id": "classes-1",
+        "intro": "Uma classe é um molde. Cada objeto criado a partir dela tem os próprios dados.",
+        "theory": [
+            {
+                "title": "__init__",
+                "text": "É o método que roda ao criar o objeto. self representa o próprio objeto.",
+                "code": "class Cao:\n    def __init__(self, nome):\n        self.nome = nome\n\nrex = Cao('Rex')\nprint(rex.nome)",
+                "output": "Rex"
+            },
+            {
+                "title": "Vários objetos",
+                "text": "Cada objeto guarda seus valores.",
+                "code": "class Conta:\n    def __init__(self, saldo):\n        self.saldo = saldo\n\na = Conta(10)\nb = Conta(20)\nprint(a.saldo + b.saldo)",
+                "output": "30"
+            },
+            {
+                "title": "Mudando atributos",
+                "text": "Atributos podem ser alterados depois.",
+                "code": "class Luz:\n    def __init__(self):\n        self.acesa = False\n\nl = Luz()\nl.acesa = True\nprint(l.acesa)",
+                "output": "True"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "class P:\n    def __init__(self, x):\n        self.x = x * 2\n\nprint(P(4).x)",
+                "options": ["8", "4", "x * 2", "None"],
+                "explanation": "O __init__ guarda o dobro."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o método que inicia o objeto.",
+                "template": "class Carro:\n    def ___(self, cor):\n        ___.cor = cor",
+                "blanks": ["__init__", "self"],
+                "extra": ["__str__", "this"],
+                "explanation": "__init__ recebe self e guarda os dados nele."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada termo ao seu significado.",
+                "pairs": [
+                    {
+                        "left": "Classe",
+                        "right": "Molde"
+                    },
+                    {
+                        "left": "Objeto",
+                        "right": "Instância criada"
+                    },
+                    {
+                        "left": "Atributo",
+                        "right": "Dado do objeto"
+                    },
+                    {
+                        "left": "self",
+                        "right": "O próprio objeto"
+                    }
+                ],
+                "explanation": "São os conceitos básicos."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "class Aluno:",
+                    "    def __init__(nome):",
+                    "        self.nome = nome"
+                ],
+                "bug": 2,
+                "fix": "    def __init__(self, nome):",
+                "explanation": "O primeiro parâmetro precisa ser self."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Crie a classe Livro com o atributo titulo recebido no __init__. Crie um objeto com o título Dom Casmurro e mostre o título.",
+                "starter": "",
+                "solution": "class Livro:\n    def __init__(self, titulo):\n        self.titulo = titulo\n\nlivro = Livro('Dom Casmurro')\nprint(livro.titulo)",
+                "hint": "Guarde com self.titulo = titulo.",
+                "explanation": "O atributo é lido com ponto."
+            }
+        ]
+    },
+    {
+        "id": "classes-2",
+        "intro": "Métodos são funções da classe. Eles usam self para ler e mudar o objeto.",
+        "theory": [
+            {
+                "title": "Criando métodos",
+                "text": "Chame com objeto.metodo().",
+                "code": "class Contador:\n    def __init__(self):\n        self.n = 0\n\n    def somar(self):\n        self.n += 1\n\nc = Contador()\nc.somar()\nc.somar()\nprint(c.n)",
+                "output": "2"
+            },
+            {
+                "title": "Devolvendo valor",
+                "text": "Métodos podem usar return.",
+                "code": "class Retangulo:\n    def __init__(self, l, a):\n        self.l = l\n        self.a = a\n\n    def area(self):\n        return self.l * self.a\n\nprint(Retangulo(2, 5).area())",
+                "output": "10"
+            },
+            {
+                "title": "__str__",
+                "text": "Define o texto mostrado no print.",
+                "code": "class Pet:\n    def __str__(self):\n        return 'Sou um pet'\n\nprint(Pet())",
+                "output": "Sou um pet"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "class C:\n    def __init__(self):\n        self.v = 10\n\n    def gastar(self, q):\n        self.v -= q\n\nc = C()\nc.gastar(3)\nprint(c.v)",
+                "options": ["7", "10", "3", "13"],
+                "explanation": "O método altera o atributo."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Para que serve o método __str__?",
+                "options": [
+                    "Definir o texto exibido pelo print",
+                    "Criar o objeto",
+                    "Apagar o objeto",
+                    "Comparar dois objetos"
+                ],
+                "explanation": "print usa __str__."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o método para devolver o dobro.",
+                "template": "class N:\n    def __init__(self, v):\n        self.v = v\n\n    def dobro(___):\n        return self.v * 2",
+                "blanks": ["self"],
+                "extra": ["v", "this"],
+                "explanation": "Todo método recebe self."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "class Som:",
+                    "    def __init__(self):",
+                    "        self.volume = 5",
+                    "    def aumentar(self):",
+                    "        volume += 1"
+                ],
+                "bug": 5,
+                "fix": "        self.volume += 1",
+                "explanation": "O atributo precisa de self."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Crie a classe Conta com saldo inicial 0 e o método depositar(v). Deposite 50 e depois 30 e mostre o saldo.",
+                "starter": "",
+                "solution": "class Conta:\n    def __init__(self):\n        self.saldo = 0\n\n    def depositar(self, v):\n        self.saldo += v\n\nc = Conta()\nc.depositar(50)\nc.depositar(30)\nprint(c.saldo)",
+                "hint": "O método soma v em self.saldo.",
+                "explanation": "O saldo final é 80."
+            }
+        ]
+    },
+    {
+        "id": "classes-3",
+        "intro": "Uma classe filha herda atributos e métodos da classe mãe e pode mudar o que quiser.",
+        "theory": [
+            {
+                "title": "Herdando",
+                "text": "Coloque a classe mãe entre parênteses.",
+                "code": "class Animal:\n    def respirar(self):\n        return 'respira'\n\nclass Gato(Animal):\n    pass\n\nprint(Gato().respirar())",
+                "output": "respira"
+            },
+            {
+                "title": "Sobrescrevendo",
+                "text": "A filha pode redefinir um método.",
+                "code": "class Animal:\n    def som(self):\n        return '...'\n\nclass Gato(Animal):\n    def som(self):\n        return 'miau'\n\nprint(Gato().som())",
+                "output": "miau"
+            },
+            {
+                "title": "super()",
+                "text": "Chama o método da classe mãe.",
+                "code": "class Pessoa:\n    def __init__(self, nome):\n        self.nome = nome\n\nclass Aluno(Pessoa):\n    def __init__(self, nome, turma):\n        super().__init__(nome)\n        self.turma = turma\n\na = Aluno('Bia', 'A')\nprint(a.nome, a.turma)",
+                "output": "Bia A"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "class A:\n    def oi(self):\n        return 'A'\n\nclass B(A):\n    def oi(self):\n        return 'B' + super().oi()\n\nprint(B().oi())",
+                "options": ["BA", "AB", "B", "A"],
+                "explanation": "Junta B com o resultado do método da mãe."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para Moto herdar de Veiculo.",
+                "template": "class Veiculo:\n    pass\n\nclass Moto(___):\n    pass",
+                "blanks": ["Veiculo"],
+                "extra": ["self", "super"],
+                "explanation": "A classe mãe vai entre parênteses."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que isinstance devolve aqui?",
+                "code": "class A: pass\nclass B(A): pass\nprint(isinstance(B(), A))",
+                "options": ["True", "False", "None", "Dá erro"],
+                "explanation": "Um objeto da filha também é da mãe."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "class Base:",
+                    "    def __init__(self, x):",
+                    "        self.x = x",
+                    "class Filha(Base):",
+                    "    def __init__(self, x):",
+                    "        super.__init__(x)"
+                ],
+                "bug": 6,
+                "fix": "        super().__init__(x)",
+                "explanation": "super é chamado com parênteses."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Crie a classe Forma com o método nome que devolve forma, e a classe Circulo, filha dela, que sobrescreve nome para devolver círculo. Mostre Forma().nome() e Circulo().nome(), um por linha.",
+                "starter": "",
+                "solution": "class Forma:\n    def nome(self):\n        return 'forma'\n\nclass Circulo(Forma):\n    def nome(self):\n        return 'círculo'\n\nprint(Forma().nome())\nprint(Circulo().nome())",
+                "hint": "A filha redefine o método.",
+                "explanation": "Cada classe responde do seu jeito."
+            }
+        ]
+    },
+    {
+        "id": "classes-desafio",
+        "intro": "Hora de criar seus próprios tipos.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "Classe é o molde, objeto é a instância, métodos usam self e filhas herdam da mãe.",
+                "code": "class A:\n    v = 1\n\nprint(A().v)",
+                "output": "1"
+            },
+            {
+                "title": "Atributo de classe",
+                "text": "Declarado fora do __init__, é compartilhado por todos os objetos.",
+                "code": "class Cao:\n    patas = 4\n\nprint(Cao().patas)",
+                "output": "4"
+            },
+            {
+                "title": "Lista de objetos",
+                "text": "Objetos podem ir em listas e ser percorridos.",
+                "code": "class P:\n    def __init__(self, v):\n        self.v = v\n\nprint(sum(p.v for p in [P(1), P(2)]))",
+                "output": "3"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "class T:\n    total = 0\n\n    def __init__(self):\n        T.total += 1\n\nT()\nT()\nprint(T.total)",
+                "options": ["2", "0", "1", "Dá erro"],
+                "explanation": "O atributo de classe conta cada criação."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a classe filha.",
+                "template": "class Mae:\n    def __init__(self):\n        self.a = 1\n\nclass Filha(Mae):\n    def __init__(self):\n        ___().___()\n        self.b = 2",
+                "blanks": ["super", "__init__"],
+                "extra": ["self", "__str__"],
+                "explanation": "super().__init__() roda o início da mãe."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene as linhas para mostrar 9.",
+                "items": [
+                    "class Quadrado:",
+                    "    def area(self, lado):",
+                    "        return lado * lado",
+                    "q = Quadrado()",
+                    "print(q.area(3))"
+                ],
+                "explanation": "Classe, método, objeto e uso."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada escrita ao seu papel.",
+                "pairs": [
+                    {
+                        "left": "class X(Y):",
+                        "right": "Herança"
+                    },
+                    {
+                        "left": "def __init__",
+                        "right": "Inicia o objeto"
+                    },
+                    {
+                        "left": "super()",
+                        "right": "Acessa a mãe"
+                    },
+                    {
+                        "left": "__str__",
+                        "right": "Texto do print"
+                    }
+                ],
+                "explanation": "Recursos de classes."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "class Item:",
+                    "    def __init__(self, preco):",
+                    "        self.preco = preco",
+                    "i = Item()",
+                    "print(i.preco)"
+                ],
+                "bug": 4,
+                "fix": "i = Item(10)",
+                "explanation": "Falta o argumento preco."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Crie a classe Produto com nome e preco e um __str__ que devolva o nome, um traço e o preço, assim: Caneta - 3. Mostre Produto('Caneta', 3).",
+                "starter": "",
+                "solution": "class Produto:\n    def __init__(self, nome, preco):\n        self.nome = nome\n        self.preco = preco\n\n    def __str__(self):\n        return f'{self.nome} - {self.preco}'\n\nprint(Produto('Caneta', 3))",
+                "hint": "Devolva uma f-string no __str__.",
+                "explanation": "print usa o __str__."
+            }
+        ]
+    }
+]

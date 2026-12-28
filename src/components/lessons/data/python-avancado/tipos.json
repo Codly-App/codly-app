@@ -1,0 +1,336 @@
+[
+    {
+        "id": "tipos-1",
+        "intro": "Anotações dizem o tipo esperado. Elas ajudam editores e verificadores, mas não são impostas ao rodar.",
+        "theory": [
+            {
+                "title": "Parâmetros e retorno",
+                "text": "Use dois-pontos e a seta.",
+                "code": "def soma(a: int, b: int) -> int:\n    return a + b\n\nprint(soma(2, 3))",
+                "output": "5"
+            },
+            {
+                "title": "Não são impostas",
+                "text": "O Python executa mesmo com o tipo errado.",
+                "code": "def dobro(x: int) -> int:\n    return x * 2\n\nprint(dobro('a'))",
+                "output": "aa"
+            },
+            {
+                "title": "Coleções e opcionais",
+                "text": "list[int] é uma lista de inteiros e str | None aceita texto ou nada.",
+                "code": "def primeiro(xs: list[str]) -> str | None:\n    return xs[0] if xs else None\n\nprint(primeiro([]))",
+                "output": "None"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "def f(x: int) -> int:\n    return x + x\n\nprint(f('oi'))",
+                "options": ["oioi", "Dá erro de tipo", "oi", "4"],
+                "explanation": "A anotação não é verificada ao rodar."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada anotação ao que ela significa.",
+                "pairs": [
+                    {
+                        "left": "list[int]",
+                        "right": "Lista de inteiros"
+                    },
+                    {
+                        "left": "dict[str, int]",
+                        "right": "Chaves texto e valores inteiros"
+                    },
+                    {
+                        "left": "str | None",
+                        "right": "Texto ou nada"
+                    },
+                    {
+                        "left": "-> bool",
+                        "right": "Devolve verdadeiro ou falso"
+                    }
+                ],
+                "explanation": "Tipos comuns."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete as anotações.",
+                "template": "def saudar(nome___ str) ___ str:\n    return 'Oi ' + nome",
+                "blanks": [":", "->"],
+                "extra": ["=", "=>"],
+                "explanation": "Dois-pontos no parâmetro e seta no retorno."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": ["def area(l: int, a: int): int", "    return l * a"],
+                "bug": 1,
+                "fix": "def area(l: int, a: int) -> int:",
+                "explanation": "O retorno é indicado com a seta."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Crie total(precos: list[int]) -> int, que soma os preços, e mostre total([4, 6, 5]).",
+                "starter": "",
+                "solution": "def total(precos: list[int]) -> int:\n    return sum(precos)\n\nprint(total([4, 6, 5]))",
+                "hint": "Use sum dentro da função.",
+                "explanation": "O total é 15."
+            }
+        ]
+    },
+    {
+        "id": "tipos-2",
+        "intro": "Classes abstratas obrigam as filhas a ter certos métodos, e Protocol descreve o formato esperado.",
+        "theory": [
+            {
+                "title": "ABC",
+                "text": "Uma classe com método abstrato não pode ser instanciada.",
+                "code": "from abc import ABC, abstractmethod\n\nclass Forma(ABC):\n    @abstractmethod\n    def area(self):\n        pass\n\nclass Q(Forma):\n    def area(self):\n        return 4\n\nprint(Q().area())",
+                "output": "4"
+            },
+            {
+                "title": "Duck typing",
+                "text": "Se o objeto tem o método, ele serve.",
+                "code": "class Pato:\n    def som(self):\n        return 'quá'\n\ndef tocar(x):\n    return x.som()\n\nprint(tocar(Pato()))",
+                "output": "quá"
+            },
+            {
+                "title": "Protocol",
+                "text": "typing.Protocol descreve os métodos exigidos, sem precisar de herança.",
+                "code": "from typing import Protocol\n\nclass Falante(Protocol):\n    def falar(self) -> str: ...\n\nclass Robo:\n    def falar(self) -> str:\n        return 'bip'\n\ndef usar(f: Falante) -> str:\n    return f.falar()\n\nprint(usar(Robo()))",
+                "output": "bip"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que acontece ao criar Forma()?",
+                "code": "from abc import ABC, abstractmethod\n\nclass Forma(ABC):\n    @abstractmethod\n    def area(self):\n        pass",
+                "options": [
+                    "Dá TypeError",
+                    "Cria o objeto normalmente",
+                    "Devolve None",
+                    "Chama area()"
+                ],
+                "explanation": "Há método abstrato sem implementação."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a classe abstrata.",
+                "template": "from abc import ABC, abstractmethod\n\nclass Meio(___):\n    @___\n    def enviar(self):\n        pass",
+                "blanks": ["ABC", "abstractmethod"],
+                "extra": ["Protocol", "property"],
+                "explanation": "Herde de ABC e marque o método."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que um Protocol exige de uma classe?",
+                "options": [
+                    "Ter os métodos descritos, sem precisar herdar",
+                    "Herdar obrigatoriamente dele",
+                    "Ter o mesmo nome",
+                    "Ser uma dataclass"
+                ],
+                "explanation": "A compatibilidade é pelo formato."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "from abc import ABC, abstractmethod",
+                    "class A(ABC):",
+                    "    @abstractmethod",
+                    "    def f(self):",
+                    "        pass",
+                    "class B(A):",
+                    "    def g(self):",
+                    "        return 1",
+                    "print(B().f())"
+                ],
+                "bug": 7,
+                "fix": "    def f(self):",
+                "explanation": "B precisa implementar o método abstrato f."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Crie a classe abstrata Animal com o método som e as filhas Cao (au) e Gato (miau). Percorra [Cao(), Gato()] e mostre cada som.",
+                "starter": "",
+                "solution": "from abc import ABC, abstractmethod\n\nclass Animal(ABC):\n    @abstractmethod\n    def som(self):\n        pass\n\nclass Cao(Animal):\n    def som(self):\n        return 'au'\n\nclass Gato(Animal):\n    def som(self):\n        return 'miau'\n\nfor a in [Cao(), Gato()]:\n    print(a.som())",
+                "hint": "Cada filha implementa som.",
+                "explanation": "Aparecem au e miau."
+            }
+        ]
+    },
+    {
+        "id": "tipos-3",
+        "intro": "match compara um valor com vários padrões e executa o primeiro que servir.",
+        "theory": [
+            {
+                "title": "Valores",
+                "text": "_ é o caso padrão.",
+                "code": "cod = 404\nmatch cod:\n    case 200:\n        print('ok')\n    case 404:\n        print('não achou')\n    case _:\n        print('outro')",
+                "output": "não achou"
+            },
+            {
+                "title": "Sequências",
+                "text": "Padrões podem desmontar listas e tuplas.",
+                "code": "p = (0, 5)\nmatch p:\n    case (0, y):\n        print(y)\n    case (x, 0):\n        print(x)",
+                "output": "5"
+            },
+            {
+                "title": "Guardas e dicionários",
+                "text": "if adiciona uma condição e dicionários casam pelas chaves.",
+                "code": "m = {'tipo': 'nota', 'v': 9}\nmatch m:\n    case {'tipo': 'nota', 'v': v} if v >= 7:\n        print('boa')\n    case _:\n        print('outra')",
+                "output": "boa"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "x = 3\nmatch x:\n    case 1 | 3 | 5:\n        print('ímpar')\n    case _:\n        print('par')",
+                "options": ["ímpar", "par", "ímpar e par", "Nada"],
+                "explanation": "A barra junta alternativas."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o match com caso padrão.",
+                "template": "___ cor:\n    ___ 'azul':\n        print('frio')\n    case ___:\n        print('?')",
+                "blanks": ["match", "case", "_"],
+                "extra": ["switch", "default"],
+                "explanation": "match, case e sublinhado."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "match [1, 2, 3]:\n    case [a, *resto]:\n        print(resto)",
+                "options": ["[2, 3]", "[1, 2, 3]", "3", "[1]"],
+                "explanation": "a fica com o primeiro e resto com os demais."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "n = 2",
+                    "match n:",
+                    "    case 2:",
+                    "        print('dois')",
+                    "    default:",
+                    "        print('outro')"
+                ],
+                "bug": 5,
+                "fix": "    case _:",
+                "explanation": "O caso padrão é case _."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Para cada comando de comandos, use match: ['ir', lugar] mostra indo para seguido do lugar, ['parar'] mostra parado e o resto mostra desconhecido.",
+                "starter": "comandos = [['ir', 'casa'], ['parar'], ['voar']]\n",
+                "solution": "comandos = [['ir', 'casa'], ['parar'], ['voar']]\nfor c in comandos:\n    match c:\n        case ['ir', lugar]:\n            print('indo para', lugar)\n        case ['parar']:\n            print('parado')\n        case _:\n            print('desconhecido')",
+                "hint": "Desmonte a lista no case.",
+                "explanation": "Há uma linha para cada comando."
+            }
+        ]
+    },
+    {
+        "id": "tipos-desafio",
+        "intro": "Hora de escrever código claro.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "Anotações documentam, interfaces definem contratos e match escolhe por formato.",
+                "code": "v: int = 3\nprint(v)",
+                "output": "3"
+            },
+            {
+                "title": "match em objetos",
+                "text": "Dataclasses podem ser desmontadas pelo nome dos campos.",
+                "code": "from dataclasses import dataclass\n\n@dataclass\nclass P:\n    x: int\n    y: int\n\nmatch P(0, 2):\n    case P(x=0, y=y):\n        print(y)",
+                "output": "2"
+            },
+            {
+                "title": "Ordem",
+                "text": "Coloque os padrões específicos antes do geral."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "n = -4\nmatch n:\n    case x if x < 0:\n        print('negativo')\n    case 0:\n        print('zero')\n    case _:\n        print('positivo')",
+                "options": ["negativo", "zero", "positivo", "-4"],
+                "explanation": "A guarda é verdadeira."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a anotação de um dicionário de texto para inteiro.",
+                "template": "idades: dict[___, ___] = {'Ana': 20}",
+                "blanks": ["str", "int"],
+                "extra": ["list", "bool"],
+                "explanation": "Primeiro a chave, depois o valor."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene as linhas para mostrar par.",
+                "items": [
+                    "n = 8",
+                    "match n % 2:",
+                    "    case 0:",
+                    "        print('par')"
+                ],
+                "explanation": "O valor vem antes do match."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada recurso ao uso.",
+                "pairs": [
+                    {
+                        "left": "ABC",
+                        "right": "Base com métodos obrigatórios"
+                    },
+                    {
+                        "left": "Protocol",
+                        "right": "Contrato por formato"
+                    },
+                    {
+                        "left": "match",
+                        "right": "Escolha por padrão"
+                    },
+                    {
+                        "left": "->",
+                        "right": "Tipo do retorno"
+                    }
+                ],
+                "explanation": "Recursos vistos."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "x = 1",
+                    "match x:",
+                    "    case n when n > 0:",
+                    "        print('positivo')",
+                    "    case _:",
+                    "        print('outro')"
+                ],
+                "bug": 3,
+                "fix": "    case n if n > 0:",
+                "explanation": "A condição de um case é escrita com if."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Crie descrever(v) com match: 0 devolve zero, um int maior que 0 devolve positivo, uma str devolve texto e o resto devolve outro. Mostre descrever para 0, 5 e 'a'.",
+                "starter": "",
+                "solution": "def descrever(v):\n    match v:\n        case 0:\n            return 'zero'\n        case int(n) if n > 0:\n            return 'positivo'\n        case str():\n            return 'texto'\n        case _:\n            return 'outro'\n\nprint(descrever(0))\nprint(descrever(5))\nprint(descrever('a'))",
+                "hint": "int(n) e str() casam pelo tipo.",
+                "explanation": "Aparecem zero, positivo e texto."
+            }
+        ]
+    }
+]

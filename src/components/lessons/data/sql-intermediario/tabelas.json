@@ -1,0 +1,338 @@
+[
+    {
+        "id": "tabelas-1",
+        "intro": "Ao criar uma tabela, você escolhe o nome e o tipo de cada coluna. DEFAULT define o valor usado quando nada é informado.",
+        "theory": [
+            {
+                "title": "Tipos comuns",
+                "text": "INTEGER para inteiros, REAL para decimais e TEXT para textos.",
+                "code": "CREATE TABLE livros (\n  id INTEGER PRIMARY KEY,\n  titulo TEXT,\n  preco REAL\n);"
+            },
+            {
+                "title": "Valor padrão",
+                "text": "Com DEFAULT, a coluna omitida recebe o valor escolhido.",
+                "query": "CREATE TABLE tarefas (id INTEGER PRIMARY KEY, feita INTEGER DEFAULT 0); INSERT INTO tarefas (id) VALUES (1); SELECT * FROM tarefas;"
+            },
+            {
+                "title": "IF NOT EXISTS",
+                "text": "Evita o erro quando a tabela já existe.",
+                "code": "CREATE TABLE IF NOT EXISTS tarefas (id INTEGER PRIMARY KEY);"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada tipo ao exemplo.",
+                "pairs": [
+                    {
+                        "left": "INTEGER",
+                        "right": "42"
+                    },
+                    {
+                        "left": "REAL",
+                        "right": "19.90"
+                    },
+                    {
+                        "left": "TEXT",
+                        "right": "'Ana'"
+                    }
+                ],
+                "explanation": "Cada tipo guarda um tipo de valor."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para que ativo seja 1 quando não informado:",
+                "template": "CREATE TABLE planos (id INTEGER PRIMARY KEY, ativo INTEGER ___ ___);",
+                "blanks": ["DEFAULT", "1"],
+                "extra": ["VALUES", "SET"],
+                "explanation": "DEFAULT 1 preenche a coluna omitida."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte a criação da tabela:",
+                "items": [
+                    "CREATE TABLE livros (",
+                    "id INTEGER PRIMARY KEY,",
+                    "titulo TEXT",
+                    ");"
+                ],
+                "explanation": "Nome, colunas separadas por vírgula e fechamento."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Para que serve IF NOT EXISTS?",
+                "options": [
+                    "Não dar erro se a tabela já existir",
+                    "Apagar a tabela antiga",
+                    "Criar a tabela duas vezes",
+                    "Criar só se o banco estiver vazio"
+                ],
+                "explanation": "O comando é ignorado quando a tabela já existe."
+            },
+            {
+                "kind": "query",
+                "prompt": "Crie a tabela tags (id INTEGER PRIMARY KEY, nome TEXT, cor TEXT DEFAULT 'roxo'). Insira id 1 e nome 'sql', sem informar a cor. Mostre todas as colunas.",
+                "dataset": "escola",
+                "starter": "",
+                "solution": "CREATE TABLE tags (id INTEGER PRIMARY KEY, nome TEXT, cor TEXT DEFAULT 'roxo'); INSERT INTO tags (id, nome) VALUES (1, 'sql'); SELECT * FROM tags;",
+                "ordered": false,
+                "hint": "Três comandos separados por ; (CREATE, INSERT e SELECT).",
+                "explanation": "A cor recebe o padrão 'roxo'."
+            }
+        ]
+    },
+    {
+        "id": "tabelas-2",
+        "intro": "ALTER TABLE muda uma tabela que já existe, sem perder os dados.",
+        "theory": [
+            {
+                "title": "Nova coluna",
+                "text": "As linhas antigas ficam com NULL ou com o DEFAULT.",
+                "query": "ALTER TABLE cursos ADD COLUMN horas INTEGER DEFAULT 10; SELECT * FROM cursos;"
+            },
+            {
+                "title": "Renomear coluna",
+                "text": "RENAME COLUMN troca o nome e mantém os valores.",
+                "query": "ALTER TABLE cursos RENAME COLUMN titulo TO nome; SELECT * FROM cursos;"
+            },
+            {
+                "title": "Renomear tabela",
+                "text": "RENAME TO troca o nome da tabela.",
+                "code": "ALTER TABLE cursos RENAME TO treinamentos;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Ao adicionar uma coluna sem DEFAULT, o que as linhas antigas guardam?",
+                "options": ["NULL", "Zero", "Um texto vazio", "São apagadas"],
+                "explanation": "Sem valor padrão, ficam vazias."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "___ TABLE alunos ___ COLUMN email TEXT;",
+                "blanks": ["ALTER", "ADD"],
+                "extra": ["UPDATE", "NEW"],
+                "explanation": "ALTER TABLE ... ADD COLUMN."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada comando ao efeito.",
+                "pairs": [
+                    {
+                        "left": "ADD COLUMN",
+                        "right": "Cria uma coluna"
+                    },
+                    {
+                        "left": "RENAME COLUMN",
+                        "right": "Troca o nome de uma coluna"
+                    },
+                    {
+                        "left": "RENAME TO",
+                        "right": "Troca o nome da tabela"
+                    },
+                    {
+                        "left": "DROP COLUMN",
+                        "right": "Remove uma coluna"
+                    }
+                ],
+                "explanation": "Todos fazem parte do ALTER TABLE."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha está errada?",
+                "lines": [
+                    "ALTER TABLE cursos",
+                    "RENAME COLUMN preco AS valor;"
+                ],
+                "bug": 2,
+                "fix": "RENAME COLUMN preco TO valor;",
+                "explanation": "Ao renomear se usa TO."
+            },
+            {
+                "kind": "query",
+                "prompt": "Tabela alunos (id, nome, cidade, idade, indicado_por). Adicione a coluna ativo INTEGER com padrão 1 e mostre nome e ativo de todos.",
+                "dataset": "escola",
+                "starter": "",
+                "solution": "ALTER TABLE alunos ADD COLUMN ativo INTEGER DEFAULT 1; SELECT nome, ativo FROM alunos;",
+                "ordered": false,
+                "hint": "ALTER TABLE alunos ADD COLUMN ... DEFAULT 1; depois SELECT.",
+                "explanation": "Todas as linhas antigas recebem 1."
+            }
+        ]
+    },
+    {
+        "id": "tabelas-3",
+        "intro": "Dá para criar uma tabela a partir de uma consulta e também remover tabelas inteiras.",
+        "theory": [
+            {
+                "title": "Copiar dados",
+                "text": "CREATE TABLE ... AS SELECT guarda o resultado numa tabela nova.",
+                "query": "CREATE TABLE adultos AS SELECT nome, idade FROM alunos WHERE idade >= 25; SELECT * FROM adultos;"
+            },
+            {
+                "title": "INSERT com SELECT",
+                "text": "Também é possível inserir o resultado de uma consulta numa tabela pronta.",
+                "code": "INSERT INTO adultos\nSELECT nome, idade FROM alunos WHERE idade < 25;"
+            },
+            {
+                "title": "DROP TABLE",
+                "text": "Remove a tabela e os dados. Com IF EXISTS, não dá erro se ela não existir.",
+                "code": "DROP TABLE IF EXISTS adultos;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual a diferença entre DELETE FROM t e DROP TABLE t?",
+                "options": [
+                    "DELETE esvazia, DROP remove a tabela inteira",
+                    "São iguais",
+                    "DROP apaga só uma linha",
+                    "DELETE remove a estrutura"
+                ],
+                "explanation": "DROP leva junto a estrutura."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para remover sem dar erro:",
+                "template": "___ TABLE ___ EXISTS temporaria;",
+                "blanks": ["DROP", "IF"],
+                "extra": ["DELETE", "NOT"],
+                "explanation": "DROP TABLE IF EXISTS."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte a cópia dos cursos caros:",
+                "items": [
+                    "CREATE TABLE caros AS",
+                    "SELECT titulo, preco",
+                    "FROM cursos",
+                    "WHERE preco > 100;"
+                ],
+                "explanation": "O SELECT alimenta a tabela nova."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha está errada?",
+                "lines": [
+                    "INSERT INTO caros",
+                    "VALUES SELECT titulo, preco",
+                    "FROM cursos;"
+                ],
+                "bug": 2,
+                "fix": "SELECT titulo, preco",
+                "explanation": "Com SELECT não se usa VALUES."
+            },
+            {
+                "kind": "query",
+                "prompt": "Tabela alunos (id, nome, cidade, idade, indicado_por). Crie a tabela recifenses com nome e idade dos alunos de Recife e mostre tudo dela.",
+                "dataset": "escola",
+                "starter": "",
+                "solution": "CREATE TABLE recifenses AS SELECT nome, idade FROM alunos WHERE cidade = 'Recife'; SELECT * FROM recifenses;",
+                "ordered": false,
+                "hint": "CREATE TABLE recifenses AS SELECT ... ; SELECT * FROM recifenses;",
+                "explanation": "A tabela nova guarda só Bruno e Elisa."
+            }
+        ]
+    },
+    {
+        "id": "tabelas-desafio",
+        "intro": "Crie, ajuste e limpe tabelas.",
+        "theory": [
+            {
+                "title": "Criar",
+                "text": "Defina colunas, tipos e padrões.",
+                "code": "CREATE TABLE notas (id INTEGER PRIMARY KEY, valor REAL DEFAULT 0);"
+            },
+            {
+                "title": "Ajustar",
+                "text": "ALTER TABLE acrescenta e renomeia colunas.",
+                "code": "ALTER TABLE notas ADD COLUMN obs TEXT;"
+            },
+            {
+                "title": "Remover",
+                "text": "DROP TABLE apaga estrutura e dados. Não tem como desfazer fora de uma transação.",
+                "code": "DROP TABLE IF EXISTS notas;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual comando acrescenta uma coluna?",
+                "options": [
+                    "ALTER TABLE t ADD COLUMN x TEXT",
+                    "UPDATE t ADD x",
+                    "INSERT COLUMN x INTO t",
+                    "CREATE COLUMN x ON t"
+                ],
+                "explanation": "É o ALTER TABLE que muda a estrutura."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada comando ao objetivo.",
+                "pairs": [
+                    {
+                        "left": "CREATE TABLE",
+                        "right": "Criar estrutura"
+                    },
+                    {
+                        "left": "ALTER TABLE",
+                        "right": "Mudar estrutura"
+                    },
+                    {
+                        "left": "DROP TABLE",
+                        "right": "Remover estrutura"
+                    },
+                    {
+                        "left": "DELETE FROM",
+                        "right": "Remover linhas"
+                    }
+                ],
+                "explanation": "Estrutura e dados têm comandos diferentes."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "CREATE TABLE pets (id INTEGER ___ KEY, nome ___);",
+                "blanks": ["PRIMARY", "TEXT"],
+                "extra": ["FIRST", "STRING"],
+                "explanation": "A chave primária identifica cada linha."
+            },
+            {
+                "kind": "order",
+                "prompt": "Crie a tabela, insira e consulte:",
+                "items": [
+                    "CREATE TABLE cores (nome TEXT);",
+                    "INSERT INTO cores VALUES ('azul');",
+                    "SELECT * FROM cores;"
+                ],
+                "explanation": "A tabela precisa existir antes de receber dados."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha está errada?",
+                "lines": [
+                    "CREATE TABLE cidades (",
+                    "id INTEGER PRIMARY KEY",
+                    "nome TEXT",
+                    ");"
+                ],
+                "bug": 2,
+                "fix": "id INTEGER PRIMARY KEY,",
+                "explanation": "Falta a vírgula entre as colunas."
+            },
+            {
+                "kind": "query",
+                "prompt": "Tabela cursos (id, titulo, preco). Renomeie a coluna preco para valor e mostre titulo e valor dos cursos acima de 100.",
+                "dataset": "escola",
+                "starter": "",
+                "solution": "ALTER TABLE cursos RENAME COLUMN preco TO valor; SELECT titulo, valor FROM cursos WHERE valor > 100;",
+                "ordered": false,
+                "hint": "RENAME COLUMN preco TO valor, depois filtre por valor.",
+                "explanation": "Os dados continuam, só o nome muda."
+            }
+        ]
+    }
+]

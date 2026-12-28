@@ -1,0 +1,289 @@
+[
+    {
+        "id": "arquivos-1",
+        "intro": "fopen abre um arquivo e devolve um ponteiro FILE.",
+        "theory": [
+            {
+                "title": "Modos",
+                "text": "\"r\" lê, \"w\" escreve apagando o conteúdo anterior e \"a\" acrescenta no fim.",
+                "code": "FILE *f = fopen(\"notas.txt\", \"w\");"
+            },
+            {
+                "title": "Conferir",
+                "text": "Se não conseguir abrir, fopen devolve NULL.",
+                "code": "if (f == NULL) {\n    perror(\"notas.txt\");\n    return 1;\n}"
+            },
+            {
+                "title": "Fechar",
+                "text": "fclose grava o que estiver pendente e libera o arquivo.",
+                "code": "fclose(f);"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada modo ao efeito.",
+                "pairs": [
+                    {
+                        "left": "\"r\"",
+                        "right": "Ler um arquivo existente"
+                    },
+                    {
+                        "left": "\"w\"",
+                        "right": "Escrever do zero"
+                    },
+                    {
+                        "left": "\"a\"",
+                        "right": "Acrescentar no final"
+                    },
+                    {
+                        "left": "\"r+\"",
+                        "right": "Ler e escrever um arquivo existente"
+                    }
+                ],
+                "explanation": "O modo define o que pode ser feito."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que acontece ao abrir com \"w\" um arquivo que já existe?",
+                "options": [
+                    "O conteúdo é apagado",
+                    "O texto novo vai para o final",
+                    "fopen sempre devolve NULL",
+                    "Ele fica somente para leitura"
+                ],
+                "explanation": "\"w\" começa o arquivo do zero."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a abertura para leitura:",
+                "template": "FILE *f = ___(\"dados.txt\", \"___\");\nif (f == NULL) return 1;",
+                "blanks": ["fopen", "r"],
+                "extra": ["open", "w"],
+                "explanation": "fopen com \"r\" abre para ler."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "FILE *f = fopen(\"a.txt\", \"r\");",
+                    "if (f == NULL) return 1;",
+                    "free(f);"
+                ],
+                "bug": 3,
+                "fix": "fclose(f);",
+                "explanation": "Arquivos são encerrados com fclose."
+            }
+        ]
+    },
+    {
+        "id": "arquivos-2",
+        "intro": "fprintf grava texto formatado, e fgets lê linha por linha.",
+        "theory": [
+            {
+                "title": "Gravar",
+                "text": "fprintf funciona como printf, com o arquivo como primeiro argumento.",
+                "code": "fprintf(f, \"%s %d\\n\", \"Ana\", 9);"
+            },
+            {
+                "title": "Ler linhas",
+                "text": "fgets devolve NULL quando não há mais o que ler.",
+                "code": "char linha[100];\nwhile (fgets(linha, sizeof linha, f) != NULL) {\n    printf(\"%s\", linha);\n}"
+            },
+            {
+                "title": "Ler valores",
+                "text": "fscanf devolve quantos itens conseguiu ler.",
+                "code": "int n;\nwhile (fscanf(f, \"%d\", &n) == 1) {\n    soma += n;\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Para onde vai o texto de fprintf(f, \"oi\");?",
+                "options": [
+                    "Para o arquivo apontado por f",
+                    "Sempre para a tela",
+                    "Para a variável oi",
+                    "Para o teclado"
+                ],
+                "explanation": "O primeiro argumento indica o destino."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para ler todas as linhas:",
+                "template": "while (___(linha, sizeof linha, f) != ___) {\n    total++;\n}",
+                "blanks": ["fgets", "NULL"],
+                "extra": ["fputs", "0.0"],
+                "explanation": "NULL indica o fim ou um erro."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para gravar um número.",
+                "items": [
+                    "FILE *f = fopen(\"n.txt\", \"w\");",
+                    "if (f == NULL) return 1;",
+                    "fprintf(f, \"%d\\n\", 42);",
+                    "fclose(f);"
+                ],
+                "explanation": "Abre, confere, grava e fecha."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "int n;",
+                    "if (fscanf(f, \"%d\", n) == 1) {",
+                    "    printf(\"%d\", n);",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "if (fscanf(f, \"%d\", &n) == 1) {",
+                "explanation": "Assim como scanf, fscanf precisa do endereço."
+            }
+        ]
+    },
+    {
+        "id": "arquivos-3",
+        "intro": "No modo binário, os bytes da memória são gravados diretamente.",
+        "theory": [
+            {
+                "title": "fwrite",
+                "text": "Recebe o endereço, o tamanho de cada item, a quantidade e o arquivo.",
+                "code": "int v[3] = {1, 2, 3};\nfwrite(v, sizeof v[0], 3, f);"
+            },
+            {
+                "title": "fread",
+                "text": "Faz o caminho inverso e devolve quantos itens foram lidos.",
+                "code": "size_t n = fread(v, sizeof v[0], 3, f);"
+            },
+            {
+                "title": "Posição",
+                "text": "rewind volta ao início e fseek move a posição de leitura e escrita. Use os modos com b, como \"rb\" e \"wb\"."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada função ao que faz.",
+                "pairs": [
+                    {
+                        "left": "fwrite",
+                        "right": "Grava blocos de bytes"
+                    },
+                    {
+                        "left": "fread",
+                        "right": "Lê blocos de bytes"
+                    },
+                    {
+                        "left": "rewind",
+                        "right": "Volta ao início"
+                    },
+                    {
+                        "left": "fseek",
+                        "right": "Muda a posição"
+                    }
+                ],
+                "explanation": "São usadas com arquivos binários."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que fread devolve?",
+                "options": [
+                    "A quantidade de itens lidos",
+                    "Sempre o total pedido",
+                    "O tamanho do arquivo em bytes",
+                    "Um ponteiro para o texto"
+                ],
+                "explanation": "Pode ser menor que o pedido no fim do arquivo."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para gravar um struct Aluno a:",
+                "template": "FILE *f = fopen(\"a.bin\", \"___\");\nif (f) {\n    fwrite(&a, ___ a, 1, f);\n    fclose(f);\n}",
+                "blanks": ["wb", "sizeof"],
+                "extra": ["rb", "strlen"],
+                "explanation": "wb grava em binário e sizeof a é o tamanho do registro."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro. Queremos ler um inteiro.",
+                "lines": [
+                    "FILE *f = fopen(\"x.bin\", \"rb\");",
+                    "if (!f) return 1;",
+                    "int n;",
+                    "fread(n, sizeof n, 1, f);",
+                    "fclose(f);"
+                ],
+                "bug": 4,
+                "fix": "fread(&n, sizeof n, 1, f);",
+                "explanation": "fread precisa do endereço de destino."
+            }
+        ]
+    },
+    {
+        "id": "arquivos-desafio",
+        "intro": "Desafio: abrir, gravar, ler e fechar.",
+        "theory": [
+            {
+                "title": "Revisão: abrir e fechar",
+                "text": "fopen devolve NULL em caso de falha, e fclose encerra."
+            },
+            {
+                "title": "Revisão: texto",
+                "text": "fprintf, fscanf e fgets."
+            },
+            {
+                "title": "Revisão: binário",
+                "text": "fwrite e fread trabalham com blocos."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Um arquivo tem os números 2 4 6. Quanto vale s no final?",
+                "options": ["12", "6", "3", "246"],
+                "code": "int n, s = 0;\nwhile (fscanf(f, \"%d\", &n) == 1) s += n;",
+                "explanation": "O laço soma os três valores."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual modo usar para registrar um log sem apagar o anterior?",
+                "options": ["\"a\"", "\"w\"", "\"r\"", "\"wb\""],
+                "explanation": "\"a\" acrescenta sempre no final."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "FILE *f = fopen(\"log.txt\", \"a\");\nif (f != ___) {\n    ___(f, \"novo evento\\n\");\n    fclose(f);\n}",
+                "blanks": ["NULL", "fprintf"],
+                "extra": ["EOF", "printf"],
+                "explanation": "Só grava se o arquivo foi aberto."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a função que devolve o número de linhas de um arquivo.",
+                "items": [
+                    "FILE *f = fopen(\"l.txt\", \"r\");",
+                    "if (!f) return -1;",
+                    "int n = contar_linhas(f);",
+                    "fclose(f);",
+                    "return n;"
+                ],
+                "explanation": "Abre, confere, usa o arquivo, fecha e devolve o resultado."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "FILE *f = fopen(\"r.txt\", \"r\");",
+                    "if (f != NULL) return 1;",
+                    "char s[50];",
+                    "fgets(s, sizeof s, f);"
+                ],
+                "bug": 2,
+                "fix": "if (f == NULL) return 1;",
+                "explanation": "A saída deve acontecer quando a abertura falha."
+            }
+        ]
+    }
+]

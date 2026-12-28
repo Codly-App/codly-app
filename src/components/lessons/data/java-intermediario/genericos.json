@@ -1,0 +1,273 @@
+[
+    {
+        "id": "genericos-1",
+        "intro": "Genéricos dizem qual tipo uma estrutura guarda, e o compilador confere.",
+        "theory": [
+            {
+                "title": "Segurança",
+                "text": "Com o tipo declarado, o erro aparece ao compilar, não ao executar.",
+                "code": "List<String> l = new ArrayList<>();\nl.add(\"a\");\n// l.add(1); não compila"
+            },
+            {
+                "title": "Sem conversão",
+                "text": "O get já devolve o tipo certo.",
+                "code": "String s = l.get(0);"
+            },
+            {
+                "title": "Só objetos",
+                "text": "Não vale tipo primitivo: use Integer, Double, Boolean. A conversão é automática (autoboxing).",
+                "code": "List<Integer> n = new ArrayList<>();\nn.add(5);"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual declaração é válida?",
+                "options": [
+                    "List<Integer> l;",
+                    "List<int> l;",
+                    "List(Integer) l;",
+                    "List[Integer] l;"
+                ],
+                "explanation": "Genéricos usam < > e classes."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que acontece em l.add(1) se l é List<String>?",
+                "options": [
+                    "Erro de compilação",
+                    "Guarda \"1\"",
+                    "Erro só ao executar",
+                    "Guarda 1"
+                ],
+                "explanation": "O compilador barra o tipo errado."
+            },
+            {
+                "kind": "code",
+                "prompt": "Declare um mapa de nome para nota.",
+                "template": "Map<___, ___> notas = new HashMap<>();",
+                "blanks": ["String", "Double"],
+                "extra": ["double", "char"],
+                "explanation": "Chave texto e valor Double, ambos objetos."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "List<String> l = new ArrayList<>();",
+                    "l.add(\"7\");",
+                    "int n = l.get(0);"
+                ],
+                "bug": 3,
+                "fix": "String n = l.get(0);",
+                "explanation": "A lista devolve String."
+            }
+        ]
+    },
+    {
+        "id": "genericos-2",
+        "intro": "Você também pode criar classes com um parâmetro de tipo.",
+        "theory": [
+            {
+                "title": "Parâmetro T",
+                "text": "T é um nome para o tipo que será escolhido depois.",
+                "code": "class Caixa<T> {\n    private T item;\n    void guardar(T i) { item = i; }\n    T abrir() { return item; }\n}"
+            },
+            {
+                "title": "Usando",
+                "text": "O tipo é definido na declaração.",
+                "code": "Caixa<String> c = new Caixa<>();\nc.guardar(\"livro\");\nSystem.out.println(c.abrir());",
+                "output": "livro"
+            },
+            {
+                "title": "Vários",
+                "text": "Pode haver mais de um parâmetro, como K e V.",
+                "code": "class Par<K, V> { K chave; V valor; }"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete a classe genérica.",
+                "template": "class Caixa<___> {\n    T item;\n    T abrir() { ___ item; }\n}",
+                "blanks": ["T", "return"],
+                "extra": ["void", "new"],
+                "explanation": "T é declarado junto ao nome da classe, e return devolve o item."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que o operador <> faz em new Caixa<>()?",
+                "options": [
+                    "Deixa o compilador deduzir o tipo",
+                    "Cria uma caixa sem tipo",
+                    "Compara dois tipos",
+                    "Cria um array"
+                ],
+                "explanation": "É o chamado operador diamante."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "class Caixa<T> { T item; }",
+                    "Caixa<int> c = new Caixa<>();",
+                    "c.item = 3;"
+                ],
+                "bug": 2,
+                "fix": "Caixa<Integer> c = new Caixa<>();",
+                "explanation": "Primitivos não são aceitos."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o uso da caixa.",
+                "items": [
+                    "Caixa<Integer> c = new Caixa<>();",
+                    "c.guardar(10);",
+                    "int v = c.abrir();",
+                    "System.out.println(v);"
+                ],
+                "explanation": "Criar, guardar, abrir e mostrar."
+            }
+        ]
+    },
+    {
+        "id": "genericos-3",
+        "intro": "Métodos também podem ser genéricos, e um limite restringe os tipos aceitos.",
+        "theory": [
+            {
+                "title": "Método genérico",
+                "text": "O parâmetro vem antes do tipo de retorno.",
+                "code": "static <T> T primeiro(List<T> l) {\n    return l.get(0);\n}"
+            },
+            {
+                "title": "Limite",
+                "text": "extends exige que T seja daquele tipo ou um subtipo.",
+                "code": "static <T extends Number> double dobro(T n) {\n    return n.doubleValue() * 2;\n}"
+            },
+            {
+                "title": "Curinga",
+                "text": "List<?> aceita lista de qualquer tipo, útil quando só se lê.",
+                "code": "static void mostrar(List<?> l) { System.out.println(l.size()); }"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Aceite apenas números.",
+                "template": "static <T ___ Number> int inteiro(T n) {\n    return n.___();\n}",
+                "blanks": ["extends", "intValue"],
+                "extra": ["implements", "length"],
+                "explanation": "Number oferece intValue()."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual chamada NÃO compila?",
+                "code": "static <T extends Number> double dobro(T n) {\n    return n.doubleValue() * 2;\n}",
+                "options": [
+                    "dobro(\"2\")",
+                    "dobro(2)",
+                    "dobro(2.5)",
+                    "dobro(10L)"
+                ],
+                "explanation": "String não é um Number."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue a escrita ao sentido.",
+                "pairs": [
+                    {
+                        "left": "<T>",
+                        "right": "tipo a definir"
+                    },
+                    {
+                        "left": "<T extends Number>",
+                        "right": "só números"
+                    },
+                    {
+                        "left": "List<?>",
+                        "right": "lista de qualquer tipo"
+                    }
+                ],
+                "explanation": "São as formas mais comuns."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "static T ultimo(List<T> l) { // sem declarar T",
+                    "    return l.get(l.size() - 1);",
+                    "}"
+                ],
+                "bug": 1,
+                "fix": "static <T> T ultimo(List<T> l) { // sem declarar T",
+                "explanation": "O parâmetro precisa ser declarado antes do retorno."
+            }
+        ]
+    },
+    {
+        "id": "genericos-desafio",
+        "intro": "Revise classes, métodos e limites genéricos.",
+        "theory": [
+            {
+                "title": "Comparable",
+                "text": "Para comparar valores genéricos, limite T a Comparable.",
+                "code": "static <T extends Comparable<T>> T maior(T a, T b) {\n    return a.compareTo(b) >= 0 ? a : b;\n}"
+            },
+            {
+                "title": "compareTo",
+                "text": "Devolve negativo, zero ou positivo conforme a ordem."
+            },
+            {
+                "title": "Apagamento",
+                "text": "Os tipos genéricos são conferidos na compilação e apagados na execução."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "static <T extends Comparable<T>> T menor(T a, T b) {\n    return a.compareTo(b) <= 0 ? a : b;\n}\n// ...\nSystem.out.println(menor(\"uva\", \"pera\"));",
+                "options": ["pera", "uva", "4", "Erro"],
+                "explanation": "Na ordem alfabética, pera vem antes de uva; o método devolve o menor."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "static int n(List<?> l) { return l.size(); }\n// ...\nSystem.out.println(n(List.of(\"a\", \"b\")));",
+                "options": ["2", "a", "1", "b"],
+                "explanation": "size() da lista tem dois itens."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o par genérico.",
+                "template": "class Par<K, V> {\n    K chave;\n    ___ valor;\n}\nPar<String, ___> p = new Par<>();",
+                "blanks": ["V", "Integer"],
+                "extra": ["int", "T"],
+                "explanation": "V é o tipo do valor; só objetos entram."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "static <T> void m(T a) {",
+                    "    T b = new T();",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "    T b = a;",
+                "explanation": "Não dá para criar com new um parâmetro de tipo, por causa do apagamento."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o método genérico.",
+                "items": [
+                    "static <T> void imprimir(List<T> l) {",
+                    "for (T item : l) {",
+                    "System.out.println(item);",
+                    "} }"
+                ],
+                "explanation": "Assinatura, laço e impressão."
+            }
+        ]
+    }
+]

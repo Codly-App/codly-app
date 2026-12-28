@@ -1,0 +1,288 @@
+[
+    {
+        "id": "genericos-1",
+        "intro": "Um genérico é um parâmetro de tipo: a função trabalha com vários tipos e preserva a relação entre entrada e saída.",
+        "theory": [
+            {
+                "title": "O parâmetro T",
+                "text": "T é definido em cada chamada. Diferente de any, o tipo não se perde.",
+                "code": "function primeiro<T>(lista: T[]): T | undefined {\n    return lista[0];\n}\nconst n = primeiro([1, 2]);\nconst s = primeiro([\"a\"]);\nconsole.log(n, s);",
+                "output": "1 a"
+            },
+            {
+                "title": "Inferência e tipo explícito",
+                "text": "Normalmente o compilador infere T pelos argumentos, mas você pode informar entre < >.",
+                "code": "const identidade = <T>(v: T): T => v;\nconst a = identidade<string>(\"x\");\nconst b = identidade(10);"
+            },
+            {
+                "title": "Vários parâmetros",
+                "text": "Use mais de um quando os tipos forem independentes.",
+                "code": "function par<A, B>(a: A, b: B): [A, B] {\n    return [a, b];\n}\nconsole.log(par(\"id\", 7).join(\" \"));",
+                "output": "id 7"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete a função genérica:",
+                "template": "function ultimo___T___(lista: T[]): ___ | undefined {\n    return lista.at(-1);\n}",
+                "blanks": ["<", ">", "T"],
+                "extra": ["(", "any"],
+                "explanation": "O parâmetro de tipo é declarado entre < > e usado no retorno."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o tipo de r?",
+                "code": "function eco<T>(v: T): T {\n    return v;\n}\nconst r = eco(Math.random() > 0.5);",
+                "options": ["boolean", "any", "T", "unknown"],
+                "explanation": "T é inferido pelo argumento."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Por que preferir um genérico a any?",
+                "options": [
+                    "Ele mantém a relação entre os tipos",
+                    "Ele deixa o código mais rápido",
+                    "Ele valida os dados na execução",
+                    "Ele desliga a checagem de tipos"
+                ],
+                "explanation": "any apaga a informação, o genérico a preserva."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "function caixa<T>(v: T): T[] {",
+                    "    return v;",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "    return [v];",
+                "explanation": "O retorno prometido é uma lista de T."
+            }
+        ]
+    },
+    {
+        "id": "genericos-2",
+        "intro": "Com extends você exige que o tipo genérico tenha certas características.",
+        "theory": [
+            {
+                "title": "Restrição",
+                "text": "Dentro da função, só o que a restrição garante pode ser usado.",
+                "code": "function maior<T extends { length: number }>(a: T, b: T): T {\n    return a.length >= b.length ? a : b;\n}\nconsole.log(maior(\"abc\", \"de\"));",
+                "output": "abc"
+            },
+            {
+                "title": "keyof como restrição",
+                "text": "K extends keyof T garante que a chave existe no objeto, e T[K] é o tipo do valor.",
+                "code": "function ler<T, K extends keyof T>(obj: T, chave: K): T[K] {\n    return obj[chave];\n}\nconsole.log(ler({ a: 1, b: \"x\" }, \"b\"));",
+                "output": "x"
+            },
+            {
+                "title": "Padrão",
+                "text": "Um parâmetro de tipo pode ter um valor padrão.",
+                "code": "interface Resposta<T = string> {\n    dados: T;\n}\nconst r: Resposta = { dados: \"ok\" };"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "function tam<T extends { length: number }>(v: T) {",
+                    "    return v.length;",
+                    "}",
+                    "tam(123);"
+                ],
+                "bug": 4,
+                "fix": "tam(\"123\");",
+                "explanation": "number não tem a propriedade length."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para aceitar só chaves do objeto:",
+                "template": "function pegar<T, K ___ ___ T>(o: T, k: K): T[K] {\n    return o[k];\n}",
+                "blanks": ["extends", "keyof"],
+                "extra": ["typeof", "in"],
+                "explanation": "K extends keyof T limita K às chaves de T."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o tipo de v?",
+                "code": "const u = { nome: \"A\", idade: 9 };\nfunction ler<T, K extends keyof T>(o: T, k: K): T[K] {\n    return o[k];\n}\nconst v = ler(u, \"idade\");",
+                "options": [
+                    "number",
+                    "string",
+                    "string | number",
+                    "keyof object"
+                ],
+                "explanation": "A chave idade aponta para um número."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual chamada é rejeitada por <T extends { id: number }>?",
+                "options": [
+                    "f({ nome: \"x\" })",
+                    "f({ id: 1 })",
+                    "f({ id: 2, nome: \"x\" })",
+                    "f({ id: Date.now() })"
+                ],
+                "explanation": "Falta a propriedade id exigida pela restrição."
+            }
+        ]
+    },
+    {
+        "id": "genericos-3",
+        "intro": "Interfaces, tipos e classes também podem ser genéricos.",
+        "theory": [
+            {
+                "title": "Interface genérica",
+                "text": "O tipo é informado ao usar a interface.",
+                "code": "interface Pagina<T> {\n    itens: T[];\n    total: number;\n}\nconst p: Pagina<string> = { itens: [\"a\"], total: 1 };"
+            },
+            {
+                "title": "Classe genérica",
+                "text": "O parâmetro vale para os membros de instância.",
+                "code": "class Fila<T> {\n    private itens: T[] = [];\n    entrar(i: T) {\n        this.itens.push(i);\n    }\n    sair(): T | undefined {\n        return this.itens.shift();\n    }\n}\nconst f = new Fila<number>();\nf.entrar(1);\nf.entrar(2);\nconsole.log(f.sair());",
+                "output": "1"
+            },
+            {
+                "title": "Genéricos prontos",
+                "text": "Array<T>, Promise<T>, Map<K, V> e Set<T> são genéricos da linguagem.",
+                "code": "const m = new Map<string, number>();\nm.set(\"a\", 1);\nconsole.log(m.get(\"a\"));",
+                "output": "1"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada tipo ao que representa.",
+                "pairs": [
+                    {
+                        "left": "Array<string>",
+                        "right": "Lista de textos"
+                    },
+                    {
+                        "left": "Map<string, number>",
+                        "right": "Chaves de texto e valores numéricos"
+                    },
+                    {
+                        "left": "Set<number>",
+                        "right": "Números sem repetição"
+                    },
+                    {
+                        "left": "Promise<boolean>",
+                        "right": "Um boolean no futuro"
+                    }
+                ],
+                "explanation": "Os argumentos de tipo descrevem o conteúdo."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a classe genérica:",
+                "template": "class Caixa<___> {\n    constructor(public valor: T) {}\n}\nconst c = new Caixa<___>(\"oi\");",
+                "blanks": ["T", "string"],
+                "extra": ["any", "number"],
+                "explanation": "T é declarado na classe e definido ao instanciar."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "interface Res<T> { dados: T; ok: boolean; }",
+                    "const r: Res<number[]> = {",
+                    "    dados: [\"1\"],",
+                    "    ok: true,",
+                    "};"
+                ],
+                "bug": 3,
+                "fix": "    dados: [1],",
+                "explanation": "dados precisa ser uma lista de números."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o tipo de x?",
+                "code": "const m = new Map<string, number>();\nconst x = m.get(\"z\");",
+                "options": [
+                    "number | undefined",
+                    "number",
+                    "string",
+                    "unknown"
+                ],
+                "explanation": "get pode não encontrar a chave."
+            }
+        ]
+    },
+    {
+        "id": "genericos-desafio",
+        "intro": "Desafio: genéricos com restrições.",
+        "theory": [
+            {
+                "title": "Revisão: T",
+                "text": "Liga os tipos de entrada e saída."
+            },
+            {
+                "title": "Revisão: extends",
+                "text": "Restringe o que T pode ser."
+            },
+            {
+                "title": "Revisão: estruturas",
+                "text": "Interfaces e classes podem receber parâmetros de tipo."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é o tipo de r?",
+                "code": "function mapear<A, B>(l: A[], f: (a: A) => B): B[] {\n    return l.map(f);\n}\nconst r = mapear([1], (n) => `${n}`);",
+                "options": ["string[]", "number[]", "T[]", "any[]"],
+                "explanation": "B é inferido pelo retorno do callback."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a busca por id:",
+                "template": "function achar<T ___ { id: number }>(l: T[], id: number): ___ | undefined {\n    return l.find((i) => i.id === id);\n}",
+                "blanks": ["extends", "T"],
+                "extra": ["implements", "any"],
+                "explanation": "A restrição garante o id e o retorno preserva o tipo do item."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "class Pilha<T> {",
+                    "    itens: T[] = [];",
+                    "    por(i: T) { this.itens.push(i); }",
+                    "}",
+                    "const p = new Pilha<number>();",
+                    "p.por(\"2\");"
+                ],
+                "bug": 6,
+                "fix": "p.por(2);",
+                "explanation": "Essa pilha só aceita números."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que acontece com T na execução?",
+                "options": [
+                    "É apagado, pois só existe nos tipos",
+                    "Vira uma variável global",
+                    "Pode ser lido com typeof T",
+                    "Vira any no JavaScript gerado"
+                ],
+                "explanation": "Genéricos não existem no código gerado."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a função genérica que inverte uma cópia da lista.",
+                "items": [
+                    "function inverter<T>(lista: T[]): T[] {",
+                    "    const copia = [...lista];",
+                    "    return copia.reverse();",
+                    "}"
+                ],
+                "explanation": "A cópia evita alterar a lista original."
+            }
+        ]
+    }
+]

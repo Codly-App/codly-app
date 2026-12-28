@@ -1,0 +1,292 @@
+[
+    {
+        "id": "funcoes-1",
+        "intro": "Uma função é um trecho de código com nome, que você executa quando quiser.",
+        "theory": [
+            {
+                "title": "Declarando e chamando",
+                "text": "Use a palavra function para declarar. O código só roda quando a função é chamada, com parênteses.",
+                "code": "function saudar() {\n    console.log(\"Olá!\");\n}\nsaudar();",
+                "output": "Olá!"
+            },
+            {
+                "title": "Parâmetros",
+                "text": "Parâmetros recebem valores. Em TypeScript, anote o tipo de cada um.",
+                "code": "function saudar(nome: string) {\n    console.log(`Olá, ${nome}!`);\n}\nsaudar(\"Davi\");",
+                "output": "Olá, Davi!"
+            },
+            {
+                "title": "Vários parâmetros",
+                "text": "Separe parâmetros e argumentos com vírgula. A ordem importa e o tipo é conferido.",
+                "code": "function mostrar(item: string, qtd: number) {\n    console.log(`${qtd}x ${item}`);\n}\nmostrar(\"pão\", 4);",
+                "output": "4x pão"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Como chamar a função limpar?",
+                "options": [
+                    "limpar();",
+                    "function limpar;",
+                    "call limpar;",
+                    "limpar;"
+                ],
+                "explanation": "Os parênteses executam a função."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a função:",
+                "template": "___ avisar(texto: ___) {\n    console.log(texto);\n}\navisar(\"Fim\");",
+                "blanks": ["function", "string"],
+                "extra": ["func", "number"],
+                "explanation": "function declara e string é o tipo do texto recebido."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "function dobrar(n: number) {",
+                    "    console.log(n * 2);",
+                    "}",
+                    "dobrar(\"4\");"
+                ],
+                "bug": 4,
+                "fix": "dobrar(4);",
+                "explanation": "O parâmetro é number, então não aceita um texto."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada termo ao que significa.",
+                "pairs": [
+                    {
+                        "left": "Parâmetro",
+                        "right": "Nome que recebe um valor"
+                    },
+                    {
+                        "left": "Argumento",
+                        "right": "Valor passado na chamada"
+                    },
+                    {
+                        "left": "Chamada",
+                        "right": "Executar a função"
+                    },
+                    {
+                        "left": "Declaração",
+                        "right": "Definir a função"
+                    }
+                ],
+                "explanation": "Esses termos aparecem em qualquer linguagem."
+            }
+        ]
+    },
+    {
+        "id": "funcoes-2",
+        "intro": "Com return a função devolve um resultado para quem a chamou.",
+        "theory": [
+            {
+                "title": "return",
+                "text": "O valor devolvido pode ser guardado em uma variável.",
+                "code": "function somar(a: number, b: number) {\n    return a + b;\n}\nconst total = somar(2, 3);\nconsole.log(total);",
+                "output": "5"
+            },
+            {
+                "title": "Tipo de retorno",
+                "text": "O tipo do resultado é anotado depois dos parênteses. Se a função não devolve nada, o tipo é void.",
+                "code": "function maior(idade: number): boolean {\n    return idade >= 18;\n}\nfunction avisar(): void {\n    console.log(\"Aviso\");\n}"
+            },
+            {
+                "title": "return encerra",
+                "text": "Depois do return, a função termina. O que vem abaixo não é executado.",
+                "code": "function sinal(n: number): string {\n    if (n < 0) {\n        return \"negativo\";\n    }\n    return \"positivo ou zero\";\n}\nconsole.log(sinal(-2));",
+                "output": "negativo"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é o tipo de retorno de uma função que só mostra uma mensagem?",
+                "options": ["void", "empty", "string", "number"],
+                "explanation": "void indica que não há valor devolvido."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a função que calcula a área:",
+                "template": "function area(lado: number): ___ {\n    ___ lado * lado;\n}",
+                "blanks": ["number", "return"],
+                "extra": ["void", "print"],
+                "explanation": "A área é um número e return a devolve."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "function dobro(n: number): number {\n    return n * 2;\n}\nconsole.log(dobro(5));",
+                "options": ["10", "5", "n * 2", "Nada"],
+                "explanation": "A função devolve 10, que é mostrado."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "function nome(): string {",
+                    "    return 42;",
+                    "}",
+                    "console.log(nome());"
+                ],
+                "bug": 2,
+                "fix": "    return \"Ana\";",
+                "explanation": "A função promete devolver uma string."
+            }
+        ]
+    },
+    {
+        "id": "funcoes-3",
+        "intro": "Arrow functions são uma forma curta de escrever funções.",
+        "theory": [
+            {
+                "title": "A seta",
+                "text": "Os parâmetros vêm antes de => e o corpo depois. A função costuma ser guardada em uma const.",
+                "code": "const somar = (a: number, b: number) => {\n    return a + b;\n};\nconsole.log(somar(1, 2));",
+                "output": "3"
+            },
+            {
+                "title": "Versão curta",
+                "text": "Sem chaves, o valor da expressão é devolvido automaticamente.",
+                "code": "const triplo = (n: number) => n * 3;\nconsole.log(triplo(4));",
+                "output": "12"
+            },
+            {
+                "title": "Sem parâmetros",
+                "text": "Quando não há parâmetros, os parênteses ficam vazios.",
+                "code": "const ola = () => \"Olá\";\nconsole.log(ola());",
+                "output": "Olá"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual arrow function devolve o quadrado de n?",
+                "options": [
+                    "(n: number) => n * n",
+                    "(n: number) -> n * n",
+                    "(n: number) => { n * n }",
+                    "n * n => (n: number)"
+                ],
+                "explanation": "A seta é =>, e com chaves seria preciso escrever return."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a função curta:",
+                "template": "const metade = (n: ___) ___ n / 2;",
+                "blanks": ["number", "=>"],
+                "extra": ["string", "->"],
+                "explanation": "O parâmetro é number e a seta é =>."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "const f = (n: number) => {\n    n * 2;\n};\nconsole.log(f(4));",
+                "options": ["undefined", "8", "4", "Um erro de sintaxe"],
+                "explanation": "Com chaves e sem return, a função não devolve nada."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para criar a função e usá-la.",
+                "items": [
+                    "const juntar = (a: string, b: string) => {",
+                    "    const frase = a + b;",
+                    "    return frase;",
+                    "};",
+                    "console.log(juntar(\"Co\", \"dly\"));"
+                ],
+                "explanation": "A frase precisa ser criada antes do return, e a chamada vem depois da função."
+            }
+        ]
+    },
+    {
+        "id": "funcoes-desafio",
+        "intro": "Desafio: funções com parâmetros e retorno.",
+        "theory": [
+            {
+                "title": "Revisão: declarar",
+                "text": "function nome(parametro: tipo): retorno { ... }"
+            },
+            {
+                "title": "Revisão: devolver",
+                "text": "return entrega o resultado e encerra a função. void é para funções sem retorno."
+            },
+            {
+                "title": "Revisão: arrow",
+                "text": "Funções curtas usam =>.",
+                "code": "const par = (n: number) => n % 2 === 0;\nconsole.log(par(8));",
+                "output": "true"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "const dobro = (n: number) => n * 2;\nconsole.log(dobro(5) + 3);",
+                "options": ["13", "16", "10", "3"],
+                "explanation": "dobro(5) é 10 e soma 3."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a função de média:",
+                "template": "function media(a: number, b: number): ___ {\n    ___ (a + b) / 2;\n}",
+                "blanks": ["number", "return"],
+                "extra": ["string", "const"],
+                "explanation": "A média é um número devolvido com return."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "function somar(a: number, b: number) {",
+                    "    return a + b;",
+                    "}",
+                    "console.log(somar(1));"
+                ],
+                "bug": 4,
+                "fix": "console.log(somar(1, 2));",
+                "explanation": "A função espera dois argumentos."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada assinatura à descrição.",
+                "pairs": [
+                    {
+                        "left": "(): void",
+                        "right": "Não recebe nem devolve"
+                    },
+                    {
+                        "left": "(n: number): string",
+                        "right": "Recebe número e devolve texto"
+                    },
+                    {
+                        "left": "(t: string): number",
+                        "right": "Recebe texto e devolve número"
+                    },
+                    {
+                        "left": "(): boolean",
+                        "right": "Não recebe e devolve verdadeiro ou falso"
+                    }
+                ],
+                "explanation": "A assinatura mostra o que entra e o que sai."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a função que informa se a pessoa é maior de idade.",
+                "items": [
+                    "function situacao(idade: number): string {",
+                    "    if (idade >= 18) {",
+                    "        return \"maior\";",
+                    "    }",
+                    "    return \"menor\";",
+                    "}"
+                ],
+                "explanation": "O retorno de menor é o caso que sobra depois do if."
+            }
+        ]
+    }
+]

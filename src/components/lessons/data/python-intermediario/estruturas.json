@@ -1,0 +1,329 @@
+[
+    {
+        "id": "estruturas-1",
+        "intro": "Um conjunto (set) guarda valores sem repetir e é rápido para testar se algo está nele.",
+        "theory": [
+            {
+                "title": "Sem repetição",
+                "text": "set() remove os valores repetidos.",
+                "code": "nums = [1, 2, 2, 3, 3]\nprint(len(set(nums)))",
+                "output": "3"
+            },
+            {
+                "title": "Operações",
+                "text": "& é a interseção, | é a união e - é a diferença.",
+                "code": "a = {1, 2, 3}\nb = {2, 3, 4}\nprint(a & b)\nprint(a - b)",
+                "output": "{2, 3}\n{1}"
+            },
+            {
+                "title": "Adicionando",
+                "text": "add inclui um valor. Conjuntos não têm posição, então não use a[0].",
+                "code": "s = {'a'}\ns.add('b')\ns.add('a')\nprint(len(s))",
+                "output": "2"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "print(len(set([5, 5, 5, 6])))",
+                "options": ["2", "4", "1", "3"],
+                "explanation": "Sobram só 5 e 6."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada operador à sua operação.",
+                "pairs": [
+                    {
+                        "left": "&",
+                        "right": "Interseção"
+                    },
+                    {
+                        "left": "|",
+                        "right": "União"
+                    },
+                    {
+                        "left": "-",
+                        "right": "Diferença"
+                    },
+                    {
+                        "left": "in",
+                        "right": "Teste de presença"
+                    }
+                ],
+                "explanation": "Conjuntos seguem a ideia da matemática."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para mostrar os valores que estão nos dois conjuntos.",
+                "template": "a = {1, 2}\nb = {2, 3}\nprint(a ___ b)",
+                "blanks": ["&"],
+                "extra": ["|", "-"],
+                "explanation": "A interseção é {2}."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "vistos = set()",
+                    "vistos.append(1)",
+                    "print(vistos)"
+                ],
+                "bug": 2,
+                "fix": "vistos.add(1)",
+                "explanation": "Conjuntos usam add, não append."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Mostre com print quantos nomes diferentes há na lista nomes.",
+                "starter": "nomes = ['ana', 'bia', 'ana', 'caio', 'bia']\n",
+                "solution": "nomes = ['ana', 'bia', 'ana', 'caio', 'bia']\nprint(len(set(nomes)))",
+                "hint": "Transforme em set e use len.",
+                "explanation": "São 3 nomes diferentes."
+            }
+        ]
+    },
+    {
+        "id": "estruturas-2",
+        "intro": "get, items e setdefault ajudam a trabalhar com dicionários sem erros.",
+        "theory": [
+            {
+                "title": "get",
+                "text": "get devolve um padrão quando a chave não existe, sem dar erro.",
+                "code": "estoque = {'uva': 3}\nprint(estoque.get('kiwi', 0))",
+                "output": "0"
+            },
+            {
+                "title": "items",
+                "text": "items() entrega chave e valor juntos no for.",
+                "code": "estoque = {'uva': 3, 'kiwi': 5}\nfor fruta, qtd in estoque.items():\n    print(fruta, qtd)",
+                "output": "uva 3\nkiwi 5"
+            },
+            {
+                "title": "Contando",
+                "text": "get é ótimo para contar ocorrências.",
+                "code": "cont = {}\nfor c in 'aba':\n    cont[c] = cont.get(c, 0) + 1\nprint(cont)",
+                "output": "{'a': 2, 'b': 1}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "d = {'a': 1}\nprint(d.get('b', 9))",
+                "options": ["9", "1", "None", "Dá erro"],
+                "explanation": "A chave b não existe, então vem o padrão."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para mostrar cada chave com seu valor.",
+                "template": "d = {'x': 1}\nfor k, v in d.___():\n    print(k, v)",
+                "blanks": ["items"],
+                "extra": ["keys", "values"],
+                "explanation": "items entrega os pares."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene as linhas para contar as letras e mostrar 3.",
+                "items": [
+                    "cont = {}",
+                    "for c in 'ana e ada':",
+                    "    cont[c] = cont.get(c, 0) + 1",
+                    "print(cont['a'] - 1)"
+                ],
+                "explanation": "Crie o dicionário, conte no laço e mostre no fim."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro? A chave pera não existe e o padrão deve ser 0.",
+                "lines": [
+                    "precos = {'uva': 4}",
+                    "valor = precos['pera', 0]",
+                    "print(valor)"
+                ],
+                "bug": 2,
+                "fix": "valor = precos.get('pera', 0)",
+                "explanation": "O padrão é dado pelo método get."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Para cada item de estoque, mostre uma linha no formato nome: quantidade.",
+                "starter": "estoque = {'lápis': 10, 'caderno': 4}\n",
+                "solution": "estoque = {'lápis': 10, 'caderno': 4}\nfor nome, qtd in estoque.items():\n    print(f'{nome}: {qtd}')",
+                "hint": "Use items() e uma f-string.",
+                "explanation": "Cada volta do laço mostra um par."
+            }
+        ]
+    },
+    {
+        "id": "estruturas-3",
+        "intro": "sorted devolve uma lista ordenada. O parâmetro key diz o que usar na comparação.",
+        "theory": [
+            {
+                "title": "sorted e reverse",
+                "text": "sorted não altera a lista original. reverse=True inverte a ordem.",
+                "code": "n = [3, 1, 2]\nprint(sorted(n))\nprint(sorted(n, reverse=True))\nprint(n)",
+                "output": "[1, 2, 3]\n[3, 2, 1]\n[3, 1, 2]"
+            },
+            {
+                "title": "key",
+                "text": "key recebe uma função aplicada a cada item.",
+                "code": "p = ['banana', 'uva', 'pera']\nprint(sorted(p, key=len))",
+                "output": "['uva', 'pera', 'banana']"
+            },
+            {
+                "title": "lambda",
+                "text": "lambda cria uma função curta sem nome.",
+                "code": "pessoas = [('Ana', 30), ('Bia', 20)]\nprint(sorted(pessoas, key=lambda x: x[1]))",
+                "output": "[('Bia', 20), ('Ana', 30)]"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "print(sorted(['ccc', 'a', 'bb'], key=len))",
+                "options": [
+                    "['a', 'bb', 'ccc']",
+                    "['bb', 'a', 'ccc']",
+                    "['ccc', 'bb', 'a']",
+                    "[1, 2, 3]"
+                ],
+                "explanation": "A ordem segue o tamanho de cada texto."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "dobro = lambda x: x * 2\nprint(dobro(4))",
+                "options": ["8", "4", "44", "x * 2"],
+                "explanation": "A lambda recebe 4 e devolve o dobro."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para ordenar do maior para o menor.",
+                "template": "print(sorted([2, 9, 4], ___=True))",
+                "blanks": ["reverse"],
+                "extra": ["key", "desc"],
+                "explanation": "reverse=True inverte a ordem."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "itens = [('a', 2), ('b', 1)]",
+                    "ordem = sorted(itens, key=lambda x x[1])",
+                    "print(ordem)"
+                ],
+                "bug": 2,
+                "fix": "ordem = sorted(itens, key=lambda x: x[1])",
+                "explanation": "A lambda precisa dos dois-pontos."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Ordene alunos pela nota, da maior para a menor, e mostre o nome do primeiro colocado.",
+                "starter": "alunos = [('Ana', 7), ('Bia', 9), ('Caio', 8)]\n",
+                "solution": "alunos = [('Ana', 7), ('Bia', 9), ('Caio', 8)]\nordem = sorted(alunos, key=lambda a: a[1], reverse=True)\nprint(ordem[0][0])",
+                "hint": "Use key com a nota e reverse=True.",
+                "explanation": "Bia tem a maior nota."
+            }
+        ]
+    },
+    {
+        "id": "estruturas-desafio",
+        "intro": "Hora de organizar informações.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "Conjuntos evitam repetidos, dicionários ligam chave e valor e sorted organiza.",
+                "code": "print(sorted({3, 1, 3}))",
+                "output": "[1, 3]"
+            },
+            {
+                "title": "Maior valor",
+                "text": "max também aceita key.",
+                "code": "d = {'a': 2, 'b': 5}\nprint(max(d, key=d.get))",
+                "output": "b"
+            },
+            {
+                "title": "Escolha certa",
+                "text": "Use lista para ordem, conjunto para presença e dicionário para busca por chave."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "d = {'b': 2, 'a': 1}\nprint(sorted(d))",
+                "options": [
+                    "['a', 'b']",
+                    "['b', 'a']",
+                    "[1, 2]",
+                    "{'a': 1, 'b': 2}"
+                ],
+                "explanation": "Ordenar um dicionário ordena as chaves."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para mostrar 0.",
+                "template": "pontos = {}\nprint(pontos.___('ana', 0))",
+                "blanks": ["get"],
+                "extra": ["add", "pop_item"],
+                "explanation": "get devolve o padrão."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene as linhas para mostrar [1, 2, 3].",
+                "items": [
+                    "dados = [3, 1, 3, 2]",
+                    "unicos = set(dados)",
+                    "ordenados = sorted(unicos)",
+                    "print(ordenados)"
+                ],
+                "explanation": "Remove repetidos e depois ordena."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada necessidade à estrutura.",
+                "pairs": [
+                    {
+                        "left": "Não repetir valores",
+                        "right": "set"
+                    },
+                    {
+                        "left": "Buscar por chave",
+                        "right": "dict"
+                    },
+                    {
+                        "left": "Manter ordem com posição",
+                        "right": "list"
+                    },
+                    {
+                        "left": "Sequência que não muda",
+                        "right": "tuple"
+                    }
+                ],
+                "explanation": "Cada estrutura tem um uso."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": ["a = {1, 2}", "b = {2, 3}", "print(a + b)"],
+                "bug": 3,
+                "fix": "print(a | b)",
+                "explanation": "Conjuntos se unem com |."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Mostre com print o nome do produto mais caro do dicionário precos.",
+                "starter": "precos = {'uva': 4, 'manga': 7, 'kiwi': 5}\n",
+                "solution": "precos = {'uva': 4, 'manga': 7, 'kiwi': 5}\nprint(max(precos, key=precos.get))",
+                "hint": "Use max com key=precos.get.",
+                "explanation": "manga tem o maior preço."
+            }
+        ]
+    }
+]

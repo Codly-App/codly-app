@@ -1,0 +1,335 @@
+[
+    {
+        "id": "textos-1",
+        "intro": "A fatia texto[inicio:fim] pega um pedaço. O início entra e o fim fica de fora.",
+        "theory": [
+            {
+                "title": "Posições",
+                "text": "Cada letra tem uma posição que começa em 0.",
+                "code": "p = 'Python'\nprint(p[0:3])",
+                "output": "Pyt"
+            },
+            {
+                "title": "Omitindo partes",
+                "text": "Sem início, começa do zero. Sem fim, vai até o final. Índices negativos contam de trás.",
+                "code": "p = 'Python'\nprint(p[2:])\nprint(p[-3:])",
+                "output": "thon\nhon"
+            },
+            {
+                "title": "Passo",
+                "text": "O terceiro número é o passo. Com -1 o texto é invertido. Listas também aceitam fatias.",
+                "code": "print('abcdef'[::2])\nprint('roma'[::-1])",
+                "output": "ace\namor"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "print('computador'[0:4])",
+                "options": ["comp", "compu", "omp", "comput"],
+                "explanation": "A posição 4 não entra."
+            },
+            {
+                "kind": "match",
+                "prompt": "Considere s = 'abcde'. Ligue cada fatia ao resultado.",
+                "pairs": [
+                    {
+                        "left": "s[:2]",
+                        "right": "ab"
+                    },
+                    {
+                        "left": "s[2:]",
+                        "right": "cde"
+                    },
+                    {
+                        "left": "s[-2:]",
+                        "right": "de"
+                    },
+                    {
+                        "left": "s[::-1]",
+                        "right": "edcba"
+                    }
+                ],
+                "explanation": "Início e fim omitidos usam as pontas do texto."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para mostrar as três primeiras letras.",
+                "template": "palavra = 'janela'\nprint(palavra[___3])",
+                "blanks": [":"],
+                "extra": [",", "-"],
+                "explanation": "palavra[:3] é jan."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "nome = 'Mariana'",
+                    "apelido = nome[0;4]",
+                    "print(apelido)"
+                ],
+                "bug": 2,
+                "fix": "apelido = nome[0:4]",
+                "explanation": "A fatia usa dois-pontos."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Mostre com print a variável palavra escrita ao contrário.",
+                "starter": "palavra = 'amora'\n",
+                "solution": "palavra = 'amora'\nprint(palavra[::-1])",
+                "hint": "Use o passo -1.",
+                "explanation": "palavra[::-1] devolve aroma."
+            }
+        ]
+    },
+    {
+        "id": "textos-2",
+        "intro": "Textos têm métodos como upper, lower, strip e replace. Eles devolvem um texto novo.",
+        "theory": [
+            {
+                "title": "Maiúsculas e espaços",
+                "text": "upper e lower mudam as letras e strip tira os espaços das pontas.",
+                "code": "s = '  Olá  '\nprint(s.strip().upper())",
+                "output": "OLÁ"
+            },
+            {
+                "title": "Trocando",
+                "text": "replace troca um trecho por outro.",
+                "code": "print('bala'.replace('a', 'o'))",
+                "output": "bolo"
+            },
+            {
+                "title": "O original não muda",
+                "text": "Textos são imutáveis. Guarde o resultado se quiser usá-lo.",
+                "code": "s = 'abc'\ns.upper()\nprint(s)\ns = s.upper()\nprint(s)",
+                "output": "abc\nABC"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "nome = 'ana'\nnome.upper()\nprint(nome)",
+                "options": ["ana", "ANA", "Ana", "Dá erro"],
+                "explanation": "upper devolve um texto novo que não foi guardado."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada método ao que ele faz.",
+                "pairs": [
+                    {
+                        "left": "strip()",
+                        "right": "Tira espaços das pontas"
+                    },
+                    {
+                        "left": "lower()",
+                        "right": "Deixa tudo minúsculo"
+                    },
+                    {
+                        "left": "replace()",
+                        "right": "Troca um trecho"
+                    },
+                    {
+                        "left": "count()",
+                        "right": "Conta quantas vezes aparece"
+                    }
+                ],
+                "explanation": "São métodos comuns de texto."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para mostrar gato.",
+                "template": "print('pato'.___('p', 'g'))",
+                "blanks": ["replace"],
+                "extra": ["strip", "split"],
+                "explanation": "replace troca p por g."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "print('banana'.count('a'))",
+                "options": ["3", "2", "6", "1"],
+                "explanation": "A letra a aparece 3 vezes."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Limpe os espaços das pontas de email, deixe em minúsculas e mostre com print.",
+                "starter": "email = '  Ana@Exemplo.COM  '\n",
+                "solution": "email = '  Ana@Exemplo.COM  '\nprint(email.strip().lower())",
+                "hint": "Encadeie strip() e lower().",
+                "explanation": "O resultado é ana@exemplo.com."
+            }
+        ]
+    },
+    {
+        "id": "textos-3",
+        "intro": "split corta um texto em uma lista e join junta uma lista em um texto.",
+        "theory": [
+            {
+                "title": "split",
+                "text": "Sem argumento, split corta nos espaços.",
+                "code": "print('um dois três'.split())",
+                "output": "['um', 'dois', 'três']"
+            },
+            {
+                "title": "Separador",
+                "text": "Você pode escolher onde cortar.",
+                "code": "print('2,4,6'.split(','))",
+                "output": "['2', '4', '6']"
+            },
+            {
+                "title": "join",
+                "text": "O separador vem antes, e a lista vai dentro dos parênteses.",
+                "code": "print('-'.join(['a', 'b', 'c']))",
+                "output": "a-b-c"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "print('a;b;c'.split(';'))",
+                "options": [
+                    "['a', 'b', 'c']",
+                    "a b c",
+                    "['a;b;c']",
+                    "('a', 'b', 'c')"
+                ],
+                "explanation": "split devolve uma lista."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para mostrar 1/2/3.",
+                "template": "partes = ['1', '2', '3']\nprint('/'.___(partes))",
+                "blanks": ["join"],
+                "extra": ["split", "add"],
+                "explanation": "join usa o texto da esquerda como separador."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene as linhas para mostrar 3.",
+                "items": [
+                    "frase = 'eu amo python'",
+                    "palavras = frase.split()",
+                    "print(len(palavras))"
+                ],
+                "explanation": "Primeiro o texto, depois o corte e a contagem."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro? O objetivo é juntar com vírgulas.",
+                "lines": [
+                    "frutas = ['uva', 'kiwi']",
+                    "texto = frutas.join(', ')",
+                    "print(texto)"
+                ],
+                "bug": 2,
+                "fix": "texto = ', '.join(frutas)",
+                "explanation": "join é um método do texto separador, não da lista."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Mostre com print as palavras de frase juntas com hífen.",
+                "starter": "frase = 'aprender é bom'\n",
+                "solution": "frase = 'aprender é bom'\nprint('-'.join(frase.split()))",
+                "hint": "Corte com split e junte com '-'.join.",
+                "explanation": "O resultado é aprender-é-bom."
+            }
+        ]
+    },
+    {
+        "id": "textos-desafio",
+        "intro": "Hora de processar textos.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "Fatias pegam pedaços, métodos devolvem textos novos e split e join convertem entre texto e lista.",
+                "code": "print('Codly'[:3].upper())",
+                "output": "COD"
+            },
+            {
+                "title": "Iniciais",
+                "text": "Dá para combinar split com uma comprehension.",
+                "code": "print([p[0] for p in 'Ana Maria'.split()])",
+                "output": "['A', 'M']"
+            },
+            {
+                "title": "Testes",
+                "text": "O operador in verifica se um trecho está no texto.",
+                "code": "print('th' in 'python')",
+                "output": "True"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "print('abc def'.split()[1][::-1])",
+                "options": ["fed", "cba", "def", "ed"],
+                "explanation": "Pega a segunda palavra e inverte."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para primeiro tirar os espaços e depois deixar em maiúsculas.",
+                "template": "print('  ana '.___().___())",
+                "blanks": ["strip", "upper"],
+                "extra": ["lower", "split"],
+                "explanation": "Primeiro limpa os espaços e depois deixa maiúsculo."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene as linhas para mostrar J.S",
+                "items": [
+                    "nome = 'joao silva'",
+                    "iniciais = [p[0].upper() for p in nome.split()]",
+                    "print('.'.join(iniciais))"
+                ],
+                "explanation": "Corta o nome, pega as iniciais e junta."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada expressão ao resultado.",
+                "pairs": [
+                    {
+                        "left": "'ab' * 2",
+                        "right": "abab"
+                    },
+                    {
+                        "left": "'ab' + 'c'",
+                        "right": "abc"
+                    },
+                    {
+                        "left": "'abc'[1]",
+                        "right": "b"
+                    },
+                    {
+                        "left": "len('abcd')",
+                        "right": "4"
+                    }
+                ],
+                "explanation": "Operações básicas com texto."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": ["s = 'gato'", "s[0] = 'p'", "print(s)"],
+                "bug": 2,
+                "fix": "s = 'p' + s[1:]",
+                "explanation": "Textos não podem ser alterados por posição; crie um novo."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Uma palavra é palíndromo quando é igual ao contrário. Mostre com print True ou False para a variável palavra.",
+                "starter": "palavra = 'Arara'\n",
+                "solution": "palavra = 'Arara'\np = palavra.lower()\nprint(p == p[::-1])",
+                "hint": "Use lower() e compare com [::-1].",
+                "explanation": "arara é igual ao contrário, então mostra True."
+            }
+        ]
+    }
+]

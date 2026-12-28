@@ -1,0 +1,265 @@
+[
+    {
+        "id": "slices-1",
+        "intro": "Um array guarda uma quantidade fixa de valores do mesmo tipo, um ao lado do outro.",
+        "theory": [
+            {
+                "title": "Declarando",
+                "text": "O tamanho faz parte do tipo. As posições começam em 0.",
+                "code": "var notas [3]int\nnotas[0] = 8\nfmt.Println(notas)",
+                "output": "[8 0 0]"
+            },
+            {
+                "title": "Valores iniciais",
+                "text": "É possível preencher na criação. Com [...] o compilador conta os itens.",
+                "code": "cores := [...]string{\"azul\", \"verde\"}\nfmt.Println(len(cores), cores[1])",
+                "output": "2 verde"
+            },
+            {
+                "title": "Arrays são copiados",
+                "text": "Atribuir um array a outra variável copia todos os elementos.",
+                "code": "a := [2]int{1, 2}\nb := a\nb[0] = 9\nfmt.Println(a[0], b[0])",
+                "output": "1 9"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é o índice do primeiro elemento?",
+                "options": ["0", "1", "-1", "Depende do tamanho"],
+                "explanation": "Os índices vão de 0 até o tamanho menos 1."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "var v [3]int\nv[1] = 5\nfmt.Println(v)",
+                "options": ["[0 5 0]", "[5 0 0]", "[0 0 5]", "[0 5]"],
+                "explanation": "A posição 1 é a segunda."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete um array de 4 inteiros e mostre o tamanho:",
+                "template": "nums := ___int{1, 2, 3, 4}\nfmt.Println(___(nums))",
+                "blanks": ["[4]", "len"],
+                "extra": ["[3]", "size"],
+                "explanation": "O tamanho vem entre colchetes e len informa quantos elementos há."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "dias := [3]string{\"seg\", \"ter\", \"qua\"}",
+                    "fmt.Println(dias[0])",
+                    "fmt.Println(dias[3])"
+                ],
+                "bug": 3,
+                "fix": "fmt.Println(dias[2])",
+                "explanation": "Com 3 elementos, o último índice é 2."
+            }
+        ]
+    },
+    {
+        "id": "slices-2",
+        "intro": "Um slice é uma sequência de tamanho variável. É o que mais se usa em Go.",
+        "theory": [
+            {
+                "title": "Criando",
+                "text": "A sintaxe é parecida com a do array, mas sem o tamanho entre colchetes.",
+                "code": "frutas := []string{\"uva\", \"kiwi\"}\nfmt.Println(len(frutas))",
+                "output": "2"
+            },
+            {
+                "title": "append",
+                "text": "append acrescenta itens e devolve o slice resultante. Guarde esse retorno.",
+                "code": "nums := []int{1}\nnums = append(nums, 2, 3)\nfmt.Println(nums)",
+                "output": "[1 2 3]"
+            },
+            {
+                "title": "Percorrendo",
+                "text": "range devolve o índice e uma cópia do valor de cada posição.",
+                "code": "for i, v := range []string{\"a\", \"b\"} {\n    fmt.Println(i, v)\n}",
+                "output": "0 a\n1 b"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "s := []int{4}\ns = append(s, 5)\nfmt.Println(s, len(s))",
+                "options": ["[4 5] 2", "[4] 1", "[5] 1", "[5 4] 2"],
+                "explanation": "append coloca o item no final."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para acrescentar um nome:",
+                "template": "nomes = ___(___, \"Ivo\")",
+                "blanks": ["append", "nomes"],
+                "extra": ["push", "len"],
+                "explanation": "append recebe o slice e os novos itens."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": ["s := []int{1, 2}", "append(s, 3)", "fmt.Println(s)"],
+                "bug": 2,
+                "fix": "s = append(s, 3)",
+                "explanation": "O resultado de append precisa ser usado."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para somar os valores do slice.",
+                "items": [
+                    "soma := 0",
+                    "for _, v := range []int{2, 4} {",
+                    "soma += v",
+                    "}",
+                    "fmt.Println(soma)"
+                ],
+                "explanation": "O _ descarta o índice."
+            }
+        ]
+    },
+    {
+        "id": "slices-3",
+        "intro": "Fatiar um slice cria uma nova visão sobre os mesmos dados. Isso é rápido, mas exige atenção.",
+        "theory": [
+            {
+                "title": "Fatiando",
+                "text": "s[a:b] vai do índice a até antes do b. Omitir um lado significa ir até a ponta.",
+                "code": "s := []int{10, 20, 30, 40}\nfmt.Println(s[1:3], s[:2], s[2:])",
+                "output": "[20 30] [10 20] [30 40]"
+            },
+            {
+                "title": "Dados compartilhados",
+                "text": "A fatia aponta para o mesmo array. Alterar um elemento afeta o original.",
+                "code": "a := []int{1, 2, 3}\nb := a[:2]\nb[0] = 9\nfmt.Println(a)",
+                "output": "[9 2 3]"
+            },
+            {
+                "title": "make, cap e copy",
+                "text": "make cria um slice com tamanho e capacidade. cap diz quanto cabe antes de precisar de outro array. copy duplica os elementos.",
+                "code": "s := make([]int, 2, 5)\nfmt.Println(len(s), cap(s))\nc := make([]int, len(s))\ncopy(c, s)",
+                "output": "2 5"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "s := []string{\"a\", \"b\", \"c\", \"d\"}\nfmt.Println(s[1:3])",
+                "options": ["[b c]", "[b c d]", "[a b c]", "[a b]"],
+                "explanation": "Do índice 1 até antes do 3."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "s := []int{1, 2}\nf := s[:1]\nf[0] = 7\nfmt.Println(s[0])",
+                "options": ["7", "1", "0", "Erro de compilação"],
+                "explanation": "f e s compartilham o mesmo array."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para criar uma cópia independente:",
+                "template": "c := ___([]int, len(s))\n___(c, s)",
+                "blanks": ["make", "copy"],
+                "extra": ["new", "append"],
+                "explanation": "make cria o destino e copy transfere os elementos."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue a expressão ao resultado para s := []int{1,2,3,4}.",
+                "pairs": [
+                    {
+                        "left": "s[:2]",
+                        "right": "[1 2]"
+                    },
+                    {
+                        "left": "s[2:]",
+                        "right": "[3 4]"
+                    },
+                    {
+                        "left": "s[1:3]",
+                        "right": "[2 3]"
+                    },
+                    {
+                        "left": "s[3:]",
+                        "right": "[4]"
+                    }
+                ],
+                "explanation": "O limite final nunca entra."
+            }
+        ]
+    },
+    {
+        "id": "slices-desafio",
+        "intro": "Junte arrays, slices, append e fatias.",
+        "theory": [
+            {
+                "title": "Slice vazio",
+                "text": "O valor zero de um slice é nil. Ele tem len 0 e já aceita append.",
+                "code": "var s []int\nfmt.Println(s == nil, len(s))\ns = append(s, 1)\nfmt.Println(s)",
+                "output": "true 0\n[1]"
+            },
+            {
+                "title": "Juntando slices",
+                "text": "Use os três pontos para passar todos os elementos de um slice ao append.",
+                "code": "a := []int{1}\nb := []int{2, 3}\na = append(a, b...)\nfmt.Println(a)",
+                "output": "[1 2 3]"
+            },
+            {
+                "title": "Alterando no laço",
+                "text": "O valor do range é uma cópia. Para mudar o slice, use o índice.",
+                "code": "n := []int{1, 2}\nfor i := range n {\n    n[i] *= 10\n}\nfmt.Println(n)",
+                "output": "[10 20]"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "s := []int{1, 2}\nfor _, v := range s {\n    v *= 2\n}\nfmt.Println(s)",
+                "options": ["[1 2]", "[2 4]", "[0 0]", "[1 4]"],
+                "explanation": "v é uma cópia, o slice não muda."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para juntar os dois slices:",
+                "template": "todos := append(pares, impares___)",
+                "blanks": ["..."],
+                "extra": ["[]", "*"],
+                "explanation": "Os três pontos espalham os elementos."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Deveria dobrar os valores do slice. Ache o erro.",
+                "lines": [
+                    "s := []int{3, 5}",
+                    "for i := range s {",
+                    "    i *= 2",
+                    "}",
+                    "fmt.Println(s)"
+                ],
+                "bug": 3,
+                "fix": "    s[i] *= 2",
+                "explanation": "i é o índice. O elemento é s[i]."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "s := make([]int, 0, 4)\nfmt.Println(len(s), cap(s))",
+                "options": ["0 4", "4 4", "4 0", "0 0"],
+                "explanation": "make com tamanho 0 e capacidade 4 não tem elementos ainda."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para remover o item do índice 1 e mostrar o slice.",
+                "items": [
+                    "s := []int{1, 2, 3}",
+                    "s = append(s[:1], s[2:]...)",
+                    "fmt.Println(s)"
+                ],
+                "explanation": "Junta o que vem antes com o que vem depois do índice removido."
+            }
+        ]
+    }
+]

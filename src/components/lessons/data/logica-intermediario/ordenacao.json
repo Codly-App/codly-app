@@ -1,0 +1,332 @@
+[
+    {
+        "id": "ordenacao-1",
+        "intro": "JavaScript já sabe ordenar, mas é preciso dizer como comparar números.",
+        "theory": [
+            {
+                "title": "Cuidado com números",
+                "text": "Sem comparador, sort ordena como texto.",
+                "code": "console.log([10, 2, 1].sort());",
+                "output": "[1,10,2]"
+            },
+            {
+                "title": "Comparador",
+                "text": "(a, b) => a - b ordena do menor para o maior. b - a faz o contrário.",
+                "code": "console.log([10, 2, 1].sort((a, b) => a - b));\nconsole.log([10, 2, 1].sort((a, b) => b - a));",
+                "output": "[1,2,10]\n[10,2,1]"
+            },
+            {
+                "title": "Registros",
+                "text": "Compare o campo que interessa.",
+                "code": "let l = [{ n: 'B', p: 2 }, { n: 'A', p: 9 }];\nl.sort((a, b) => b.p - a.p);\nconsole.log(l[0].n);",
+                "output": "A"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "console.log([3, 20, 100].sort());",
+                "options": [
+                    "[100,20,3]",
+                    "[3,20,100]",
+                    "[20,100,3]",
+                    "Um erro"
+                ],
+                "explanation": "Como texto, 1 vem antes de 2, que vem antes de 3."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "console.log([4, 9, 1].sort((a, b) => b - a));",
+                "options": ["[9,4,1]", "[1,4,9]", "[4,9,1]", "[9,1,4]"],
+                "explanation": "b - a ordena em ordem decrescente."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para ordenar do menor para o maior.",
+                "template": "let v = [30, 4, 11];\nv.___((a, b) => a ___ b);\nconsole.log(v);",
+                "blanks": ["sort", "-"],
+                "extra": ["find", "+"],
+                "explanation": "O comparador subtrai os dois valores."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o comparador ao efeito.",
+                "pairs": [
+                    {
+                        "left": "a - b",
+                        "right": "Números crescentes"
+                    },
+                    {
+                        "left": "b - a",
+                        "right": "Números decrescentes"
+                    },
+                    {
+                        "left": "a.idade - b.idade",
+                        "right": "Do mais novo ao mais velho"
+                    },
+                    {
+                        "left": "b.idade - a.idade",
+                        "right": "Do mais velho ao mais novo"
+                    }
+                ],
+                "explanation": "A ordem de a e b define o sentido."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O programa deveria mostrar o menor número. Qual linha tem o erro?",
+                "lines": [
+                    "let v = [25, 3, 100];",
+                    "v.sort();",
+                    "console.log(v[0]);"
+                ],
+                "bug": 2,
+                "fix": "v.sort((a, b) => a - b);",
+                "explanation": "Sem comparador, 100 viria primeiro."
+            }
+        ]
+    },
+    {
+        "id": "ordenacao-2",
+        "intro": "No método da bolha, vizinhos fora de ordem trocam de lugar.",
+        "theory": [
+            {
+                "title": "Trocando dois valores",
+                "text": "Uma variável temporária guarda um valor durante a troca.",
+                "code": "let v = [5, 2];\nlet t = v[0];\nv[0] = v[1];\nv[1] = t;\nconsole.log(v);",
+                "output": "[2,5]"
+            },
+            {
+                "title": "Uma passada",
+                "text": "Comparando vizinhos da esquerda para a direita, o maior vai para o fim. [a, b] = [b, a] troca em uma linha.",
+                "code": "let v = [5, 1, 4];\nfor (let i = 0; i < v.length - 1; i++) {\n  if (v[i] > v[i + 1]) {\n    [v[i], v[i + 1]] = [v[i + 1], v[i]];\n  }\n}\nconsole.log(v);",
+                "output": "[1,4,5]"
+            },
+            {
+                "title": "Várias passadas",
+                "text": "Repetindo a passada n - 1 vezes, a lista inteira fica em ordem."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Depois de uma passada da bolha em [4, 3, 2, 1], como fica a lista?",
+                "options": [
+                    "[3, 2, 1, 4]",
+                    "[1, 2, 3, 4]",
+                    "[3, 4, 2, 1]",
+                    "[1, 4, 3, 2]"
+                ],
+                "explanation": "O 4 é empurrado até o fim."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para trocar os valores de a e b usando t.",
+                "items": [
+                    "let a = 1, b = 2;",
+                    "let t = a;",
+                    "a = b;",
+                    "b = t;",
+                    "console.log(a, b);"
+                ],
+                "explanation": "Guarde a antes de sobrescrever."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A troca deveria funcionar. Qual linha tem o erro?",
+                "lines": [
+                    "let v = [8, 3];",
+                    "let t = v[0];",
+                    "v[0] = v[1];",
+                    "v[1] = v[0];",
+                    "console.log(v);"
+                ],
+                "bug": 4,
+                "fix": "v[1] = t;",
+                "explanation": "O valor antigo de v[0] está em t."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a passada da bolha, em ordem crescente.",
+                "template": "let v = [3, 1, 2];\nfor (let i = 0; i < v.length - ___; i++) {\n  if (v[i] ___ v[i + 1]) [v[i], v[i + 1]] = [v[i + 1], v[i]];\n}\nconsole.log(v);",
+                "blanks": ["1", ">"],
+                "extra": ["0", "<"],
+                "explanation": "Compara cada item com o vizinho seguinte."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let v = [2, 7, 5];\nif (v[1] > v[2]) [v[1], v[2]] = [v[2], v[1]];\nconsole.log(v);",
+                "options": ["[2,5,7]", "[2,7,5]", "[7,2,5]", "[5,7,2]"],
+                "explanation": "7 é maior que 5, então trocam."
+            }
+        ]
+    },
+    {
+        "id": "ordenacao-3",
+        "intro": "Na seleção, procuramos o menor do que falta e o colocamos na próxima posição.",
+        "theory": [
+            {
+                "title": "Achar o menor",
+                "text": "Guarde a posição do menor, não só o valor.",
+                "code": "let v = [6, 2, 9];\nlet m = 0;\nfor (let i = 1; i < v.length; i++) {\n  if (v[i] < v[m]) m = i;\n}\nconsole.log(m);",
+                "output": "1"
+            },
+            {
+                "title": "Colocar no lugar",
+                "text": "Troque o menor com o primeiro da parte ainda desordenada.",
+                "code": "let v = [6, 2, 9];\n[v[0], v[1]] = [v[1], v[0]];\nconsole.log(v);",
+                "output": "[2,6,9]"
+            },
+            {
+                "title": "Repetir",
+                "text": "O laço de fora avança a posição; o de dentro procura o menor do restante."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Na primeira volta da seleção em [7, 4, 1, 3], qual troca acontece?",
+                "options": ["7 com 1", "7 com 4", "7 com 3", "4 com 1"],
+                "explanation": "O menor, 1, vai para a primeira posição."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene os passos da ordenação por seleção, começando pela primeira posição.",
+                "items": [
+                    "Começar na primeira posição",
+                    "Procurar o menor do trecho que falta",
+                    "Trocar o menor com o item da posição atual",
+                    "Avançar para a posição seguinte e repetir"
+                ],
+                "explanation": "Cada volta fixa um item."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a ordenação por seleção.",
+                "template": "let v = [3, 2, 1];\nfor (let i = 0; i < v.length; i++) {\n  let m = i;\n  for (let j = i + 1; j < v.length; j++) if (v[j] < v[m]) m = ___;\n  [v[i], v[___]] = [v[m], v[i]];\n}\nconsole.log(v);",
+                "blanks": ["j", "m"],
+                "extra": ["i", "v"],
+                "explanation": "m guarda a posição do menor visto."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let v = [9, 5, 8];\nlet m = 0;\nfor (let i = 1; i < 3; i++) if (v[i] < v[m]) m = i;\nconsole.log(m);",
+                "options": ["1", "5", "0", "2"],
+                "explanation": "O menor é 5, na posição 1."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O código deveria achar a posição do menor. Qual linha tem o erro?",
+                "lines": [
+                    "let v = [4, 8, 2];",
+                    "let m = 0;",
+                    "for (let i = 1; i < v.length; i++) {",
+                    "  if (v[i] > v[m]) m = i;",
+                    "}",
+                    "console.log(m);"
+                ],
+                "bug": 4,
+                "fix": "  if (v[i] < v[m]) m = i;",
+                "explanation": "Com >, ele acha o maior."
+            }
+        ]
+    },
+    {
+        "id": "ordenacao-desafio",
+        "intro": "Desafio do módulo: sort, bolha e seleção.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "sort precisa de comparador para números. Bolha troca vizinhos e seleção busca o menor."
+            },
+            {
+                "title": "Os três primeiros",
+                "text": "Ordene em ordem decrescente e pegue o começo com slice.",
+                "code": "let p = [40, 90, 70, 80];\np.sort((a, b) => b - a);\nconsole.log(p.slice(0, 3));",
+                "output": "[90,80,70]"
+            },
+            {
+                "title": "Cópia",
+                "text": "sort altera a própria lista. Para preservar a original, ordene uma cópia feita com [...v].",
+                "code": "let v = [2, 1];\nlet c = [...v].sort((a, b) => a - b);\nconsole.log(v, c);",
+                "output": "[2,1] [1,2]"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let v = [3, 1, 2];\nlet c = [...v].sort((a, b) => a - b);\nconsole.log(v[0]);",
+                "options": ["3", "1", "2", "undefined"],
+                "explanation": "A original não foi alterada."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let v = [5, 30, 12];\nv.sort((a, b) => b - a);\nconsole.log(v[1]);",
+                "options": ["12", "30", "5", "1"],
+                "explanation": "Em ordem decrescente: 30, 12, 5."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para mostrar os dois maiores.",
+                "template": "let n = [7, 2, 9, 4];\nn.sort((a, b) => ___ - ___);\nconsole.log(n.slice(0, 2));",
+                "blanks": ["b", "a"],
+                "extra": ["n", "2"],
+                "explanation": "Ordem decrescente e depois os dois primeiros."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para mostrar o campeão.",
+                "items": [
+                    "let t = [{ n: 'Lu', p: 5 }, { n: 'Gil', p: 8 }];",
+                    "t.sort((a, b) => b.p - a.p);",
+                    "console.log(t[0].n);"
+                ],
+                "explanation": "Criar, ordenar e mostrar o primeiro."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A bolha deveria ordenar em ordem crescente. Qual linha tem o erro?",
+                "lines": [
+                    "let v = [2, 3, 1];",
+                    "for (let p = 0; p < 2; p++) {",
+                    "  for (let i = 0; i < 2; i++) {",
+                    "    if (v[i] < v[i + 1]) [v[i], v[i + 1]] = [v[i + 1], v[i]];",
+                    "  }",
+                    "}",
+                    "console.log(v);"
+                ],
+                "bug": 4,
+                "fix": "    if (v[i] > v[i + 1]) [v[i], v[i + 1]] = [v[i + 1], v[i]];",
+                "explanation": "Troque quando o da esquerda for maior."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o nome à ideia.",
+                "pairs": [
+                    {
+                        "left": "Bolha",
+                        "right": "Trocar vizinhos fora de ordem"
+                    },
+                    {
+                        "left": "Seleção",
+                        "right": "Buscar o menor e colocar no lugar"
+                    },
+                    {
+                        "left": "sort",
+                        "right": "Método pronto da linguagem"
+                    },
+                    {
+                        "left": "slice",
+                        "right": "Copiar um trecho"
+                    }
+                ],
+                "explanation": "Cada ferramenta resolve uma parte."
+            }
+        ]
+    }
+]

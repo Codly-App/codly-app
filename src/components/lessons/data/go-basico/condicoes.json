@@ -1,0 +1,298 @@
+[
+    {
+        "id": "condicoes-1",
+        "intro": "Com if, um bloco só é executado quando a condição é verdadeira.",
+        "theory": [
+            {
+                "title": "O if",
+                "text": "A condição vem depois do if, sem parênteses obrigatórios. As chaves são sempre obrigatórias.",
+                "code": "idade := 20\nif idade >= 18 {\n    fmt.Println(\"Maior\")\n}",
+                "output": "Maior"
+            },
+            {
+                "title": "O else",
+                "text": "O else cuida do caso em que a condição é falsa. Ele fica na mesma linha da chave que fecha o if.",
+                "code": "saldo := 0\nif saldo > 0 {\n    fmt.Println(\"Tem saldo\")\n} else {\n    fmt.Println(\"Sem saldo\")\n}",
+                "output": "Sem saldo"
+            },
+            {
+                "title": "Condição é bool",
+                "text": "A condição precisa ser verdadeira ou falsa. Go não aceita um número como condição.",
+                "code": "ligado := true\nif ligado {\n    fmt.Println(\"ON\")\n}",
+                "output": "ON"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "t := 12\nif t > 25 {\n    fmt.Println(\"Calor\")\n} else {\n    fmt.Println(\"Frio\")\n}",
+                "options": ["Frio", "Calor", "Frio e Calor", "Nada"],
+                "explanation": "12 não é maior que 25, então vale o else."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a decisão:",
+                "template": "___ nota >= 6 {\n    fmt.Println(\"Passou\")\n} ___ {\n    fmt.Println(\"Recuperação\")\n}",
+                "blanks": ["if", "else"],
+                "extra": ["for", "case"],
+                "explanation": "if testa a condição e else cobre o resto."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": ["x := 1", "if x {", "    fmt.Println(\"Sim\")", "}"],
+                "bug": 2,
+                "fix": "if x == 1 {",
+                "explanation": "A condição precisa ser um bool."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte o if com else.",
+                "items": [
+                    "if ok {",
+                    "fmt.Println(\"A\")",
+                    "} else {",
+                    "fmt.Println(\"B\")",
+                    "}"
+                ],
+                "explanation": "O else vem na mesma linha que fecha o bloco do if."
+            }
+        ]
+    },
+    {
+        "id": "condicoes-2",
+        "intro": "Quando há mais de dois caminhos, encadeie com else if.",
+        "theory": [
+            {
+                "title": "else if",
+                "text": "As condições são testadas de cima para baixo. Só o primeiro bloco verdadeiro é executado.",
+                "code": "n := 0\nif n > 0 {\n    fmt.Println(\"Positivo\")\n} else if n < 0 {\n    fmt.Println(\"Negativo\")\n} else {\n    fmt.Println(\"Zero\")\n}",
+                "output": "Zero"
+            },
+            {
+                "title": "A ordem importa",
+                "text": "Coloque as condições mais exigentes primeiro. Senão uma condição geral captura o caso antes."
+            },
+            {
+                "title": "if com declaração",
+                "text": "É possível declarar uma variável antes da condição. Ela só existe dentro do if e dos elses.",
+                "code": "if resto := 9 % 3; resto == 0 {\n    fmt.Println(\"Múltiplo de 3\")\n}",
+                "output": "Múltiplo de 3"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "n := 75\nif n >= 90 {\n    fmt.Println(\"A\")\n} else if n >= 70 {\n    fmt.Println(\"B\")\n} else {\n    fmt.Println(\"C\")\n}",
+                "options": ["B", "A", "A e B", "C"],
+                "explanation": "75 falha no primeiro teste e passa no segundo."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "v := 500\nif v > 0 {\n    fmt.Println(\"Positivo\")\n} else if v > 100 {\n    fmt.Println(\"Grande\")\n}",
+                "options": ["Positivo", "Grande", "Positivo e Grande", "Nada"],
+                "explanation": "A primeira condição verdadeira vence, mesmo que outra também seja."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para declarar d dentro do if:",
+                "template": "if d ___ n * 2___ d > 10 {\n    fmt.Println(d)\n}",
+                "blanks": [":=", ";"],
+                "extra": ["==", ","],
+                "explanation": "A declaração vem antes, separada da condição por ponto e vírgula."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Notas a partir de 9 deveriam mostrar Ótimo, mas mostram só Aprovado. Ache a primeira condição ampla demais.",
+                "lines": [
+                    "if nota >= 6 {",
+                    "    fmt.Println(\"Aprovado\")",
+                    "} else if nota >= 9 {",
+                    "    fmt.Println(\"Ótimo\")",
+                    "}"
+                ],
+                "bug": 1,
+                "fix": "if nota >= 6 && nota < 9 {",
+                "explanation": "Sem o limite, a primeira condição captura também as notas altas."
+            }
+        ]
+    },
+    {
+        "id": "condicoes-3",
+        "intro": "O switch compara um valor com várias opções de forma organizada.",
+        "theory": [
+            {
+                "title": "Estrutura",
+                "text": "Cada case é uma opção. Em Go não é preciso break: só o case escolhido é executado.",
+                "code": "dia := 2\nswitch dia {\ncase 1:\n    fmt.Println(\"Domingo\")\ncase 2:\n    fmt.Println(\"Segunda\")\n}",
+                "output": "Segunda"
+            },
+            {
+                "title": "default e listas",
+                "text": "default é executado quando nenhum case combina. Um case pode listar vários valores.",
+                "code": "letra := \"e\"\nswitch letra {\ncase \"a\", \"e\", \"i\", \"o\", \"u\":\n    fmt.Println(\"Vogal\")\ndefault:\n    fmt.Println(\"Consoante\")\n}",
+                "output": "Vogal"
+            },
+            {
+                "title": "switch sem valor",
+                "text": "Sem valor depois do switch, cada case tem sua própria condição.",
+                "code": "h := 15\nswitch {\ncase h < 12:\n    fmt.Println(\"Manhã\")\ncase h < 18:\n    fmt.Println(\"Tarde\")\n}",
+                "output": "Tarde"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "switch 2 {\ncase 1:\n    fmt.Println(\"um\")\ncase 2:\n    fmt.Println(\"dois\")\ncase 3:\n    fmt.Println(\"tres\")\n}",
+                "options": ["dois", "dois e tres", "um", "tres"],
+                "explanation": "Go não continua para o próximo case."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o switch:",
+                "template": "switch cor {\n___ \"verde\":\n    fmt.Println(\"Siga\")\n___:\n    fmt.Println(\"Pare\")\n}",
+                "blanks": ["case", "default"],
+                "extra": ["if", "else"],
+                "explanation": "case para a opção e default para as demais."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada parte ao que faz.",
+                "pairs": [
+                    {
+                        "left": "case 5:",
+                        "right": "Trata o valor 5"
+                    },
+                    {
+                        "left": "default:",
+                        "right": "Trata o que não combinou"
+                    },
+                    {
+                        "left": "case 6, 7:",
+                        "right": "Trata dois valores"
+                    },
+                    {
+                        "left": "switch {",
+                        "right": "Cada case tem uma condição"
+                    }
+                ],
+                "explanation": "Essas formas cobrem a maioria dos usos."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "switch nota {",
+                    "case 10:",
+                    "    fmt.Println(\"Ótimo\")",
+                    "case 10:",
+                    "    fmt.Println(\"Excelente\")",
+                    "}"
+                ],
+                "bug": 4,
+                "fix": "case 9:",
+                "explanation": "Não pode haver dois cases com a mesma constante."
+            }
+        ]
+    },
+    {
+        "id": "condicoes-desafio",
+        "intro": "Combine if, else if e switch.",
+        "theory": [
+            {
+                "title": "Qual usar",
+                "text": "O switch fica mais claro quando há muitas opções para o mesmo valor. O if é bom para poucas condições."
+            },
+            {
+                "title": "Condições combinadas",
+                "text": "Use && para exigir as duas coisas.",
+                "code": "idade, carta := 20, true\nif idade >= 18 && carta {\n    fmt.Println(\"Pode dirigir\")\n}",
+                "output": "Pode dirigir"
+            },
+            {
+                "title": "fallthrough",
+                "text": "Se você quiser que o próximo case também execute, escreva fallthrough. É raro, mas existe.",
+                "code": "switch 1 {\ncase 1:\n    fmt.Println(\"a\")\n    fallthrough\ncase 2:\n    fmt.Println(\"b\")\n}",
+                "output": "a\nb"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "switch 3 {\ncase 3:\n    fmt.Println(\"x\")\n    fallthrough\ncase 4:\n    fmt.Println(\"y\")\ncase 5:\n    fmt.Println(\"z\")\n}",
+                "options": ["x\ny", "x", "y", "x\ny\nz"],
+                "explanation": "O fallthrough passa apenas para o case seguinte."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quando um valor não combina com nenhum case e não há default, o que acontece?",
+                "options": [
+                    "O switch não executa nada",
+                    "O programa para com erro",
+                    "O primeiro case é executado",
+                    "O último case é executado"
+                ],
+                "explanation": "O programa segue depois do switch."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para exigir login e senha corretos:",
+                "template": "if login ___ \"ana\" ___ senha == \"123\" {\n    fmt.Println(\"Entrou\")\n}",
+                "blanks": ["==", "&&"],
+                "extra": ["=", "||"],
+                "explanation": "Os dois testes precisam ser verdadeiros."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Deveria mostrar Alto quando pontos passa de 10. Ache o erro.",
+                "lines": [
+                    "if pontos < 10 {",
+                    "    fmt.Println(\"Alto\")",
+                    "} else {",
+                    "    fmt.Println(\"Baixo\")",
+                    "}"
+                ],
+                "bug": 1,
+                "fix": "if pontos > 10 {",
+                "explanation": "O sinal da comparação estava invertido."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte o switch que trata o zero.",
+                "items": [
+                    "switch n {",
+                    "case 0:",
+                    "fmt.Println(\"zero\")",
+                    "default:",
+                    "fmt.Println(\"outro\")",
+                    "}"
+                ],
+                "explanation": "O case vem antes do seu comando, e o default foi escrito por último."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue a situação à saída do switch sem valor, com case n < 0, case n == 0 e default.",
+                "pairs": [
+                    {
+                        "left": "n = -5",
+                        "right": "Primeiro case"
+                    },
+                    {
+                        "left": "n = 0",
+                        "right": "Segundo case"
+                    },
+                    {
+                        "left": "n = 8",
+                        "right": "default"
+                    }
+                ],
+                "explanation": "Cada valor cai na primeira condição verdadeira."
+            }
+        ]
+    }
+]

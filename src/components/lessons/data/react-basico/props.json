@@ -1,0 +1,300 @@
+[
+    {
+        "id": "props-1",
+        "intro": "Props são os dados que o pai entrega ao filho, como os argumentos de uma função.",
+        "theory": [
+            {
+                "title": "Atributos viram props",
+                "text": "O que você escreve como atributo chega ao componente dentro de um objeto, o primeiro parâmetro da função.",
+                "code": "function Ola(props) {\n  return <p>Olá, {props.nome}</p>;\n}\n\n<Ola nome=\"Bia\" />"
+            },
+            {
+                "title": "Textos e outros valores",
+                "text": "Textos podem usar aspas. Números, booleanos, objetos e funções vão entre chaves.",
+                "code": "<Produto nome=\"Caneta\" preco={2.5} emEstoque={true} />"
+            },
+            {
+                "title": "Somente leitura",
+                "text": "Um componente nunca deve alterar as próprias props. Elas pertencem ao pai, e o filho apenas as lê."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "function Curso(props) {\n  return <p>Curso: {props.nome}</p>;\n}\n<Curso nome=\"React\" />",
+                "options": [
+                    "Curso: React",
+                    "Curso: nome",
+                    "Curso: {props.nome}",
+                    "Nada"
+                ],
+                "explanation": "props.nome vale o texto passado pelo pai."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Como passar o número 10 como prop?",
+                "options": [
+                    "idade={10}",
+                    "idade=\"10\"",
+                    "idade=(10)",
+                    "idade:10"
+                ],
+                "explanation": "Com aspas, o valor seria o texto \"10\"."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha que altera o que não deveria.",
+                "lines": [
+                    "function Preco(props) {",
+                    "  return <b>{props.valor++}</b>;",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "  return <b>{props.valor + 1}</b>;",
+                "explanation": "Props são somente leitura; ++ tentaria alterar o valor recebido."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o componente e o uso:",
+                "template": "function Tag(___) {\n  return <span>{props.___}</span>;\n}\n\n<Tag texto=\"Novo\" />",
+                "blanks": ["props", "texto"],
+                "extra": ["state", "Novo"],
+                "explanation": "O nome da prop é o mesmo do atributo."
+            }
+        ]
+    },
+    {
+        "id": "props-2",
+        "intro": "Desestruturar as props deixa o código mais curto e permite valores padrão.",
+        "theory": [
+            {
+                "title": "Desestruturação",
+                "text": "Em vez de receber props, abra as chaves no parâmetro e escolha o que precisa.",
+                "code": "function Ola({ nome, idade }) {\n  return <p>{nome}, {idade}</p>;\n}"
+            },
+            {
+                "title": "Valor padrão",
+                "text": "Use = para definir o que vale quando a prop não é passada.",
+                "code": "function Botao({ texto = \"Enviar\" }) {\n  return <button>{texto}</button>;\n}"
+            },
+            {
+                "title": "Repassando tudo",
+                "text": "O operador ... entrega todas as propriedades de um objeto como props.",
+                "code": "const dados = { nome: \"Ana\", idade: 20 };\nreturn <Ola {...dados} />;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que o botão mostra com <Botao />?",
+                "code": "function Botao({ texto = \"Enviar\" }) {\n  return <button>{texto}</button>;\n}",
+                "options": ["Enviar", "undefined", "texto", "Nada"],
+                "explanation": "Sem a prop, vale o padrão."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete com desestruturação e padrão:",
+                "template": "function Nivel(___ valor ___ 1 }) {\n  return <p>Nível {valor}</p>;\n}",
+                "blanks": ["{", "="],
+                "extra": ["(", ":"],
+                "explanation": "Dentro das chaves, = define o valor padrão."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "function Autor({ nome }) {",
+                    "  return <p>{props.nome}</p>;",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "  return <p>{nome}</p>;",
+                "explanation": "Com desestruturação, a variável props não existe."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que <Ola {...dados} /> faz, se dados é { nome: \"Ana\" }?",
+                "options": [
+                    "Passa a prop nome com o valor Ana",
+                    "Passa uma prop chamada dados",
+                    "Copia o componente Ola",
+                    "Mostra o objeto como texto"
+                ],
+                "explanation": "O spread transforma cada propriedade em uma prop."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue a escrita ao efeito.",
+                "pairs": [
+                    {
+                        "left": "{ cor }",
+                        "right": "Lê a prop cor"
+                    },
+                    {
+                        "left": "{ cor = \"azul\" }",
+                        "right": "Usa azul se cor não vier"
+                    },
+                    {
+                        "left": "{...item}",
+                        "right": "Passa todas as propriedades"
+                    },
+                    {
+                        "left": "cor={cor}",
+                        "right": "Passa o valor de uma variável"
+                    }
+                ],
+                "explanation": "Essas formas aparecem em quase todo componente."
+            }
+        ]
+    },
+    {
+        "id": "props-3",
+        "intro": "Tudo que fica entre a abertura e o fechamento de um componente chega na prop children.",
+        "theory": [
+            {
+                "title": "Conteúdo entre as tags",
+                "text": "children permite criar caixas e molduras que recebem qualquer conteúdo.",
+                "code": "function Caixa({ children }) {\n  return <div className=\"caixa\">{children}</div>;\n}\n\n<Caixa>\n  <p>Olá</p>\n</Caixa>"
+            },
+            {
+                "title": "Onde o conteúdo aparece",
+                "text": "O filho decide o lugar. Se ele não usar {children}, o conteúdo passado não é mostrado."
+            },
+            {
+                "title": "Children com outras props",
+                "text": "children convive com as demais props.",
+                "code": "function Secao({ titulo, children }) {\n  return (\n    <section>\n      <h2>{titulo}</h2>\n      {children}\n    </section>\n  );\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é o valor de children aqui?",
+                "code": "<Botao>Salvar</Botao>",
+                "options": [
+                    "O texto Salvar",
+                    "O nome Botao",
+                    "Um objeto vazio",
+                    "undefined"
+                ],
+                "explanation": "O que está entre as tags vira children."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a moldura:",
+                "template": "function Moldura({ ___ }) {\n  return <figure>___</figure>;\n}",
+                "blanks": ["children", "{children}"],
+                "extra": ["props", "children()"],
+                "explanation": "A prop é recebida e mostrada entre chaves."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "function Box() {\n  return <div></div>;\n}\n<Box><p>Oi</p></Box>",
+                "options": [
+                    "Uma div vazia",
+                    "O parágrafo Oi",
+                    "Um erro",
+                    "O texto children"
+                ],
+                "explanation": "O componente ignora children, então nada é mostrado dentro dele."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o uso do componente.",
+                "items": [
+                    "<Secao titulo=\"Notas\">",
+                    "<ul>",
+                    "<li>Prova: 9</li>",
+                    "</ul>",
+                    "</Secao>"
+                ],
+                "explanation": "A lista fica entre as tags de Secao e vira children."
+            }
+        ]
+    },
+    {
+        "id": "props-desafio",
+        "intro": "Desafio: use props, padrões e children.",
+        "theory": [
+            {
+                "title": "Revisão: props",
+                "text": "O pai passa atributos e o filho os lê, sem alterar."
+            },
+            {
+                "title": "Revisão: padrões",
+                "text": "Desestruture no parâmetro e use = para o valor padrão."
+            },
+            {
+                "title": "Revisão: children",
+                "text": "O conteúdo entre as tags chega em children.",
+                "code": "function Card({ titulo = \"Sem título\", children }) {\n  return (\n    <article>\n      <h3>{titulo}</h3>\n      {children}\n    </article>\n  );\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que o h3 mostra?",
+                "code": "function Card({ titulo = \"Sem título\", children }) {\n  return <><h3>{titulo}</h3>{children}</>;\n}\n<Card>Texto</Card>",
+                "options": ["Sem título", "titulo", "undefined", "Texto"],
+                "explanation": "A prop titulo não foi passada."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "function Item({ nome, preco }) {",
+                    "  return <li>{nome}: {preco}</li>;",
+                    "}",
+                    "const x = <Item nome=\"Pão\" preco=(2) />;"
+                ],
+                "bug": 4,
+                "fix": "const x = <Item nome=\"Pão\" preco={2} />;",
+                "explanation": "Valores JavaScript vão entre chaves."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "function Alerta({ tipo ___ \"info\", ___ }) {\n  return <div className={tipo}>{children}</div>;\n}",
+                "blanks": ["=", "children"],
+                "extra": [":", "child"],
+                "explanation": "O padrão usa = e o conteúdo vem em children."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada uso ao valor recebido.",
+                "pairs": [
+                    {
+                        "left": "<A n=\"5\" />",
+                        "right": "O texto \"5\""
+                    },
+                    {
+                        "left": "<A n={5} />",
+                        "right": "O número 5"
+                    },
+                    {
+                        "left": "<A n />",
+                        "right": "O booleano true"
+                    },
+                    {
+                        "left": "<A n={[5]} />",
+                        "right": "Uma lista com o número 5"
+                    }
+                ],
+                "explanation": "Uma prop sem valor vale true."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quem pode mudar o valor de uma prop?",
+                "options": [
+                    "O pai, ao passar outro valor",
+                    "O filho, atribuindo à prop",
+                    "O CSS da página",
+                    "Ninguém, nunca muda"
+                ],
+                "explanation": "Os dados vêm de cima para baixo."
+            }
+        ]
+    }
+]

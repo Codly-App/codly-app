@@ -1,0 +1,345 @@
+[
+    {
+        "id": "acessibilidade-1",
+        "intro": "A primeira regra da acessibilidade é usar o elemento HTML certo. ARIA complementa quando o HTML não basta.",
+        "theory": [
+            {
+                "title": "HTML primeiro",
+                "text": "Um button já recebe foco e responde a Enter e Espaço. Uma div com clique não faz nada disso.",
+                "code": "<button type=\"button\">Fechar</button>"
+            },
+            {
+                "title": "Nome acessível",
+                "text": "Todo controle precisa de um nome. Se o botão tem só um ícone, use aria-label.",
+                "code": "<button aria-label=\"Fechar\">×</button>"
+            },
+            {
+                "title": "Estados",
+                "text": "aria-expanded informa se algo está aberto, aria-hidden esconde enfeites do leitor de tela.",
+                "code": "<button aria-expanded=\"false\">Menu</button>\n<span aria-hidden=\"true\">★</span>"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a melhor forma de criar um botão?",
+                "options": [
+                    "<button>",
+                    "<div class=\"botao\">",
+                    "<span role=\"button\">",
+                    "<a href=\"#\">"
+                ],
+                "explanation": "O button traz teclado e foco prontos."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Um botão só com ícone precisa de:",
+                "options": [
+                    "aria-label",
+                    "title na página",
+                    "class",
+                    "tabindex=\"-1\""
+                ],
+                "explanation": "Sem nome, o leitor de tela anuncia só \"botão\"."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o atributo à função.",
+                "pairs": [
+                    {
+                        "left": "aria-label",
+                        "right": "Dá um nome ao controle"
+                    },
+                    {
+                        "left": "aria-expanded",
+                        "right": "Diz se está aberto"
+                    },
+                    {
+                        "left": "aria-hidden",
+                        "right": "Esconde do leitor de tela"
+                    },
+                    {
+                        "left": "alt",
+                        "right": "Descreve a imagem"
+                    }
+                ],
+                "explanation": "Cada um resolve um problema."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha está errada para acessibilidade?",
+                "lines": [
+                    "<nav>",
+                    "  <a href=\"/\">Início</a>",
+                    "  <div onclick=\"sair()\">Sair</div>",
+                    "</nav>"
+                ],
+                "bug": 3,
+                "fix": "  <button onclick=\"sair()\">Sair</button>",
+                "explanation": "Uma div não recebe foco pelo teclado."
+            },
+            {
+                "kind": "page",
+                "prompt": "Troque o ×: o botão deve ter aria-label=\"Fechar\". Acrescente alt=\"Logo do Codly\" na img.",
+                "starter": "<img src=\"logo.png\">\n<button>×</button>",
+                "solution": "<img src=\"logo.png\" alt=\"Logo do Codly\">\n<button aria-label=\"Fechar\">×</button>",
+                "checks": [
+                    {
+                        "label": "Botão com nome",
+                        "selector": "button[aria-label=\"Fechar\"]"
+                    },
+                    {
+                        "label": "Imagem descrita",
+                        "selector": "img[alt=\"Logo do Codly\"]"
+                    }
+                ],
+                "hint": "São dois atributos.",
+                "explanation": "O leitor de tela passa a anunciar os dois corretamente."
+            }
+        ]
+    },
+    {
+        "id": "acessibilidade-2",
+        "intro": "Muita gente navega só com o teclado: Tab avança, Shift+Tab volta, Enter e Espaço ativam. O foco precisa ser visível e seguir uma ordem lógica.",
+        "theory": [
+            {
+                "title": "Ordem",
+                "text": "O Tab segue a ordem do HTML. tabindex=\"0\" inclui um elemento e -1 permite focar só por código. Evite valores positivos.",
+                "code": "<div tabindex=\"0\">...</div>"
+            },
+            {
+                "title": "Foco visível",
+                "text": "Use :focus-visible com um contorno bem contrastado.",
+                "code": ":focus-visible {\n  outline: 3px solid #7c3aed;\n  outline-offset: 2px;\n}"
+            },
+            {
+                "title": "Pular para o conteúdo",
+                "text": "Um link no começo leva direto ao main, sem passar por todo o menu.",
+                "code": "<a href=\"#conteudo\">Pular para o conteúdo</a>\n...\n<main id=\"conteudo\">"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual valor de tabindex deve ser evitado?",
+                "options": ["Um número positivo, como 5", "0", "-1", "Nenhum"],
+                "explanation": "Valores positivos bagunçam a ordem natural."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Para que serve o link \"Pular para o conteúdo\"?",
+                "options": [
+                    "Evitar passar por todo o menu",
+                    "Recarregar a página",
+                    "Mudar o idioma",
+                    "Aumentar a fonte"
+                ],
+                "explanation": "Ele leva o foco direto ao principal."
+            },
+            {
+                "kind": "code",
+                "prompt": "Crie um foco visível.",
+                "template": ":___ {\n  ___: 3px solid purple;\n}",
+                "blanks": ["focus-visible", "outline"],
+                "extra": ["hover", "shadow"],
+                "explanation": "outline não altera o tamanho do elemento."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a navegação por Tab neste HTML: um link no topo, depois um campo, um botão e um link no rodapé.",
+                "items": ["Link do topo", "Campo", "Botão", "Link do rodapé"],
+                "explanation": "A ordem do foco segue o HTML."
+            }
+        ]
+    },
+    {
+        "id": "acessibilidade-3",
+        "intro": "Texto precisa de contraste suficiente e a informação não pode depender só de cor. Às vezes um texto deve existir apenas para o leitor de tela.",
+        "theory": [
+            {
+                "title": "Contraste",
+                "text": "A meta comum (WCAG AA) é 4,5:1 para texto normal e 3:1 para texto grande.",
+                "code": "color: #1f2937;\nbackground: white;"
+            },
+            {
+                "title": "Não só cor",
+                "text": "Um erro marcado apenas em vermelho passa despercebido por quem não distingue a cor. Acrescente texto ou ícone com nome.",
+                "code": "<p>Erro: informe o e-mail</p>"
+            },
+            {
+                "title": "Só para leitor de tela",
+                "text": "display: none esconde de todos. Uma classe de texto oculto esconde só da visão.",
+                "code": ".so-leitor {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip-path: inset(50%);\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é o contraste mínimo (AA) para texto normal?",
+                "options": ["4,5:1", "2:1", "1:1", "10:1"],
+                "explanation": "Texto grande aceita 3:1."
+            },
+            {
+                "kind": "choice",
+                "prompt": "display: none faz o quê para o leitor de tela?",
+                "options": [
+                    "Esconde também dele",
+                    "Mantém a leitura",
+                    "Lê mais devagar",
+                    "Lê duas vezes"
+                ],
+                "explanation": "O elemento sai da árvore de acessibilidade."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o problema à solução.",
+                "pairs": [
+                    {
+                        "left": "Erro só em vermelho",
+                        "right": "Escrever a mensagem"
+                    },
+                    {
+                        "left": "Texto cinza claro",
+                        "right": "Aumentar o contraste"
+                    },
+                    {
+                        "left": "Campo sem rótulo",
+                        "right": "Usar label"
+                    },
+                    {
+                        "left": "Vídeo com fala",
+                        "right": "Adicionar legendas"
+                    }
+                ],
+                "explanation": "Ofereça mais de um caminho para a mesma informação."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O texto deve continuar disponível ao leitor de tela. Qual linha está errada?",
+                "lines": [
+                    ".so-leitor {",
+                    "  position: absolute;",
+                    "  display: none;",
+                    "  overflow: hidden;",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "  clip-path: inset(50%);",
+                "explanation": "display: none esconde também do leitor; o recorte esconde só da visão."
+            }
+        ]
+    },
+    {
+        "id": "acessibilidade-desafio",
+        "intro": "Semântica, teclado, foco e contraste em uma página.",
+        "theory": [
+            {
+                "title": "Revisão: HTML",
+                "text": "Elementos nativos primeiro, ARIA depois.",
+                "code": "<button>, <a href>, <label>"
+            },
+            {
+                "title": "Revisão: teclado",
+                "text": "Ordem do HTML, foco visível, sem tabindex positivo.",
+                "code": ":focus-visible { outline: 2px solid; }"
+            },
+            {
+                "title": "Revisão: leitura",
+                "text": "Contraste, alt, rótulos e idioma da página.",
+                "code": "<html lang=\"pt-BR\">"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual atributo informa o idioma ao leitor de tela?",
+                "options": ["lang", "language", "locale", "charset"],
+                "explanation": "lang ajuda na pronúncia correta."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual alt usar em uma imagem puramente decorativa?",
+                "options": [
+                    "alt=\"\"",
+                    "Sem o atributo alt",
+                    "alt=\"imagem\"",
+                    "alt=\"decorativa\""
+                ],
+                "explanation": "alt vazio faz o leitor ignorar a imagem."
+            },
+            {
+                "kind": "code",
+                "prompt": "Ligue o rótulo ao campo.",
+                "template": "<label ___=\"busca\">Buscar</label>\n<input ___=\"busca\" type=\"search\">",
+                "blanks": ["for", "id"],
+                "extra": ["name", "aria"],
+                "explanation": "O rótulo dá o nome acessível ao campo."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue a tag ao marco da página.",
+                "pairs": [
+                    {
+                        "left": "<main>",
+                        "right": "Conteúdo principal"
+                    },
+                    {
+                        "left": "<nav>",
+                        "right": "Navegação"
+                    },
+                    {
+                        "left": "<aside>",
+                        "right": "Conteúdo complementar"
+                    },
+                    {
+                        "left": "<footer>",
+                        "right": "Rodapé"
+                    }
+                ],
+                "explanation": "Leitores de tela permitem saltar entre marcos."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha está errada?",
+                "lines": [
+                    "<h1>Loja</h1>",
+                    "<h2>Ofertas</h2>",
+                    "<img src=\"tenis.png\">",
+                    "<button type=\"button\">Comprar</button>"
+                ],
+                "bug": 3,
+                "fix": "<img src=\"tenis.png\" alt=\"Tênis azul\">",
+                "explanation": "A imagem informativa precisa de alt."
+            },
+            {
+                "kind": "page",
+                "prompt": "Monte dentro do <main>: um <h1> com o texto Contato, um <label> com for=\"email\" e texto E-mail, um <input> com id email e type email, e um <button> com o texto Enviar.",
+                "starter": "<main>\n</main>",
+                "solution": "<main>\n  <h1>Contato</h1>\n  <label for=\"email\">E-mail</label>\n  <input id=\"email\" type=\"email\">\n  <button>Enviar</button>\n</main>",
+                "checks": [
+                    {
+                        "label": "Título",
+                        "selector": "main h1",
+                        "text": true
+                    },
+                    {
+                        "label": "Rótulo ligado",
+                        "selector": "main label[for=\"email\"]",
+                        "text": true
+                    },
+                    {
+                        "label": "Campo de e-mail",
+                        "selector": "main input#email[type=\"email\"]"
+                    },
+                    {
+                        "label": "Botão Enviar",
+                        "selector": "main button",
+                        "text": true
+                    }
+                ],
+                "hint": "O for é igual ao id.",
+                "explanation": "A página tem título, rótulo e controles nativos."
+            }
+        ]
+    }
+]

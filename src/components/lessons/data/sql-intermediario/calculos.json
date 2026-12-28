@@ -1,0 +1,290 @@
+[
+    {
+        "id": "calculos-1",
+        "intro": "O SELECT pode fazer contas com as colunas. O resultado vira uma coluna nova, sem alterar a tabela.",
+        "theory": [
+            {
+                "title": "Contas por linha",
+                "text": "A conta é feita em cada linha. Use AS para dar nome à coluna.",
+                "query": "SELECT titulo, preco * 2 AS dobro FROM cursos;"
+            },
+            {
+                "title": "Desconto",
+                "text": "Para tirar 10%, multiplique por 0.9.",
+                "query": "SELECT titulo, preco * 0.9 AS com_desconto FROM cursos;"
+            },
+            {
+                "title": "Filtrar pela conta",
+                "text": "No WHERE, repita a conta.",
+                "query": "SELECT titulo, preco FROM cursos WHERE preco * 0.9 > 100;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "A conta no SELECT altera os dados da tabela?",
+                "options": [
+                    "Não, muda só o resultado mostrado",
+                    "Sim, sempre",
+                    "Só se usar AS",
+                    "Só em colunas de preço"
+                ],
+                "explanation": "SELECT apenas lê."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para mostrar o preço com 20 reais a mais:",
+                "template": "SELECT titulo, preco ___ 20 ___ novo_preco FROM cursos;",
+                "blanks": ["+", "AS"],
+                "extra": ["*", "ON"],
+                "explanation": "AS dá nome à coluna calculada."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual o valor de total para o curso de preço 150?",
+                "code": "SELECT preco * 3 AS total FROM cursos;",
+                "options": ["450", "153", "150", "50"],
+                "explanation": "150 vezes 3 é 450."
+            },
+            {
+                "kind": "query",
+                "prompt": "Tabela cursos (id, titulo, preco). Mostre o titulo e o preço com 50% de desconto, numa coluna chamada metade.",
+                "dataset": "escola",
+                "starter": "",
+                "solution": "SELECT titulo, preco * 0.5 AS metade FROM cursos;",
+                "ordered": false,
+                "hint": "Multiplique preco por 0.5.",
+                "explanation": "A tabela continua com os preços originais."
+            }
+        ]
+    },
+    {
+        "id": "calculos-2",
+        "intro": "Dividir dois números inteiros dá um inteiro no SQLite. Para ter casas decimais, use um número com ponto. ROUND arredonda.",
+        "theory": [
+            {
+                "title": "Divisão inteira",
+                "text": "7 / 2 dá 3. Já 7 / 2.0 dá 3.5.",
+                "query": "SELECT 7 / 2 AS inteira, 7 / 2.0 AS decimal;"
+            },
+            {
+                "title": "ROUND",
+                "text": "ROUND(valor, casas) arredonda. Sem o segundo número, arredonda para inteiro.",
+                "query": "SELECT ROUND(10 / 3.0, 2) AS terco;"
+            },
+            {
+                "title": "Resto",
+                "text": "O operador % devolve o resto da divisão, bom para achar pares.",
+                "query": "SELECT nome, idade FROM alunos WHERE idade % 2 = 0;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Quanto é 9 / 2 no SQLite?",
+                "options": ["4", "4.5", "5", "1"],
+                "explanation": "Os dois são inteiros, então o resultado também é."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada conta ao resultado.",
+                "pairs": [
+                    {
+                        "left": "7 / 2",
+                        "right": "3"
+                    },
+                    {
+                        "left": "7 / 2.0",
+                        "right": "3.5"
+                    },
+                    {
+                        "left": "7 % 2",
+                        "right": "1"
+                    },
+                    {
+                        "left": "ROUND(2.6)",
+                        "right": "3.0"
+                    }
+                ],
+                "explanation": "No SQLite, ROUND devolve um número decimal."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para arredondar a média com 1 casa:",
+                "template": "SELECT ___(AVG(nota), ___) FROM matriculas;",
+                "blanks": ["ROUND", "1"],
+                "extra": ["SUM", "0"],
+                "explanation": "O segundo valor é o número de casas."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A ideia era obter 2.5. Qual linha está errada?",
+                "lines": ["SELECT", "5 / 2", "AS metade;"],
+                "bug": 2,
+                "fix": "5 / 2.0",
+                "explanation": "Um dos números precisa ter ponto."
+            },
+            {
+                "kind": "query",
+                "prompt": "Tabela matriculas (aluno_id, curso_id, nota, data). Mostre a média de todas as notas, arredondada com 2 casas.",
+                "dataset": "escola",
+                "starter": "",
+                "solution": "SELECT ROUND(AVG(nota), 2) FROM matriculas;",
+                "ordered": false,
+                "hint": "Coloque AVG(nota) dentro do ROUND.",
+                "explanation": "A média exata é 7.625, que vira 7.63."
+            }
+        ]
+    },
+    {
+        "id": "calculos-3",
+        "intro": "ORDER BY aceita mais de uma coluna. A segunda só desempata as linhas iguais na primeira.",
+        "theory": [
+            {
+                "title": "Desempate",
+                "text": "Ordena por cidade e, dentro da mesma cidade, por nome.",
+                "query": "SELECT cidade, nome FROM alunos ORDER BY cidade, nome;"
+            },
+            {
+                "title": "Direções diferentes",
+                "text": "Cada coluna tem sua própria direção. ASC é o padrão.",
+                "query": "SELECT nota, data FROM matriculas ORDER BY nota DESC, data ASC;"
+            },
+            {
+                "title": "Pelo apelido",
+                "text": "O ORDER BY pode usar o nome dado com AS.",
+                "query": "SELECT titulo, preco * 0.9 AS final FROM cursos ORDER BY final;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Em ORDER BY cidade, idade DESC, o que o DESC afeta?",
+                "options": [
+                    "Só a idade",
+                    "As duas colunas",
+                    "Só a cidade",
+                    "Nenhuma"
+                ],
+                "explanation": "A direção vale para a coluna ao lado dela."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte a consulta que ordena por cidade e depois por idade, da maior para a menor:",
+                "items": [
+                    "SELECT cidade, nome, idade",
+                    "FROM alunos",
+                    "ORDER BY cidade,",
+                    "idade DESC;"
+                ],
+                "explanation": "A primeira coluna do ORDER BY é a principal."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual aparece primeiro em ORDER BY preco DESC?",
+                "options": ["JavaScript", "Design", "SQL", "Python"],
+                "explanation": "JavaScript tem o maior preço: 150."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "SELECT nome, idade FROM alunos ___ cidade ASC, idade ___;",
+                "blanks": ["ORDER BY", "DESC"],
+                "extra": ["GROUP BY", "DOWN"],
+                "explanation": "DESC ordena do maior para o menor."
+            },
+            {
+                "kind": "query",
+                "prompt": "Tabela matriculas (aluno_id, curso_id, nota, data). Mostre curso_id, aluno_id e nota, ordenando por curso_id e, em cada curso, da maior nota para a menor. Em notas iguais, menor aluno_id primeiro.",
+                "dataset": "escola",
+                "starter": "",
+                "solution": "SELECT curso_id, aluno_id, nota FROM matriculas ORDER BY curso_id, nota DESC, aluno_id;",
+                "ordered": true,
+                "hint": "ORDER BY curso_id, nota DESC, aluno_id (para desempatar).",
+                "explanation": "Cada curso aparece junto, com as melhores notas primeiro."
+            }
+        ]
+    },
+    {
+        "id": "calculos-desafio",
+        "intro": "Use contas, arredondamento e ordenação juntos.",
+        "theory": [
+            {
+                "title": "Contas",
+                "text": "Operadores + - * / % funcionam com colunas.",
+                "query": "SELECT titulo, preco / 10 AS parcela FROM cursos;"
+            },
+            {
+                "title": "Arredondar",
+                "text": "ROUND deixa o relatório legível.",
+                "query": "SELECT titulo, ROUND(preco / 7, 2) AS parcela FROM cursos;"
+            },
+            {
+                "title": "Ordenar",
+                "text": "Ordene pelo apelido da conta.",
+                "query": "SELECT nome, idade + 10 AS futura FROM alunos ORDER BY futura DESC;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual conta dá o preço com 15% de aumento?",
+                "options": [
+                    "preco * 1.15",
+                    "preco + 15",
+                    "preco * 0.15",
+                    "preco / 1.15"
+                ],
+                "explanation": "1.15 é o valor inteiro mais 15%."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quanto é ROUND(8.456, 1)?",
+                "options": ["8.5", "8.4", "8.46", "8"],
+                "explanation": "Com uma casa, 8.456 vira 8.5."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para pegar só preços múltiplos de 50:",
+                "template": "SELECT titulo FROM cursos WHERE preco ___ 50 ___ 0;",
+                "blanks": ["%", "="],
+                "extra": ["/", ">"],
+                "explanation": "Resto zero indica múltiplo."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte a consulta:",
+                "items": [
+                    "SELECT titulo, preco * 2 AS dobro",
+                    "FROM cursos",
+                    "ORDER BY dobro DESC",
+                    "LIMIT 2;"
+                ],
+                "explanation": "Primeiro ordena, depois limita."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha está errada?",
+                "lines": [
+                    "SELECT titulo,",
+                    "ROUND(preco / 3.0, 2) AS terco",
+                    "FROM cursos",
+                    "ORDER BY terco DOWN;"
+                ],
+                "bug": 4,
+                "fix": "ORDER BY terco DESC;",
+                "explanation": "A ordem decrescente é DESC."
+            },
+            {
+                "kind": "query",
+                "prompt": "Tabela cursos (id, titulo, preco). Mostre titulo e a parcela (preco dividido por 3.0, com 2 casas, chamada parcela), da maior para a menor parcela.",
+                "dataset": "escola",
+                "starter": "",
+                "solution": "SELECT titulo, ROUND(preco / 3.0, 2) AS parcela FROM cursos ORDER BY parcela DESC;",
+                "ordered": true,
+                "hint": "ROUND(preco / 3.0, 2) e ORDER BY parcela DESC.",
+                "explanation": "Dividir por 3.0 garante as casas decimais."
+            }
+        ]
+    }
+]

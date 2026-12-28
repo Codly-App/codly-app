@@ -1,0 +1,295 @@
+[
+    {
+        "id": "variaveis-1",
+        "intro": "Uma variável é um espaço com nome onde o programa guarda um valor para usar depois.",
+        "theory": [
+            {
+                "title": "Usando var",
+                "text": "A palavra var cria uma variável. Depois do nome vem o tipo.",
+                "code": "var idade int = 20\nfmt.Println(idade)",
+                "output": "20"
+            },
+            {
+                "title": "A forma curta",
+                "text": "Dentro de funções, := declara a variável e descobre o tipo pelo valor.",
+                "code": "nome := \"Ana\"\nfmt.Println(nome)",
+                "output": "Ana"
+            },
+            {
+                "title": "Mudando o valor",
+                "text": "Depois de criada, a variável recebe novos valores com =. O tipo não muda.",
+                "code": "pontos := 5\npontos = 8\nfmt.Println(pontos)",
+                "output": "8"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual forma declara e já atribui o valor, sem escrever o tipo?",
+                "options": [
+                    "total := 10",
+                    "total = 10",
+                    "int total = 10",
+                    "total : 10"
+                ],
+                "explanation": "O := declara e atribui."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "x := 3\nx = 7\nfmt.Println(x)",
+                "options": ["7", "3", "37", "10"],
+                "explanation": "O segundo valor substitui o primeiro."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a declaração:",
+                "template": "___ cidade ___ = \"Recife\"",
+                "blanks": ["var", "string"],
+                "extra": ["func", "int"],
+                "explanation": "var, nome, tipo e valor."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "func main() {",
+                    "    preco := 10",
+                    "    preco := 12",
+                    "    fmt.Println(preco)",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "    preco = 12",
+                "explanation": "A variável já existe. Para mudar o valor usa-se =."
+            }
+        ]
+    },
+    {
+        "id": "variaveis-2",
+        "intro": "Cada valor tem um tipo. Os principais no começo são int, float64, string e bool.",
+        "theory": [
+            {
+                "title": "Números",
+                "text": "int guarda números inteiros e float64 guarda números com casas decimais. A casa decimal usa ponto.",
+                "code": "var alunos int = 30\nvar media float64 = 7.5"
+            },
+            {
+                "title": "Texto e lógico",
+                "text": "string guarda textos. bool guarda apenas true (verdadeiro) ou false (falso).",
+                "code": "nome := \"Rui\"\nativo := true\nfmt.Println(nome, ativo)",
+                "output": "Rui true"
+            },
+            {
+                "title": "Valor zero",
+                "text": "Uma variável declarada sem valor recebe o valor zero do tipo: 0 para números, \"\" para texto e false para bool.",
+                "code": "var n int\nvar ok bool\nfmt.Println(n, ok)",
+                "output": "0 false"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue o valor ao tipo.",
+                "pairs": [
+                    {
+                        "left": "42",
+                        "right": "int"
+                    },
+                    {
+                        "left": "3.14",
+                        "right": "float64"
+                    },
+                    {
+                        "left": "\"42\"",
+                        "right": "string"
+                    },
+                    {
+                        "left": "false",
+                        "right": "bool"
+                    }
+                ],
+                "explanation": "Aspas fazem o valor ser texto, mesmo que pareça número."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "var saldo int\nfmt.Println(saldo)",
+                "options": ["0", "nil", "vazio", "Erro de compilação"],
+                "explanation": "int sem valor começa em 0."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete com os tipos certos:",
+                "template": "var altura ___ = 1.72\nvar casado ___ = false",
+                "blanks": ["float64", "bool"],
+                "extra": ["int", "string"],
+                "explanation": "1.72 tem casas decimais e false é um valor lógico."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "nome := \"Bia\"",
+                    "var idade int = \"18\"",
+                    "fmt.Println(nome, idade)"
+                ],
+                "bug": 2,
+                "fix": "var idade int = 18",
+                "explanation": "\"18\" é texto e não pode ser guardado em um int."
+            }
+        ]
+    },
+    {
+        "id": "variaveis-3",
+        "intro": "Alguns valores nunca mudam. Outros precisam mudar de tipo para serem usados juntos.",
+        "theory": [
+            {
+                "title": "Constantes",
+                "text": "const cria um valor que não pode ser alterado depois.",
+                "code": "const diasNaSemana = 7\nfmt.Println(diasNaSemana)",
+                "output": "7"
+            },
+            {
+                "title": "Conversão de números",
+                "text": "Go não mistura tipos sozinho. Para somar int com float64, converta um deles.",
+                "code": "itens := 3\npreco := 2.5\nfmt.Println(float64(itens) * preco)",
+                "output": "7.5"
+            },
+            {
+                "title": "Cortando decimais",
+                "text": "Converter float64 para int descarta a parte decimal, sem arredondar.",
+                "code": "nota := 8.9\nfmt.Println(int(nota))",
+                "output": "8"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "v := 4.9\nfmt.Println(int(v))",
+                "options": ["4", "5", "4.9", "Erro de compilação"],
+                "explanation": "A conversão descarta a parte decimal."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Por que usar const?",
+                "options": [
+                    "Para um valor que não deve mudar",
+                    "Para um valor que muda a cada linha",
+                    "Para importar um pacote",
+                    "Para escrever na tela"
+                ],
+                "explanation": "Tentar alterar uma constante dá erro de compilação."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para a soma compilar:",
+                "template": "a := 2\nb := 1.5\ntotal := ___(a) + b",
+                "blanks": ["float64"],
+                "extra": ["int", "string"],
+                "explanation": "b é float64, então a também precisa ser."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O limite precisa mudar depois. Ache a linha a corrigir.",
+                "lines": [
+                    "const limite = 100",
+                    "fmt.Println(limite)",
+                    "limite = 200",
+                    "fmt.Println(limite)"
+                ],
+                "bug": 1,
+                "fix": "limite := 100",
+                "explanation": "Uma constante não pode receber outro valor. Para mudar, use uma variável."
+            }
+        ]
+    },
+    {
+        "id": "variaveis-desafio",
+        "intro": "Pratique declarações, tipos e conversões.",
+        "theory": [
+            {
+                "title": "Resumo das declarações",
+                "text": "var nome tipo cria com o valor zero. nome := valor cria já com valor. const cria um valor fixo."
+            },
+            {
+                "title": "Declarada e não usada",
+                "text": "Uma variável local declarada e nunca usada impede a compilação.",
+                "code": "func main() {\n    x := 1\n    fmt.Println(x)\n}",
+                "output": "1"
+            },
+            {
+                "title": "Várias de uma vez",
+                "text": "É possível declarar ou trocar várias variáveis na mesma linha.",
+                "code": "a, b := 1, 2\na, b = b, a\nfmt.Println(a, b)",
+                "output": "2 1"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "p, q := \"verde\", \"azul\"\np, q = q, p\nfmt.Println(p, q)",
+                "options": [
+                    "azul verde",
+                    "verde azul",
+                    "verde verde",
+                    "azul azul"
+                ],
+                "explanation": "A atribuição múltipla troca os valores."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Este programa não compila porque idade não é usada. Ache a linha que deveria usá-la.",
+                "lines": [
+                    "func main() {",
+                    "    nome := \"Lia\"",
+                    "    idade := 30",
+                    "    fmt.Println(nome)",
+                    "}"
+                ],
+                "bug": 4,
+                "fix": "    fmt.Println(nome, idade)",
+                "explanation": "Toda variável local declarada precisa ser usada."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para criar uma constante e uma variável curta:",
+                "template": "___ taxa = 0.1\nvalor ___ 200.0",
+                "blanks": ["const", ":="],
+                "extra": ["var", "=="],
+                "explanation": "const fixa o valor e := declara a variável."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para mostrar o total 15.",
+                "items": [
+                    "total := 10",
+                    "total = total + 5",
+                    "fmt.Println(total)"
+                ],
+                "explanation": "A variável precisa existir antes de ser alterada e mostrada."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o tipo ao seu valor zero.",
+                "pairs": [
+                    {
+                        "left": "int",
+                        "right": "0"
+                    },
+                    {
+                        "left": "string",
+                        "right": "\"\""
+                    },
+                    {
+                        "left": "bool",
+                        "right": "false"
+                    }
+                ],
+                "explanation": "Toda variável em Go começa com um valor definido."
+            }
+        ]
+    }
+]

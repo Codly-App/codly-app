@@ -1,0 +1,298 @@
+[
+    {
+        "id": "classes-1",
+        "intro": "Uma classe é um molde; um objeto é algo criado a partir dele.",
+        "theory": [
+            {
+                "title": "Declarar uma classe",
+                "text": "A classe reúne campos (dados) e métodos (ações).",
+                "code": "class Cachorro\n{\n    public string Nome = \"\";\n    public void Latir() => Console.WriteLine($\"{Nome}: au!\");\n}"
+            },
+            {
+                "title": "Criar objetos",
+                "text": "new cria um objeto. O ponto acessa seus membros. Em um arquivo, as classes vêm depois das instruções principais.",
+                "code": "var c = new Cachorro();\nc.Nome = \"Bidu\";\nc.Latir();",
+                "output": "Bidu: au!"
+            },
+            {
+                "title": "Referências",
+                "text": "Uma variável de classe guarda uma referência. Atribuí-la a outra não copia o objeto.",
+                "code": "var a = new Cachorro { Nome = \"Rex\" };\nvar b = a;\nb.Nome = \"Lola\";\nConsole.WriteLine(a.Nome);",
+                "output": "Lola"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada termo ao conceito.",
+                "pairs": [
+                    {
+                        "left": "Classe",
+                        "right": "Molde que define os membros"
+                    },
+                    {
+                        "left": "Objeto",
+                        "right": "Instância criada com new"
+                    },
+                    {
+                        "left": "Campo",
+                        "right": "Dado guardado no objeto"
+                    },
+                    {
+                        "left": "Método",
+                        "right": "Ação que o objeto executa"
+                    }
+                ],
+                "explanation": "Esses são os blocos da orientação a objetos."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para criar o objeto e chamar o método:",
+                "template": "var c = ___ Cachorro();\nc___Latir();",
+                "blanks": ["new", "."],
+                "extra": ["class", ":"],
+                "explanation": "new instancia e o ponto acessa membros."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída, com class Caixa { public int Valor; }?",
+                "code": "var x = new Caixa();\nx.Valor = 1;\nvar y = x;\ny.Valor = 9;\nConsole.WriteLine(x.Valor);",
+                "options": ["9", "1", "0", "10"],
+                "explanation": "x e y apontam para o mesmo objeto."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "var luz = new Lampada();",
+                    "luz.Acender();",
+                    "class Lampada",
+                    "{",
+                    "    void Acender() { }",
+                    "}"
+                ],
+                "bug": 5,
+                "fix": "    public void Acender() { }",
+                "explanation": "Sem public, o método é privado e não pode ser chamado de fora."
+            }
+        ]
+    },
+    {
+        "id": "classes-2",
+        "intro": "O construtor prepara o objeto no momento em que ele é criado.",
+        "theory": [
+            {
+                "title": "Declarar",
+                "text": "Ele tem o mesmo nome da classe e não tem tipo de retorno.",
+                "code": "class Conta\n{\n    public string Dono;\n    public Conta(string dono)\n    {\n        Dono = dono;\n    }\n}"
+            },
+            {
+                "title": "this",
+                "text": "this se refere ao objeto atual e ajuda quando o parâmetro tem o mesmo nome do campo.",
+                "code": "public Conta(string Dono)\n{\n    this.Dono = Dono;\n}"
+            },
+            {
+                "title": "Construtor primário",
+                "text": "No C# 12, os parâmetros podem vir logo após o nome da classe.",
+                "code": "var p = new Pessoa(\"Caio\");\nConsole.WriteLine(p.Apresentar());\n\nclass Pessoa(string nome)\n{\n    public string Apresentar() => $\"Sou {nome}\";\n}",
+                "output": "Sou Caio"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete o construtor:",
+                "template": "class Livro\n{\n    public string Titulo;\n    public ___(string titulo)\n    {\n        ___.Titulo = titulo;\n    }\n}",
+                "blanks": ["Livro", "this"],
+                "extra": ["void", "base"],
+                "explanation": "O construtor leva o nome da classe e this indica o objeto atual."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quando o construtor é executado?",
+                "options": [
+                    "Quando o objeto é criado com new",
+                    "Quando o programa termina",
+                    "Só quando um método é chamado",
+                    "Quando a classe é declarada"
+                ],
+                "explanation": "new reserva o objeto e chama o construtor."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "class Ponto",
+                    "{",
+                    "    public int X;",
+                    "    public void Ponto(int x) { X = x; }",
+                    "}"
+                ],
+                "bug": 4,
+                "fix": "    public Ponto(int x) { X = x; }",
+                "explanation": "Construtor não tem tipo de retorno, nem void."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que acontece em new Item() se a classe só declara public Item(string nome)?",
+                "options": [
+                    "Erro de compilação",
+                    "Cria o item com nome vazio",
+                    "Cria o item com nome null",
+                    "Ignora o construtor"
+                ],
+                "explanation": "Ao declarar um construtor, o padrão sem parâmetros deixa de ser gerado."
+            }
+        ]
+    },
+    {
+        "id": "classes-3",
+        "intro": "Propriedades controlam como os dados de um objeto são lidos e alterados.",
+        "theory": [
+            {
+                "title": "Propriedade automática",
+                "text": "get lê e set grava.",
+                "code": "class Produto\n{\n    public string Nome { get; set; } = \"\";\n}"
+            },
+            {
+                "title": "Restringir a escrita",
+                "text": "private set permite alterar só dentro da classe. init permite definir apenas na criação.",
+                "code": "public int Estoque { get; private set; }\npublic string Codigo { get; init; } = \"\";"
+            },
+            {
+                "title": "Validação e cálculo",
+                "text": "Uma propriedade pode ter lógica própria, ou só calcular um valor.",
+                "code": "private int idade;\npublic int Idade\n{\n    get => idade;\n    set => idade = value < 0 ? 0 : value;\n}\npublic bool Adulto => Idade >= 18;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada declaração ao efeito.",
+                "pairs": [
+                    {
+                        "left": "{ get; set; }",
+                        "right": "Leitura e escrita livres"
+                    },
+                    {
+                        "left": "{ get; private set; }",
+                        "right": "Só a própria classe altera"
+                    },
+                    {
+                        "left": "{ get; init; }",
+                        "right": "Definida apenas na criação"
+                    },
+                    {
+                        "left": "=> A * B",
+                        "right": "Valor calculado a cada leitura"
+                    }
+                ],
+                "explanation": "Cada forma controla o acesso de um jeito."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a propriedade que impede valores negativos:",
+                "template": "set => saldo = ___ < 0 ? 0 : ___;",
+                "blanks": ["value", "value"],
+                "extra": ["get", "set"],
+                "explanation": "Dentro do set, value é o valor recebido."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual linha não compila fora da classe, com public int Total { get; private set; }?",
+                "options": [
+                    "c.Total = 5;",
+                    "Console.WriteLine(c.Total);",
+                    "int t = c.Total;",
+                    "var soma = c.Total + 1;"
+                ],
+                "explanation": "O set é privado; a leitura continua pública."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "class Cubo",
+                    "{",
+                    "    public int Lado { get; set; }",
+                    "    public int Volume => Lado * Lado * Lado",
+                    "}"
+                ],
+                "bug": 4,
+                "fix": "    public int Volume => Lado * Lado * Lado;",
+                "explanation": "A propriedade com => termina em ponto e vírgula."
+            }
+        ]
+    },
+    {
+        "id": "classes-desafio",
+        "intro": "Desafio: monte classes bem definidas.",
+        "theory": [
+            {
+                "title": "Revisão: objetos",
+                "text": "new cria instâncias e variáveis guardam referências."
+            },
+            {
+                "title": "Revisão: construtor",
+                "text": "Mesmo nome da classe e sem retorno."
+            },
+            {
+                "title": "Revisão: propriedades",
+                "text": "get, set, private set e init controlam o acesso.",
+                "code": "public string Id { get; init; } = \"\";"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "order",
+                "prompt": "Ordene: criar o placar, marcar pontos e mostrar o total.",
+                "items": [
+                    "var p = new Placar();",
+                    "p.Marcar(3);",
+                    "Console.WriteLine(p.Pontos);",
+                    "class Placar { public int Pontos { get; private set; } public void Marcar(int n) => Pontos += n; }"
+                ],
+                "explanation": "O objeto precisa existir antes do uso, e a classe vem depois das instruções."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a propriedade só de criação:",
+                "template": "public int Ano { get; ___; }",
+                "blanks": ["init"],
+                "extra": ["set", "value"],
+                "explanation": "init só permite atribuir na criação do objeto."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída, se class Contador { public int N { get; private set; } public void Somar() => N++; }?",
+                "code": "var c = new Contador();\nc.Somar();\nc.Somar();\nConsole.WriteLine(c.N);",
+                "options": ["2", "0", "1", "3"],
+                "explanation": "Somar foi chamado duas vezes."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "var a = new Aluno();",
+                    "a.Nome = \"Bia\";",
+                    "Console.WriteLine(a.Nome);",
+                    "class Aluno { public string Nome { get; } = \"\"; }"
+                ],
+                "bug": 4,
+                "fix": "class Aluno { public string Nome { get; set; } = \"\"; }",
+                "explanation": "Sem set, a propriedade não pode receber valor fora do construtor."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Para que serve this dentro de um método?",
+                "options": [
+                    "Referir o objeto atual",
+                    "Criar um novo objeto",
+                    "Acessar a classe mãe",
+                    "Encerrar o método"
+                ],
+                "explanation": "this é o próprio objeto que recebeu a chamada."
+            }
+        ]
+    }
+]

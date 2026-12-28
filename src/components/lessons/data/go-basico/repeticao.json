@@ -1,0 +1,269 @@
+[
+    {
+        "id": "repeticao-1",
+        "intro": "Em Go, a única palavra para repetir é for.",
+        "theory": [
+            {
+                "title": "Três partes",
+                "text": "O for clássico tem início, condição e passo, separados por ponto e vírgula.",
+                "code": "for i := 1; i <= 3; i++ {\n    fmt.Println(i)\n}",
+                "output": "1\n2\n3"
+            },
+            {
+                "title": "A ordem de execução",
+                "text": "O início roda uma vez. Depois se repete: testa a condição, executa o bloco e faz o passo."
+            },
+            {
+                "title": "Acumulando",
+                "text": "Uma variável criada fora do laço pode somar valores a cada volta.",
+                "code": "soma := 0\nfor i := 1; i <= 4; i++ {\n    soma += i\n}\nfmt.Println(soma)",
+                "output": "10"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Quantas vezes o bloco roda?",
+                "code": "for i := 0; i < 5; i++ {\n}",
+                "options": ["5", "4", "6", "0"],
+                "explanation": "i vale 0, 1, 2, 3 e 4."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para contar de 1 a 10:",
+                "template": "___ i := 1; i ___ 10; i++ {\n    fmt.Println(i)\n}",
+                "blanks": ["for", "<="],
+                "extra": ["while", "<"],
+                "explanation": "Com <= o 10 também entra."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para somar de 1 a 3 e mostrar o total.",
+                "items": [
+                    "s := 0",
+                    "for i := 1; i <= 3; i++ {",
+                    "s += i",
+                    "}",
+                    "fmt.Println(s)"
+                ],
+                "explanation": "A soma é criada antes do laço e mostrada depois."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O laço deveria contar de 3 até 1. Ache o erro.",
+                "lines": [
+                    "for i := 3; i > 0; i++ {",
+                    "    fmt.Println(i)",
+                    "}"
+                ],
+                "bug": 1,
+                "fix": "for i := 3; i > 0; i-- {",
+                "explanation": "Somando, i nunca deixa de ser maior que 0."
+            }
+        ]
+    },
+    {
+        "id": "repeticao-2",
+        "intro": "O for também funciona só com a condição, como o enquanto de outras linguagens.",
+        "theory": [
+            {
+                "title": "Só a condição",
+                "text": "O bloco repete enquanto a condição for verdadeira.",
+                "code": "n := 8\nfor n > 1 {\n    n = n / 2\n}\nfmt.Println(n)",
+                "output": "1"
+            },
+            {
+                "title": "Laço sem fim",
+                "text": "Um for sem condição repete para sempre, até um break ou o fim da função."
+            },
+            {
+                "title": "Cuidado",
+                "text": "Algo dentro do laço precisa fazer a condição mudar. Senão o programa nunca termina.",
+                "code": "c := 3\nfor c > 0 {\n    fmt.Println(c)\n    c--\n}",
+                "output": "3\n2\n1"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "x := 2\nfor x < 10 {\n    x *= 2\n}\nfmt.Println(x)",
+                "options": ["16", "8", "10", "32"],
+                "explanation": "x dobra: 2, 4, 8, 16. Em 16 a condição x < 10 é falsa."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Como escrever um laço sem fim em Go?",
+                "options": ["for {", "while true {", "loop {", "repeat {"],
+                "explanation": "Go usa apenas for."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para o laço terminar:",
+                "template": "v := 5\nfor v > 0 {\n    v___\n}",
+                "blanks": ["--"],
+                "extra": ["++", "**"],
+                "explanation": "v precisa diminuir até chegar a 0."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Este laço nunca termina. Ache o erro.",
+                "lines": [
+                    "i := 0",
+                    "for i < 3 {",
+                    "    fmt.Println(i)",
+                    "    i = 0",
+                    "}"
+                ],
+                "bug": 4,
+                "fix": "    i++",
+                "explanation": "i precisa crescer para a condição ficar falsa."
+            }
+        ]
+    },
+    {
+        "id": "repeticao-3",
+        "intro": "break sai do laço, continue pula para a próxima volta e range percorre valores.",
+        "theory": [
+            {
+                "title": "break",
+                "text": "Encerra o laço imediatamente.",
+                "code": "for i := 1; i < 10; i++ {\n    if i == 3 {\n        break\n    }\n    fmt.Println(i)\n}",
+                "output": "1\n2"
+            },
+            {
+                "title": "continue",
+                "text": "Pula o restante da volta atual.",
+                "code": "for i := 1; i <= 3; i++ {\n    if i == 2 {\n        continue\n    }\n    fmt.Println(i)\n}",
+                "output": "1\n3"
+            },
+            {
+                "title": "range com número",
+                "text": "Desde o Go 1.22, range sobre um inteiro n conta de 0 até n-1.",
+                "code": "for i := range 3 {\n    fmt.Println(i)\n}",
+                "output": "0\n1\n2"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue o comando ao efeito.",
+                "pairs": [
+                    {
+                        "left": "break",
+                        "right": "Sai do laço"
+                    },
+                    {
+                        "left": "continue",
+                        "right": "Vai para a próxima volta"
+                    },
+                    {
+                        "left": "for range 4",
+                        "right": "Repete 4 vezes"
+                    },
+                    {
+                        "left": "for {",
+                        "right": "Repete sem condição"
+                    }
+                ],
+                "explanation": "Com eles você controla o fluxo do laço."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "for i := range 5 {\n    if i == 2 {\n        break\n    }\n    fmt.Println(i)\n}",
+                "options": ["0\n1", "0\n1\n2", "1\n2", "0\n1\n3"],
+                "explanation": "Quando i vale 2, o laço é encerrado antes de mostrar."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para mostrar só os ímpares:",
+                "template": "for i := 1; i <= 9; i++ {\n    if i%2 == 0 {\n        ___\n    }\n    fmt.Println(i)\n}",
+                "blanks": ["continue"],
+                "extra": ["break", "return"],
+                "explanation": "continue pula os pares sem encerrar o laço."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o último número mostrado?",
+                "code": "for i := range 5 {\n    fmt.Println(i)\n}",
+                "options": ["4", "5", "0", "6"],
+                "explanation": "range 5 vai de 0 a 4."
+            }
+        ]
+    },
+    {
+        "id": "repeticao-desafio",
+        "intro": "Resolva problemas usando laços e decisões juntos.",
+        "theory": [
+            {
+                "title": "Contando casos",
+                "text": "Um if dentro do for permite contar apenas o que interessa.",
+                "code": "pares := 0\nfor i := 1; i <= 10; i++ {\n    if i%2 == 0 {\n        pares++\n    }\n}\nfmt.Println(pares)",
+                "output": "5"
+            },
+            {
+                "title": "Laços aninhados",
+                "text": "Um laço dentro do outro repete o de dentro a cada volta do de fora.",
+                "code": "for i := range 2 {\n    for j := range 2 {\n        fmt.Println(i, j)\n    }\n}",
+                "output": "0 0\n0 1\n1 0\n1 1"
+            },
+            {
+                "title": "Desenhando",
+                "text": "Print sem quebra de linha ajuda a montar uma linha aos poucos.",
+                "code": "for range 4 {\n    fmt.Print(\"*\")\n}\nfmt.Println()",
+                "output": "****"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Quantas vezes aparece a letra x?",
+                "code": "for range 3 {\n    for range 2 {\n        fmt.Print(\"x\")\n    }\n}",
+                "options": ["6", "5", "3", "2"],
+                "explanation": "3 voltas externas vezes 2 internas."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "c := 0\nfor i := 1; i <= 10; i++ {\n    if i%3 == 0 {\n        c++\n    }\n}\nfmt.Println(c)",
+                "options": ["3", "9", "10", "4"],
+                "explanation": "Os múltiplos de 3 até 10 são 3, 6 e 9: três números."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para somar os números de 1 a 100:",
+                "template": "total := 0\nfor i := 1; i <= 100; i___ {\n    total ___ i\n}",
+                "blanks": ["++", "+="],
+                "extra": ["--", "="],
+                "explanation": "i avança de um em um e total acumula."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O fatorial de 4 deveria dar 24. Ache o erro.",
+                "lines": [
+                    "f := 0",
+                    "for i := 1; i <= 4; i++ {",
+                    "    f *= i",
+                    "}",
+                    "fmt.Println(f)"
+                ],
+                "bug": 1,
+                "fix": "f := 1",
+                "explanation": "Multiplicar a partir de 0 sempre dá 0."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para parar no primeiro múltiplo de 7.",
+                "items": [
+                    "n := 1",
+                    "for n%7 != 0 {",
+                    "n++",
+                    "}",
+                    "fmt.Println(n)"
+                ],
+                "explanation": "O laço avança até o resto ser zero e só então mostra."
+            }
+        ]
+    }
+]

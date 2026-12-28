@@ -1,0 +1,292 @@
+[
+    {
+        "id": "mapeados-1",
+        "intro": "Um tipo mapeado percorre chaves e define o tipo de cada uma.",
+        "theory": [
+            {
+                "title": "A sintaxe",
+                "text": "[K in keyof T] repete a definição para cada chave de T.",
+                "code": "type Flags<T> = {\n    [K in keyof T]: boolean;\n};\ntype F = Flags<{ a: string; b: number }>;\n// { a: boolean; b: boolean }"
+            },
+            {
+                "title": "Usando T[K]",
+                "text": "O tipo original pode ser envolvido ou transformado.",
+                "code": "type Nulavel<T> = {\n    [K in keyof T]: T[K] | null;\n};"
+            },
+            {
+                "title": "Sobre uma união",
+                "text": "Também é possível mapear uma união de textos. É assim que o Record funciona.",
+                "code": "type Meu<K extends string, V> = { [P in K]: V };\nconst m: Meu<\"x\" | \"y\", number> = { x: 1, y: 2 };"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete o tipo que transforma tudo em texto:",
+                "template": "type Texto<T> = {\n    [K ___ ___ T]: string;\n};",
+                "blanks": ["in", "keyof"],
+                "extra": ["of", "typeof"],
+                "explanation": "in percorre as chaves obtidas com keyof."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o resultado de G<{ n: number }>?",
+                "code": "type G<T> = { [K in keyof T]: () => T[K] };",
+                "options": [
+                    "{ n: () => number }",
+                    "{ n: number }",
+                    "() => number",
+                    "{ get: number }"
+                ],
+                "explanation": "Cada propriedade vira uma função que devolve o valor original."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "type Lista<T> = {",
+                    "    [K of keyof T]: T[K][];",
+                    "};"
+                ],
+                "bug": 2,
+                "fix": "    [K in keyof T]: T[K][];",
+                "explanation": "Tipos mapeados usam in."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual valor é válido para M?",
+                "code": "type M = { [P in \"a\" | \"b\"]: boolean };",
+                "options": [
+                    "{ a: true, b: false }",
+                    "{ a: true }",
+                    "{ a: 1, b: 2 }",
+                    "{ c: true }"
+                ],
+                "explanation": "As duas chaves são exigidas e os valores são boolean."
+            }
+        ]
+    },
+    {
+        "id": "mapeados-2",
+        "intro": "Em um tipo mapeado você pode adicionar ou remover readonly e ?.",
+        "theory": [
+            {
+                "title": "Adicionar",
+                "text": "Escrever readonly ou ? acrescenta o modificador.",
+                "code": "type MeuPartial<T> = { [K in keyof T]?: T[K] };\ntype MeuReadonly<T> = { readonly [K in keyof T]: T[K] };"
+            },
+            {
+                "title": "Remover",
+                "text": "O sinal - retira o modificador.",
+                "code": "type Mutavel<T> = { -readonly [K in keyof T]: T[K] };\ntype Completo<T> = { [K in keyof T]-?: T[K] };"
+            },
+            {
+                "title": "Preservação",
+                "text": "Ao mapear com [K in keyof T], os modificadores originais são mantidos, a menos que você os altere."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada escrita ao efeito.",
+                "pairs": [
+                    {
+                        "left": "readonly",
+                        "right": "Adiciona somente leitura"
+                    },
+                    {
+                        "left": "-readonly",
+                        "right": "Remove somente leitura"
+                    },
+                    {
+                        "left": "?",
+                        "right": "Torna opcional"
+                    },
+                    {
+                        "left": "-?",
+                        "right": "Torna obrigatória"
+                    }
+                ],
+                "explanation": "O sinal de menos remove o modificador."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o tipo que torna tudo editável e obrigatório:",
+                "template": "type Livre<T> = {\n    ___readonly [K in keyof T]___?: T[K];\n};",
+                "blanks": ["-", "-"],
+                "extra": ["+", "!"],
+                "explanation": "-readonly e -? removem os dois modificadores."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o resultado de V<{ readonly a?: number }>?",
+                "code": "type V<T> = { [K in keyof T]: T[K] };",
+                "options": [
+                    "{ readonly a?: number }",
+                    "{ a: number }",
+                    "{ a?: number }",
+                    "{ readonly a: number }"
+                ],
+                "explanation": "Sem alterar, os modificadores são preservados."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A ideia é recriar o Required. Encontre a linha com erro.",
+                "lines": [
+                    "type Obrigatorio<T> = {",
+                    "    [K in keyof T]!: T[K];",
+                    "};"
+                ],
+                "bug": 2,
+                "fix": "    [K in keyof T]-?: T[K];",
+                "explanation": "A opcionalidade é removida com -?."
+            }
+        ]
+    },
+    {
+        "id": "mapeados-3",
+        "intro": "Com as você muda o nome das chaves, usando template literal types.",
+        "theory": [
+            {
+                "title": "Template literal types",
+                "text": "Tipos de texto podem ser combinados, gerando todas as combinações.",
+                "code": "type Lado = \"top\" | \"left\";\ntype Css = `margin-${Lado}`; // \"margin-top\" | \"margin-left\""
+            },
+            {
+                "title": "Cláusula as",
+                "text": "Capitalize põe a primeira letra em maiúscula. string & K garante que a chave é texto.",
+                "code": "type Getters<T> = {\n    [K in keyof T as `get${Capitalize<string & K>}`]: () => T[K];\n};\ntype G = Getters<{ nome: string }>; // { getNome: () => string }"
+            },
+            {
+                "title": "Filtrando",
+                "text": "Remapear para never retira a chave.",
+                "code": "type SemId<T> = {\n    [K in keyof T as K extends \"id\" ? never : K]: T[K];\n};"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é o tipo E?",
+                "code": "type Ev = \"click\" | \"focus\";\ntype E = `on${Capitalize<Ev>}`;",
+                "options": [
+                    "\"onClick\" | \"onFocus\"",
+                    "\"onclick\" | \"onfocus\"",
+                    "\"on\" | \"click\" | \"focus\"",
+                    "string"
+                ],
+                "explanation": "Capitalize ajusta a primeira letra de cada membro."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o remapeamento:",
+                "template": "type Setters<T> = {\n    [K in keyof T ___ `set${___<string & K>}`]: (v: T[K]) => void;\n};",
+                "blanks": ["as", "Capitalize"],
+                "extra": ["is", "Uppercase"],
+                "explanation": "as renomeia a chave e Capitalize forma o camelCase."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que faz remapear uma chave para never?",
+                "options": [
+                    "Remove a propriedade",
+                    "Deixa a propriedade opcional",
+                    "Gera um erro",
+                    "Muda o valor para never"
+                ],
+                "explanation": "Chaves never são descartadas."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada expressão ao resultado.",
+                "pairs": [
+                    {
+                        "left": "Uppercase<\"ab\">",
+                        "right": "\"AB\""
+                    },
+                    {
+                        "left": "Capitalize<\"ab\">",
+                        "right": "\"Ab\""
+                    },
+                    {
+                        "left": "Uncapitalize<\"AB\">",
+                        "right": "\"aB\""
+                    },
+                    {
+                        "left": "Lowercase<\"AB\">",
+                        "right": "\"ab\""
+                    }
+                ],
+                "explanation": "São os utilitários de texto da linguagem."
+            }
+        ]
+    },
+    {
+        "id": "mapeados-desafio",
+        "intro": "Desafio: tipos mapeados completos.",
+        "theory": [
+            {
+                "title": "Revisão: mapear",
+                "text": "[K in keyof T]: ..."
+            },
+            {
+                "title": "Revisão: modificadores",
+                "text": "readonly, ?, -readonly e -?."
+            },
+            {
+                "title": "Revisão: chaves",
+                "text": "as renomeia e never filtra."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Quantos membros tem o tipo T?",
+                "code": "type T = `${\"a\" | \"b\"}-${\"x\" | \"y\"}`;",
+                "options": ["4", "2", "3", "1"],
+                "explanation": "Cada combinação das duas uniões gera um texto."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o tipo que mantém só as propriedades de texto:",
+                "template": "type SoTexto<T> = {\n    [K in keyof T as T[K] extends string ? K : ___]: T[K];\n};",
+                "blanks": ["never"],
+                "extra": ["null", "false"],
+                "explanation": "never descarta a chave."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "type Congelado<T> = {",
+                    "    readonly [K in T]: T[K];",
+                    "};"
+                ],
+                "bug": 2,
+                "fix": "    readonly [K in keyof T]: T[K];",
+                "explanation": "É preciso percorrer as chaves de T."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o tipo que gera um verificador para cada chave.",
+                "items": [
+                    "type Validadores<T> = {",
+                    "    [K in keyof T]: (valor: T[K]) => boolean;",
+                    "};"
+                ],
+                "explanation": "A cláusula mapeada fica entre as chaves."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o resultado de R<{ id: number; n: string }>?",
+                "code": "type R<T> = { [K in keyof T as Exclude<K, \"id\">]: T[K] };",
+                "options": [
+                    "{ n: string }",
+                    "{ id: number }",
+                    "{ id: never; n: string }",
+                    "{}"
+                ],
+                "explanation": "A chave id é remapeada para never e some."
+            }
+        ]
+    }
+]

@@ -1,0 +1,311 @@
+[
+    {
+        "id": "utilitarios-1",
+        "intro": "A biblioteca do TypeScript já traz transformações comuns.",
+        "theory": [
+            {
+                "title": "Partial",
+                "text": "Torna todas as propriedades opcionais. Ótimo para atualizações parciais.",
+                "code": "interface U { nome: string; idade: number; }\nfunction atualizar(u: U, m: Partial<U>): U {\n    return { ...u, ...m };\n}\nconsole.log(atualizar({ nome: \"A\", idade: 1 }, { idade: 2 }).idade);",
+                "output": "2"
+            },
+            {
+                "title": "Required",
+                "text": "Faz o contrário: todas passam a ser obrigatórias.",
+                "code": "type Opc = { a?: string };\ntype Obr = Required<Opc>; // { a: string }"
+            },
+            {
+                "title": "Readonly",
+                "text": "Impede a reatribuição das propriedades. É raso: objetos internos continuam alteráveis.",
+                "code": "const c: Readonly<{ itens: string[] }> = { itens: [] };\nc.itens.push(\"ok\");"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada utilitário ao efeito.",
+                "pairs": [
+                    {
+                        "left": "Partial<T>",
+                        "right": "Tudo opcional"
+                    },
+                    {
+                        "left": "Required<T>",
+                        "right": "Tudo obrigatório"
+                    },
+                    {
+                        "left": "Readonly<T>",
+                        "right": "Sem reatribuição"
+                    }
+                ],
+                "explanation": "Os três mudam os modificadores das propriedades."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a função de atualização:",
+                "template": "function salvar(id: number, dados: ___<Perfil>) {}\nsalvar(1, { bio: \"oi\" });",
+                "blanks": ["Partial"],
+                "extra": ["Required", "Readonly"],
+                "explanation": "Partial permite enviar apenas algumas propriedades."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "type T = Readonly<{ n: number; l: number[] }>;",
+                    "const t: T = { n: 1, l: [] };",
+                    "t.l.push(1);",
+                    "t.n = 2;"
+                ],
+                "bug": 4,
+                "fix": "t.l.push(2);",
+                "explanation": "n é somente leitura. O array interno ainda pode ser alterado."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual objeto é válido para Required<{ a?: number; b: string }>?",
+                "options": [
+                    "{ a: 1, b: \"x\" }",
+                    "{ b: \"x\" }",
+                    "{ a: 1 }",
+                    "{}"
+                ],
+                "explanation": "Required exige a e b."
+            }
+        ]
+    },
+    {
+        "id": "utilitarios-2",
+        "intro": "Selecione, remova ou monte propriedades.",
+        "theory": [
+            {
+                "title": "Pick e Omit",
+                "text": "Pick mantém as chaves indicadas e Omit remove.",
+                "code": "interface U { id: number; nome: string; senha: string; }\ntype Publico = Omit<U, \"senha\">;\ntype Resumo = Pick<U, \"id\" | \"nome\">;"
+            },
+            {
+                "title": "Record",
+                "text": "Record<K, V> cria um objeto com chaves K e valores V. Com uma união, todas as chaves são exigidas.",
+                "code": "type Cor = \"roxo\" | \"azul\";\nconst hex: Record<Cor, number> = { roxo: 1, azul: 2 };\nconsole.log(hex.azul);",
+                "output": "2"
+            },
+            {
+                "title": "Cuidado com Omit",
+                "text": "Os tipos somem só na checagem. O objeto em execução ainda pode ter a propriedade, então remova o dado de verdade antes de enviá-lo."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete os tipos derivados:",
+                "template": "type SemId = ___<Item, \"id\">;\ntype SoNome = ___<Item, \"nome\">;",
+                "blanks": ["Omit", "Pick"],
+                "extra": ["Partial", "Record"],
+                "explanation": "Omit remove e Pick seleciona."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "type N = \"um\" | \"dois\";",
+                    "const r: Record<N, number> = {",
+                    "    um: 1,",
+                    "    dois: \"2\",",
+                    "};"
+                ],
+                "bug": 4,
+                "fix": "    dois: 2,",
+                "explanation": "Os valores precisam ser number."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual tipo equivale a Pick<{ a: 1; b: 2; c: 3 }, \"a\" | \"c\">?",
+                "options": [
+                    "{ a: 1; c: 3 }",
+                    "{ b: 2 }",
+                    "{ a: 1; b: 2 }",
+                    "\"a\" | \"c\""
+                ],
+                "explanation": "Pick mantém apenas as chaves listadas."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Omit apaga a senha do objeto em execução?",
+                "options": [
+                    "Não, muda apenas o tipo",
+                    "Sim, remove a propriedade",
+                    "Sim, se o objeto for const",
+                    "Sim, troca o valor por undefined"
+                ],
+                "explanation": "Tipos não alteram dados."
+            }
+        ]
+    },
+    {
+        "id": "utilitarios-3",
+        "intro": "Outros utilitários trabalham com uniões e funções.",
+        "theory": [
+            {
+                "title": "Exclude, Extract e NonNullable",
+                "text": "Removem ou selecionam membros de uma união.",
+                "code": "type L = \"a\" | \"b\" | \"c\";\ntype X = Exclude<L, \"a\">; // \"b\" | \"c\"\ntype Y = Extract<L, \"a\" | \"z\">; // \"a\"\ntype Z = NonNullable<string | null>; // string"
+            },
+            {
+                "title": "ReturnType e Parameters",
+                "text": "Extraem o retorno e os parâmetros de um tipo de função.",
+                "code": "const criar = (nome: string, n: number) => ({ nome, n });\ntype R = ReturnType<typeof criar>; // { nome: string; n: number }\ntype A = Parameters<typeof criar>; // [nome: string, n: number]"
+            },
+            {
+                "title": "Awaited",
+                "text": "Obtém o valor de uma Promise, mesmo aninhada.",
+                "code": "type V = Awaited<Promise<Promise<number>>>; // number"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é o tipo R?",
+                "code": "type S = \"novo\" | \"pago\";\ntype R = Exclude<S, \"novo\">;",
+                "options": [
+                    "\"pago\"",
+                    "\"novo\" | \"pago\"",
+                    "never",
+                    "\"novo\""
+                ],
+                "explanation": "Exclude remove o membro indicado."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para obter o tipo do que a função devolve:",
+                "template": "function cfg() { return { porta: 80 }; }\ntype Cfg = ___<___ cfg>;",
+                "blanks": ["ReturnType", "typeof"],
+                "extra": ["Parameters", "keyof"],
+                "explanation": "ReturnType recebe o tipo da função, obtido com typeof."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada expressão ao resultado.",
+                "pairs": [
+                    {
+                        "left": "NonNullable<number | undefined>",
+                        "right": "number"
+                    },
+                    {
+                        "left": "Extract<string | boolean, boolean>",
+                        "right": "boolean"
+                    },
+                    {
+                        "left": "Awaited<Promise<string>>",
+                        "right": "string"
+                    },
+                    {
+                        "left": "Parameters<(a: number) => void>",
+                        "right": "[a: number]"
+                    }
+                ],
+                "explanation": "Cada utilitário extrai uma parte do tipo."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "type T = \"x\" | \"y\" | \"z\";",
+                    "type U = Exclude<T, \"z\">;",
+                    "const a: U = \"x\";",
+                    "const b: U = \"z\";"
+                ],
+                "bug": 4,
+                "fix": "const b: U = \"y\";",
+                "explanation": "z foi excluído de U."
+            }
+        ]
+    },
+    {
+        "id": "utilitarios-desafio",
+        "intro": "Desafio: combinando utilitários.",
+        "theory": [
+            {
+                "title": "Revisão: modificadores",
+                "text": "Partial, Required e Readonly."
+            },
+            {
+                "title": "Revisão: propriedades",
+                "text": "Pick, Omit e Record."
+            },
+            {
+                "title": "Revisão: uniões e funções",
+                "text": "Exclude, Extract, ReturnType, Parameters e Awaited.",
+                "code": "interface T { id: number; titulo: string; feito: boolean; }\ntype Novo = Omit<T, \"id\">;\ntype Edicao = Partial<Novo>;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual objeto é válido para Partial<Omit<T, \"id\">>?",
+                "code": "type T = { id: number; nome: string };",
+                "options": [
+                    "{}",
+                    "{ id: 1 }",
+                    "{ id: 1, nome: \"a\" }",
+                    "null"
+                ],
+                "explanation": "Sem id e com o resto opcional, o objeto vazio é válido."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete: um placar com um número para cada time.",
+                "template": "type Time = \"a\" | \"b\";\nconst placar: ___<Time, ___> = { a: 0, b: 0 };",
+                "blanks": ["Record", "number"],
+                "extra": ["Pick", "string"],
+                "explanation": "Record mapeia cada chave a um valor."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o tipo D?",
+                "code": "async function f() { return { ok: true }; }\ntype D = Awaited<ReturnType<typeof f>>;",
+                "options": [
+                    "{ ok: boolean }",
+                    "Promise<{ ok: boolean }>",
+                    "boolean",
+                    "() => boolean"
+                ],
+                "explanation": "ReturnType dá a Promise e Awaited extrai o valor."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada necessidade ao utilitário.",
+                "pairs": [
+                    {
+                        "left": "Esconder um campo no tipo",
+                        "right": "Omit"
+                    },
+                    {
+                        "left": "Editar só alguns campos",
+                        "right": "Partial"
+                    },
+                    {
+                        "left": "Tirar null de uma união",
+                        "right": "NonNullable"
+                    },
+                    {
+                        "left": "Listar os argumentos",
+                        "right": "Parameters"
+                    }
+                ],
+                "explanation": "Cada utilitário resolve um problema comum."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "type P = { a: number; b: number };",
+                    "type Q = Pick<P, \"a\">;",
+                    "const q: Q = { a: 1, b: 2 };"
+                ],
+                "bug": 3,
+                "fix": "const q: Q = { a: 1 };",
+                "explanation": "Q não tem a propriedade b."
+            }
+        ]
+    }
+]

@@ -1,0 +1,272 @@
+[
+    {
+        "id": "structs-1",
+        "intro": "Uma struct junta valores de tipos diferentes em um só tipo.",
+        "theory": [
+            {
+                "title": "Definição",
+                "text": "Os itens são chamados de membros. A definição termina com ponto e vírgula.",
+                "code": "struct Aluno {\n    char nome[30];\n    int idade;\n};"
+            },
+            {
+                "title": "Variável",
+                "text": "Inicialize entre chaves e acesse com o ponto.",
+                "code": "struct Aluno a = {\"Lia\", 19};\nprintf(\"%s %d\\n\", a.nome, a.idade);",
+                "output": "Lia 19"
+            },
+            {
+                "title": "typedef",
+                "text": "Cria um nome mais curto para o tipo.",
+                "code": "typedef struct {\n    int x;\n    int y;\n} Ponto;\n\nPonto p = {1, 2};"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Como se acessa o membro idade da variável a?",
+                "options": ["a.idade", "a->idade", "a:idade", "idade.a"],
+                "explanation": "Com a variável em si, usa-se o ponto."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a definição:",
+                "template": "___ Livro {\n    char titulo[50];\n    int paginas;\n}___",
+                "blanks": ["struct", ";"],
+                "extra": ["class", ":"],
+                "explanation": "struct define o tipo, encerrado com ponto e vírgula."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["3 10", "10 10", "3 3", "4 10"],
+                "code": "typedef struct { int x, y; } Ponto;\n\nPonto a = {3, 4};\nPonto b = a;\nb.x = 10;\nprintf(\"%d %d\", a.x, b.x);",
+                "explanation": "A atribuição copia a struct inteira."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "struct Item {",
+                    "    char nome[10];",
+                    "    int qtd;",
+                    "};",
+                    "struct Item i = {\"cabo\", 2};",
+                    "printf(\"%d\", i->qtd);"
+                ],
+                "bug": 6,
+                "fix": "printf(\"%d\", i.qtd);",
+                "explanation": "i não é um ponteiro, então usa-se o ponto."
+            }
+        ]
+    },
+    {
+        "id": "structs-2",
+        "intro": "Com um ponteiro para struct, a seta -> acessa os membros.",
+        "theory": [
+            {
+                "title": "A seta",
+                "text": "p->idade é o mesmo que (*p).idade.",
+                "code": "struct Conta { int saldo; };\nstruct Conta c = {100};\nstruct Conta *p = &c;\np->saldo += 50;\nprintf(\"%d\\n\", c.saldo);",
+                "output": "150"
+            },
+            {
+                "title": "Em funções",
+                "text": "Passar o ponteiro evita copiar a struct e permite alterá-la."
+            },
+            {
+                "title": "const",
+                "text": "Se a função só lê, use const para evitar mudanças por engano.",
+                "code": "void ver(const struct Conta *c) {\n    printf(\"%d\\n\", c->saldo);\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que p->x equivale?",
+                "options": ["(*p).x", "*p.x", "&p.x", "p.x"],
+                "explanation": "Primeiro desreferencia p e depois acessa o membro."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a função que faz aniversário:",
+                "template": "void aniversario(struct Aluno ___a) {\n    a___idade++;\n}",
+                "blanks": ["*", "->"],
+                "extra": ["&", "."],
+                "explanation": "O parâmetro é um ponteiro e a seta acessa o membro."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para alterar uma struct por ponteiro.",
+                "items": [
+                    "struct Conta c = {10};",
+                    "struct Conta *p = &c;",
+                    "p->saldo = 30;",
+                    "printf(\"%d\\n\", c.saldo);"
+                ],
+                "explanation": "Cria, aponta, altera e mostra."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro. A função deve alterar o original.",
+                "lines": [
+                    "void pagar(struct Conta c, int v) {",
+                    "    c->saldo -= v;",
+                    "}"
+                ],
+                "bug": 1,
+                "fix": "void pagar(struct Conta *c, int v) {",
+                "explanation": "Recebendo a cópia, o original não muda. É preciso receber um ponteiro."
+            }
+        ]
+    },
+    {
+        "id": "structs-3",
+        "intro": "Um vetor de structs representa uma lista de registros.",
+        "theory": [
+            {
+                "title": "Criar",
+                "text": "Cada elemento tem seu próprio conjunto de membros.",
+                "code": "struct P { char nome[10]; int pontos; };\nstruct P t[2] = {{\"Ana\", 8}, {\"Rui\", 5}};"
+            },
+            {
+                "title": "Percorrer",
+                "text": "Combine o índice com o ponto.",
+                "code": "for (int i = 0; i < 2; i++)\n    printf(\"%s:%d \", t[i].nome, t[i].pontos);",
+                "output": "Ana:8 Rui:5 "
+            },
+            {
+                "title": "Buscar o melhor",
+                "text": "Guarde o índice do maior encontrado até agora."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["9", "4", "2", "15"],
+                "code": "struct P { int v; };\nstruct P l[3] = {{4}, {9}, {2}};\nprintf(\"%d\", l[1].v);",
+                "explanation": "l[1] é o segundo elemento."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para somar os preços:",
+                "template": "double total = 0;\nfor (int i = 0; i < n; i++)\n    total ___ itens[i]___preco;",
+                "blanks": ["+=", "."],
+                "extra": ["=", "->"],
+                "explanation": "Cada elemento do vetor é uma struct, acessada com ponto."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a busca da maior nota.",
+                "items": [
+                    "int m = 0;",
+                    "for (int i = 1; i < n; i++)",
+                    "    if (a[i].nota > a[m].nota)",
+                    "        m = i;",
+                    "printf(\"%s\\n\", a[m].nome);"
+                ],
+                "explanation": "Começa no primeiro e atualiza o índice do melhor."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada expressão ao significado.",
+                "pairs": [
+                    {
+                        "left": "t[0]",
+                        "right": "O primeiro registro"
+                    },
+                    {
+                        "left": "t[0].pontos",
+                        "right": "Os pontos do primeiro"
+                    },
+                    {
+                        "left": "&t[1]",
+                        "right": "O endereço do segundo"
+                    },
+                    {
+                        "left": "(t + 1)->pontos",
+                        "right": "Os pontos do segundo"
+                    }
+                ],
+                "explanation": "Vetores de structs aceitam as mesmas regras de ponteiros."
+            }
+        ]
+    },
+    {
+        "id": "structs-desafio",
+        "intro": "Desafio: structs, ponteiros e listas.",
+        "theory": [
+            {
+                "title": "Revisão: membros",
+                "text": "Ponto para a variável e seta para o ponteiro."
+            },
+            {
+                "title": "Revisão: cópias",
+                "text": "Atribuir ou passar uma struct copia seu conteúdo."
+            },
+            {
+                "title": "Revisão: listas",
+                "text": "Um vetor de structs guarda vários registros."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["1", "100", "0", "101"],
+                "code": "struct C { int n; };\n\nvoid f(struct C c) { c.n = 100; }\n\nint main(void) {\n    struct C c = {1};\n    f(c);\n    printf(\"%d\", c.n);\n}",
+                "explanation": "A função recebeu uma cópia."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["15", "8", "35", "9"],
+                "code": "struct R { int w, h; };\nstruct R r = {3, 5};\nstruct R *p = &r;\nprintf(\"%d\", p->w * p->h);",
+                "explanation": "3 vezes 5 é 15."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o tipo com apelido:",
+                "template": "___ struct {\n    int dia, mes;\n} ___;\nData hoje = {1, 6};",
+                "blanks": ["typedef", "Data"],
+                "extra": ["define", "hoje"],
+                "explanation": "typedef dá o nome Data ao tipo."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada item à função.",
+                "pairs": [
+                    {
+                        "left": "struct",
+                        "right": "Agrupa membros"
+                    },
+                    {
+                        "left": "typedef",
+                        "right": "Cria um apelido de tipo"
+                    },
+                    {
+                        "left": ".",
+                        "right": "Acessa pela variável"
+                    },
+                    {
+                        "left": "->",
+                        "right": "Acessa pelo ponteiro"
+                    }
+                ],
+                "explanation": "São as ferramentas para trabalhar com registros."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "struct P { char nome[20]; };",
+                    "struct P p;",
+                    "p.nome = \"Caio\";"
+                ],
+                "bug": 3,
+                "fix": "strcpy(p.nome, \"Caio\");",
+                "explanation": "Não se atribui a um vetor com =. Copie o texto."
+            }
+        ]
+    }
+]

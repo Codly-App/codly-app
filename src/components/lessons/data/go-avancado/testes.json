@@ -1,0 +1,301 @@
+[
+    {
+        "id": "testes-1",
+        "intro": "Go tem testes embutidos no pacote testing.",
+        "theory": [
+            {
+                "title": "Arquivo e nome",
+                "text": "Testes ficam em arquivos _test.go, em funções TestXxx que recebem *testing.T.",
+                "code": "func TestSoma(t *testing.T) {\n    got := Soma(2, 3)\n    if got != 5 {\n        t.Errorf(\"got %d, want 5\", got)\n    }\n}"
+            },
+            {
+                "title": "Rodando",
+                "text": "go test executa os testes do pacote. ./... inclui os subpacotes, e -v mostra cada teste.",
+                "code": "go test -v ./..."
+            },
+            {
+                "title": "Error e Fatal",
+                "text": "t.Errorf marca a falha e continua. t.Fatalf marca e encerra aquele teste."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual nome de arquivo contém testes?",
+                "options": [
+                    "soma_test.go",
+                    "test_soma.go",
+                    "soma.test.go",
+                    "soma_spec.go"
+                ],
+                "explanation": "O sufixo _test.go é obrigatório."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a função de teste:",
+                "template": "func ___Dobro(t *testing.___) {\n    if Dobro(2) != 4 {\n        t.Error(\"falhou\")\n    }\n}",
+                "blanks": ["Test", "T"],
+                "extra": ["Check", "B"],
+                "explanation": "Começa com Test e recebe *testing.T."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o comando ou método ao efeito.",
+                "pairs": [
+                    {
+                        "left": "go test",
+                        "right": "Roda os testes"
+                    },
+                    {
+                        "left": "-cover",
+                        "right": "Mostra a cobertura"
+                    },
+                    {
+                        "left": "t.Errorf",
+                        "right": "Falha e continua"
+                    },
+                    {
+                        "left": "t.Fatalf",
+                        "right": "Falha e para o teste"
+                    }
+                ],
+                "explanation": "São o dia a dia de quem testa."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Este teste não é executado. Ache o erro.",
+                "lines": [
+                    "import \"testing\"",
+                    "func testSoma(t *testing.T) {",
+                    "    t.Log(Soma(1, 1))",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "func TestSoma(t *testing.T) {",
+                "explanation": "O prefixo precisa ser Test, com maiúscula."
+            }
+        ]
+    },
+    {
+        "id": "testes-2",
+        "intro": "O estilo em tabela testa vários casos com um único código.",
+        "theory": [
+            {
+                "title": "A tabela",
+                "text": "Um slice de structs anônimas descreve entradas e saídas esperadas.",
+                "code": "casos := []struct {\n    nome     string\n    in, want int\n}{\n    {\"zero\", 0, 0},\n    {\"dois\", 2, 4},\n}"
+            },
+            {
+                "title": "Subtestes",
+                "text": "t.Run cria um subteste com nome.",
+                "code": "for _, c := range casos {\n    t.Run(c.nome, func(t *testing.T) {\n        if got := Dobro(c.in); got != c.want {\n            t.Errorf(\"got %d, want %d\", got, c.want)\n        }\n    })\n}"
+            },
+            {
+                "title": "Filtrando",
+                "text": "A opção -run escolhe testes por expressão regular.",
+                "code": "go test -run TestDobro/zero"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete o subteste:",
+                "template": "t.___(c.nome, func(t *testing.T) {\n    verificar(t, c)\n})",
+                "blanks": ["Run"],
+                "extra": ["Go", "Do"],
+                "explanation": "t.Run cria um subteste nomeado."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a principal vantagem dos testes em tabela?",
+                "options": [
+                    "Adicionar um caso é acrescentar uma linha",
+                    "Os testes deixam de falhar",
+                    "O código não precisa compilar",
+                    "A função testada fica mais rápida"
+                ],
+                "explanation": "A lógica de verificação é uma só."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o teste em tabela.",
+                "items": [
+                    "casos := []int{2, 4}",
+                    "for _, n := range casos {",
+                    "if !Par(n) { t.Errorf(\"%d é par\", n) }",
+                    "}"
+                ],
+                "explanation": "Primeiro os casos, depois o laço que verifica."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A mensagem tem os verbos errados. Ache a linha.",
+                "lines": [
+                    "got := Nome()",
+                    "if got != \"ana\" {",
+                    "    t.Errorf(\"got %d, want ana\", got)",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "    t.Errorf(\"got %q, want ana\", got)",
+                "explanation": "Para strings use %q ou %s."
+            }
+        ]
+    },
+    {
+        "id": "testes-3",
+        "intro": "Benchmarks medem o tempo, e o profiling mostra onde ele é gasto.",
+        "theory": [
+            {
+                "title": "Benchmark",
+                "text": "Funções BenchmarkXxx recebem *testing.B. Desde o Go 1.24, use b.Loop.",
+                "code": "func BenchmarkSoma(b *testing.B) {\n    for b.Loop() {\n        Soma(1, 2)\n    }\n}"
+            },
+            {
+                "title": "Executando",
+                "text": "-bench escolhe os benchmarks e -benchmem mostra as alocações.",
+                "code": "go test -bench . -benchmem"
+            },
+            {
+                "title": "pprof",
+                "text": "Gere um perfil de CPU e analise com go tool pprof. Meça antes de otimizar.",
+                "code": "go test -bench . -cpuprofile cpu.out\ngo tool pprof cpu.out"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete o benchmark:",
+                "template": "func BenchmarkJoin(b *testing.___) {\n    for b.___() {\n        strings.Join(partes, \",\")\n    }\n}",
+                "blanks": ["B", "Loop"],
+                "extra": ["T", "Run"],
+                "explanation": "*testing.B e b.Loop controlam as repetições."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que -benchmem acrescenta?",
+                "options": [
+                    "Bytes e alocações por operação",
+                    "A cobertura dos testes",
+                    "O uso de disco",
+                    "A lista de goroutines"
+                ],
+                "explanation": "Ajuda a ver o custo de memória."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que fazer antes de otimizar?",
+                "options": [
+                    "Medir com benchmark ou profile",
+                    "Reescrever tudo com ponteiros",
+                    "Criar uma goroutine por linha",
+                    "Remover os testes"
+                ],
+                "explanation": "Sem medir, você pode otimizar o lugar errado."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O slice cresce várias vezes. Ache a linha para reservar a capacidade.",
+                "lines": [
+                    "func gerar(n int) []int {",
+                    "    var s []int",
+                    "    for i := range n {",
+                    "        s = append(s, i)",
+                    "    }",
+                    "    return s",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "    s := make([]int, 0, n)",
+                "explanation": "Reservar a capacidade evita realocações."
+            }
+        ]
+    },
+    {
+        "id": "testes-desafio",
+        "intro": "Garanta qualidade antes de publicar.",
+        "theory": [
+            {
+                "title": "Ferramentas",
+                "text": "go vet aponta construções suspeitas e gofmt padroniza o código.",
+                "code": "go vet ./...\ngofmt -l ."
+            },
+            {
+                "title": "Helpers",
+                "text": "t.Helper() faz a falha apontar para quem chamou a função auxiliar.",
+                "code": "func igual(t *testing.T, got, want int) {\n    t.Helper()\n    if got != want {\n        t.Errorf(\"got %d, want %d\", got, want)\n    }\n}"
+            },
+            {
+                "title": "Testando HTTP",
+                "text": "httptest permite testar handlers sem abrir rede.",
+                "code": "req := httptest.NewRequest(\"GET\", \"/\", nil)\nrec := httptest.NewRecorder()\nhandler(rec, req)\nfmt.Println(rec.Code)",
+                "output": "200"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue a ferramenta à função.",
+                "pairs": [
+                    {
+                        "left": "go vet",
+                        "right": "Aponta código suspeito"
+                    },
+                    {
+                        "left": "gofmt",
+                        "right": "Formata o código"
+                    },
+                    {
+                        "left": "go test -race",
+                        "right": "Detecta corridas"
+                    },
+                    {
+                        "left": "httptest",
+                        "right": "Testa handlers"
+                    }
+                ],
+                "explanation": "Juntas elas pegam muitos problemas."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a função auxiliar:",
+                "template": "func semErro(t *testing.T, err error) {\n    t.___()\n    if err != nil {\n        t.___(err)\n    }\n}",
+                "blanks": ["Helper", "Fatal"],
+                "extra": ["Skip", "Log"],
+                "explanation": "Helper ajusta a linha informada e Fatal encerra o teste."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este teste imprime em rec.Code se o handler só escrever \"ok\"?",
+                "code": "rec := httptest.NewRecorder()\nhandler(rec, req)\nfmt.Println(rec.Code)",
+                "options": ["200", "0", "201", "404"],
+                "explanation": "Escrever sem definir o status envia 200."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o teste de handler.",
+                "items": [
+                    "rec := httptest.NewRecorder()",
+                    "handler(rec, httptest.NewRequest(\"GET\", \"/oi\", nil))",
+                    "if rec.Code != http.StatusOK {",
+                    "t.Fatal(rec.Code)",
+                    "}"
+                ],
+                "explanation": "Cria o gravador, chama o handler e verifica."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O teste deve falhar quando o resultado for diferente. Ache o erro.",
+                "lines": [
+                    "got := Soma(2, 2)",
+                    "if got == 4 {",
+                    "    t.Errorf(\"got %d, want 4\", got)",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "if got != 4 {",
+                "explanation": "A falha é registrada só quando difere do esperado."
+            }
+        ]
+    }
+]

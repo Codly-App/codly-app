@@ -1,0 +1,300 @@
+[
+    {
+        "id": "projetos-1",
+        "intro": "Programas maiores são divididos em arquivos .c compilados juntos.",
+        "theory": [
+            {
+                "title": "Cabeçalho e fonte",
+                "text": "O .h anuncia e o .c define. O compilador gera um objeto por .c e o ligador os une.",
+                "code": "gcc -c conta.c\ngcc -c main.c\ngcc conta.o main.o -o app"
+            },
+            {
+                "title": "static",
+                "text": "Uma função ou variável global static só é visível no próprio arquivo."
+            },
+            {
+                "title": "extern",
+                "text": "extern declara uma variável definida em outro arquivo.",
+                "code": "extern int total;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada item ao significado.",
+                "pairs": [
+                    {
+                        "left": "static (global)",
+                        "right": "Visível só neste arquivo"
+                    },
+                    {
+                        "left": "extern",
+                        "right": "Definido em outro lugar"
+                    },
+                    {
+                        "left": ".o",
+                        "right": "Código objeto"
+                    },
+                    {
+                        "left": "Ligador",
+                        "right": "Une os objetos"
+                    }
+                ],
+                "explanation": "É assim que um projeto é montado."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a construção do programa.",
+                "items": [
+                    "Escrever conta.h e conta.c",
+                    "Compilar cada .c em um .o",
+                    "Ligar os objetos",
+                    "Executar o programa"
+                ],
+                "explanation": "Primeiro o código, depois compilar, ligar e rodar."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que faz uma variável local static?",
+                "options": [
+                    "Mantém o valor entre as chamadas",
+                    "É zerada a cada chamada",
+                    "Fica visível em outros arquivos",
+                    "Não pode ser alterada"
+                ],
+                "explanation": "Ela é iniciada só uma vez."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro. Este é o arquivo conta.h.",
+                "lines": [
+                    "#ifndef CONTA_H",
+                    "#define CONTA_H",
+                    "int total = 0;",
+                    "void somar(int v);",
+                    "#endif"
+                ],
+                "bug": 3,
+                "fix": "extern int total;",
+                "explanation": "Definir no cabeçalho gera definições repetidas na ligação."
+            }
+        ]
+    },
+    {
+        "id": "projetos-2",
+        "intro": "Em C, erros são informados por valores de retorno.",
+        "theory": [
+            {
+                "title": "Retorno e errno",
+                "text": "Muitas funções devolvem NULL ou -1 ao falhar. errno ajuda a saber o motivo, e perror o descreve.",
+                "code": "FILE *f = fopen(\"x\", \"r\");\nif (!f) perror(\"x\");"
+            },
+            {
+                "title": "Saída de erro",
+                "text": "Escreva mensagens de erro em stderr e encerre com EXIT_FAILURE.",
+                "code": "fprintf(stderr, \"falhou\\n\");\nreturn EXIT_FAILURE;"
+            },
+            {
+                "title": "assert",
+                "text": "assert confere algo que deve ser sempre verdade. Com NDEBUG definido ele é removido, então não coloque efeitos dentro dele."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Para onde convém escrever mensagens de erro?",
+                "options": ["stderr", "stdin", "stdout sempre", "errno"],
+                "explanation": "stderr é o canal de erros."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "int *v = malloc(n * sizeof *v);\nif (!v) {\n    ___(\"malloc\");\n    return ___;\n}",
+                "blanks": ["perror", "EXIT_FAILURE"],
+                "extra": ["printf", "EXIT_SUCCESS"],
+                "explanation": "perror descreve o erro e o retorno indica falha."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que faz assert(x > 0) quando x é 0, sem NDEBUG?",
+                "options": [
+                    "Encerra o programa com uma mensagem",
+                    "Muda x para 1",
+                    "Ignora a linha",
+                    "Devolve falso"
+                ],
+                "explanation": "A falha chama abort."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "int *p = malloc(sizeof *p);",
+                    "assert(p != NULL);",
+                    "int i = 0;",
+                    "assert(++i > 0);",
+                    "printf(\"%d\", i);"
+                ],
+                "bug": 4,
+                "fix": "++i; assert(i > 0);",
+                "explanation": "Com NDEBUG, o incremento desapareceria."
+            }
+        ]
+    },
+    {
+        "id": "projetos-3",
+        "intro": "Alguns erros não têm resultado garantido e podem virar falhas de segurança.",
+        "theory": [
+            {
+                "title": "Comportamento indefinido",
+                "text": "Acessar fora do vetor, dividir inteiro por zero e estourar um int com sinal são exemplos."
+            },
+            {
+                "title": "Entrada limitada",
+                "text": "Sempre informe o tamanho do destino. snprintf nunca escreve além dele.",
+                "code": "char s[8];\nsnprintf(s, sizeof s, \"%s\", \"programacao\");\nprintf(\"%s\\n\", s);",
+                "output": "program"
+            },
+            {
+                "title": "Ferramentas",
+                "text": "Compile com avisos e use sanitizadores durante os testes.",
+                "code": "gcc -Wall -Wextra -fsanitize=address,undefined app.c"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual destes é comportamento indefinido?",
+                "options": [
+                    "Somar 1 a INT_MAX em um int",
+                    "Somar 1 a UINT_MAX em um unsigned",
+                    "Comparar dois int",
+                    "Chamar free(NULL)"
+                ],
+                "explanation": "O estouro sem sinal dá a volta, mas o com sinal é indefinido."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada ferramenta à ajuda que dá.",
+                "pairs": [
+                    {
+                        "left": "-Wall -Wextra",
+                        "right": "Mostra mais avisos"
+                    },
+                    {
+                        "left": "-fsanitize=address",
+                        "right": "Acha acessos inválidos à memória"
+                    },
+                    {
+                        "left": "-fsanitize=undefined",
+                        "right": "Acha comportamento indefinido"
+                    },
+                    {
+                        "left": "snprintf",
+                        "right": "Limita a escrita em strings"
+                    }
+                ],
+                "explanation": "Essas ajudas revelam erros cedo."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para verificar antes de somar, evitando estouro:",
+                "template": "if (a > 0 && b > INT_MAX ___ a) {\n    puts(\"estouro\");\n} else {\n    r = a ___ b;\n}",
+                "blanks": ["-", "+"],
+                "extra": ["*", "/"],
+                "explanation": "A conta INT_MAX - a não estoura quando a é positivo."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "char nome[16];",
+                    "const char *e = \"um texto bem maior que o destino\";",
+                    "strcpy(nome, e);"
+                ],
+                "bug": 3,
+                "fix": "snprintf(nome, sizeof nome, \"%s\", e);",
+                "explanation": "strcpy não respeita o tamanho do destino."
+            }
+        ]
+    },
+    {
+        "id": "projetos-desafio",
+        "intro": "Desafio: módulos, erros e segurança.",
+        "theory": [
+            {
+                "title": "Revisão: módulos",
+                "text": ".h declara, .c define e static limita a visibilidade."
+            },
+            {
+                "title": "Revisão: erros",
+                "text": "Confira retornos e use stderr."
+            },
+            {
+                "title": "Revisão: segurança",
+                "text": "Respeite tamanhos e evite comportamento indefinido."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["3", "1", "0", "2"],
+                "code": "int prox(void) {\n    static int n = 0;\n    return ++n;\n}\n\nint main(void) {\n    prox();\n    prox();\n    printf(\"%d\", prox());\n}",
+                "explanation": "n mantém o valor entre as chamadas."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["123", "1234", "123456", "456"],
+                "code": "char s[4];\nsnprintf(s, sizeof s, \"%d\", 123456);\nprintf(\"%s\", s);",
+                "explanation": "Cabem 3 caracteres e o \\0."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o módulo:",
+                "template": "/* log.c */\n___ int contador = 0;\n\nvoid registrar(void) {\n    contador___;\n}",
+                "blanks": ["static", "++"],
+                "extra": ["extern", "--"],
+                "explanation": "static esconde o contador dentro do arquivo."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "int media(int soma, int n) {",
+                    "    int r = soma / n;",
+                    "    if (n == 0) return 0;",
+                    "    return r;",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "    int r = n ? soma / n : 0;",
+                "explanation": "A divisão acontece antes da verificação de zero."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada prática ao problema que evita.",
+                "pairs": [
+                    {
+                        "left": "Testar o retorno de malloc",
+                        "right": "Acesso a ponteiro nulo"
+                    },
+                    {
+                        "left": "Guarda de inclusão",
+                        "right": "Tipos declarados duas vezes"
+                    },
+                    {
+                        "left": "Usar snprintf",
+                        "right": "Estouro de buffer"
+                    },
+                    {
+                        "left": "Um free por bloco",
+                        "right": "Liberação dupla"
+                    }
+                ],
+                "explanation": "Bons hábitos evitam falhas difíceis de achar."
+            }
+        ]
+    }
+]

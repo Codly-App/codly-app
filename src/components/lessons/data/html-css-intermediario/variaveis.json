@@ -1,0 +1,314 @@
+[
+    {
+        "id": "variaveis-1",
+        "intro": "Variáveis CSS (propriedades personalizadas) guardam valores para reutilizar. Começam com -- e são lidas com var().",
+        "theory": [
+            {
+                "title": "Declarar e usar",
+                "text": "Variáveis em :root valem para a página toda.",
+                "code": ":root { --cor: #7c3aed; }\nh1 { color: var(--cor); }"
+            },
+            {
+                "title": "Escopo",
+                "text": "Uma variável vale no elemento onde foi declarada e nos descendentes. Redeclarar em um bloco muda só aquele trecho.",
+                "code": ".alerta { --cor: red; }"
+            },
+            {
+                "title": "Valor reserva",
+                "text": "O segundo argumento de var() é usado quando a variável não existe.",
+                "code": "color: var(--destaque, black);"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Como se declara uma variável CSS?",
+                "options": [
+                    "--cor: red;",
+                    "$cor: red;",
+                    "var cor: red;",
+                    "@cor: red;"
+                ],
+                "explanation": "Propriedades personalizadas começam com dois traços."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que var(--x, 10px) faz se --x não existir?",
+                "options": [
+                    "Usa 10px",
+                    "Usa 0",
+                    "Gera um erro na página",
+                    "Usa o valor de outra variável"
+                ],
+                "explanation": "O segundo argumento é a reserva."
+            },
+            {
+                "kind": "code",
+                "prompt": "Declare a cor na raiz e use no título.",
+                "template": ":root { ___cor: #7c3aed; }\nh1 { color: ___(--cor); }",
+                "blanks": ["--", "var"],
+                "extra": ["$", "get"],
+                "explanation": "Declara com -- e lê com var()."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha está errada?",
+                "lines": [
+                    ":root { --espaco: 16px; }",
+                    ".card {",
+                    "  padding: --espaco;",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "  padding: var(--espaco);",
+                "explanation": "Para ler a variável é preciso usar var()."
+            },
+            {
+                "kind": "page",
+                "prompt": "Declare --cor: #7c3aed em :root e use var(--cor) na cor (color) do h1 e na cor de fundo (background-color) do button.",
+                "starter": "<style>\n</style>\n<h1>Codly</h1>\n<button>Começar</button>",
+                "solution": "<style>\n:root { --cor: #7c3aed; }\nh1 { color: var(--cor); }\nbutton { background-color: var(--cor); }\n</style>\n<h1>Codly</h1>\n<button>Começar</button>",
+                "checks": [
+                    {
+                        "label": "Título na cor",
+                        "selector": "h1",
+                        "property": "color"
+                    },
+                    {
+                        "label": "Botão na cor",
+                        "selector": "button",
+                        "property": "background-color"
+                    }
+                ],
+                "hint": "Leia com var().",
+                "explanation": "Mudando uma linha em :root, os dois mudam juntos."
+            }
+        ]
+    },
+    {
+        "id": "variaveis-2",
+        "intro": "calc() faz contas misturando unidades, como 100% - 40px.",
+        "theory": [
+            {
+                "title": "Contas mistas",
+                "text": "O navegador resolve a conta na hora de desenhar, juntando % com px.",
+                "code": ".conteudo { width: calc(100% - 200px); }"
+            },
+            {
+                "title": "Espaços obrigatórios",
+                "text": "Em + e -, coloque espaço dos dois lados do operador. calc(100%-20px) é inválido.",
+                "code": "height: calc(100vh - 60px);"
+            },
+            {
+                "title": "Com variáveis",
+                "text": "calc combina bem com variáveis para criar escalas.",
+                "code": ":root { --base: 8px; }\n.card { padding: calc(var(--base) * 2); }"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual está escrito corretamente?",
+                "options": [
+                    "calc(100% - 20px)",
+                    "calc(100%-20px)",
+                    "calc[100% - 20px]",
+                    "calc 100% - 20px"
+                ],
+                "explanation": "Menos e mais exigem espaços."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Um pai tem 500px. Quanto é width: calc(100% - 100px)?",
+                "options": ["400px", "500px", "100px", "600px"],
+                "explanation": "100% vira 500px, menos 100px."
+            },
+            {
+                "kind": "code",
+                "prompt": "Dobre o espaçamento base.",
+                "template": "padding: ___(var(--base) ___ 2);",
+                "blanks": ["calc", "*"],
+                "extra": ["var", "+"],
+                "explanation": "A multiplicação dobra o valor."
+            },
+            {
+                "kind": "match",
+                "prompt": "Com --base: 10px, ligue a conta ao resultado.",
+                "pairs": [
+                    {
+                        "left": "calc(var(--base) * 3)",
+                        "right": "30px"
+                    },
+                    {
+                        "left": "calc(var(--base) + 5px)",
+                        "right": "15px"
+                    },
+                    {
+                        "left": "calc(var(--base) / 2)",
+                        "right": "5px"
+                    }
+                ],
+                "explanation": "calc resolve a conta com o valor da variável."
+            }
+        ]
+    },
+    {
+        "id": "variaveis-3",
+        "intro": "min(), max() e clamp() escolhem valores com limites e deixam o layout fluido sem media query.",
+        "theory": [
+            {
+                "title": "min e max",
+                "text": "min() usa o menor valor da lista e max() usa o maior.",
+                "code": "width: min(90%, 600px);\npadding: max(16px, 2vw);"
+            },
+            {
+                "title": "clamp",
+                "text": "clamp(mínimo, ideal, máximo) usa o ideal, sem passar dos limites.",
+                "code": "font-size: clamp(1rem, 4vw, 2rem);"
+            },
+            {
+                "title": "Leitura rápida",
+                "text": "width: min(90%, 600px) significa: ocupe 90%, mas nunca mais que 600px. min cria um teto e max cria um piso.",
+                "code": ".container {\n  width: min(90%, 600px);\n  margin-inline: auto;\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Quanto vale clamp(16px, 40px, 32px)?",
+                "options": ["32px", "40px", "16px", "24px"],
+                "explanation": "O ideal passou do máximo, então vale 32px."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Em um pai de 1000px, quanto é width: min(90%, 600px)?",
+                "options": ["600px", "900px", "1000px", "690px"],
+                "explanation": "O menor entre 900px e 600px."
+            },
+            {
+                "kind": "code",
+                "prompt": "Fonte fluida entre 16px e 32px.",
+                "template": "font-size: ___(16px, 4vw, 32px);",
+                "blanks": ["clamp"],
+                "extra": ["calc", "range"],
+                "explanation": "clamp limita o valor ideal."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene os argumentos de clamp().",
+                "items": ["mínimo", "ideal", "máximo"],
+                "explanation": "A ordem é clamp(mínimo, ideal, máximo)."
+            }
+        ]
+    },
+    {
+        "id": "variaveis-desafio",
+        "intro": "Variáveis, calc, min, max e clamp juntos.",
+        "theory": [
+            {
+                "title": "Revisão: variáveis",
+                "text": "Declare com --nome e leia com var(--nome, reserva).",
+                "code": "color: var(--texto, black);"
+            },
+            {
+                "title": "Revisão: contas",
+                "text": "calc precisa de espaços em + e -.",
+                "code": "width: calc(100% - 2rem);"
+            },
+            {
+                "title": "Revisão: limites",
+                "text": "min é teto, max é piso e clamp faz os dois.",
+                "code": "width: clamp(200px, 50%, 600px);"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual garante uma largura de pelo menos 200px?",
+                "options": [
+                    "max(200px, 50%)",
+                    "min(200px, 50%)",
+                    "calc(200px - 50%)",
+                    "var(200px)"
+                ],
+                "explanation": "max escolhe o maior, então nunca fica abaixo de 200px."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual cor o p terá?",
+                "code": ":root { --cor: blue; }\n.aviso { --cor: red; }\np { color: var(--cor); }\n\n<div class=\"aviso\"><p>Oi</p></div>",
+                "options": ["Vermelho", "Azul", "Preto", "Nenhuma, há um erro"],
+                "explanation": "A variável redeclarada em .aviso vale para os descendentes."
+            },
+            {
+                "kind": "code",
+                "prompt": "Ocupe a largura toda menos 2rem.",
+                "template": "width: calc(100% ___ 2rem);",
+                "blanks": ["-"],
+                "extra": ["+", "*"],
+                "explanation": "Subtraindo 2rem da largura total."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue a função ao que faz.",
+                "pairs": [
+                    {
+                        "left": "var()",
+                        "right": "Lê uma variável"
+                    },
+                    {
+                        "left": "calc()",
+                        "right": "Faz contas"
+                    },
+                    {
+                        "left": "min()",
+                        "right": "Usa o menor valor"
+                    },
+                    {
+                        "left": "max()",
+                        "right": "Usa o maior valor"
+                    }
+                ],
+                "explanation": "São as funções mais usadas no dia a dia."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha está errada?",
+                "lines": [
+                    ":root { --raio: 8px; }",
+                    ".a { border-radius: var(--raio); }",
+                    ".b { border-radius: calc(var(--raio)+4px); }",
+                    ".c { width: min(100%, 300px); }"
+                ],
+                "bug": 3,
+                "fix": ".b { border-radius: calc(var(--raio) + 4px); }",
+                "explanation": "O + precisa de espaços."
+            },
+            {
+                "kind": "page",
+                "prompt": "Em :root, declare --espaco: 8px. Na .card, use padding calc(var(--espaco) * 3) e border-radius var(--espaco).",
+                "starter": "<style>\n</style>\n<div class=\"card\">Cartão</div>",
+                "solution": "<style>\n:root { --espaco: 8px; }\n.card { padding: calc(var(--espaco) * 3); border-radius: var(--espaco); }\n</style>\n<div class=\"card\">Cartão</div>",
+                "checks": [
+                    {
+                        "label": "Padding de 24px",
+                        "selector": ".card",
+                        "property": "padding-top"
+                    },
+                    {
+                        "label": "Padding nas laterais",
+                        "selector": ".card",
+                        "property": "padding-left"
+                    },
+                    {
+                        "label": "Canto de 8px",
+                        "selector": ".card",
+                        "property": "border-top-left-radius"
+                    }
+                ],
+                "hint": "Três vezes 8px.",
+                "explanation": "Uma única variável controla espaço e arredondamento."
+            }
+        ]
+    }
+]

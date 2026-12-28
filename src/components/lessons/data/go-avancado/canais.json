@@ -1,0 +1,307 @@
+[
+    {
+        "id": "canais-1",
+        "intro": "Canais transportam valores entre goroutines.",
+        "theory": [
+            {
+                "title": "Criando",
+                "text": "make(chan T) cria um canal. ch <- v envia e v := <-ch recebe.",
+                "code": "ch := make(chan string)\ngo func() { ch <- \"oi\" }()\nfmt.Println(<-ch)",
+                "output": "oi"
+            },
+            {
+                "title": "Sem buffer",
+                "text": "O envio espera até alguém receber, e a recepção espera até alguém enviar. Isso sincroniza as goroutines."
+            },
+            {
+                "title": "Direção",
+                "text": "Em parâmetros, chan<- T só envia e <-chan T só recebe.",
+                "code": "func produtor(out chan<- int) {\n    out <- 1\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue a expressão ao significado.",
+                "pairs": [
+                    {
+                        "left": "ch <- 5",
+                        "right": "Envia 5"
+                    },
+                    {
+                        "left": "v := <-ch",
+                        "right": "Recebe um valor"
+                    },
+                    {
+                        "left": "chan<- int",
+                        "right": "Canal só de envio"
+                    },
+                    {
+                        "left": "<-chan int",
+                        "right": "Canal só de leitura"
+                    }
+                ],
+                "explanation": "A seta mostra o sentido do dado."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "ch := make(chan int)\ngo func() { ch <- 42 }()\nfmt.Println(<-ch)",
+                "options": ["42", "0", "nil", "Deadlock"],
+                "explanation": "A goroutine envia e a main recebe."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para criar o canal e receber:",
+                "template": "ch := ___(chan int)\ngo enviar(ch)\nv := ___ch",
+                "blanks": ["make", "<-"],
+                "extra": ["new", "->"],
+                "explanation": "make cria o canal e <- recebe."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Este programa trava. Ache o envio que não tem quem receba.",
+                "lines": [
+                    "func main() {",
+                    "    ch := make(chan int)",
+                    "    ch <- 1",
+                    "    fmt.Println(<-ch)",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "    go func() { ch <- 1 }()",
+                "explanation": "Sem buffer, o envio na própria main bloqueia para sempre."
+            }
+        ]
+    },
+    {
+        "id": "canais-2",
+        "intro": "Canais podem ter capacidade e podem ser fechados.",
+        "theory": [
+            {
+                "title": "Buffer",
+                "text": "Com capacidade, o envio só bloqueia quando o buffer está cheio.",
+                "code": "ch := make(chan int, 2)\nch <- 1\nch <- 2\nfmt.Println(len(ch), cap(ch))",
+                "output": "2 2"
+            },
+            {
+                "title": "close",
+                "text": "Quem envia fecha o canal para avisar que acabou. Receber de um canal fechado e vazio devolve o valor zero e ok falso.",
+                "code": "ch := make(chan int)\nclose(ch)\nv, ok := <-ch\nfmt.Println(v, ok)",
+                "output": "0 false"
+            },
+            {
+                "title": "range",
+                "text": "range lê até o canal ser fechado e esvaziado. Enviar em canal fechado causa pânico.",
+                "code": "ch := make(chan int, 2)\nch <- 7\nch <- 8\nclose(ch)\nfor v := range ch {\n    fmt.Println(v)\n}",
+                "output": "7\n8"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "ch := make(chan int, 1)\nch <- 1\nclose(ch)\nv, ok := <-ch\nfmt.Println(v, ok)",
+                "options": ["1 true", "0 false", "1 false", "Pânico"],
+                "explanation": "O valor no buffer ainda é entregue depois do close."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que acontece ao enviar em um canal fechado?",
+                "options": [
+                    "Pânico",
+                    "O valor é descartado",
+                    "O envio espera",
+                    "O canal reabre"
+                ],
+                "explanation": "Por isso só quem envia deve fechar."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o produtor e o consumidor:",
+                "template": "go func() {\n    ch <- 1\n    ___(ch)\n}()\nfor v := ___ ch {\n    fmt.Println(v)\n}",
+                "blanks": ["close", "range"],
+                "extra": ["delete", "select"],
+                "explanation": "Fechar encerra o range."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O range nunca termina e o programa trava. Ache a linha a corrigir: falta fechar.",
+                "lines": [
+                    "ch := make(chan int, 1)",
+                    "go func() {",
+                    "    ch <- 1",
+                    "}()",
+                    "for v := range ch { fmt.Println(v) }"
+                ],
+                "bug": 3,
+                "fix": "    ch <- 1; close(ch)",
+                "explanation": "Sem close, o range espera por mais valores."
+            }
+        ]
+    },
+    {
+        "id": "canais-3",
+        "intro": "select espera várias operações em canais ao mesmo tempo.",
+        "theory": [
+            {
+                "title": "Primeiro pronto",
+                "text": "É executado o case que puder prosseguir. Se vários puderem, um é escolhido ao acaso.",
+                "code": "select {\ncase v := <-a:\n    fmt.Println(\"a\", v)\ncase v := <-b:\n    fmt.Println(\"b\", v)\n}"
+            },
+            {
+                "title": "default",
+                "text": "Com default, o select não bloqueia.",
+                "code": "ch := make(chan int)\nselect {\ncase v := <-ch:\n    fmt.Println(v)\ndefault:\n    fmt.Println(\"vazio\")\n}",
+                "output": "vazio"
+            },
+            {
+                "title": "Tempo limite",
+                "text": "time.After devolve um canal que recebe após a duração.",
+                "code": "select {\ncase r := <-res:\n    fmt.Println(r)\ncase <-time.After(time.Second):\n    fmt.Println(\"demorou\")\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Se dois cases estiverem prontos, qual é executado?",
+                "options": [
+                    "Um deles, escolhido ao acaso",
+                    "Sempre o primeiro escrito",
+                    "Os dois em sequência",
+                    "Nenhum"
+                ],
+                "explanation": "A escolha é pseudoaleatória para evitar favorecimento."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "ch := make(chan int)\nselect {\ncase v := <-ch:\n    fmt.Println(v)\ndefault:\n    fmt.Println(\"nada\")\n}",
+                "options": ["nada", "0", "false", "Deadlock"],
+                "explanation": "Não há quem envie, então vale o default."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o limite de 2 segundos:",
+                "template": "select {\ncase v := <-ch:\n    usar(v)\ncase <-time.___(2 * time.___):\n    fmt.Println(\"tempo\")\n}",
+                "blanks": ["After", "Second"],
+                "extra": ["Sleep", "Minute"],
+                "explanation": "time.After cria o canal do tempo limite."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro de sintaxe no select.",
+                "lines": [
+                    "select {",
+                    "case v := <-ch:",
+                    "    usar(v)",
+                    "else:",
+                    "    fmt.Println(\"vazio\")",
+                    "}"
+                ],
+                "bug": 4,
+                "fix": "default:",
+                "explanation": "O ramo sem bloqueio se chama default."
+            }
+        ]
+    },
+    {
+        "id": "canais-desafio",
+        "intro": "Combine goroutines e canais em fluxos.",
+        "theory": [
+            {
+                "title": "Pipeline",
+                "text": "Cada etapa lê de um canal, transforma e envia para o próximo.",
+                "code": "func dobro(in <-chan int) <-chan int {\n    out := make(chan int)\n    go func() {\n        defer close(out)\n        for v := range in {\n            out <- v * 2\n        }\n    }()\n    return out\n}"
+            },
+            {
+                "title": "Workers",
+                "text": "Várias goroutines lendo o mesmo canal dividem o trabalho. Cada valor é recebido por apenas uma."
+            },
+            {
+                "title": "Sinal de fim",
+                "text": "Fechar um canal chan struct{} avisa todos os que esperam por ele.",
+                "code": "done := make(chan struct{})\nclose(done)\n<-done\nfmt.Println(\"avisado\")",
+                "output": "avisado"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Três workers leem o mesmo canal. Quantos recebem cada valor?",
+                "options": ["Apenas um", "Todos os três", "Dois", "Nenhum"],
+                "explanation": "Cada envio é entregue a um único receptor."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Como avisar várias goroutines para parar de uma vez?",
+                "options": [
+                    "Fechando um canal que todas observam",
+                    "Enviando um único valor no canal",
+                    "Atribuindo nil ao canal na main",
+                    "Chamando return na main sem fechar"
+                ],
+                "explanation": "A recepção em canal fechado libera todos."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o worker:",
+                "template": "func worker(jobs <-___ int, res ___<- int) {\n    for j := range jobs {\n        res <- j * j\n    }\n}",
+                "blanks": ["chan", "chan"],
+                "extra": ["func", "map"],
+                "explanation": "<-chan lê e chan<- envia."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a etapa do pipeline, adiando o close antes de enviar.",
+                "items": [
+                    "out := make(chan int)",
+                    "go func() {",
+                    "defer close(out)",
+                    "out <- 1",
+                    "}()",
+                    "return out"
+                ],
+                "explanation": "Cria o canal, inicia o produtor e devolve."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Só quem envia deve fechar. Ache o erro neste consumidor.",
+                "lines": [
+                    "func consumir(in <-chan int) {",
+                    "    for v := range in {",
+                    "        fmt.Println(v)",
+                    "    }",
+                    "    close(in)",
+                    "}"
+                ],
+                "bug": 5,
+                "fix": "    // sem close: quem fecha é o produtor",
+                "explanation": "Fechar um canal somente de leitura nem compila."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue a operação em canal nil ou fechado ao efeito.",
+                "pairs": [
+                    {
+                        "left": "Receber de canal nil",
+                        "right": "Bloqueia para sempre"
+                    },
+                    {
+                        "left": "Enviar em canal fechado",
+                        "right": "Causa pânico imediato"
+                    },
+                    {
+                        "left": "Receber de fechado vazio",
+                        "right": "Devolve o valor zero"
+                    },
+                    {
+                        "left": "close duas vezes",
+                        "right": "Pânico no segundo close"
+                    }
+                ],
+                "explanation": "Esses casos explicam muitos bugs."
+            }
+        ]
+    }
+]

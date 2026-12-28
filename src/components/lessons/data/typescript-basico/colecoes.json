@@ -1,0 +1,273 @@
+[
+    {
+        "id": "colecoes-1",
+        "intro": "Um array é uma lista ordenada de valores.",
+        "theory": [
+            {
+                "title": "Criando",
+                "text": "Os itens vão entre colchetes. O tipo number[] significa lista de números e string[] lista de textos.",
+                "code": "const notas: number[] = [7, 9, 8];\nconst nomes: string[] = [\"Ana\", \"Leo\"];"
+            },
+            {
+                "title": "Acessando",
+                "text": "Cada item tem uma posição, chamada índice, que começa em 0.",
+                "code": "const cores = [\"roxo\", \"azul\", \"verde\"];\nconsole.log(cores[0]);\nconsole.log(cores[2]);",
+                "output": "roxo\nverde"
+            },
+            {
+                "title": "Tamanho",
+                "text": "length informa quantos itens há. O último índice é length - 1.",
+                "code": "const n = [5, 6, 7];\nconsole.log(n.length);\nconsole.log(n[n.length - 1]);",
+                "output": "3\n7"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "const letras = [\"a\", \"b\", \"c\"];\nconsole.log(letras[1]);",
+                "options": ["b", "a", "c", "1"],
+                "explanation": "O índice 1 é o segundo item."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete os tipos das listas:",
+                "template": "const idades: ___ = [20, 31];\nconst times: ___ = [\"A\", \"B\"];",
+                "blanks": ["number[]", "string[]"],
+                "extra": ["number", "boolean[]"],
+                "explanation": "Os colchetes indicam uma lista daquele tipo."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "const precos: number[] = [",
+                    "    10,",
+                    "    \"vinte\",",
+                    "];"
+                ],
+                "bug": 3,
+                "fix": "    20,",
+                "explanation": "Um number[] só aceita números."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Como pegar o último item de lista?",
+                "options": [
+                    "lista[lista.length - 1]",
+                    "lista[lista.length]",
+                    "lista[-1]",
+                    "lista.length"
+                ],
+                "explanation": "Como os índices começam em 0, o último é length - 1."
+            }
+        ]
+    },
+    {
+        "id": "colecoes-2",
+        "intro": "Arrays podem ganhar e perder itens e ser percorridos com for...of.",
+        "theory": [
+            {
+                "title": "Adicionar e remover",
+                "text": "push adiciona no fim e pop remove o último. Uma const com array aceita essas mudanças, só não pode receber outra lista.",
+                "code": "const fila = [\"Ana\"];\nfila.push(\"Bia\");\nfila.push(\"Caio\");\nfila.pop();\nconsole.log(fila.length);",
+                "output": "2"
+            },
+            {
+                "title": "for...of",
+                "text": "O for...of entrega um item por vez, sem você controlar o índice.",
+                "code": "const valores = [2, 4, 6];\nfor (const v of valores) {\n    console.log(v);\n}",
+                "output": "2\n4\n6"
+            },
+            {
+                "title": "Procurando",
+                "text": "includes diz se o item existe e indexOf devolve a posição dele, ou -1 se não achar.",
+                "code": "const frutas = [\"uva\", \"kiwi\"];\nconsole.log(frutas.includes(\"kiwi\"));\nconsole.log(frutas.indexOf(\"figo\"));",
+                "output": "true\n-1"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada recurso ao que faz.",
+                "pairs": [
+                    {
+                        "left": "push",
+                        "right": "Adiciona no fim"
+                    },
+                    {
+                        "left": "pop",
+                        "right": "Remove o último"
+                    },
+                    {
+                        "left": "includes",
+                        "right": "Diz se o item existe"
+                    },
+                    {
+                        "left": "indexOf",
+                        "right": "Informa a posição"
+                    }
+                ],
+                "explanation": "São métodos muito usados em listas."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para somar os itens:",
+                "template": "let soma = 0;\nfor (const n ___ numeros) {\n    soma ___ n;\n}",
+                "blanks": ["of", "+="],
+                "extra": ["in", "="],
+                "explanation": "for...of percorre os valores e += acumula."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "const l = [1, 2];\nl.push(3);\nconsole.log(l.join());",
+                "options": ["1,2,3", "1,2", "3,1,2", "2,3"],
+                "explanation": "push coloca o 3 no fim da lista."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "const lista = [\"a\"];",
+                    "lista.push(\"b\");",
+                    "lista = [\"c\"];",
+                    "console.log(lista);"
+                ],
+                "bug": 3,
+                "fix": "lista.push(\"c\");",
+                "explanation": "Uma const não pode receber outra lista, mas pode ganhar itens."
+            }
+        ]
+    },
+    {
+        "id": "colecoes-3",
+        "intro": "Um objeto agrupa informações relacionadas, cada uma com um nome.",
+        "theory": [
+            {
+                "title": "Propriedades",
+                "text": "Cada propriedade tem um nome e um valor, separados por dois pontos. O acesso é feito com ponto.",
+                "code": "const aluno = { nome: \"Rita\", idade: 22 };\nconsole.log(aluno.nome);",
+                "output": "Rita"
+            },
+            {
+                "title": "Tipando um objeto",
+                "text": "Você pode descrever o formato do objeto na anotação de tipo.",
+                "code": "const livro: { titulo: string; paginas: number } = {\n    titulo: \"TS\",\n    paginas: 120,\n};"
+            },
+            {
+                "title": "Alterando",
+                "text": "As propriedades podem ser alteradas, mesmo em um objeto criado com const.",
+                "code": "const conta = { saldo: 10 };\nconta.saldo += 5;\nconsole.log(conta.saldo);",
+                "output": "15"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Como acessar o preço do objeto produto?",
+                "options": [
+                    "produto.preco",
+                    "produto->preco",
+                    "produto(preco)",
+                    "preco.produto"
+                ],
+                "explanation": "O ponto acessa uma propriedade."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o objeto e o acesso:",
+                "template": "const carro = { marca___ \"Fiat\", ano: 2020 };\nconsole.log(carro___ano);",
+                "blanks": [":", "."],
+                "extra": ["=", ","],
+                "explanation": "Dentro do objeto usa-se dois pontos, e o acesso usa ponto."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "const pet = { nome: \"Bob\", idade: 3 };",
+                    "console.log(pet.nome);",
+                    "console.log(pet.peso);"
+                ],
+                "bug": 3,
+                "fix": "console.log(pet.idade);",
+                "explanation": "O objeto não tem a propriedade peso, e o TypeScript avisa."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "const jogador = { nivel: 3 };\njogador.nivel++;\nconsole.log(jogador.nivel);",
+                "options": ["4", "3", "1", "nivel"],
+                "explanation": "O nível começa em 3 e recebe mais 1."
+            }
+        ]
+    },
+    {
+        "id": "colecoes-desafio",
+        "intro": "Desafio: listas, laços e objetos juntos.",
+        "theory": [
+            {
+                "title": "Revisão: arrays",
+                "text": "Índices começam em 0 e length informa o tamanho."
+            },
+            {
+                "title": "Revisão: percorrer",
+                "text": "for...of visita cada item da lista."
+            },
+            {
+                "title": "Revisão: objetos",
+                "text": "Objetos podem ficar dentro de arrays.",
+                "code": "const itens = [\n    { nome: \"lápis\", preco: 2 },\n    { nome: \"caderno\", preco: 15 },\n];\nconsole.log(itens[1].nome);",
+                "output": "caderno"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let t = 0;\nfor (const n of [2, 4, 6]) {\n    t += n;\n}\nconsole.log(t);",
+                "options": ["12", "8", "10", "2"],
+                "explanation": "O laço soma 2, 4 e 6."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para mostrar o nome de cada usuário:",
+                "template": "const usuarios = [{ nome: \"Ana\" }, { nome: \"Gil\" }];\nfor (___ u of usuarios) {\n    console.log(u.___);\n}",
+                "blanks": ["const", "nome"],
+                "extra": ["if", "length"],
+                "explanation": "Cada volta cria uma constante u, e o nome é uma propriedade dela."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "const temperaturas: number[] = [20, 25];",
+                    "temperaturas.push(\"30\");",
+                    "console.log(temperaturas.length);"
+                ],
+                "bug": 2,
+                "fix": "temperaturas.push(30);",
+                "explanation": "A lista é de números."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o resultado?",
+                "code": "const v = [10, 20, 30];\nconsole.log(v[2]);",
+                "options": ["30", "10", "20", "undefined"],
+                "explanation": "O índice 2 é o terceiro item."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para criar a lista, adicionar uma tarefa e mostrá-la.",
+                "items": [
+                    "const tarefas: string[] = [];",
+                    "tarefas.push(\"estudar\");",
+                    "const primeira = tarefas[0];",
+                    "console.log(primeira);"
+                ],
+                "explanation": "A lista é criada, recebe o item, o item é lido e por fim mostrado."
+            }
+        ]
+    }
+]

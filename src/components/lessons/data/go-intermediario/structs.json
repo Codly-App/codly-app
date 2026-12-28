@@ -1,0 +1,278 @@
+[
+    {
+        "id": "structs-1",
+        "intro": "Uma struct agrupa campos relacionados em um único tipo.",
+        "theory": [
+            {
+                "title": "Declarando",
+                "text": "type dá nome ao novo tipo.",
+                "code": "type Livro struct {\n    Titulo  string\n    Paginas int\n}"
+            },
+            {
+                "title": "Criando valores",
+                "text": "Nomeie os campos para deixar claro. O que for omitido recebe o valor zero.",
+                "code": "l := Livro{Titulo: \"Sertão\"}\nfmt.Println(l.Titulo, l.Paginas)",
+                "output": "Sertão 0"
+            },
+            {
+                "title": "Alterando",
+                "text": "O ponto acessa o campo. Com ponteiro para struct, o ponto também funciona direto.",
+                "code": "p := &l\np.Paginas = 200\nfmt.Println(l.Paginas)",
+                "output": "200"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete a declaração:",
+                "template": "___ Ponto ___ {\n    X, Y int\n}",
+                "blanks": ["type", "struct"],
+                "extra": ["var", "class"],
+                "explanation": "type nomeia e struct define os campos."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "type P struct {\n    Nome  string\n    Idade int\n}\n\nfunc main() {\n    fmt.Println(P{Nome: \"Ana\"})\n}",
+                "options": ["{Ana 0}", "{Ana}", "Ana 0", "{Nome:Ana}"],
+                "explanation": "Println mostra os valores dos campos entre chaves."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "a := Caixa{Itens: 1}\nb := a\nb.Itens = 5\nfmt.Println(a.Itens)",
+                "options": ["1", "5", "0", "Erro de compilação"],
+                "explanation": "Atribuir uma struct copia os campos."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "c := Carro{",
+                    "    Marca: \"VW\",",
+                    "    Ano: 2020",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "    Ano: 2020,",
+                "explanation": "Em um literal de várias linhas, o último campo também precisa de vírgula."
+            }
+        ]
+    },
+    {
+        "id": "structs-2",
+        "intro": "Um método é uma função ligada a um tipo, declarada com um receptor.",
+        "theory": [
+            {
+                "title": "Receptor de valor",
+                "text": "O método recebe uma cópia do valor.",
+                "code": "type Ret struct{ L, A int }\n\nfunc (r Ret) Area() int {\n    return r.L * r.A\n}\n\nfmt.Println(Ret{2, 3}.Area())",
+                "output": "6"
+            },
+            {
+                "title": "Receptor ponteiro",
+                "text": "Para alterar o valor original, use um receptor *Tipo.",
+                "code": "type Cont struct{ n int }\n\nfunc (c *Cont) Inc() { c.n++ }\n\nvar c Cont\nc.Inc()\nfmt.Println(c.n)",
+                "output": "1"
+            },
+            {
+                "title": "Chamada",
+                "text": "Go pega o endereço ou segue o ponteiro automaticamente quando a variável permite."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete um método que altera o saldo:",
+                "template": "func (c ___Conta) Depositar(v float64) {\n    c.saldo ___ v\n}",
+                "blanks": ["*", "+="],
+                "extra": ["&", "="],
+                "explanation": "O receptor ponteiro faz a mudança persistir."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "type C struct{ n int }\n\nfunc (c C) Inc() { c.n++ }\n\nfunc main() {\n    var c C\n    c.Inc()\n    fmt.Println(c.n)\n}",
+                "options": ["0", "1", "nil", "Erro de compilação"],
+                "explanation": "O receptor é uma cópia, então o original não muda."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro na declaração do método.",
+                "lines": [
+                    "type Dog struct{ Nome string }",
+                    "func Latir (d Dog) {",
+                    "    fmt.Println(d.Nome, \"au\")",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "func (d Dog) Latir() {",
+                "explanation": "O receptor vem antes do nome do método."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte o método Nome.",
+                "items": [
+                    "func (u Usuario) Nome() string {",
+                    "return u.nome",
+                    "}"
+                ],
+                "explanation": "Receptor, nome, retorno e corpo."
+            }
+        ]
+    },
+    {
+        "id": "structs-3",
+        "intro": "Go não tem herança. Tipos são reaproveitados colocando um dentro do outro.",
+        "theory": [
+            {
+                "title": "Campo comum",
+                "text": "Uma struct pode ter outra como campo.",
+                "code": "type End struct{ Cidade string }\ntype Cli struct {\n    Nome string\n    End  End\n}"
+            },
+            {
+                "title": "Embutindo",
+                "text": "Ao declarar só o tipo, sem nome, seus campos e métodos são promovidos.",
+                "code": "type Animal struct{ Nome string }\ntype Gato struct{ Animal }\n\ng := Gato{Animal{\"Mia\"}}\nfmt.Println(g.Nome)",
+                "output": "Mia"
+            },
+            {
+                "title": "Maiúsculas e minúsculas",
+                "text": "Nomes que começam com maiúscula são exportados e visíveis em outros pacotes. Os demais só no próprio pacote."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual campo é visível fora do pacote?",
+                "options": ["Email", "email", "_email", "eMail"],
+                "explanation": "Só nomes iniciados em maiúscula são exportados."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para embutir Pessoa em Aluno:",
+                "template": "type Aluno struct {\n    ___\n    Curso string\n}",
+                "blanks": ["Pessoa"],
+                "extra": ["pessoa: Pessoa", "extends Pessoa"],
+                "explanation": "Escrever apenas o tipo embute os campos e métodos."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "type Motor struct{}\n\nfunc (Motor) Ligar() { fmt.Println(\"ligado\") }\n\ntype Carro struct{ Motor }\n\nfunc main() {\n    Carro{}.Ligar()\n}",
+                "options": ["ligado", "Nada", "Erro de compilação", "{}"],
+                "explanation": "O método do tipo embutido é promovido."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o conceito à explicação.",
+                "pairs": [
+                    {
+                        "left": "Embutir",
+                        "right": "Promove campos e métodos"
+                    },
+                    {
+                        "left": "Nome maiúsculo",
+                        "right": "Exportado"
+                    },
+                    {
+                        "left": "Nome minúsculo",
+                        "right": "Privado do pacote"
+                    },
+                    {
+                        "left": "Receptor",
+                        "right": "Liga o método ao tipo"
+                    }
+                ],
+                "explanation": "São a base da organização de tipos em Go."
+            }
+        ]
+    },
+    {
+        "id": "structs-desafio",
+        "intro": "Modele tipos com campos, métodos e composição.",
+        "theory": [
+            {
+                "title": "Construtores",
+                "text": "Por convenção, uma função NewTipo cria e devolve o valor pronto.",
+                "code": "func NewConta(dono string) *Conta {\n    return &Conta{Dono: dono}\n}"
+            },
+            {
+                "title": "Comparando structs",
+                "text": "Structs com campos comparáveis podem ser comparadas com ==.",
+                "code": "type P struct{ X int }\nfmt.Println(P{1} == P{1})",
+                "output": "true"
+            },
+            {
+                "title": "String()",
+                "text": "Se o tipo tiver o método String() string, o Println o usa.",
+                "code": "type T struct{ C int }\n\nfunc (t T) String() string {\n    return fmt.Sprintf(\"%d °C\", t.C)\n}\n\nfmt.Println(T{21})",
+                "output": "21 °C"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "type P struct{ X, Y int }\nfunc main() {\n    fmt.Println(P{1, 2} == P{1, 2})\n}",
+                "options": ["true", "false", "{1 2}", "Erro de compilação"],
+                "explanation": "Os campos são iguais."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o construtor:",
+                "template": "func NewItem(n string) *Item {\n    return ___Item{Nome: ___}\n}",
+                "blanks": ["&", "n"],
+                "extra": ["*", "Nome"],
+                "explanation": "Devolve o endereço da struct preenchida."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro: o total não é atualizado.",
+                "lines": [
+                    "type Cesta struct{ total int }",
+                    "func (c Cesta) Add(v int) {",
+                    "    c.total += v",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "func (c *Cesta) Add(v int) {",
+                "explanation": "Sem ponteiro, o método altera só uma cópia."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte o tipo Time com um método.",
+                "items": [
+                    "type Time struct{ pontos int }",
+                    "func (t *Time) Gol() {",
+                    "t.pontos += 3",
+                    "}"
+                ],
+                "explanation": "Primeiro o tipo, depois o método."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o código ao que é.",
+                "pairs": [
+                    {
+                        "left": "Item{}",
+                        "right": "Struct com valores zero"
+                    },
+                    {
+                        "left": "&Item{}",
+                        "right": "Ponteiro para struct"
+                    },
+                    {
+                        "left": "item.Nome",
+                        "right": "Acesso a um campo"
+                    },
+                    {
+                        "left": "item.Salvar()",
+                        "right": "Chamada de método"
+                    }
+                ],
+                "explanation": "Saber ler essas formas é essencial."
+            }
+        ]
+    }
+]

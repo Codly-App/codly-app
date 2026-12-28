@@ -1,0 +1,348 @@
+[
+    {
+        "id": "formularios-1",
+        "intro": "O HTML já valida campos antes do envio, com atributos como required, minlength, min, max e pattern. O servidor ainda precisa validar tudo de novo.",
+        "theory": [
+            {
+                "title": "Obrigatório e tipos",
+                "text": "required impede o envio vazio. type=\"email\" e type=\"url\" conferem o formato.",
+                "code": "<input type=\"email\" required>"
+            },
+            {
+                "title": "Limites",
+                "text": "minlength e maxlength contam caracteres. min e max limitam números e datas.",
+                "code": "<input type=\"password\" minlength=\"8\">\n<input type=\"number\" min=\"1\" max=\"10\">"
+            },
+            {
+                "title": "pattern",
+                "text": "Uma expressão regular que o valor inteiro precisa seguir. Explique o formato no rótulo.",
+                "code": "<input pattern=\"[0-9]{5}-[0-9]{3}\">"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada atributo à regra.",
+                "pairs": [
+                    {
+                        "left": "required",
+                        "right": "Não pode ficar vazio"
+                    },
+                    {
+                        "left": "minlength",
+                        "right": "Mínimo de caracteres"
+                    },
+                    {
+                        "left": "max",
+                        "right": "Maior número permitido"
+                    },
+                    {
+                        "left": "pattern",
+                        "right": "Formato exigido"
+                    }
+                ],
+                "explanation": "O navegador confere antes de enviar."
+            },
+            {
+                "kind": "choice",
+                "prompt": "A validação no HTML substitui a validação no servidor?",
+                "options": [
+                    "Não, o servidor precisa validar também",
+                    "Sim, sempre",
+                    "Sim, se usar pattern",
+                    "Sim, se usar required"
+                ],
+                "explanation": "Quem usa o site pode contornar as regras do navegador."
+            },
+            {
+                "kind": "code",
+                "prompt": "Exija uma senha com pelo menos 8 caracteres.",
+                "template": "<input type=\"password\" ___ ___=\"8\">",
+                "blanks": ["required", "minlength"],
+                "extra": ["min", "optional"],
+                "explanation": "minlength conta caracteres; min é para números."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha está errada?",
+                "lines": [
+                    "<input type=\"email\" required>",
+                    "<input type=\"number\" min=\"1\" max=\"10\">",
+                    "<input type=\"text\" minlength=\"3\">",
+                    "<input type=\"number\" maxvalue=\"99\">"
+                ],
+                "bug": 4,
+                "fix": "<input type=\"number\" max=\"99\">",
+                "explanation": "O atributo é max."
+            },
+            {
+                "kind": "page",
+                "prompt": "Complete o formulário: o input com id=\"email\" deve ter type email e required; o input com id=\"idade\" deve ter type number e min 13.",
+                "starter": "<form>\n  <input id=\"email\">\n  <input id=\"idade\">\n</form>",
+                "solution": "<form>\n  <input id=\"email\" type=\"email\" required>\n  <input id=\"idade\" type=\"number\" min=\"13\">\n</form>",
+                "checks": [
+                    {
+                        "label": "E-mail obrigatório",
+                        "selector": "#email[type=\"email\"][required]"
+                    },
+                    {
+                        "label": "Idade mínima 13",
+                        "selector": "#idade[type=\"number\"][min=\"13\"]"
+                    }
+                ],
+                "hint": "Acrescente atributos nas tags.",
+                "explanation": "O navegador passa a conferir os dois campos."
+            }
+        ]
+    },
+    {
+        "id": "formularios-2",
+        "intro": "Formulários grandes ficam claros com fieldset e legend para agrupar, label em cada campo e autocomplete para ajudar o preenchimento.",
+        "theory": [
+            {
+                "title": "fieldset e legend",
+                "text": "fieldset agrupa campos relacionados e legend dá o título do grupo.",
+                "code": "<fieldset>\n  <legend>Endereço</legend>\n  ...\n</fieldset>"
+            },
+            {
+                "title": "radio e checkbox",
+                "text": "Radios com o mesmo name formam um grupo em que só um fica marcado. Checkboxes são independentes.",
+                "code": "<input type=\"radio\" name=\"plano\" value=\"free\">\n<input type=\"radio\" name=\"plano\" value=\"pro\">"
+            },
+            {
+                "title": "autocomplete e name",
+                "text": "name identifica o dado enviado. autocomplete diz ao navegador o que preencher.",
+                "code": "<input name=\"email\" autocomplete=\"email\">"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual tag dá título a um grupo de campos?",
+                "options": ["<legend>", "<caption>", "<title>", "<header>"],
+                "explanation": "legend é o título do fieldset."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Para permitir só uma escolha entre radios, eles precisam ter:",
+                "options": [
+                    "O mesmo name",
+                    "O mesmo id",
+                    "O mesmo value",
+                    "A mesma classe"
+                ],
+                "explanation": "O name forma o grupo."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte o grupo de campos, com o rótulo antes do campo.",
+                "items": [
+                    "<fieldset>",
+                    "<legend>Contato</legend>",
+                    "<label for=\"tel\">Telefone</label>",
+                    "<input id=\"tel\">",
+                    "</fieldset>"
+                ],
+                "explanation": "legend vem primeiro dentro do fieldset, seguida de rótulo e campo."
+            },
+            {
+                "kind": "code",
+                "prompt": "Ligue o rótulo ao campo.",
+                "template": "<label ___=\"nome\">Nome</label>\n<input ___=\"nome\">",
+                "blanks": ["for", "id"],
+                "extra": ["to", "class"],
+                "explanation": "O for do label é igual ao id do campo."
+            }
+        ]
+    },
+    {
+        "id": "formularios-3",
+        "intro": "O CSS reage ao estado dos campos com :focus, :checked, :disabled, :valid e :invalid.",
+        "theory": [
+            {
+                "title": "Foco",
+                "text": "Nunca remova o contorno de foco sem colocar outro visível. :focus-visible mostra o destaque quando ele é útil, como no teclado.",
+                "code": "input:focus-visible {\n  outline: 3px solid #7c3aed;\n}"
+            },
+            {
+                "title": "Marcado e desativado",
+                "text": ":checked vale para radios e checkboxes marcados e :disabled para campos desativados.",
+                "code": "input:checked + label { font-weight: bold; }\nbutton:disabled { opacity: 0.5; }"
+            },
+            {
+                "title": "Válido e inválido",
+                "text": ":invalid combina assim que a regra não é atendida. :user-invalid espera a pessoa interagir.",
+                "code": "input:user-invalid { border-color: red; }"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue a pseudo-classe ao momento.",
+                "pairs": [
+                    {
+                        "left": ":focus",
+                        "right": "Campo selecionado"
+                    },
+                    {
+                        "left": ":checked",
+                        "right": "Opção marcada"
+                    },
+                    {
+                        "left": ":disabled",
+                        "right": "Campo desativado"
+                    },
+                    {
+                        "left": ":invalid",
+                        "right": "Valor que não passa na regra"
+                    }
+                ],
+                "explanation": "São estados que o navegador controla."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que fazer com o contorno de foco?",
+                "options": [
+                    "Manter ou trocar por outro visível",
+                    "Sempre remover",
+                    "Deixar transparente",
+                    "Usar só no celular"
+                ],
+                "explanation": "Quem navega por teclado precisa ver onde está."
+            },
+            {
+                "kind": "code",
+                "prompt": "Deixe em negrito o rótulo logo após a opção marcada.",
+                "template": "input:___ ___ label { font-weight: bold; }",
+                "blanks": ["checked", "+"],
+                "extra": ["active", ">"],
+                "explanation": "+ pega o irmão seguinte."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha está errada?",
+                "lines": [
+                    "button { cursor: pointer; }",
+                    "button:disable {",
+                    "  opacity: 0.5;",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "button:disabled {",
+                "explanation": "A pseudo-classe é :disabled."
+            }
+        ]
+    },
+    {
+        "id": "formularios-desafio",
+        "intro": "Validação, organização e estados em um formulário completo.",
+        "theory": [
+            {
+                "title": "Revisão: regras",
+                "text": "required, minlength, min, max e pattern validam no navegador.",
+                "code": "<input required minlength=\"3\">"
+            },
+            {
+                "title": "Revisão: estrutura",
+                "text": "label em todo campo, fieldset e legend para grupos.",
+                "code": "<fieldset><legend>Plano</legend></fieldset>"
+            },
+            {
+                "title": "Revisão: estados",
+                "text": ":focus-visible, :checked, :disabled e :user-invalid mostram o que está acontecendo.",
+                "code": "input:focus-visible { outline: 2px solid; }"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual atributo mostra ao navegador que o campo é um e-mail e valida o formato?",
+                "options": [
+                    "type=\"email\"",
+                    "name=\"email\"",
+                    "id=\"email\"",
+                    "placeholder=\"email\""
+                ],
+                "explanation": "Só o type muda a validação."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Um botão dentro de um form, sem type, se comporta como:",
+                "options": [
+                    "Botão de envio (submit)",
+                    "Botão comum sem ação",
+                    "Botão de limpar",
+                    "Link"
+                ],
+                "explanation": "O padrão do button em formulário é submit."
+            },
+            {
+                "kind": "code",
+                "prompt": "Agrupe e dê título ao grupo.",
+                "template": "<___>\n  <___>Pagamento</___>\n</fieldset>",
+                "blanks": ["fieldset", "legend", "legend"],
+                "extra": ["group", "title"],
+                "explanation": "fieldset agrupa e legend nomeia."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o type ao campo.",
+                "pairs": [
+                    {
+                        "left": "date",
+                        "right": "Escolher uma data"
+                    },
+                    {
+                        "left": "range",
+                        "right": "Controle deslizante"
+                    },
+                    {
+                        "left": "tel",
+                        "right": "Telefone"
+                    },
+                    {
+                        "left": "search",
+                        "right": "Campo de busca"
+                    }
+                ],
+                "explanation": "O type certo melhora o teclado no celular."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha está errada?",
+                "lines": [
+                    "<label for=\"user\">Usuário</label>",
+                    "<input id=\"usuario\" required>",
+                    "<button type=\"submit\">Entrar</button>"
+                ],
+                "bug": 2,
+                "fix": "<input id=\"user\" required>",
+                "explanation": "O id precisa ser igual ao for do label."
+            },
+            {
+                "kind": "page",
+                "prompt": "Crie o campo de usuário: um <label> com for=\"usuario\" e texto Usuário, um <input> com id usuario, required e minlength 3, e um <button> com o texto Entrar.",
+                "starter": "<form>\n</form>",
+                "solution": "<form>\n  <label for=\"usuario\">Usuário</label>\n  <input id=\"usuario\" required minlength=\"3\">\n  <button>Entrar</button>\n</form>",
+                "checks": [
+                    {
+                        "label": "Rótulo correto",
+                        "selector": "label[for=\"usuario\"]",
+                        "text": true
+                    },
+                    {
+                        "label": "Campo com regras",
+                        "selector": "input#usuario[required][minlength=\"3\"]"
+                    },
+                    {
+                        "label": "Botão Entrar",
+                        "selector": "button",
+                        "text": true
+                    }
+                ],
+                "hint": "O for e o id são iguais.",
+                "explanation": "O formulário tem rótulo, validação e envio."
+            }
+        ]
+    }
+]

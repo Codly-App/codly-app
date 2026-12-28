@@ -1,0 +1,354 @@
+[
+    {
+        "id": "desempenho-1",
+        "intro": "Subgrid deixa um grid filho usar as trilhas do pai, alinhando conteúdos de cartões diferentes.",
+        "theory": [
+            {
+                "title": "O problema",
+                "text": "Cartões lado a lado com títulos de tamanhos diferentes ficam com textos e botões desalinhados.",
+                "code": ".lista {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n}"
+            },
+            {
+                "title": "A solução",
+                "text": "O cartão ocupa várias linhas do pai e usa subgrid para herdá-las.",
+                "code": ".card {\n  display: grid;\n  grid-row: span 3;\n  grid-template-rows: subgrid;\n}"
+            },
+            {
+                "title": "Também em colunas",
+                "text": "grid-template-columns: subgrid herda as colunas, útil em formulários.",
+                "code": ".linha {\n  grid-column: span 2;\n  display: grid;\n  grid-template-columns: subgrid;\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que subgrid faz?",
+                "options": [
+                    "O grid filho usa as trilhas do pai",
+                    "Cria um grid menor e independente",
+                    "Esconde linhas vazias",
+                    "Transforma grid em flex"
+                ],
+                "explanation": "Assim cartões irmãos se alinham."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Um cartão com título, texto e botão deve ocupar quantas linhas?",
+                "options": ["span 3", "span 1", "span 2", "span 6"],
+                "explanation": "Uma linha para cada parte."
+            },
+            {
+                "kind": "code",
+                "prompt": "Herde as linhas do pai.",
+                "template": ".card {\n  display: grid;\n  grid-row: ___ 3;\n  grid-template-rows: ___;\n}",
+                "blanks": ["span", "subgrid"],
+                "extra": ["auto", "inherit"],
+                "explanation": "span reserva as linhas e subgrid as usa."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha está errada?",
+                "lines": [
+                    ".card {",
+                    "  display: grid;",
+                    "  grid-row: span 3;",
+                    "  grid-template-rows: sub-grid;",
+                    "}"
+                ],
+                "bug": 4,
+                "fix": "  grid-template-rows: subgrid;",
+                "explanation": "O valor se escreve sem hífen."
+            }
+        ]
+    },
+    {
+        "id": "desempenho-2",
+        "intro": "Scroll snap faz a rolagem parar em pontos certos, criando carrosséis sem JavaScript.",
+        "theory": [
+            {
+                "title": "No container",
+                "text": "scroll-snap-type define o eixo (x ou y) e a firmeza (mandatory ou proximity).",
+                "code": ".carrossel {\n  display: flex;\n  overflow-x: auto;\n  scroll-snap-type: x mandatory;\n}"
+            },
+            {
+                "title": "Nos itens",
+                "text": "scroll-snap-align escolhe o ponto de encaixe: start, center ou end.",
+                "code": ".slide {\n  flex: 0 0 100%;\n  scroll-snap-align: start;\n}"
+            },
+            {
+                "title": "Rolagem suave",
+                "text": "scroll-behavior: smooth anima a rolagem disparada por links.",
+                "code": "html { scroll-behavior: smooth; }"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue a propriedade ao papel.",
+                "pairs": [
+                    {
+                        "left": "scroll-snap-type",
+                        "right": "No container: eixo e firmeza"
+                    },
+                    {
+                        "left": "scroll-snap-align",
+                        "right": "No item: ponto de encaixe"
+                    },
+                    {
+                        "left": "scroll-behavior",
+                        "right": "Rolagem animada"
+                    },
+                    {
+                        "left": "overflow-x",
+                        "right": "Permitir rolar na horizontal"
+                    }
+                ],
+                "explanation": "O encaixe precisa das duas pontas."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual a diferença de mandatory para proximity?",
+                "options": [
+                    "mandatory sempre encaixa; proximity só quando está perto",
+                    "mandatory é vertical; proximity é horizontal",
+                    "proximity sempre encaixa",
+                    "Não há diferença"
+                ],
+                "explanation": "proximity é mais suave."
+            },
+            {
+                "kind": "code",
+                "prompt": "Carrossel horizontal com encaixe no início.",
+                "template": ".lista { scroll-snap-type: ___ mandatory; }\n.item { scroll-snap-align: ___; }",
+                "blanks": ["x", "start"],
+                "extra": ["row", "left"],
+                "explanation": "Os eixos são x e y; o alinhamento usa start."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha está errada?",
+                "lines": [
+                    ".lista { display: flex; overflow-x: auto; }",
+                    ".lista { scroll-snap-type: x always; }",
+                    ".item { scroll-snap-align: center; }"
+                ],
+                "bug": 2,
+                "fix": ".lista { scroll-snap-type: x mandatory; }",
+                "explanation": "A firmeza é mandatory ou proximity."
+            }
+        ]
+    },
+    {
+        "id": "desempenho-3",
+        "intro": "Uma página rápida carrega primeiro o que aparece e adia o resto.",
+        "theory": [
+            {
+                "title": "Imagens",
+                "text": "loading=\"lazy\" adia imagens fora da tela. Informe width e height para o layout não pular.",
+                "code": "<img src=\"f.jpg\" loading=\"lazy\"\n  width=\"600\" height=\"400\" alt=\"Festa\">"
+            },
+            {
+                "title": "Scripts e fontes",
+                "text": "defer executa o script depois de montar a página. font-display: swap mostra o texto enquanto a fonte chega.",
+                "code": "<script src=\"app.js\" defer></script>\n\n@font-face {\n  font-family: Minha;\n  src: url(f.woff2);\n  font-display: swap;\n}"
+            },
+            {
+                "title": "Prioridades",
+                "text": "preload antecipa um arquivo essencial. content-visibility: auto evita desenhar trechos fora da tela.",
+                "code": "<link rel=\"preload\" href=\"f.woff2\"\n  as=\"font\" type=\"font/woff2\" crossorigin>\n\n.secao { content-visibility: auto; }"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual imagem NÃO deve usar loading=\"lazy\"?",
+                "options": [
+                    "A principal, visível ao abrir a página",
+                    "Uma no rodapé",
+                    "Uma no fim de um artigo longo",
+                    "Uma galeria lá embaixo"
+                ],
+                "explanation": "Adiar a imagem principal atrasa o que a pessoa vê."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Para que servem width e height na img?",
+                "options": [
+                    "Reservar o espaço e evitar saltos",
+                    "Comprimir o arquivo",
+                    "Trocar o formato",
+                    "Adiar o download"
+                ],
+                "explanation": "O navegador calcula a proporção antes de baixar."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o recurso ao efeito.",
+                "pairs": [
+                    {
+                        "left": "defer",
+                        "right": "Script roda após montar a página"
+                    },
+                    {
+                        "left": "font-display: swap",
+                        "right": "Texto aparece com fonte reserva"
+                    },
+                    {
+                        "left": "preload",
+                        "right": "Antecipa um arquivo essencial"
+                    },
+                    {
+                        "left": "content-visibility: auto",
+                        "right": "Adia o desenho fora da tela"
+                    }
+                ],
+                "explanation": "Cada um ataca um tipo de espera."
+            },
+            {
+                "kind": "code",
+                "prompt": "Adie a imagem que fica fora da tela.",
+                "template": "<img src=\"f.jpg\" ___=\"___\" alt=\"Equipe\">",
+                "blanks": ["loading", "lazy"],
+                "extra": ["defer", "async"],
+                "explanation": "loading=\"lazy\" adia o download."
+            },
+            {
+                "kind": "page",
+                "prompt": "Ajuste o HTML: a img com id=\"rodape\" deve ter loading=\"lazy\", width=\"300\" e height=\"200\". A img com id=\"capa\" não deve mudar. Na .secao use content-visibility auto.",
+                "starter": "<style>\n</style>\n<img id=\"capa\" alt=\"Capa\">\n<section class=\"secao\"><img id=\"rodape\" alt=\"Equipe\"></section>",
+                "solution": "<style>\n.secao { content-visibility: auto; }\n</style>\n<img id=\"capa\" alt=\"Capa\">\n<section class=\"secao\"><img id=\"rodape\" alt=\"Equipe\" loading=\"lazy\" width=\"300\" height=\"200\"></section>",
+                "checks": [
+                    {
+                        "label": "Imagem adiada",
+                        "selector": "#rodape[loading=\"lazy\"]"
+                    },
+                    {
+                        "label": "Tamanho informado",
+                        "selector": "#rodape[width=\"300\"][height=\"200\"]"
+                    },
+                    {
+                        "label": "Capa carrega na hora",
+                        "selector": "#capa:not([loading])"
+                    },
+                    {
+                        "label": "Seção adiada",
+                        "selector": ".secao",
+                        "property": "content-visibility"
+                    }
+                ],
+                "hint": "Três atributos e uma regra.",
+                "explanation": "Só o que está longe é adiado."
+            }
+        ]
+    },
+    {
+        "id": "desempenho-desafio",
+        "intro": "Subgrid, scroll snap e carregamento eficiente em uma galeria.",
+        "theory": [
+            {
+                "title": "Revisão: subgrid",
+                "text": "O filho herda as trilhas do pai.",
+                "code": "grid-template-rows: subgrid;"
+            },
+            {
+                "title": "Revisão: encaixe",
+                "text": "Type no container e align nos itens.",
+                "code": "scroll-snap-type: x mandatory;"
+            },
+            {
+                "title": "Revisão: velocidade",
+                "text": "lazy, defer, swap, preload e content-visibility.",
+                "code": "<img loading=\"lazy\">"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Onde se coloca scroll-snap-align?",
+                "options": [
+                    "Nos itens",
+                    "No container",
+                    "No body sempre",
+                    "No head"
+                ],
+                "explanation": "Cada item informa onde encaixa."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual evita texto invisível enquanto a fonte carrega?",
+                "options": [
+                    "font-display: swap",
+                    "font-weight: swap",
+                    "loading=\"lazy\"",
+                    "defer"
+                ],
+                "explanation": "swap mostra a fonte reserva primeiro."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o que acontece com um script defer.",
+                "items": [
+                    "O navegador lê o HTML e baixa o script em paralelo",
+                    "O HTML termina de ser lido",
+                    "O script é executado"
+                ],
+                "explanation": "defer não bloqueia a leitura do HTML."
+            },
+            {
+                "kind": "code",
+                "prompt": "Herde as colunas do pai.",
+                "template": "grid-template-columns: ___;",
+                "blanks": ["subgrid"],
+                "extra": ["inherit", "auto-fit"],
+                "explanation": "subgrid funciona nos dois eixos."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha está errada?",
+                "lines": [
+                    "<img src=\"a.jpg\" alt=\"A\" width=\"300\" height=\"200\">",
+                    "<img src=\"b.jpg\" alt=\"B\" loading=\"later\">",
+                    "<script src=\"app.js\" defer></script>"
+                ],
+                "bug": 2,
+                "fix": "<img src=\"b.jpg\" alt=\"B\" loading=\"lazy\">",
+                "explanation": "Os valores de loading são lazy e eager."
+            },
+            {
+                "kind": "page",
+                "prompt": "Monte o carrossel: na .galeria use display flex, overflow-x auto e scroll-snap-type x mandatory; em cada .foto use flex 0 0 200px e scroll-snap-align start.",
+                "starter": "<style>\n.galeria { width: 300px; }\n.foto { height: 100px; background: #ddd6fe; }\n</style>\n<div class=\"galeria\"><div class=\"foto\">1</div><div class=\"foto\">2</div><div class=\"foto\">3</div></div>",
+                "solution": "<style>\n.galeria { width: 300px; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }\n.foto { height: 100px; background: #ddd6fe; flex: 0 0 200px; scroll-snap-align: start; }\n</style>\n<div class=\"galeria\"><div class=\"foto\">1</div><div class=\"foto\">2</div><div class=\"foto\">3</div></div>",
+                "checks": [
+                    {
+                        "label": "Em linha",
+                        "selector": ".galeria",
+                        "property": "display"
+                    },
+                    {
+                        "label": "Rolagem horizontal",
+                        "selector": ".galeria",
+                        "property": "overflow-x"
+                    },
+                    {
+                        "label": "Encaixe no eixo x",
+                        "selector": ".galeria",
+                        "property": "scroll-snap-type"
+                    },
+                    {
+                        "label": "Fotos de 200px",
+                        "selector": ".foto",
+                        "property": "width"
+                    },
+                    {
+                        "label": "Encaixe no início",
+                        "selector": ".foto",
+                        "property": "scroll-snap-align"
+                    }
+                ],
+                "hint": "Container primeiro, depois os itens.",
+                "explanation": "flex: 0 0 200px impede que as fotos encolham."
+            }
+        ]
+    }
+]

@@ -1,0 +1,265 @@
+[
+    {
+        "id": "lambdas-1",
+        "intro": "Uma lambda é uma função curta, escrita onde é usada.",
+        "theory": [
+            {
+                "title": "Sintaxe",
+                "text": "Parâmetros, seta e corpo. Com uma só expressão não precisa de return.",
+                "code": "(a, b) -> a + b\nx -> x * 2"
+            },
+            {
+                "title": "Com chaves",
+                "text": "Um corpo com bloco exige return quando há valor.",
+                "code": "x -> {\n    int d = x * 2;\n    return d;\n}"
+            },
+            {
+                "title": "Captura",
+                "text": "Uma lambda pode ler variáveis locais de fora, desde que elas não mudem (efetivamente finais).",
+                "code": "int fator = 3;\nIntUnaryOperator f = x -> x * fator;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual lambda é válida?",
+                "options": [
+                    "x -> x + 1",
+                    "x => x + 1",
+                    "(x) { x + 1 }",
+                    "x -> return x + 1"
+                ],
+                "explanation": "A seta é -> e sem chaves não se escreve return."
+            },
+            {
+                "kind": "code",
+                "prompt": "Dobre cada número ao imprimir.",
+                "template": "lista.forEach(n ___ System.out.println(n ___ 2));",
+                "blanks": ["->", "*"],
+                "extra": ["=>", "+"],
+                "explanation": "A lambda recebe n e imprime o dobro."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "int soma = 0;",
+                    "List<Integer> l = List.of(1, 2);",
+                    "l.forEach(n -> soma += n);"
+                ],
+                "bug": 3,
+                "fix": "for (int n : l) soma += n;",
+                "explanation": "Variável capturada não pode ser alterada dentro da lambda."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "Function<Integer, Integer> f = x -> {",
+                    "    x * 2;",
+                    "};"
+                ],
+                "bug": 2,
+                "fix": "    return x * 2;",
+                "explanation": "Com chaves é preciso return."
+            }
+        ]
+    },
+    {
+        "id": "lambdas-2",
+        "intro": "Uma lambda sempre implementa uma interface funcional: a que tem um único método abstrato.",
+        "theory": [
+            {
+                "title": "As principais",
+                "text": "Predicate testa, Function transforma, Consumer consome e Supplier fornece.",
+                "code": "Predicate<Integer> par = n -> n % 2 == 0;\nFunction<String, Integer> tam = s -> s.length();"
+            },
+            {
+                "title": "Chamando",
+                "text": "Cada uma tem seu método: test, apply, accept e get.",
+                "code": "System.out.println(par.test(4));",
+                "output": "true"
+            },
+            {
+                "title": "A sua",
+                "text": "@FunctionalInterface faz o compilador conferir que há um só método abstrato.",
+                "code": "@FunctionalInterface\ninterface Operacao { int usar(int a, int b); }"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue a interface ao método.",
+                "pairs": [
+                    {
+                        "left": "Predicate",
+                        "right": "test"
+                    },
+                    {
+                        "left": "Function",
+                        "right": "apply"
+                    },
+                    {
+                        "left": "Consumer",
+                        "right": "accept"
+                    },
+                    {
+                        "left": "Supplier",
+                        "right": "get"
+                    }
+                ],
+                "explanation": "Cada interface tem um método próprio."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "Function<String, Integer> f = s -> s.length();\nSystem.out.println(f.apply(\"Java\"));",
+                "options": ["4", "codl", "5", "Erro"],
+                "explanation": "A função devolve o tamanho do texto."
+            },
+            {
+                "kind": "code",
+                "prompt": "Crie um teste de número positivo.",
+                "template": "___<Integer> pos = n -> n > 0;\nboolean r = pos.___(5);",
+                "blanks": ["Predicate", "test"],
+                "extra": ["Function", "apply"],
+                "explanation": "Predicate devolve boolean por test."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "interface Op { int usar(int a, int b); }\n// ...\nOp soma = (a, b) -> a + b;\nSystem.out.println(soma.usar(3, 4));",
+                "options": ["7", "12", "34", "3"],
+                "explanation": "Operacao soma os dois valores."
+            }
+        ]
+    },
+    {
+        "id": "lambdas-3",
+        "intro": "Referências a métodos encurtam lambdas, e Comparator ordena com clareza.",
+        "theory": [
+            {
+                "title": "Referências",
+                "text": "Classe::metodo substitui uma lambda que só repassa argumentos.",
+                "code": "lista.forEach(System.out::println);\nFunction<String, Integer> f = Integer::parseInt;"
+            },
+            {
+                "title": "Comparator",
+                "text": "comparing escolhe o critério; reversed inverte.",
+                "code": "nomes.sort(Comparator.comparing(String::length));"
+            },
+            {
+                "title": "Desempate",
+                "text": "thenComparing define o segundo critério.",
+                "code": "Comparator.comparing(String::length)\n    .thenComparing(Comparator.naturalOrder())"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual equivale a s -> s.toUpperCase()?",
+                "options": [
+                    "String::toUpperCase",
+                    "String.toUpperCase()",
+                    "toUpperCase::String",
+                    "String->toUpperCase"
+                ],
+                "explanation": "A referência usa ::."
+            },
+            {
+                "kind": "code",
+                "prompt": "Ordene por tamanho.",
+                "template": "l.sort(Comparator.___(String___length));",
+                "blanks": ["comparing", "::"],
+                "extra": ["compare", "."],
+                "explanation": "comparing recebe a função que extrai o critério."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "List<String> l = new ArrayList<>(List.of(\"ccc\", \"a\", \"bb\"));\nl.sort(Comparator.comparing(String::length));\nSystem.out.println(l);",
+                "options": [
+                    "[a, bb, ccc]",
+                    "[ccc, bb, a]",
+                    "[bb, a, ccc]",
+                    "[a, ccc, bb]"
+                ],
+                "explanation": "A lista é ordenada pelo tamanho."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "List<String> l = List.of(\"x\");",
+                    "l.forEach(System.out.println);"
+                ],
+                "bug": 2,
+                "fix": "l.forEach(System.out::println);",
+                "explanation": "Referência a método usa ::."
+            }
+        ]
+    },
+    {
+        "id": "lambdas-desafio",
+        "intro": "Lambdas, interfaces funcionais e referências juntas.",
+        "theory": [
+            {
+                "title": "Composição",
+                "text": "andThen aplica uma função depois da outra.",
+                "code": "Function<Integer, Integer> a = x -> x + 1;\nFunction<Integer, Integer> b = a.andThen(x -> x * 2);\nSystem.out.println(b.apply(3));",
+                "output": "8"
+            },
+            {
+                "title": "Combinar testes",
+                "text": "Predicate tem and, or e negate."
+            },
+            {
+                "title": "removeIf",
+                "text": "Recebe um Predicate.",
+                "code": "l.removeIf(String::isEmpty);"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "Function<Integer, Integer> d = x -> x * 2;\nSystem.out.println(d.andThen(x -> x + 1).apply(5));",
+                "options": ["11", "12", "10", "7"],
+                "explanation": "Primeiro 5*2, depois +1."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "Predicate<Integer> par = n -> n % 2 == 0;\nSystem.out.println(par.negate().test(4));",
+                "options": ["false", "true", "5", "Erro"],
+                "explanation": "negate inverte o teste de par."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "Supplier<String> s = () -> \"oi\";\nSystem.out.println(s.get());",
+                "options": ["oi", "null", "()", "Erro"],
+                "explanation": "get executa o Supplier."
+            },
+            {
+                "kind": "code",
+                "prompt": "Remova textos vazios.",
+                "template": "l.___(String___isEmpty);",
+                "blanks": ["removeIf", "::"],
+                "extra": ["remove", "->"],
+                "explanation": "removeIf recebe o teste."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para ordenar de trás para frente.",
+                "items": [
+                    "List<Integer> l = new ArrayList<>();",
+                    "l.add(1); l.add(2);",
+                    "l.sort(Comparator.reverseOrder());",
+                    "System.out.println(l);"
+                ],
+                "explanation": "Criar, preencher, ordenar e mostrar."
+            }
+        ]
+    }
+]

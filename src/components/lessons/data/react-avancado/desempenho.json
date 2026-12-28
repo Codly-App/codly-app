@@ -1,0 +1,315 @@
+[
+    {
+        "id": "desempenho-1",
+        "intro": "Renderizar é executar o componente. Depois o React aplica ao DOM só o que mudou.",
+        "theory": [
+            {
+                "title": "Gatilhos",
+                "text": "Um componente renderiza quando seu estado muda, quando um contexto lido muda ou quando o pai renderiza."
+            },
+            {
+                "title": "Filhos acompanham",
+                "text": "Por padrão, ao renderizar um pai, o React renderiza os filhos, mesmo com as mesmas props. Isso não significa que o DOM mudou."
+            },
+            {
+                "title": "Estado perto do uso",
+                "text": "Manter o estado no componente que o usa reduz o que precisa renderizar. Meça com o React DevTools Profiler antes de otimizar."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "order",
+                "prompt": "Ordene as etapas de uma atualização.",
+                "items": [
+                    "Um estado muda",
+                    "O React renderiza os componentes afetados",
+                    "O React aplica as diferenças no DOM",
+                    "O navegador pinta a tela"
+                ],
+                "explanation": "Renderizar, confirmar e pintar."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O pai muda de estado. O que acontece por padrão com um filho sem props?",
+                "options": [
+                    "Ele renderiza de novo",
+                    "Ele nunca renderiza",
+                    "Ele é desmontado",
+                    "Só o DOM dele é apagado"
+                ],
+                "explanation": "A renderização desce pela árvore."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Um campo de busca deixa a página inteira lenta. O que tentar primeiro?",
+                "options": [
+                    "Mover o estado para perto do campo que o usa",
+                    "Trocar todas as keys",
+                    "Usar refs para tudo",
+                    "Remover o StrictMode"
+                ],
+                "explanation": "Menos componentes dependem da mudança."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o termo ao significado.",
+                "pairs": [
+                    {
+                        "left": "Render",
+                        "right": "Executar o componente"
+                    },
+                    {
+                        "left": "Commit",
+                        "right": "Aplicar mudanças no DOM"
+                    },
+                    {
+                        "left": "Profiler",
+                        "right": "Mede o tempo de renderização"
+                    }
+                ],
+                "explanation": "Saber a etapa ajuda a achar o gargalo."
+            }
+        ]
+    },
+    {
+        "id": "desempenho-2",
+        "intro": "A memoização reaproveita resultados e evita renderizações repetidas.",
+        "theory": [
+            {
+                "title": "memo",
+                "text": "Um componente envolvido em memo pula a renderização se as props forem iguais, comparadas com Object.is.",
+                "code": "const Lista = memo(function Lista({ itens }) {\n  return itens.map((i) => <p key={i.id}>{i.nome}</p>);\n});"
+            },
+            {
+                "title": "useMemo",
+                "text": "Guarda o resultado de um cálculo caro até que uma dependência mude.",
+                "code": "const visiveis = useMemo(\n  () => filtrar(itens, termo),\n  [itens, termo],\n);"
+            },
+            {
+                "title": "useCallback",
+                "text": "Guarda a mesma função entre renderizações, útil para passar a um componente memo.",
+                "code": "const remover = useCallback((id) => {\n  setItens((l) => l.filter((i) => i.id !== id));\n}, []);"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada recurso ao que ele memoriza.",
+                "pairs": [
+                    {
+                        "left": "memo",
+                        "right": "A renderização de um componente"
+                    },
+                    {
+                        "left": "useMemo",
+                        "right": "O resultado de um cálculo"
+                    },
+                    {
+                        "left": "useCallback",
+                        "right": "Uma função"
+                    }
+                ],
+                "explanation": "Cada um evita um tipo de repetição."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Por que um filho com memo ainda renderiza ao receber onClick={() => x()}?",
+                "options": [
+                    "A função é nova a cada renderização do pai",
+                    "memo não funciona com funções",
+                    "Arrow functions são proibidas",
+                    "onClick ignora memo"
+                ],
+                "explanation": "A comparação vê referências diferentes."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o cálculo memorizado:",
+                "template": "const total = ___(() => somar(itens), [___]);",
+                "blanks": ["useMemo", "itens"],
+                "extra": ["useCallback", "somar()"],
+                "explanation": "O total só é refeito quando itens muda."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "const lista = useMemo(() => {",
+                    "  ordenar(itens);",
+                    "}, [itens]);"
+                ],
+                "bug": 2,
+                "fix": "  return ordenar(itens);",
+                "explanation": "Com chaves, sem return o resultado é undefined."
+            },
+            {
+                "kind": "choice",
+                "prompt": "A memoização pode ser usada para garantir o funcionamento do código?",
+                "options": [
+                    "Não, é só uma otimização",
+                    "Sim, sempre",
+                    "Sim, para todo efeito",
+                    "Somente em produção"
+                ],
+                "explanation": "O código deve estar correto mesmo sem ela."
+            }
+        ]
+    },
+    {
+        "id": "desempenho-3",
+        "intro": "O React Compiler memoriza componentes e valores automaticamente durante o build.",
+        "theory": [
+            {
+                "title": "Menos código manual",
+                "text": "Com o compilador ativo, na maioria dos casos não é preciso escrever memo, useMemo ou useCallback."
+            },
+            {
+                "title": "Depende das regras",
+                "text": "Ele confia que componentes e hooks são puros e seguem as regras do React. Mutar props ou estado quebra essa premissa."
+            },
+            {
+                "title": "Medir continua valendo",
+                "text": "O compilador não resolve listas enormes nem cálculos pesados na primeira renderização. Nesses casos, considere virtualização ou outra estratégia."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que o React Compiler faz?",
+                "options": [
+                    "Memoriza automaticamente no build",
+                    "Transforma React em HTML estático",
+                    "Substitui o useState",
+                    "Roda o app no servidor"
+                ],
+                "explanation": "Ele insere a memoização por você."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Do que o compilador depende?",
+                "options": [
+                    "De código que segue as regras do React",
+                    "De classes no lugar de funções",
+                    "De useMemo em tudo",
+                    "De não usar props"
+                ],
+                "explanation": "Pureza permite reaproveitar resultados com segurança."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "function Lista({ itens }) {",
+                    "  itens.sort();",
+                    "  return <p>{itens.join(\", \")}</p>;",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "  itens = [...itens].sort();",
+                "explanation": "sort altera a prop; ordene uma cópia."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Uma lista com 20 mil linhas demora para aparecer. O que ajuda?",
+                "options": [
+                    "Virtualizar, desenhando só o visível",
+                    "Adicionar mais useCallback",
+                    "Usar o índice como key",
+                    "Guardar a lista numa ref"
+                ],
+                "explanation": "O problema é a quantidade de elementos."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o problema à medida.",
+                "pairs": [
+                    {
+                        "left": "Cálculo caro repetido",
+                        "right": "Memorizar o resultado"
+                    },
+                    {
+                        "left": "Milhares de itens",
+                        "right": "Virtualizar a lista"
+                    },
+                    {
+                        "left": "Estado alto demais",
+                        "right": "Movê-lo para baixo"
+                    },
+                    {
+                        "left": "Causa desconhecida",
+                        "right": "Usar o Profiler"
+                    }
+                ],
+                "explanation": "Primeiro descubra a causa."
+            }
+        ]
+    },
+    {
+        "id": "desempenho-desafio",
+        "intro": "Desafio: renderização e memoização.",
+        "theory": [
+            {
+                "title": "Revisão: gatilhos",
+                "text": "Estado, contexto e renderização do pai."
+            },
+            {
+                "title": "Revisão: memoização",
+                "text": "Componente, valor e função."
+            },
+            {
+                "title": "Revisão: medir",
+                "text": "Otimize só o que o Profiler mostrar como lento.",
+                "code": "const Item = memo(ItemBase);"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "const Linha = ___(LinhaBase);\nconst abrir = ___((id) => setAberto(id), []);",
+                "blanks": ["memo", "useCallback"],
+                "extra": ["useMemo", "useRef"],
+                "explanation": "Componente memorizado e função estável."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual prop faz um componente memo renderizar sempre?",
+                "options": [
+                    "estilo={{ margin: 0 }} escrito no JSX",
+                    "titulo=\"Oi\"",
+                    "total={3}",
+                    "ativo={true}"
+                ],
+                "explanation": "Um objeto literal é novo a cada vez."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "const [termo, setTermo] = useState(\"\");",
+                    "const v = useMemo(() => filtrar(itens, termo), [itens]);"
+                ],
+                "bug": 2,
+                "fix": "const v = useMemo(() => filtrar(itens, termo), [itens, termo]);",
+                "explanation": "Faltou a dependência termo."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Object.is({}, {}) devolve o quê?",
+                "options": ["false", "true", "undefined", "Um erro"],
+                "explanation": "São dois objetos diferentes."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o processo de otimização.",
+                "items": [
+                    "Perceber a lentidão",
+                    "Medir com o Profiler",
+                    "Corrigir o gargalo encontrado",
+                    "Medir de novo"
+                ],
+                "explanation": "Sem medir, não há como saber se melhorou."
+            }
+        ]
+    }
+]

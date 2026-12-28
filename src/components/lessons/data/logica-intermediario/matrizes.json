@@ -1,0 +1,348 @@
+[
+    {
+        "id": "matrizes-1",
+        "intro": "Uma matriz é uma lista de listas, boa para representar tabelas e tabuleiros.",
+        "theory": [
+            {
+                "title": "Lista de listas",
+                "text": "Cada lista interna é uma linha.",
+                "code": "let m = [[1, 2], [3, 4]];\nconsole.log(m[0]);",
+                "output": "[1,2]"
+            },
+            {
+                "title": "Dois índices",
+                "text": "O primeiro índice escolhe a linha e o segundo, a coluna.",
+                "code": "let m = [[1, 2], [3, 4]];\nconsole.log(m[1][0]);",
+                "output": "3"
+            },
+            {
+                "title": "Tamanhos e troca",
+                "text": "m.length é o número de linhas e m[0].length o de colunas. Dá para trocar um valor pelos dois índices.",
+                "code": "let m = [[0, 0, 0], [0, 0, 0]];\nm[1][2] = 7;\nconsole.log(m.length, m[0].length);\nconsole.log(m[1]);",
+                "output": "2 3\n[0,0,7]"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let m = [[5, 6], [7, 8]];\nconsole.log(m[0][1]);",
+                "options": ["6", "7", "5", "8"],
+                "explanation": "Linha 0, coluna 1."
+            },
+            {
+                "kind": "match",
+                "prompt": "Para let g = [['a', 'b'], ['c', 'd']], ligue o trecho ao valor.",
+                "pairs": [
+                    {
+                        "left": "g[0][0]",
+                        "right": "a"
+                    },
+                    {
+                        "left": "g[0][1]",
+                        "right": "b"
+                    },
+                    {
+                        "left": "g[1][0]",
+                        "right": "c"
+                    },
+                    {
+                        "left": "g[1][1]",
+                        "right": "d"
+                    }
+                ],
+                "explanation": "Linha primeiro, coluna depois."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para mostrar o 9.",
+                "template": "let m = [[1, 2], [9, 4]];\nconsole.log(m[___][___]);",
+                "blanks": ["1", "0"],
+                "extra": ["2"],
+                "explanation": "O 9 está na segunda linha, primeira coluna."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let m = [[1, 2, 3], [4, 5, 6]];\nconsole.log(m.length);",
+                "options": ["2", "3", "6", "1"],
+                "explanation": "São duas linhas."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O programa deveria marcar o centro com X e mostrá-lo. Qual linha tem o erro?",
+                "lines": [
+                    "let t = [['-','-','-'], ['-','-','-'], ['-','-','-']];",
+                    "t[2][2] = 'X';",
+                    "console.log(t[1][1]);"
+                ],
+                "bug": 2,
+                "fix": "t[1][1] = 'X';",
+                "explanation": "O centro de 3 por 3 é a linha 1, coluna 1."
+            }
+        ]
+    },
+    {
+        "id": "matrizes-2",
+        "intro": "Para visitar todas as células, use um laço dentro de outro.",
+        "theory": [
+            {
+                "title": "Laços aninhados",
+                "text": "O de fora passa pelas linhas e o de dentro pelos valores da linha.",
+                "code": "for (const linha of [[1, 2], [3, 4]]) {\n  for (const v of linha) {\n    console.log(v);\n  }\n}",
+                "output": "1\n2\n3\n4"
+            },
+            {
+                "title": "Com índices",
+                "text": "Use índices quando precisar saber a posição.",
+                "code": "let m = [['a'], ['b']];\nfor (let i = 0; i < m.length; i++) {\n  console.log(i, m[i][0]);\n}",
+                "output": "0 a\n1 b"
+            },
+            {
+                "title": "Quantas voltas",
+                "text": "Com 3 linhas e 4 colunas, o laço de dentro executa 3 x 4 = 12 vezes.",
+                "code": "let n = 0;\nfor (let i = 0; i < 3; i++) {\n  for (let j = 0; j < 4; j++) n++;\n}\nconsole.log(n);",
+                "output": "12"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let n = 0;\nfor (let i = 0; i < 2; i++) {\n  for (let j = 0; j < 5; j++) n++;\n}\nconsole.log(n);",
+                "options": ["10", "7", "5", "2"],
+                "explanation": "São 2 voltas fora, cada uma com 5 dentro."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para mostrar todos os valores da matriz.",
+                "items": [
+                    "let m = [[3], [8]];",
+                    "for (const linha of m) {",
+                    "  for (const v of linha) {",
+                    "    console.log(v);",
+                    "  }",
+                    "}"
+                ],
+                "explanation": "O laço das linhas envolve o laço dos valores."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete os limites dos dois laços.",
+                "template": "let m = [[1, 2], [3, 4]];\nfor (let i = 0; i < m.___; i++) {\n  for (let j = 0; j < m[___].length; j++) {\n    console.log(m[i][j]);\n  }\n}",
+                "blanks": ["length", "i"],
+                "extra": ["size", "j"],
+                "explanation": "O laço de dentro mede o tamanho da linha i."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O programa deveria mostrar cada célula uma vez. Qual linha tem o erro?",
+                "lines": [
+                    "let m = [[1, 2], [3, 4]];",
+                    "for (let i = 0; i < 2; i++) {",
+                    "  for (let j = 0; j < 2; j++) {",
+                    "    console.log(m[i][i]);",
+                    "  }",
+                    "}"
+                ],
+                "bug": 4,
+                "fix": "    console.log(m[i][j]);",
+                "explanation": "A coluna é controlada por j."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let m = [[1, 2], [3, 4]];\nfor (const linha of m) console.log(linha[1]);",
+                "options": ["2\n4", "1\n2", "3\n4", "1\n3"],
+                "explanation": "linha[1] é o valor da segunda coluna."
+            }
+        ]
+    },
+    {
+        "id": "matrizes-3",
+        "intro": "Somar linhas, somar tudo e procurar valores são tarefas comuns em tabelas.",
+        "theory": [
+            {
+                "title": "Soma de tudo",
+                "text": "Um acumulador antes dos laços soma todas as células.",
+                "code": "let s = 0;\nfor (const l of [[1, 2], [3, 4]]) {\n  for (const v of l) s += v;\n}\nconsole.log(s);",
+                "output": "10"
+            },
+            {
+                "title": "Soma por linha",
+                "text": "Se o acumulador nasce dentro do laço de fora, ele zera a cada linha.",
+                "code": "for (const l of [[1, 2], [3, 4]]) {\n  let s = 0;\n  for (const v of l) s += v;\n  console.log(s);\n}",
+                "output": "3\n7"
+            },
+            {
+                "title": "Diagonal",
+                "text": "Na diagonal principal, linha e coluna têm o mesmo índice.",
+                "code": "let m = [[1, 0], [0, 9]];\nlet d = 0;\nfor (let i = 0; i < m.length; i++) d += m[i][i];\nconsole.log(d);",
+                "output": "10"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let m = [[2, 1, 1], [1, 3, 1], [1, 1, 4]];\nlet d = 0;\nfor (let i = 0; i < 3; i++) d += m[i][i];\nconsole.log(d);",
+                "options": ["9", "15", "4", "6"],
+                "explanation": "A diagonal tem 2, 3 e 4."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para mostrar a soma de cada linha.",
+                "items": [
+                    "let m = [[5, 5], [1, 1]];",
+                    "for (const linha of m) {",
+                    "  let soma = 0;",
+                    "  for (const v of linha) soma += v;",
+                    "  console.log(soma);",
+                    "}"
+                ],
+                "explanation": "A soma é zerada no começo de cada linha."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O programa deveria mostrar a soma total. Qual linha tem o erro?",
+                "lines": [
+                    "let total = 0;",
+                    "for (const l of [[1, 1], [2, 2]]) {",
+                    "  for (const v of l) total = v;",
+                    "}",
+                    "console.log(total);"
+                ],
+                "bug": 3,
+                "fix": "  for (const v of l) total += v;",
+                "explanation": "= substitui o total; += acumula."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para contar os zeros.",
+                "template": "let z = 0;\nfor (const l of [[0, 1], [0, 0]]) {\n  for (const v of l) if (v ___ 0) z___;\n}\nconsole.log(z);",
+                "blanks": ["===", "++"],
+                "extra": ["!==", "--"],
+                "explanation": "Cada zero encontrado aumenta o contador."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue a célula à sua posição numa matriz 3 por 3.",
+                "pairs": [
+                    {
+                        "left": "m[0][0]",
+                        "right": "Canto de cima, à esquerda"
+                    },
+                    {
+                        "left": "m[0][2]",
+                        "right": "Canto de cima, à direita"
+                    },
+                    {
+                        "left": "m[2][0]",
+                        "right": "Canto de baixo, à esquerda"
+                    },
+                    {
+                        "left": "m[1][1]",
+                        "right": "Centro"
+                    }
+                ],
+                "explanation": "O primeiro índice desce e o segundo vai para a direita."
+            }
+        ]
+    },
+    {
+        "id": "matrizes-desafio",
+        "intro": "Desafio do módulo: acesse, percorra e analise matrizes.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "m[linha][coluna] acessa uma célula. Dois laços visitam todas."
+            },
+            {
+                "title": "Maior valor",
+                "text": "Comece com o primeiro e troque quando achar um maior.",
+                "code": "let m = [[4, 9], [2, 7]];\nlet maior = m[0][0];\nfor (const l of m) {\n  for (const v of l) if (v > maior) maior = v;\n}\nconsole.log(maior);",
+                "output": "9"
+            },
+            {
+                "title": "Coluna",
+                "text": "Para somar uma coluna, o índice da coluna fica fixo e o da linha muda.",
+                "code": "let m = [[1, 2], [3, 4]];\nlet s = 0;\nfor (const l of m) s += l[0];\nconsole.log(s);",
+                "output": "4"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let s = 0;\nfor (const l of [[1, 5], [2, 6]]) s += l[1];\nconsole.log(s);",
+                "options": ["11", "3", "14", "8"],
+                "explanation": "Soma a segunda coluna: 5 + 6."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let m = [[1, 2], [3, 4]];\nconsole.log(m[1][m[0][0]]);",
+                "options": ["4", "3", "2", "1"],
+                "explanation": "m[0][0] vale 1, então o acesso é m[1][1]."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para achar o maior valor.",
+                "items": [
+                    "let maior = 0;",
+                    "for (const l of [[3, 8], [6, 1]]) {",
+                    "  for (const v of l) {",
+                    "    if (v > maior) maior = v;",
+                    "  }",
+                    "}",
+                    "console.log(maior);"
+                ],
+                "explanation": "O resultado só aparece depois dos dois laços."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O programa deveria somar a primeira linha. Qual linha tem o erro?",
+                "lines": [
+                    "let m = [[2, 3], [9, 9]];",
+                    "let s = 0;",
+                    "for (let j = 0; j < 2; j++) s += m[j][0];",
+                    "console.log(s);"
+                ],
+                "bug": 3,
+                "fix": "for (let j = 0; j < 2; j++) s += m[0][j];",
+                "explanation": "A linha fica fixa em 0 e a coluna muda."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para criar uma matriz 2 por 3 de zeros.",
+                "template": "let m = [];\nfor (let i = 0; i < ___; i++) {\n  m.___([0, 0, 0]);\n}\nconsole.log(m.length);",
+                "blanks": ["2", "push"],
+                "extra": ["3", "pop"],
+                "explanation": "Cada volta acrescenta uma linha com três colunas."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o objetivo ao trecho.",
+                "pairs": [
+                    {
+                        "left": "Número de linhas",
+                        "right": "m.length"
+                    },
+                    {
+                        "left": "Número de colunas",
+                        "right": "m[0].length"
+                    },
+                    {
+                        "left": "Primeira linha",
+                        "right": "m[0]"
+                    },
+                    {
+                        "left": "Última linha",
+                        "right": "m[m.length - 1]"
+                    }
+                ],
+                "explanation": "Uma matriz é uma lista cujos itens são listas."
+            }
+        ]
+    }
+]

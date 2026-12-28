@@ -1,0 +1,331 @@
+[
+    {
+        "id": "iteracao-1",
+        "intro": "enumerate dá a posição junto do item e zip percorre duas listas ao mesmo tempo.",
+        "theory": [
+            {
+                "title": "enumerate",
+                "text": "Ele começa em 0, mas aceita outro início.",
+                "code": "for i, fruta in enumerate(['uva', 'kiwi'], 1):\n    print(i, fruta)",
+                "output": "1 uva\n2 kiwi"
+            },
+            {
+                "title": "zip",
+                "text": "zip forma pares com os itens de cada lista.",
+                "code": "for nome, nota in zip(['Ana', 'Bia'], [8, 9]):\n    print(nome, nota)",
+                "output": "Ana 8\nBia 9"
+            },
+            {
+                "title": "Tamanhos diferentes",
+                "text": "zip para na lista menor.",
+                "code": "print(list(zip([1, 2, 3], 'ab')))",
+                "output": "[(1, 'a'), (2, 'b')]"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "print(list(enumerate('ab')))",
+                "options": [
+                    "[(0, 'a'), (1, 'b')]",
+                    "[(1, 'a'), (2, 'b')]",
+                    "[('a', 0), ('b', 1)]",
+                    "['a', 'b']"
+                ],
+                "explanation": "enumerate começa em 0 e põe o índice primeiro."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para percorrer as duas listas juntas.",
+                "template": "for a, b in ___([1, 2], [3, 4]):\n    print(a + b)",
+                "blanks": ["zip"],
+                "extra": ["enumerate", "range"],
+                "explanation": "zip forma os pares."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quantos pares são formados?",
+                "code": "print(len(list(zip([1, 2, 3], [4, 5]))))",
+                "options": ["2", "3", "5", "6"],
+                "explanation": "zip para na lista menor."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "nomes = ['a', 'b']",
+                    "for i, n in nomes:",
+                    "    print(i, n)"
+                ],
+                "bug": 2,
+                "fix": "for i, n in enumerate(nomes):",
+                "explanation": "Sem enumerate não há índice para separar."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Mostre cada tarefa numerada a partir de 1, no formato 1. estudar, uma por linha.",
+                "starter": "tarefas = ['estudar', 'revisar']\n",
+                "solution": "tarefas = ['estudar', 'revisar']\nfor i, t in enumerate(tarefas, 1):\n    print(f'{i}. {t}')",
+                "hint": "Use enumerate com início 1.",
+                "explanation": "Cada linha junta o número e a tarefa."
+            }
+        ]
+    },
+    {
+        "id": "iteracao-2",
+        "intro": "*args recebe vários valores numa tupla e **kwargs recebe argumentos com nome num dicionário.",
+        "theory": [
+            {
+                "title": "*args",
+                "text": "O asterisco junta todos os argumentos extras.",
+                "code": "def soma(*nums):\n    return sum(nums)\n\nprint(soma(1, 2, 3))",
+                "output": "6"
+            },
+            {
+                "title": "**kwargs",
+                "text": "Dois asteriscos juntam os argumentos com nome.",
+                "code": "def ficha(**dados):\n    print(dados)\n\nficha(nome='Ana', idade=20)",
+                "output": "{'nome': 'Ana', 'idade': 20}"
+            },
+            {
+                "title": "Espalhando",
+                "text": "Na chamada, o asterisco espalha uma lista em vários argumentos.",
+                "code": "def area(l, a):\n    return l * a\n\nprint(area(*[3, 4]))",
+                "output": "12"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "def f(*a):\n    print(len(a))\n\nf(7, 8, 9)",
+                "options": ["3", "7", "24", "(7, 8, 9)"],
+                "explanation": "a é uma tupla com 3 itens."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o tipo de kw dentro da função?",
+                "code": "def f(**kw):\n    pass",
+                "options": ["dict", "list", "tuple", "set"],
+                "explanation": "Argumentos com nome viram um dicionário."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para a função aceitar qualquer quantidade de números.",
+                "template": "def maior(___nums):\n    return max(nums)\n\nprint(maior(2, 8))",
+                "blanks": ["*"],
+                "extra": ["**", "&"],
+                "explanation": "Um asterisco junta os valores numa tupla."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "def soma(a, b):",
+                    "    return a + b",
+                    "valores = [1, 2]",
+                    "print(soma(valores))"
+                ],
+                "bug": 4,
+                "fix": "print(soma(*valores))",
+                "explanation": "É preciso espalhar a lista em dois argumentos."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Crie a função media(*notas), que devolve a média, e mostre media(6, 8, 10).",
+                "starter": "",
+                "solution": "def media(*notas):\n    return sum(notas) / len(notas)\n\nprint(media(6, 8, 10))",
+                "hint": "Some com sum e divida por len.",
+                "explanation": "A média é 8.0."
+            }
+        ]
+    },
+    {
+        "id": "iteracao-3",
+        "intro": "Essas funções trabalham sobre coleções inteiras de uma vez.",
+        "theory": [
+            {
+                "title": "map e filter",
+                "text": "map aplica uma função a cada item e filter mantém os aprovados. Use list para ver o resultado.",
+                "code": "print(list(map(str, [1, 2])))\nprint(list(filter(lambda n: n > 1, [1, 2, 3])))",
+                "output": "['1', '2']\n[2, 3]"
+            },
+            {
+                "title": "any e all",
+                "text": "any pede pelo menos um verdadeiro e all pede todos.",
+                "code": "notas = [7, 4, 9]\nprint(any(n < 5 for n in notas))\nprint(all(n >= 5 for n in notas))",
+                "output": "True\nFalse"
+            },
+            {
+                "title": "Somando",
+                "text": "sum, min e max também percorrem coleções.",
+                "code": "print(sum([1, 2, 3]), min([4, 2]), max([4, 2]))",
+                "output": "6 2 4"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "print(list(map(len, ['oi', 'sol'])))",
+                "options": ["[2, 3]", "[3, 2]", "['oi', 'sol']", "5"],
+                "explanation": "len é aplicado a cada texto."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada função ao que ela faz.",
+                "pairs": [
+                    {
+                        "left": "map",
+                        "right": "Transforma cada item"
+                    },
+                    {
+                        "left": "filter",
+                        "right": "Mantém os aprovados"
+                    },
+                    {
+                        "left": "any",
+                        "right": "Verdadeiro se algum for"
+                    },
+                    {
+                        "left": "all",
+                        "right": "Verdadeiro se todos forem"
+                    }
+                ],
+                "explanation": "São ferramentas básicas."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para mostrar True se todos forem positivos.",
+                "template": "print(___(n > 0 for n in [1, 2, 3]))",
+                "blanks": ["all"],
+                "extra": ["any", "map"],
+                "explanation": "all exige que todos passem."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "print(any([0, 0, 1]), all([0, 0, 1]))",
+                "options": [
+                    "True False",
+                    "False True",
+                    "True True",
+                    "False False"
+                ],
+                "explanation": "Há um valor verdadeiro, mas nem todos são."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Use filter para mostrar uma lista só com os números pares de numeros.",
+                "starter": "numeros = [5, 8, 11, 12]\n",
+                "solution": "numeros = [5, 8, 11, 12]\nprint(list(filter(lambda n: n % 2 == 0, numeros)))",
+                "hint": "Passe uma lambda para filter e converta com list.",
+                "explanation": "O resultado é [8, 12]."
+            }
+        ]
+    },
+    {
+        "id": "iteracao-desafio",
+        "intro": "Hora de combinar ferramentas de iteração.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "enumerate numera, zip combina, *args recebe vários e any e all testam.",
+                "code": "print(list(zip('ab', [1, 2])))",
+                "output": "[('a', 1), ('b', 2)]"
+            },
+            {
+                "title": "dict com zip",
+                "text": "zip também cria dicionários.",
+                "code": "print(dict(zip(['a', 'b'], [1, 2])))",
+                "output": "{'a': 1, 'b': 2}"
+            },
+            {
+                "title": "Geradores curtos",
+                "text": "sum aceita a expressão direta, sem colchetes.",
+                "code": "print(sum(n * 2 for n in [1, 2]))",
+                "output": "6"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "print(dict(zip('ab', [3, 4])))",
+                "options": [
+                    "{'a': 3, 'b': 4}",
+                    "{3: 'a', 4: 'b'}",
+                    "[('a', 3), ('b', 4)]",
+                    "{'ab': [3, 4]}"
+                ],
+                "explanation": "A primeira sequência vira as chaves."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para numerar os itens a partir de 1.",
+                "template": "for i, x in ___(['a'], ___):\n    print(i, x)",
+                "blanks": ["enumerate", "1"],
+                "extra": ["zip", "0"],
+                "explanation": "O segundo argumento é o número inicial."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene as linhas para mostrar 10.",
+                "items": [
+                    "def soma(*n):",
+                    "    return sum(n)",
+                    "print(soma(1, 2, 3, 4))"
+                ],
+                "explanation": "A função precisa existir antes da chamada."
+            },
+            {
+                "kind": "match",
+                "prompt": "Considere x = [1, 2, 3]. Ligue cada expressão ao resultado.",
+                "pairs": [
+                    {
+                        "left": "sum(x)",
+                        "right": "6"
+                    },
+                    {
+                        "left": "max(x)",
+                        "right": "3"
+                    },
+                    {
+                        "left": "any(n > 3 for n in x)",
+                        "right": "False"
+                    },
+                    {
+                        "left": "all(n > 0 for n in x)",
+                        "right": "True"
+                    }
+                ],
+                "explanation": "Funções sobre a coleção toda."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "nums = [1, 2, 3]",
+                    "dobro = map(lambda n: n * 2, nums)",
+                    "print(dobro[0])"
+                ],
+                "bug": 2,
+                "fix": "dobro = list(map(lambda n: n * 2, nums))",
+                "explanation": "map não aceita índice; converta para lista."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Com zip, mostre uma linha para cada aluno com nota 7 ou mais, apenas o nome.",
+                "starter": "nomes = ['Ana', 'Bia', 'Caio']\nnotas = [8, 5, 7]\n",
+                "solution": "nomes = ['Ana', 'Bia', 'Caio']\nnotas = [8, 5, 7]\nfor nome, nota in zip(nomes, notas):\n    if nota >= 7:\n        print(nome)",
+                "hint": "Percorra com zip e teste a nota.",
+                "explanation": "Aparecem Ana e Caio."
+            }
+        ]
+    }
+]

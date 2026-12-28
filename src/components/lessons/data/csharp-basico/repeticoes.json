@@ -1,0 +1,282 @@
+[
+    {
+        "id": "repeticoes-1",
+        "intro": "O while repete um bloco enquanto a condição for verdadeira.",
+        "theory": [
+            {
+                "title": "Como funciona",
+                "text": "A condição é testada antes de cada volta. Quando fica falsa, o laço termina.",
+                "code": "int i = 1;\nwhile (i <= 3)\n{\n    Console.WriteLine(i);\n    i++;\n}",
+                "output": "1\n2\n3"
+            },
+            {
+                "title": "Laço infinito",
+                "text": "Se nada mudar a condição, o laço nunca para. Lembre de atualizar a variável."
+            },
+            {
+                "title": "Acumulador",
+                "text": "Uma variável criada fora do laço pode somar valores a cada volta.",
+                "code": "int soma = 0;\nint n = 1;\nwhile (n <= 4)\n{\n    soma += n;\n    n++;\n}\nConsole.WriteLine(soma);",
+                "output": "10"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Quantas vezes Oi aparece?",
+                "code": "int i = 0;\nwhile (i < 3)\n{\n    Console.WriteLine(\"Oi\");\n    i++;\n}",
+                "options": ["3", "2", "4", "0"],
+                "explanation": "i vale 0, 1 e 2; com 3 a condição falha."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a contagem regressiva de 3 até 1:",
+                "template": "int c = 3;\n___ (c > 0)\n{\n    Console.WriteLine(c);\n    c___;\n}",
+                "blanks": ["while", "--"],
+                "extra": ["if", "++"],
+                "explanation": "while repete e -- diminui 1."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o laço que mostra 0 e 1.",
+                "items": [
+                    "int k = 0;",
+                    "while (k < 2)",
+                    "{",
+                    "    Console.WriteLine(k);",
+                    "    k++;",
+                    "}"
+                ],
+                "explanation": "A variável é criada antes e atualizada dentro do laço, depois de ser mostrada."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que acontece neste código?",
+                "code": "int x = 1;\nwhile (x < 10)\n{\n    Console.WriteLine(x);\n}",
+                "options": [
+                    "Repete para sempre",
+                    "Mostra 1 uma vez",
+                    "Não mostra nada",
+                    "Mostra de 1 a 10"
+                ],
+                "explanation": "x nunca muda, então a condição continua verdadeira."
+            }
+        ]
+    },
+    {
+        "id": "repeticoes-2",
+        "intro": "O for reúne o início, a condição e o avanço numa linha só.",
+        "theory": [
+            {
+                "title": "As três partes",
+                "text": "for (início; condição; avanço). O início roda uma vez, a condição é testada antes de cada volta e o avanço roda ao final dela.",
+                "code": "for (int i = 0; i < 3; i++)\n{\n    Console.Write(i);\n}",
+                "output": "012"
+            },
+            {
+                "title": "Outros passos",
+                "text": "O avanço não precisa ser de 1 em 1.",
+                "code": "for (int i = 2; i <= 8; i += 2)\n{\n    Console.Write(i);\n}",
+                "output": "2468"
+            },
+            {
+                "title": "Contando para trás",
+                "text": "Comece no maior e use --.",
+                "code": "for (int i = 3; i >= 1; i--)\n{\n    Console.Write(i);\n}",
+                "output": "321"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete para mostrar de 1 a 5:",
+                "template": "for (int i = ___; i ___ 5; i++)\n{\n    Console.WriteLine(i);\n}",
+                "blanks": ["1", "<="],
+                "extra": ["0", "<"],
+                "explanation": "Começa em 1 e inclui o 5."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "for (int i = 0; i < 10; i += 3)\n{\n    Console.Write(i);\n}",
+                "options": ["0369", "369", "036912", "012"],
+                "explanation": "i avança de 3 em 3 e para antes de 10."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada parte de for (int i = 0; i < n; i++).",
+                "pairs": [
+                    {
+                        "left": "int i = 0",
+                        "right": "Roda uma vez, no começo"
+                    },
+                    {
+                        "left": "i < n",
+                        "right": "Decide se há outra volta"
+                    },
+                    {
+                        "left": "i++",
+                        "right": "Roda ao fim de cada volta"
+                    }
+                ],
+                "explanation": "Essa é a ordem de funcionamento do for."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "int total = 0;",
+                    "for (int i = 1, i <= 10; i++)",
+                    "{",
+                    "    total += i;",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "for (int i = 1; i <= 10; i++)",
+                "explanation": "As partes do for são separadas por ponto e vírgula."
+            }
+        ]
+    },
+    {
+        "id": "repeticoes-3",
+        "intro": "Às vezes é preciso rodar pelo menos uma vez, pular uma volta ou parar antes.",
+        "theory": [
+            {
+                "title": "do while",
+                "text": "O bloco roda primeiro e a condição é testada depois, então há sempre pelo menos uma volta.",
+                "code": "int n = 10;\ndo\n{\n    Console.WriteLine(n);\n} while (n < 5);",
+                "output": "10"
+            },
+            {
+                "title": "break",
+                "text": "O break encerra o laço na hora.",
+                "code": "for (int i = 1; i <= 9; i++)\n{\n    if (i == 4) break;\n    Console.Write(i);\n}",
+                "output": "123"
+            },
+            {
+                "title": "continue",
+                "text": "O continue pula o restante da volta atual e segue para a próxima.",
+                "code": "for (int i = 1; i <= 4; i++)\n{\n    if (i == 2) continue;\n    Console.Write(i);\n}",
+                "output": "134"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "for (int i = 0; i < 5; i++)\n{\n    if (i == 3) break;\n    Console.Write(i);\n}",
+                "options": ["012", "0123", "01234", "3"],
+                "explanation": "O break para o laço quando i chega a 3."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para mostrar só os ímpares:",
+                "template": "for (int i = 1; i <= 7; i++)\n{\n    if (i % 2 == 0) ___;\n    Console.Write(i);\n}",
+                "blanks": ["continue"],
+                "extra": ["break", "default"],
+                "explanation": "continue pula os pares sem encerrar o laço."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada item ao comportamento.",
+                "pairs": [
+                    {
+                        "left": "while",
+                        "right": "Testa antes da primeira volta"
+                    },
+                    {
+                        "left": "do while",
+                        "right": "Roda ao menos uma vez"
+                    },
+                    {
+                        "left": "break",
+                        "right": "Encerra o laço"
+                    },
+                    {
+                        "left": "continue",
+                        "right": "Vai para a próxima volta"
+                    }
+                ],
+                "explanation": "Cada um controla a repetição de um jeito."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o laço que pede a senha até acertar.",
+                "items": [
+                    "string? senha;",
+                    "do",
+                    "{",
+                    "    senha = Console.ReadLine();",
+                    "} while (senha != \"abc\");"
+                ],
+                "explanation": "Primeiro declara, depois o bloco do e por último a condição."
+            }
+        ]
+    },
+    {
+        "id": "repeticoes-desafio",
+        "intro": "Desafio: controle as voltas de um laço.",
+        "theory": [
+            {
+                "title": "Revisão: while e for",
+                "text": "while testa antes de cada volta; for junta início, condição e avanço."
+            },
+            {
+                "title": "Revisão: do while",
+                "text": "Garante pelo menos uma execução."
+            },
+            {
+                "title": "Revisão: controle",
+                "text": "break encerra e continue pula a volta.",
+                "code": "for (int i = 0; i < 3; i++) Console.Write(i);",
+                "output": "012"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é o valor mostrado?",
+                "code": "int s = 0;\nfor (int i = 2; i <= 6; i += 2) s += i;\nConsole.WriteLine(s);",
+                "options": ["12", "6", "10", "15"],
+                "explanation": "Somam-se 2, 4 e 6."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quantas vezes o bloco roda?",
+                "code": "int v = 5;\ndo\n{\n    v++;\n} while (v < 3);",
+                "options": ["1", "0", "5", "Para sempre"],
+                "explanation": "No do while a condição só é vista depois da primeira volta."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a tabuada do 7:",
+                "template": "for (int i = 1; i <= 10; i___)\n{\n    Console.WriteLine(7 ___ i);\n}",
+                "blanks": ["++", "*"],
+                "extra": ["--", "+"],
+                "explanation": "i sobe de 1 em 1 e a tabuada usa multiplicação."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "int i = 10;",
+                    "while (i > 0)",
+                    "{",
+                    "    Console.WriteLine(i);",
+                    "    i++;",
+                    "}"
+                ],
+                "bug": 5,
+                "fix": "    i--;",
+                "explanation": "A contagem deve diminuir: com i++, o valor se afasta de zero em vez de chegar ao fim."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "for (int i = 1; i <= 5; i++)\n{\n    if (i == 3) continue;\n    Console.Write(i);\n}",
+                "options": ["1245", "12", "12345", "3"],
+                "explanation": "O continue pula apenas o 3."
+            }
+        ]
+    }
+]

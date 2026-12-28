@@ -1,0 +1,296 @@
+[
+    {
+        "id": "primeiros-1",
+        "intro": "TypeScript é o JavaScript com tipos: você escreve instruções e o editor avisa sobre muitos erros antes de o programa rodar.",
+        "theory": [
+            {
+                "title": "O que é um programa",
+                "text": "Um programa é uma lista de instruções executadas de cima para baixo. O console.log mostra uma informação na tela.",
+                "code": "console.log(\"Olá, mundo!\");",
+                "output": "Olá, mundo!"
+            },
+            {
+                "title": "Textos entre aspas",
+                "text": "Textos vão entre aspas, simples ou duplas. Números são escritos sem aspas. O ponto e vírgula marca o fim da instrução.",
+                "code": "console.log(\"Idade:\");\nconsole.log(20);",
+                "output": "Idade:\n20"
+            },
+            {
+                "title": "De TypeScript para JavaScript",
+                "text": "O código TypeScript fica em arquivos .ts. Os tipos são conferidos e depois removidos, e o que roda é JavaScript. Linhas que começam com // são comentários e não executam.",
+                "code": "// isto é um comentário\nconsole.log(\"Rodando\");",
+                "output": "Rodando"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual instrução mostra o texto Oi na tela?",
+                "options": [
+                    "console.log(\"Oi\");",
+                    "console.show(\"Oi\");",
+                    "print.console(\"Oi\");",
+                    "console(\"Oi\");"
+                ],
+                "explanation": "console.log é a instrução usada para mostrar informações."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para mostrar uma mensagem:",
+                "template": "___.___(\"Bom dia\");",
+                "blanks": ["console", "log"],
+                "extra": ["print", "show"],
+                "explanation": "A instrução é console.log, com um ponto entre as duas partes."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "console.log(1);\nconsole.log(2);",
+                "options": ["1\n2", "2\n1", "12", "3"],
+                "explanation": "As instruções são executadas de cima para baixo, uma por linha."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada item ao que ele é.",
+                "pairs": [
+                    {
+                        "left": "\"Ana\"",
+                        "right": "Um texto"
+                    },
+                    {
+                        "left": "42",
+                        "right": "Um número"
+                    },
+                    {
+                        "left": "// nota",
+                        "right": "Um comentário"
+                    },
+                    {
+                        "left": ".ts",
+                        "right": "Extensão de arquivo TypeScript"
+                    }
+                ],
+                "explanation": "Reconhecer essas peças ajuda a ler qualquer código."
+            }
+        ]
+    },
+    {
+        "id": "primeiros-2",
+        "intro": "Variáveis guardam valores com um nome. Use const quando o valor não vai mudar e let quando vai.",
+        "theory": [
+            {
+                "title": "Criando uma constante",
+                "text": "Com const você cria um nome para um valor que não será trocado.",
+                "code": "const nome = \"Bia\";\nconsole.log(nome);",
+                "output": "Bia"
+            },
+            {
+                "title": "Criando uma variável",
+                "text": "Com let o valor pode ser trocado depois. Para trocar, escreva só o nome, o sinal = e o novo valor.",
+                "code": "let pontos = 10;\npontos = 15;\nconsole.log(pontos);",
+                "output": "15"
+            },
+            {
+                "title": "Nomes de variáveis",
+                "text": "Nomes não podem ter espaços nem começar com número. Em TypeScript é comum o camelCase: totalDePontos. Maiúsculas e minúsculas fazem diferença.",
+                "code": "const totalDePontos = 30;\nconsole.log(totalDePontos);",
+                "output": "30"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual palavra cria um valor que não pode ser reatribuído?",
+                "options": ["const", "let", "fixed", "final"],
+                "explanation": "const impede que o nome receba outro valor."
+            },
+            {
+                "kind": "bug",
+                "prompt": "limite precisa mudar para 8 depois de criado. Encontre a linha com a declaração errada.",
+                "lines": [
+                    "const limite = 5;",
+                    "limite = 8;",
+                    "console.log(limite);"
+                ],
+                "bug": 1,
+                "fix": "let limite = 5;",
+                "explanation": "Como o valor é trocado depois, a variável precisa ser criada com let."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para criar um contador, mudar o valor e mostrar 2.",
+                "items": [
+                    "let contador = 1;",
+                    "contador = 2;",
+                    "console.log(contador);"
+                ],
+                "explanation": "Primeiro se cria, depois se altera e por fim se mostra."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é um nome de variável válido?",
+                "options": [
+                    "precoFinal",
+                    "preco final",
+                    "2preco",
+                    "preco-final"
+                ],
+                "explanation": "Nomes não têm espaços nem hífen e não começam com número."
+            }
+        ]
+    },
+    {
+        "id": "primeiros-3",
+        "intro": "Todo valor tem um tipo. Os três mais usados são string (texto), number (número) e boolean (verdadeiro ou falso).",
+        "theory": [
+            {
+                "title": "Os três tipos",
+                "text": "string guarda textos, number guarda números (inteiros ou com ponto decimal) e boolean guarda true ou false.",
+                "code": "const curso: string = \"TS\";\nconst nota: number = 9.5;\nconst ativo: boolean = true;"
+            },
+            {
+                "title": "Anotação de tipo",
+                "text": "O tipo é escrito depois do nome, com dois pontos. A partir daí, a variável só aceita valores daquele tipo.",
+                "code": "let idade: number = 18;\nidade = 19;\nconsole.log(idade);",
+                "output": "19"
+            },
+            {
+                "title": "Inferência",
+                "text": "Quando você já dá um valor, o TypeScript descobre o tipo sozinho. O operador typeof mostra o tipo de um valor durante a execução.",
+                "code": "const cidade = \"Recife\";\nconsole.log(typeof cidade);",
+                "output": "string"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada valor ao seu tipo.",
+                "pairs": [
+                    {
+                        "left": "\"10\"",
+                        "right": "string"
+                    },
+                    {
+                        "left": "false",
+                        "right": "boolean"
+                    },
+                    {
+                        "left": "3.14",
+                        "right": "number"
+                    }
+                ],
+                "explanation": "Com aspas é texto, mesmo que pareça um número."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete os tipos:",
+                "template": "const titulo: ___ = \"Aula\";\nconst vagas: ___ = 30;\nconst aberta: ___ = true;",
+                "blanks": ["string", "number", "boolean"],
+                "extra": ["text", "int"],
+                "explanation": "Em TypeScript os tipos se chamam string, number e boolean."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro de tipo.",
+                "lines": [
+                    "const nome: string = \"Léo\";",
+                    "const idade: number = \"vinte\";",
+                    "const vip: boolean = false;"
+                ],
+                "bug": 2,
+                "fix": "const idade: number = 20;",
+                "explanation": "Uma variável number não aceita texto."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual tipo o TypeScript infere para preco?",
+                "code": "let preco = 49.9;",
+                "options": ["number", "string", "boolean", "decimal"],
+                "explanation": "Números com ou sem casas decimais são number."
+            }
+        ]
+    },
+    {
+        "id": "primeiros-desafio",
+        "intro": "Desafio: mensagens, variáveis e tipos juntos.",
+        "theory": [
+            {
+                "title": "Revisão: saída",
+                "text": "console.log mostra textos, números e o conteúdo de variáveis.",
+                "code": "const jogo = \"Xadrez\";\nconsole.log(jogo);",
+                "output": "Xadrez"
+            },
+            {
+                "title": "Revisão: let e const",
+                "text": "const para o que não muda e let para o que muda."
+            },
+            {
+                "title": "Revisão: tipos",
+                "text": "string, number e boolean podem ser anotados com dois pontos ou inferidos pelo valor."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let vidas = 3;\nvidas = 7;\nconsole.log(vidas);",
+                "options": ["7", "3", "vidas", "37"],
+                "explanation": "O segundo valor substitui o primeiro."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete: o saldo vai mudar e é um número.",
+                "template": "___ saldo: ___ = 100;\nsaldo = 80;",
+                "blanks": ["let", "number"],
+                "extra": ["const", "string"],
+                "explanation": "let permite trocar o valor e number é o tipo numérico."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "const produto = \"Caneta\";",
+                    "let estoque: number = 12;",
+                    "estoque = \"zero\";",
+                    "console.log(produto);"
+                ],
+                "bug": 3,
+                "fix": "estoque = 0;",
+                "explanation": "estoque é number, então não pode receber um texto."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada item à sua função.",
+                "pairs": [
+                    {
+                        "left": "console.log",
+                        "right": "Mostrar na tela"
+                    },
+                    {
+                        "left": "const",
+                        "right": "Criar um valor fixo"
+                    },
+                    {
+                        "left": "let",
+                        "right": "Criar um valor que muda"
+                    },
+                    {
+                        "left": "typeof",
+                        "right": "Descobrir o tipo"
+                    }
+                ],
+                "explanation": "São os recursos da primeira unidade."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para mostrar primeiro Início e depois o número 5.",
+                "items": [
+                    "console.log(\"Início\");",
+                    "const total: number = 5;",
+                    "console.log(total);"
+                ],
+                "explanation": "O código roda de cima para baixo, e total precisa existir antes de ser mostrado."
+            }
+        ]
+    }
+]

@@ -1,0 +1,257 @@
+[
+    {
+        "id": "vetores-1",
+        "intro": "Um vetor guarda vários valores do mesmo tipo, um ao lado do outro.",
+        "theory": [
+            {
+                "title": "Declaração",
+                "text": "O número entre colchetes é o tamanho. Os valores iniciais ficam entre chaves.",
+                "code": "int notas[3] = {7, 9, 8};"
+            },
+            {
+                "title": "Índices",
+                "text": "As posições começam em 0. Em um vetor de tamanho 3, os índices são 0, 1 e 2.",
+                "code": "int v[3] = {7, 9, 8};\nv[1] = 10;\nprintf(\"%d %d\\n\", v[0], v[1]);",
+                "output": "7 10"
+            },
+            {
+                "title": "Limites",
+                "text": "Acessar fora do vetor tem comportamento indefinido: o programa pode falhar ou dar valores estranhos. O C não avisa sozinho."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["7", "6", "8", "2"],
+                "code": "int v[4] = {5, 6, 7, 8};\nprintf(\"%d\", v[2]);",
+                "explanation": "O índice 2 é o terceiro elemento."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o último índice de int x[10]?",
+                "options": ["9", "10", "11", "1"],
+                "explanation": "Os índices vão de 0 a tamanho menos 1."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para criar um vetor de 5 inteiros zerado:",
+                "template": "int total___5___ = {___};",
+                "blanks": ["[", "]", "0"],
+                "extra": ["(", ")"],
+                "explanation": "Ao iniciar com {0}, todos os elementos ficam zerados."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "int dias[3] = {1, 2, 3};",
+                    "int soma = dias[0] + dias[1];",
+                    "soma += dias[3];"
+                ],
+                "bug": 3,
+                "fix": "soma += dias[2];",
+                "explanation": "O índice 3 não existe em um vetor de tamanho 3."
+            }
+        ]
+    },
+    {
+        "id": "vetores-2",
+        "intro": "Um laço for visita cada posição do vetor.",
+        "theory": [
+            {
+                "title": "Percorrer",
+                "text": "Use o índice do for para acessar os elementos.",
+                "code": "int v[3] = {2, 4, 6};\nfor (int i = 0; i < 3; i++) {\n    printf(\"%d \", v[i]);\n}",
+                "output": "2 4 6 "
+            },
+            {
+                "title": "Tamanho com sizeof",
+                "text": "No mesmo lugar onde o vetor foi declarado, sizeof v / sizeof v[0] calcula a quantidade de elementos.",
+                "code": "int v[] = {1, 2, 3, 4};\nprintf(\"%zu\\n\", sizeof v / sizeof v[0]);",
+                "output": "4"
+            },
+            {
+                "title": "Somar e achar o maior",
+                "text": "Guarde um acumulador ou o maior visto até agora e atualize a cada volta."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["8", "3", "7", "4"],
+                "code": "int v[] = {3, 1, 4};\nint s = 0;\nfor (int i = 0; i < 3; i++) s += v[i];\nprintf(\"%d\", s);",
+                "explanation": "3 + 1 + 4 = 8."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para encontrar o maior valor:",
+                "template": "int maior = v[___];\nfor (int i = 1; i < n; i++) {\n    if (v[i] ___ maior) maior = v[i];\n}",
+                "blanks": ["0", ">"],
+                "extra": ["1", "<"],
+                "explanation": "Começa pelo primeiro e troca quando aparece um maior."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para calcular a média de 4 notas.",
+                "items": [
+                    "double n[4] = {6, 8, 7, 9}, soma = 0;",
+                    "for (int i = 0; i < 4; i++)",
+                    "    soma += n[i];",
+                    "printf(\"%.1f\\n\", soma / 4);"
+                ],
+                "explanation": "Declara, acumula no laço e divide no fim."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "int v[5] = {1, 2, 3, 4, 5};",
+                    "for (int i = 0; i <= 5; i++) {",
+                    "    printf(\"%d\", v[i]);",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "for (int i = 0; i < 5; i++) {",
+                "explanation": "Com <= o laço acessaria v[5], fora do vetor."
+            }
+        ]
+    },
+    {
+        "id": "vetores-3",
+        "intro": "Uma matriz é um vetor de vetores, com linhas e colunas.",
+        "theory": [
+            {
+                "title": "Declaração",
+                "text": "O primeiro número é a quantidade de linhas e o segundo a de colunas.",
+                "code": "int m[2][3] = {\n    {1, 2, 3},\n    {4, 5, 6}\n};"
+            },
+            {
+                "title": "Acesso",
+                "text": "Use dois índices, ambos começando em 0.",
+                "code": "int m[2][2] = {{1, 2}, {3, 4}};\nprintf(\"%d\\n\", m[1][0]);",
+                "output": "3"
+            },
+            {
+                "title": "Dois laços",
+                "text": "O laço de fora percorre as linhas e o de dentro as colunas.",
+                "code": "int m[2][2] = {{1, 2}, {3, 4}};\nfor (int i = 0; i < 2; i++) {\n    for (int j = 0; j < 2; j++) printf(\"%d \", m[i][j]);\n    printf(\"\\n\");\n}",
+                "output": "1 2 \n3 4 "
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["6", "2", "3", "5"],
+                "code": "int m[2][3] = {{1, 2, 3}, {4, 5, 6}};\nprintf(\"%d\", m[1][2]);",
+                "explanation": "Segunda linha, terceira coluna."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quantos elementos há em int tabela[4][5]?",
+                "options": ["20", "9", "45", "5"],
+                "explanation": "São 4 linhas com 5 colunas."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para zerar uma matriz 3 por 3:",
+                "template": "for (int i = 0; i < 3; i++)\n    for (int j = 0; j < ___; j++)\n        m[___][___] = 0;",
+                "blanks": ["3", "i", "j"],
+                "extra": ["2", "9"],
+                "explanation": "i escolhe a linha e j a coluna."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada acesso ao valor em {{10, 20}, {30, 40}}.",
+                "pairs": [
+                    {
+                        "left": "m[0][0]",
+                        "right": "10"
+                    },
+                    {
+                        "left": "m[0][1]",
+                        "right": "20"
+                    },
+                    {
+                        "left": "m[1][0]",
+                        "right": "30"
+                    },
+                    {
+                        "left": "m[1][1]",
+                        "right": "40"
+                    }
+                ],
+                "explanation": "O primeiro índice é a linha."
+            }
+        ]
+    },
+    {
+        "id": "vetores-desafio",
+        "intro": "Desafio: vetores, laços e matrizes.",
+        "theory": [
+            {
+                "title": "Revisão: vetores",
+                "text": "Índices começam em 0 e terminam em tamanho menos 1."
+            },
+            {
+                "title": "Revisão: percorrer",
+                "text": "Um for com i < tamanho visita todas as posições."
+            },
+            {
+                "title": "Revisão: matrizes",
+                "text": "Dois índices: linha e coluna."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["2 0", "2 2", "1 0", "2 1"],
+                "code": "int v[4] = {1, 2};\nprintf(\"%d %d\", v[1], v[3]);",
+                "explanation": "As posições sem valor inicial ficam com zero."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["15 10 5", "5 10 15", "10 5 15", "15 5 10"],
+                "code": "int v[] = {5, 10, 15};\nfor (int i = 2; i >= 0; i--) printf(\"%d \", v[i]);",
+                "explanation": "O laço percorre do fim para o começo."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para contar os valores pares:",
+                "template": "int pares = 0;\nfor (int i = 0; i < n; i++) {\n    if (v[___] % 2 == 0) pares___;\n}",
+                "blanks": ["i", "++"],
+                "extra": ["n", "--"],
+                "explanation": "Testa cada elemento e soma 1 quando é par."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro. A soma da diagonal deve usar m[i][i].",
+                "lines": [
+                    "int m[2][2] = {{1, 2}, {3, 4}};",
+                    "int d = 0;",
+                    "for (int i = 0; i < 2; i++)",
+                    "    d += m[i][0];"
+                ],
+                "bug": 4,
+                "fix": "    d += m[i][i];",
+                "explanation": "Na diagonal principal, linha e coluna são iguais."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para dobrar e mostrar cada elemento.",
+                "items": [
+                    "int v[2] = {3, 4};",
+                    "for (int i = 0; i < 2; i++) {",
+                    "    v[i] *= 2;",
+                    "    printf(\"%d\\n\", v[i]);",
+                    "}"
+                ],
+                "explanation": "Primeiro altera o elemento e depois mostra."
+            }
+        ]
+    }
+]

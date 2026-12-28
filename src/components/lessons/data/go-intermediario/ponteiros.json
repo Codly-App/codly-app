@@ -1,0 +1,278 @@
+[
+    {
+        "id": "ponteiros-1",
+        "intro": "Um ponteiro guarda o endereço de memória de uma variável.",
+        "theory": [
+            {
+                "title": "O operador &",
+                "text": "&x devolve o endereço de x.",
+                "code": "x := 10\np := &x"
+            },
+            {
+                "title": "O operador *",
+                "text": "*p acessa o valor no endereço. Também serve para alterá-lo.",
+                "code": "x := 10\np := &x\n*p = 20\nfmt.Println(x, *p)",
+                "output": "20 20"
+            },
+            {
+                "title": "O tipo",
+                "text": "Um ponteiro para int tem o tipo *int.",
+                "code": "var p *int\nn := 1\np = &n\nfmt.Println(*p)",
+                "output": "1"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue o símbolo ao significado.",
+                "pairs": [
+                    {
+                        "left": "&x",
+                        "right": "Endereço de x"
+                    },
+                    {
+                        "left": "*p",
+                        "right": "Valor apontado por p"
+                    },
+                    {
+                        "left": "*int",
+                        "right": "Tipo ponteiro para int"
+                    },
+                    {
+                        "left": "p = &y",
+                        "right": "p passa a apontar para y"
+                    }
+                ],
+                "explanation": "& obtém o endereço e * segue o ponteiro."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "a := 5\np := &a\n*p++\nfmt.Println(a)",
+                "options": ["6", "5", "1", "Um endereço"],
+                "explanation": "p aponta para a, então somar em *p muda a."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para apontar e alterar:",
+                "template": "n := 3\np := ___n\n___p = 8",
+                "blanks": ["&", "*"],
+                "extra": ["->", "^"],
+                "explanation": "& pega o endereço e * altera o valor."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro de tipo.",
+                "lines": ["x := 4", "var p *int = x", "fmt.Println(*p)"],
+                "bug": 2,
+                "fix": "var p *int = &x",
+                "explanation": "p precisa de um endereço, não do valor."
+            }
+        ]
+    },
+    {
+        "id": "ponteiros-2",
+        "intro": "Go passa argumentos por cópia. Com um ponteiro, a função altera o valor original.",
+        "theory": [
+            {
+                "title": "Cópia",
+                "text": "Alterar o parâmetro não afeta quem chamou.",
+                "code": "func zera(n int) { n = 0 }\n\nv := 7\nzera(v)\nfmt.Println(v)",
+                "output": "7"
+            },
+            {
+                "title": "Com ponteiro",
+                "text": "Recebendo *int e passando &v, a mudança aparece fora.",
+                "code": "func zera(n *int) { *n = 0 }\n\nv := 7\nzera(&v)\nfmt.Println(v)",
+                "output": "0"
+            },
+            {
+                "title": "Slices e maps",
+                "text": "Eles já carregam uma referência aos dados. Alterar elementos dentro da função aparece fora, mas um append que muda o tamanho não."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "func dezVezes(n *int) { *n *= 10 }\n\nfunc main() {\n    x := 3\n    dezVezes(&x)\n    fmt.Println(x)\n}",
+                "options": ["30", "3", "0", "Erro de compilação"],
+                "explanation": "A função altera a variável original."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a função que troca dois valores:",
+                "template": "func troca(a, b ___int) {\n    *a, *b = ___b, *a\n}",
+                "blanks": ["*", "*"],
+                "extra": ["&", "-"],
+                "explanation": "Os parâmetros são ponteiros e a troca usa os valores apontados."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro na chamada.",
+                "lines": [
+                    "func soma(n *int) { *n++ }",
+                    "func main() {",
+                    "    v := 1",
+                    "    soma(v)",
+                    "    fmt.Println(v)",
+                    "}"
+                ],
+                "bug": 4,
+                "fix": "    soma(&v)",
+                "explanation": "A função espera o endereço."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "func muda(s []int) { s[0] = 9 }\n\nfunc main() {\n    s := []int{1, 2}\n    muda(s)\n    fmt.Println(s)\n}",
+                "options": ["[9 2]", "[1 2]", "[9]", "[1 2 9]"],
+                "explanation": "O slice recebido aponta para o mesmo array."
+            }
+        ]
+    },
+    {
+        "id": "ponteiros-3",
+        "intro": "Um ponteiro pode não apontar para nada. Nesse caso ele vale nil.",
+        "theory": [
+            {
+                "title": "nil",
+                "text": "É o valor zero de um ponteiro. Acessar *p quando p é nil causa pânico.",
+                "code": "var p *int\nfmt.Println(p == nil)",
+                "output": "true"
+            },
+            {
+                "title": "new",
+                "text": "new(T) cria um valor zerado do tipo T e devolve seu endereço.",
+                "code": "p := new(int)\n*p += 2\nfmt.Println(*p)",
+                "output": "2"
+            },
+            {
+                "title": "Retornando ponteiros",
+                "text": "Em Go é seguro devolver o endereço de uma variável local. Ela continua viva enquanto for usada.",
+                "code": "func novo() *int {\n    n := 42\n    return &n\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é o valor zero de um ponteiro?",
+                "options": ["nil", "0", "\"\"", "false"],
+                "explanation": "Sem endereço, o ponteiro é nil."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "p := new(int)\nfmt.Println(*p)",
+                "options": ["0", "nil", "Um pânico", "1"],
+                "explanation": "new devolve o ponteiro para um int zerado."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para só usar o ponteiro quando existir:",
+                "template": "if p ___ ___ {\n    fmt.Println(*p)\n}",
+                "blanks": ["!=", "nil"],
+                "extra": ["==", "0"],
+                "explanation": "Compare com nil antes de acessar."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Este código entra em pânico. Ache o erro.",
+                "lines": [
+                    "var total *float64",
+                    "*total = 9.5",
+                    "fmt.Println(*total)"
+                ],
+                "bug": 1,
+                "fix": "total := new(float64)",
+                "explanation": "O ponteiro precisa apontar para algum lugar antes de receber um valor."
+            }
+        ]
+    },
+    {
+        "id": "ponteiros-desafio",
+        "intro": "Aplique ponteiros com segurança.",
+        "theory": [
+            {
+                "title": "Comparando ponteiros",
+                "text": "Dois ponteiros são iguais quando apontam para o mesmo endereço, não quando os valores coincidem.",
+                "code": "a, b := 1, 1\nfmt.Println(&a == &b, a == b)",
+                "output": "false true"
+            },
+            {
+                "title": "Duas variáveis, um valor",
+                "text": "Copiar um ponteiro copia o endereço. Os dois passam a ver o mesmo dado.",
+                "code": "x := 1\np := &x\nq := p\n*q = 5\nfmt.Println(*p)",
+                "output": "5"
+            },
+            {
+                "title": "Sem aritmética",
+                "text": "Ao contrário de C, Go não permite somar números a ponteiros em código comum."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "n := 1\np := &n\nq := p\n*q = 2\nfmt.Println(n, *p)",
+                "options": ["2 2", "1 2", "2 1", "1 1"],
+                "explanation": "p e q apontam para a mesma variável."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "a := 7\nb := 7\nfmt.Println(&a == &b)",
+                "options": ["false", "true", "7", "Erro de compilação"],
+                "explanation": "São endereços de variáveis diferentes."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a função que dobra o valor apontado:",
+                "template": "func dobrar(v *float64) {\n    ___v ___= 2\n}",
+                "blanks": ["*", "*"],
+                "extra": ["&", "+"],
+                "explanation": "O primeiro * segue o ponteiro e *= multiplica."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "func ler(p *int) int {",
+                    "    if p == nil {",
+                    "        return 0",
+                    "    }",
+                    "    return p",
+                    "}"
+                ],
+                "bug": 5,
+                "fix": "    return *p",
+                "explanation": "O retorno é int, então é preciso seguir o ponteiro."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para mostrar 11.",
+                "items": ["x := 1", "p := &x", "*p += 10", "fmt.Println(x)"],
+                "explanation": "A variável, o ponteiro, a alteração e a leitura."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue a declaração ao resultado.",
+                "pairs": [
+                    {
+                        "left": "var p *int",
+                        "right": "p vale nil"
+                    },
+                    {
+                        "left": "p := new(int)",
+                        "right": "p aponta para um zero"
+                    },
+                    {
+                        "left": "p := &x",
+                        "right": "p aponta para x"
+                    }
+                ],
+                "explanation": "Só o primeiro não aponta para nada."
+            }
+        ]
+    }
+]

@@ -1,0 +1,288 @@
+[
+    {
+        "id": "projeto-1",
+        "intro": "SOLID é um conjunto de cinco princípios para código fácil de mudar.",
+        "theory": [
+            {
+                "title": "S e O",
+                "text": "Responsabilidade única: um motivo para mudar. Aberto e fechado: estenda sem reescrever."
+            },
+            {
+                "title": "L e I",
+                "text": "Liskov: a subclasse substitui a base sem surpresas. Segregação: interfaces pequenas."
+            },
+            {
+                "title": "D",
+                "text": "Dependa de abstrações e receba as dependências pelo construtor.",
+                "code": "class Pedido {\n    private final Notificador n;\n    Pedido(Notificador n) { this.n = n; }\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue o princípio à ideia.",
+                "pairs": [
+                    {
+                        "left": "Responsabilidade única",
+                        "right": "um motivo para mudar"
+                    },
+                    {
+                        "left": "Aberto e fechado",
+                        "right": "estender sem modificar"
+                    },
+                    {
+                        "left": "Liskov",
+                        "right": "subtipo substitui a base"
+                    },
+                    {
+                        "left": "Inversão de dependência",
+                        "right": "depender de abstrações"
+                    }
+                ],
+                "explanation": "São pilares do SOLID."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Uma classe calcula salário, grava no banco e envia e-mail. Qual princípio fere?",
+                "options": [
+                    "Responsabilidade única",
+                    "Liskov",
+                    "Segregação de interfaces",
+                    "Nenhum"
+                ],
+                "explanation": "Ela tem vários motivos para mudar."
+            },
+            {
+                "kind": "code",
+                "prompt": "Injete a abstração.",
+                "template": "class Servico {\n    private final Repositorio repo;\n    Servico(___ repo) {\n        ___.repo = repo;\n    }\n}",
+                "blanks": ["Repositorio", "this"],
+                "extra": ["RepositorioMySql", "super"],
+                "explanation": "Depender da interface permite trocar a implementação."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro (acoplamento).",
+                "lines": [
+                    "class Relatorio {",
+                    "    private final Impressora imp;",
+                    "    Relatorio(Impressora i) { imp = new ImpressoraLaser(); }",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "    Relatorio(Impressora i) { imp = i; }",
+                "explanation": "A dependência recebida deve ser usada."
+            }
+        ]
+    },
+    {
+        "id": "projeto-2",
+        "intro": "Padrões de projeto são soluções conhecidas para problemas que se repetem.",
+        "theory": [
+            {
+                "title": "Strategy",
+                "text": "Troca o algoritmo por meio de uma interface.",
+                "code": "interface Frete { double calcular(double peso); }\nFrete expresso = p -> p * 2;"
+            },
+            {
+                "title": "Factory",
+                "text": "Centraliza a criação e esconde a classe concreta.",
+                "code": "static Forma criar(String t) {\n    return switch (t) {\n        case \"c\" -> new Circulo();\n        default -> new Quadrado();\n    };\n}"
+            },
+            {
+                "title": "Singleton",
+                "text": "Garante uma só instância. Um enum é a forma mais simples.",
+                "code": "enum Config { INSTANCIA }"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue o padrão ao objetivo.",
+                "pairs": [
+                    {
+                        "left": "Strategy",
+                        "right": "trocar o algoritmo"
+                    },
+                    {
+                        "left": "Factory",
+                        "right": "centralizar a criação"
+                    },
+                    {
+                        "left": "Singleton",
+                        "right": "uma única instância"
+                    },
+                    {
+                        "left": "Observer",
+                        "right": "avisar interessados"
+                    }
+                ],
+                "explanation": "Cada padrão resolve um problema."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "interface F { double c(double p); }\n// ...\nF f = p -> p * 1.5;\nSystem.out.println(f.c(10));",
+                "options": ["15.0", "10.0", "15", "5.0"],
+                "explanation": "A estratégia multiplica o peso por 1.5."
+            },
+            {
+                "kind": "code",
+                "prompt": "Faça um Singleton com enum.",
+                "template": "___ Registro {\n    INSTANCIA;\n}\nvar r = Registro.___;",
+                "blanks": ["enum", "INSTANCIA"],
+                "extra": ["class", "new"],
+                "explanation": "O enum já garante a instância única."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro no Singleton.",
+                "lines": [
+                    "class Unico {",
+                    "    private static final Unico U = new Unico();",
+                    "    public Unico() { }",
+                    "    static Unico get() { return U; }",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "    private Unico() { }",
+                "explanation": "Construtor público permite criar outras instâncias."
+            }
+        ]
+    },
+    {
+        "id": "projeto-3",
+        "intro": "Testes automatizados conferem o comportamento e protegem contra regressões.",
+        "theory": [
+            {
+                "title": "JUnit 5",
+                "text": "@Test marca o teste; assertEquals recebe o esperado e depois o obtido.",
+                "code": "@Test\nvoid soma() {\n    assertEquals(4, Calc.soma(2, 2));\n}"
+            },
+            {
+                "title": "Três passos",
+                "text": "Preparar, agir e conferir."
+            },
+            {
+                "title": "Exceções",
+                "text": "assertThrows confere que o erro é lançado.",
+                "code": "assertThrows(IllegalArgumentException.class,\n    () -> conta.sacar(-1));"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Escreva o teste.",
+                "template": "@___\nvoid dobra() {\n    ___(10, Calc.dobro(5));\n}",
+                "blanks": ["Test", "assertEquals"],
+                "extra": ["Override", "print"],
+                "explanation": "O esperado vem primeiro."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o teste.",
+                "items": [
+                    "var conta = new Conta(100);",
+                    "conta.sacar(30);",
+                    "assertEquals(70, conta.saldo());"
+                ],
+                "explanation": "Preparar, agir e conferir."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Como testar que um método lança exceção?",
+                "options": [
+                    "assertThrows",
+                    "assertNull",
+                    "assertTrue",
+                    "System.out.println"
+                ],
+                "explanation": "assertThrows falha se nada for lançado."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro (ordem dos argumentos).",
+                "lines": [
+                    "@Test",
+                    "void t() {",
+                    "    assertEquals(soma(1, 1), 2);",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "    assertEquals(2, soma(1, 1));",
+                "explanation": "O primeiro argumento é o valor esperado."
+            }
+        ]
+    },
+    {
+        "id": "projeto-desafio",
+        "intro": "Princípios, padrões e testes no mesmo código.",
+        "theory": [
+            {
+                "title": "Dublês",
+                "text": "Depender de interfaces permite usar uma implementação falsa no teste.",
+                "code": "Notificador falso = msg -> enviados.add(msg);"
+            },
+            {
+                "title": "Composição",
+                "text": "Prefira compor objetos a criar heranças profundas."
+            },
+            {
+                "title": "Refatorar",
+                "text": "Com testes passando, melhore o código em passos pequenos."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Por que injetar dependências ajuda nos testes?",
+                "options": [
+                    "Permite trocar por implementações falsas",
+                    "Deixa o teste sem asserções",
+                    "Remove a necessidade de interfaces",
+                    "Faz o código rodar sem JVM"
+                ],
+                "explanation": "O teste controla o que a classe usa."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "interface N { void enviar(String m); }\n// ...\nvar lista = new ArrayList<String>();\nN falso = lista::add;\nfalso.enviar(\"oi\");\nSystem.out.println(lista);",
+                "options": ["[oi]", "[]", "oi", "Erro"],
+                "explanation": "A implementação falsa guarda a mensagem."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Há um if para cada tipo de desconto, e sempre surgem novos. O que usar?",
+                "options": [
+                    "Strategy",
+                    "Singleton",
+                    "Mais um if",
+                    "Herdar de Thread"
+                ],
+                "explanation": "Cada desconto vira uma estratégia."
+            },
+            {
+                "kind": "code",
+                "prompt": "Verifique que o saque inválido falha.",
+                "template": "___(IllegalArgumentException.class,\n    () ___ conta.sacar(-5));",
+                "blanks": ["assertThrows", "->"],
+                "extra": ["assertEquals", "::"],
+                "explanation": "assertThrows recebe o tipo e uma lambda."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro (Liskov).",
+                "lines": [
+                    "class Ave { void voar() { } }",
+                    "class Pinguim extends Ave {",
+                    "    void voar() { throw new UnsupportedOperationException(); }",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "class Pinguim {",
+                "explanation": "Pinguim não substitui uma Ave que voa; não deve herdar dela."
+            }
+        ]
+    }
+]

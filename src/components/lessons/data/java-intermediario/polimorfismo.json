@@ -1,0 +1,280 @@
+[
+    {
+        "id": "polimorfismo-1",
+        "intro": "Polimorfismo é tratar objetos diferentes pelo mesmo tipo e deixar cada um responder do seu jeito.",
+        "theory": [
+            {
+                "title": "Referência do pai",
+                "text": "Uma variável do tipo pai pode guardar um objeto de qualquer subclasse.",
+                "code": "class Animal { String som() { return \"...\"; } }\nclass Gato extends Animal { String som() { return \"Miau\"; } }\n\nAnimal a = new Gato();"
+            },
+            {
+                "title": "Quem responde é o objeto",
+                "text": "O método executado é o do objeto real, não o do tipo da variável. Isso se chama ligação dinâmica.",
+                "code": "System.out.println(a.som());",
+                "output": "Miau"
+            },
+            {
+                "title": "instanceof",
+                "text": "instanceof testa o tipo real do objeto. Desde o Java 16 ele já pode declarar a variável convertida.",
+                "code": "if (a instanceof Gato g) {\n    System.out.println(g.som());\n}",
+                "output": "Miau"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que é impresso?",
+                "code": "class Pai { String f() { return \"A\"; } }\nclass Filho extends Pai { String f() { return \"B\"; } }\n\nPai p = new Filho();\nSystem.out.println(p.f());",
+                "options": ["B", "A", "AB", "Erro de compilação"],
+                "explanation": "O objeto é da classe Filho, então roda a versão de Filho."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual linha compila?",
+                "code": "class Cachorro extends Animal { }",
+                "options": [
+                    "Animal a = new Cachorro();",
+                    "Cachorro c = new Animal();",
+                    "Cachorro c = \"Rex\";",
+                    "Animal a = Cachorro;"
+                ],
+                "explanation": "Todo Cachorro é um Animal, mas nem todo Animal é um Cachorro."
+            },
+            {
+                "kind": "code",
+                "prompt": "Teste o tipo antes de usar o método latir.",
+                "template": "if (a ___ Cachorro c) {\n    c.___();\n}",
+                "blanks": ["instanceof", "latir"],
+                "extra": ["extends", "new"],
+                "explanation": "instanceof testa o tipo e cria a variável c."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "Animal a = new Cachorro();",
+                    "a.comer();",
+                    "a.latir(); // latir só existe em Cachorro"
+                ],
+                "bug": 3,
+                "fix": "((Cachorro) a).latir(); // latir só existe em Cachorro",
+                "explanation": "Pelo tipo Animal só se enxergam os membros de Animal. É preciso converter."
+            }
+        ]
+    },
+    {
+        "id": "polimorfismo-2",
+        "intro": "Uma classe abstrata serve de base: ela não pode ser instanciada e pode exigir que as filhas implementem métodos.",
+        "theory": [
+            {
+                "title": "abstract",
+                "text": "Não é possível usar new em uma classe abstrata.",
+                "code": "abstract class Forma {\n    abstract double area();\n}"
+            },
+            {
+                "title": "Método abstrato",
+                "text": "Ele não tem corpo, só a assinatura. Toda subclasse concreta precisa implementá-lo.",
+                "code": "class Quadrado extends Forma {\n    double lado = 2;\n    double area() { return lado * lado; }\n}"
+            },
+            {
+                "title": "Métodos prontos",
+                "text": "A classe abstrata também pode ter atributos e métodos com corpo, herdados pelas filhas.",
+                "code": "abstract class Forma {\n    abstract double area();\n    String resumo() { return \"Área: \" + area(); }\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que acontece com new Forma(), sendo Forma abstrata?",
+                "options": [
+                    "Erro de compilação",
+                    "Cria um objeto vazio",
+                    "Retorna null",
+                    "Erro só ao executar"
+                ],
+                "explanation": "Classe abstrata não pode ser instanciada."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a base e a filha.",
+                "template": "___ class Forma {\n    abstract double area();\n}\nclass Circulo ___ Forma {\n    double area() { return 3.14; }\n}",
+                "blanks": ["abstract", "extends"],
+                "extra": ["implements", "static"],
+                "explanation": "Classe é herdada com extends."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "abstract class Veiculo {",
+                    "    abstract void mover() { }",
+                    "    void parar() { }",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "    abstract void mover();",
+                "explanation": "Método abstrato não tem corpo, nem chaves vazias."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "abstract class Forma {\n    abstract double area();\n    String resumo() { return \"Área: \" + area(); }\n}\nclass Q extends Forma {\n    double area() { return 9; }\n}\n// ...\nSystem.out.println(new Q().resumo());",
+                "options": [
+                    "Área: 9.0",
+                    "Área: 9",
+                    "Área: 3.0",
+                    "Erro de compilação"
+                ],
+                "explanation": "area() devolve um double, por isso aparece 9.0."
+            }
+        ]
+    },
+    {
+        "id": "polimorfismo-3",
+        "intro": "Uma interface é um contrato: diz o que a classe sabe fazer, sem dizer como.",
+        "theory": [
+            {
+                "title": "implements",
+                "text": "A classe assina o contrato com implements e escreve os métodos como public.",
+                "code": "interface Voador {\n    void voar();\n}\nclass Pato implements Voador {\n    public void voar() { System.out.println(\"Voando\"); }\n}"
+            },
+            {
+                "title": "Várias interfaces",
+                "text": "Uma classe herda de uma só classe, mas pode implementar várias interfaces.",
+                "code": "class Pato extends Ave implements Voador, Nadador { }"
+            },
+            {
+                "title": "Método default",
+                "text": "Uma interface pode oferecer um método pronto com default.",
+                "code": "interface Saudacao {\n    default String oi() { return \"Olá\"; }\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Quantas classes uma classe Java pode estender e quantas interfaces pode implementar?",
+                "options": [
+                    "Uma classe e várias interfaces",
+                    "Várias classes e uma interface",
+                    "Uma de cada",
+                    "Várias de cada"
+                ],
+                "explanation": "Herança de classe é única; de interfaces, múltipla."
+            },
+            {
+                "kind": "code",
+                "prompt": "Faça Carro cumprir o contrato.",
+                "template": "interface Ligavel {\n    void ligar();\n}\nclass Carro ___ Ligavel {\n    ___ void ligar() { }\n}",
+                "blanks": ["implements", "public"],
+                "extra": ["extends", "private"],
+                "explanation": "Métodos de interface são públicos, e a classe precisa mantê-los assim."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "interface Som { String tocar(); }",
+                    "class Sino implements Som {",
+                    "    String tocar() { return \"blém\"; }",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "    public String tocar() { return \"blém\"; }",
+                "explanation": "Sem public, a visibilidade fica menor que a da interface e não compila."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o termo ao papel.",
+                "pairs": [
+                    {
+                        "left": "interface",
+                        "right": "contrato sem estado de objeto"
+                    },
+                    {
+                        "left": "implements",
+                        "right": "classe assume o contrato"
+                    },
+                    {
+                        "left": "default",
+                        "right": "método pronto na interface"
+                    },
+                    {
+                        "left": "abstract class",
+                        "right": "base que pode ter atributos"
+                    }
+                ],
+                "explanation": "Cada um resolve uma parte do reaproveitamento."
+            }
+        ]
+    },
+    {
+        "id": "polimorfismo-desafio",
+        "intro": "Junte referência do tipo base, classe abstrata, interface e instanceof.",
+        "theory": [
+            {
+                "title": "Lista de formas",
+                "text": "Com polimorfismo, um único laço trata objetos de classes diferentes.",
+                "code": "Forma[] formas = { new Quadrado(), new Circulo() };\nfor (Forma f : formas) {\n    System.out.println(f.area());\n}"
+            },
+            {
+                "title": "super",
+                "text": "Uma filha pode aproveitar o método do pai e acrescentar algo.",
+                "code": "String som() { return super.som() + \"!\"; }"
+            },
+            {
+                "title": "Escolha",
+                "text": "Use classe abstrata para compartilhar estado e código entre parentes; interface para uma capacidade que classes sem parentesco podem ter."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "class C { String som() { return \"Au\"; } }\nclass D extends C {\n    String som() { return super.som() + \"!\"; }\n}\nC x = new D();\nSystem.out.println(x.som());",
+                "options": ["Au!", "Au", "...!", "!"],
+                "explanation": "super.som() devolve \"Au\" e a subclasse soma \"!\"."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "interface N { int id(); }\nclass Um implements N { public int id() { return 1; } }\nclass Dois implements N { public int id() { return 2; } }\n\nN[] ns = { new Um(), new Dois() };\nfor (N n : ns) System.out.print(n.id());",
+                "options": ["12", "34", "7", "13"],
+                "explanation": "Cada objeto usa o próprio id(): 1 e depois 2."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o código de uma interface e sua classe.",
+                "items": [
+                    "interface Area {",
+                    "double area(); }",
+                    "class Q implements Area {",
+                    "public double area() { return 4; }",
+                    "}"
+                ],
+                "explanation": "Primeiro o contrato, depois a classe que o cumpre."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "abstract class Base { abstract int v(); }",
+                    "class Filha extends Base {",
+                    "    int valor() { return 1; }",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "    int v() { return 1; }",
+                "explanation": "A filha precisa implementar o método abstrato v()."
+            },
+            {
+                "kind": "code",
+                "prompt": "Percorra as formas.",
+                "template": "for (___ f : formas) {\n    System.out.println(f.___());\n}",
+                "blanks": ["Forma", "area"],
+                "extra": ["new", "length"],
+                "explanation": "O tipo base serve para todos os objetos da lista."
+            }
+        ]
+    }
+]

@@ -1,0 +1,321 @@
+[
+    {
+        "id": "mapas-1",
+        "intro": "Um conjunto, ou Set, guarda valores sem repetição.",
+        "theory": [
+            {
+                "title": "Criando",
+                "text": "Valores repetidos entram só uma vez. size diz quantos há.",
+                "code": "let s = new Set([1, 2, 2, 3]);\nconsole.log(s.size);",
+                "output": "3"
+            },
+            {
+                "title": "Operações",
+                "text": "add guarda, has consulta e delete remove.",
+                "code": "let s = new Set();\ns.add('a');\nconsole.log(s.has('a'));\ns.delete('a');\nconsole.log(s.has('a'));",
+                "output": "true\nfalse"
+            },
+            {
+                "title": "Tirar repetidos",
+                "text": "[...conjunto] transforma o conjunto em lista.",
+                "code": "console.log([...new Set([5, 5, 1])]);",
+                "output": "[5,1]"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "console.log(new Set(['x', 'y', 'x', 'x']).size);",
+                "options": ["2", "4", "1", "3"],
+                "explanation": "Só x e y."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "console.log([...new Set([3, 1, 3, 1, 2])]);",
+                "options": ["[3,1,2]", "[1,2,3]", "[3,1,3,1,2]", "[2]"],
+                "explanation": "Mantém a ordem da primeira aparição."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para achar os valores em comum.",
+                "template": "let a = [1, 2, 3], b = new Set([2, 3, 4]);\nlet c = a.___((x) => b.___(x));\nconsole.log(c);",
+                "blanks": ["filter", "has"],
+                "extra": ["find", "add"],
+                "explanation": "Filtra o que também está no conjunto."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o método à ação.",
+                "pairs": [
+                    {
+                        "left": "add",
+                        "right": "Guardar um valor"
+                    },
+                    {
+                        "left": "has",
+                        "right": "Verificar se existe"
+                    },
+                    {
+                        "left": "delete",
+                        "right": "Remover um valor"
+                    },
+                    {
+                        "left": "size",
+                        "right": "Contar os valores"
+                    }
+                ],
+                "explanation": "São as operações de um conjunto."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O programa deveria contar nomes diferentes. Qual linha tem o erro?",
+                "lines": [
+                    "let nomes = ['Ana', 'Bia', 'Ana'];",
+                    "let u = new Set(nomes);",
+                    "console.log(u.length);"
+                ],
+                "bug": 3,
+                "fix": "console.log(u.size);",
+                "explanation": "Set usa size, não length."
+            }
+        ]
+    },
+    {
+        "id": "mapas-2",
+        "intro": "Um mapa, ou Map, liga uma chave a um valor e encontra pela chave rapidamente.",
+        "theory": [
+            {
+                "title": "set e get",
+                "text": "set grava e get lê.",
+                "code": "let m = new Map();\nm.set('ana', 10);\nconsole.log(m.get('ana'));",
+                "output": "10"
+            },
+            {
+                "title": "Chave ausente",
+                "text": "get devolve undefined; has responde se a chave existe.",
+                "code": "let m = new Map();\nconsole.log(m.get('z'));\nconsole.log(m.has('z'));",
+                "output": "undefined\nfalse"
+            },
+            {
+                "title": "Percorrendo",
+                "text": "Cada volta entrega o par chave e valor.",
+                "code": "for (const [k, v] of new Map([['a', 1], ['b', 2]])) {\n  console.log(k, v);\n}",
+                "output": "a 1\nb 2"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let m = new Map();\nm.set('p', 1);\nm.set('p', 2);\nconsole.log(m.get('p'), m.size);",
+                "options": ["2 1", "1 1", "2 2", "1 2"],
+                "explanation": "A mesma chave é sobrescrita."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let m = new Map([['a', 5]]);\nconsole.log(m.get('b'));",
+                "options": ["undefined", "5", "0", "false"],
+                "explanation": "A chave b não existe."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para gravar e ler o estoque.",
+                "template": "let e = new Map();\ne.___('giz', 7);\nconsole.log(e.___('giz'));",
+                "blanks": ["set", "get"],
+                "extra": ["add", "has"],
+                "explanation": "set grava, get lê."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para criar o mapa, gravar, atualizar e mostrar.",
+                "items": [
+                    "let m = new Map();",
+                    "m.set('pts', 1);",
+                    "m.set('pts', m.get('pts') + 4);",
+                    "console.log(m.get('pts'));"
+                ],
+                "explanation": "A atualização usa o valor já gravado."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O programa deveria mostrar a idade de Lu. Qual linha tem o erro?",
+                "lines": [
+                    "let m = new Map();",
+                    "m.set('Lu', 30);",
+                    "console.log(m.Lu);"
+                ],
+                "bug": 3,
+                "fix": "console.log(m.get('Lu'));",
+                "explanation": "Os valores do Map são lidos com get."
+            }
+        ]
+    },
+    {
+        "id": "mapas-3",
+        "intro": "Mapas são ótimos para contar ocorrências e agrupar itens em uma só passada.",
+        "theory": [
+            {
+                "title": "Contando",
+                "text": "Se a chave ainda não existe, ?? fornece o zero.",
+                "code": "let c = new Map();\nfor (const l of 'aba') {\n  c.set(l, (c.get(l) ?? 0) + 1);\n}\nconsole.log(c.get('a'), c.get('b'));",
+                "output": "2 1"
+            },
+            {
+                "title": "Agrupando",
+                "text": "Cada chave guarda uma lista.",
+                "code": "let g = new Map();\nfor (const n of ['Ana', 'Bia', 'Alex']) {\n  if (!g.has(n[0])) g.set(n[0], []);\n  g.get(n[0]).push(n);\n}\nconsole.log(g.get('A'));",
+                "output": "[\"Ana\",\"Alex\"]"
+            },
+            {
+                "title": "Custo",
+                "text": "Contar n itens com um mapa é O(n), sem comparar todos com todos."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let c = new Map();\nfor (const x of [2, 3, 2, 2]) c.set(x, (c.get(x) ?? 0) + 1);\nconsole.log(c.get(2));",
+                "options": ["3", "4", "2", "1"],
+                "explanation": "O 2 aparece três vezes."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a contagem de letras.",
+                "items": [
+                    "let c = new Map();",
+                    "for (const l of 'ovo') {",
+                    "  c.set(l, (c.get(l) ?? 0) + 1);",
+                    "}",
+                    "console.log(c.get('o'));"
+                ],
+                "explanation": "Cria o mapa, conta e consulta."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a contagem.",
+                "template": "let c = new Map();\nfor (const v of ['s', 'n', 's']) {\n  c.set(v, (c.get(v) ___ 0) + ___);\n}\nconsole.log(c.get('s'));",
+                "blanks": ["??", "1"],
+                "extra": ["&&", "v"],
+                "explanation": "?? usa 0 quando não há valor."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A contagem deveria dar 2. Qual linha tem o erro?",
+                "lines": [
+                    "let c = new Map();",
+                    "for (const x of ['a', 'a']) {",
+                    "  c.set(x, 1);",
+                    "}",
+                    "console.log(c.get('a'));"
+                ],
+                "bug": 3,
+                "fix": "  c.set(x, (c.get(x) ?? 0) + 1);",
+                "explanation": "Sem somar o anterior, o valor fica sempre 1."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Para agrupar alunos por turma, o que usar como chave do mapa?",
+                "options": [
+                    "A turma",
+                    "O nome do aluno",
+                    "A posição na lista",
+                    "A nota"
+                ],
+                "explanation": "A chave é o critério do grupo."
+            }
+        ]
+    },
+    {
+        "id": "mapas-desafio",
+        "intro": "Desafio do módulo: conjuntos, mapas e contagem.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "Set: add, has, delete, size. Map: set, get, has, size."
+            },
+            {
+                "title": "Par que soma",
+                "text": "Guardando o que já passou, achamos dois números que somam o alvo em uma passada.",
+                "code": "let v = new Set();\nfor (const x of [2, 7, 4]) {\n  if (v.has(9 - x)) console.log(9 - x, x);\n  v.add(x);\n}",
+                "output": "2 7"
+            },
+            {
+                "title": "Mais frequente",
+                "text": "Conte primeiro e depois procure o maior valor no mapa."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let v = new Set();\nfor (const x of [1, 5, 3]) {\n  if (v.has(6 - x)) console.log(x);\n  v.add(x);\n}",
+                "options": ["5", "1", "3", "6"],
+                "explanation": "Ao chegar no 5, o 1 já foi visto."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let m = new Map([['x', 2], ['y', 8], ['z', 4]]);\nlet top = '', q = 0;\nfor (const [k, v] of m) if (v > q) { top = k; q = v; }\nconsole.log(top);",
+                "options": ["y", "8", "x", "z"],
+                "explanation": "y tem o maior valor."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para achar o primeiro repetido.",
+                "template": "let v = new Set();\nfor (const x of [3, 8, 3]) {\n  if (v.___(x)) { console.log(x); break; }\n  v.___(x);\n}",
+                "blanks": ["has", "add"],
+                "extra": ["get", "set"],
+                "explanation": "O primeiro já visto é o repetido."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a função que conta os valores diferentes.",
+                "items": [
+                    "function diferentes(l) {",
+                    "  const s = new Set(l);",
+                    "  return s.size;",
+                    "}"
+                ],
+                "explanation": "Cria o conjunto e devolve o tamanho."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O programa deveria mostrar 2 chaves. Qual linha tem o erro?",
+                "lines": [
+                    "let m = new Map([['a', 1], ['b', 2]]);",
+                    "console.log(m.length);"
+                ],
+                "bug": 2,
+                "fix": "console.log(m.size);",
+                "explanation": "Map também usa size."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue a necessidade à estrutura.",
+                "pairs": [
+                    {
+                        "left": "Valores sem repetição",
+                        "right": "Set"
+                    },
+                    {
+                        "left": "Achar valor por uma chave",
+                        "right": "Map"
+                    },
+                    {
+                        "left": "Desfazer o último passo",
+                        "right": "Pilha"
+                    },
+                    {
+                        "left": "Atender por chegada",
+                        "right": "Fila"
+                    }
+                ],
+                "explanation": "A estrutura certa simplifica o código."
+            }
+        ]
+    }
+]

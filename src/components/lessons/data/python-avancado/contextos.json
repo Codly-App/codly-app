@@ -1,0 +1,336 @@
+[
+    {
+        "id": "contextos-1",
+        "intro": "O with garante que algo seja aberto e encerrado, mesmo se houver erro.",
+        "theory": [
+            {
+                "title": "__enter__ e __exit__",
+                "text": "Um gerenciador de contexto implementa esses dois métodos.",
+                "code": "class Sala:\n    def __enter__(self):\n        print('entra')\n        return self\n\n    def __exit__(self, tipo, erro, tb):\n        print('sai')\n\nwith Sala():\n    print('dentro')",
+                "output": "entra\ndentro\nsai"
+            },
+            {
+                "title": "Com erro",
+                "text": "__exit__ roda mesmo quando o bloco falha.",
+                "code": "class S:\n    def __enter__(self):\n        return self\n\n    def __exit__(self, *a):\n        print('fechou')\n\ntry:\n    with S():\n        1 / 0\nexcept ZeroDivisionError:\n    print('erro')",
+                "output": "fechou\nerro"
+            },
+            {
+                "title": "as",
+                "text": "O valor devolvido por __enter__ vai para a variável do as."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "class C:\n    def __enter__(self):\n        return 5\n\n    def __exit__(self, *a):\n        pass\n\nwith C() as x:\n    print(x)",
+                "options": ["5", "C", "None", "Dá erro"],
+                "explanation": "x recebe o retorno de __enter__."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada parte a quando ela roda.",
+                "pairs": [
+                    {
+                        "left": "__enter__",
+                        "right": "Ao entrar no bloco"
+                    },
+                    {
+                        "left": "__exit__",
+                        "right": "Ao sair do bloco"
+                    },
+                    {
+                        "left": "as x",
+                        "right": "Recebe o valor de entrada"
+                    }
+                ],
+                "explanation": "O with chama os dois métodos."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o gerenciador.",
+                "template": "class T:\n    def ___(self):\n        return self\n\n    def ___(self, tipo, erro, tb):\n        pass",
+                "blanks": ["__enter__", "__exit__"],
+                "extra": ["__init__", "__next__"],
+                "explanation": "Entrada e saída."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que __exit__ devolver True faz?",
+                "options": [
+                    "Suprime o erro do bloco",
+                    "Repete o bloco",
+                    "Gera outro erro",
+                    "Encerra o programa"
+                ],
+                "explanation": "Um retorno verdadeiro engole a exceção."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Crie o gerenciador Marca, que mostra início ao entrar e fim ao sair. Use with Marca() e mostre meio dentro do bloco.",
+                "starter": "",
+                "solution": "class Marca:\n    def __enter__(self):\n        print('início')\n\n    def __exit__(self, *a):\n        print('fim')\n\nwith Marca():\n    print('meio')",
+                "hint": "Faça os prints em __enter__ e __exit__.",
+                "explanation": "A ordem é início, meio e fim."
+            }
+        ]
+    },
+    {
+        "id": "contextos-2",
+        "intro": "contextlib simplifica: um gerador com um yield vira um gerenciador.",
+        "theory": [
+            {
+                "title": "contextmanager",
+                "text": "Antes do yield é a entrada e depois é a saída.",
+                "code": "from contextlib import contextmanager\n\n@contextmanager\ndef bloco():\n    print('abre')\n    yield\n    print('fecha')\n\nwith bloco():\n    print('usa')",
+                "output": "abre\nusa\nfecha"
+            },
+            {
+                "title": "Garantindo a saída",
+                "text": "Use try e finally em volta do yield.",
+                "code": "from contextlib import contextmanager\n\n@contextmanager\ndef seguro():\n    try:\n        yield 'recurso'\n    finally:\n        print('liberado')\n\nwith seguro() as r:\n    print(r)",
+                "output": "recurso\nliberado"
+            },
+            {
+                "title": "suppress",
+                "text": "suppress ignora um erro específico.",
+                "code": "from contextlib import suppress\n\nwith suppress(KeyError):\n    {}['x']\nprint('seguiu')",
+                "output": "seguiu"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "from contextlib import contextmanager\n\n@contextmanager\ndef tag():\n    print('<')\n    yield\n    print('>')\n\nwith tag():\n    print('oi')",
+                "options": ["<, oi e >", "oi, < e >", "<, > e oi", "só oi"],
+                "explanation": "O yield marca onde o bloco roda."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o gerenciador feito com gerador.",
+                "template": "from contextlib import contextmanager\n\n@___\ndef c():\n    ___ 1",
+                "blanks": ["contextmanager", "yield"],
+                "extra": ["property", "return"],
+                "explanation": "O decorador transforma o gerador."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene as linhas para mostrar seguiu.",
+                "items": [
+                    "from contextlib import suppress",
+                    "with suppress(ValueError):",
+                    "    int('a')",
+                    "print('seguiu')"
+                ],
+                "explanation": "Importe, use o with e mostre."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "from contextlib import contextmanager",
+                    "@contextmanager",
+                    "def c():",
+                    "    return 'x'"
+                ],
+                "bug": 4,
+                "fix": "    yield 'x'",
+                "explanation": "O gerenciador precisa de yield."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Com contextmanager, crie titulo(), que mostra === antes e depois do bloco. Dentro do bloco mostre Relatório.",
+                "starter": "",
+                "solution": "from contextlib import contextmanager\n\n@contextmanager\ndef titulo():\n    print('===')\n    yield\n    print('===')\n\nwith titulo():\n    print('Relatório')",
+                "hint": "Um print antes e outro depois do yield.",
+                "explanation": "O texto fica entre duas linhas."
+            }
+        ]
+    },
+    {
+        "id": "contextos-3",
+        "intro": "O for usa iter() para obter um iterador e next() até surgir StopIteration.",
+        "theory": [
+            {
+                "title": "iter e next",
+                "text": "Qualquer lista vira um iterador.",
+                "code": "it = iter([10, 20])\nprint(next(it))\nprint(next(it))",
+                "output": "10\n20"
+            },
+            {
+                "title": "Fim",
+                "text": "Quando acaba, next lança StopIteration. Um padrão evita o erro.",
+                "code": "it = iter([])\nprint(next(it, 'fim'))",
+                "output": "fim"
+            },
+            {
+                "title": "Criando um",
+                "text": "Implemente __iter__ e __next__.",
+                "code": "class Ate:\n    def __init__(self, n):\n        self.i = 0\n        self.n = n\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self.i >= self.n:\n            raise StopIteration\n        self.i += 1\n        return self.i\n\nprint(list(Ate(3)))",
+                "output": "[1, 2, 3]"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "it = iter('ab')\nnext(it)\nprint(next(it, '-'), next(it, '-'))",
+                "options": ["b -", "a b", "- -", "b a"],
+                "explanation": "Restava só o b."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada item ao seu papel.",
+                "pairs": [
+                    {
+                        "left": "iter()",
+                        "right": "Cria o iterador"
+                    },
+                    {
+                        "left": "next()",
+                        "right": "Pede o próximo"
+                    },
+                    {
+                        "left": "StopIteration",
+                        "right": "Avisa que acabou"
+                    },
+                    {
+                        "left": "__next__",
+                        "right": "Calcula o próximo"
+                    }
+                ],
+                "explanation": "O protocolo de iteração."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para encerrar a iteração.",
+                "template": "class Vazio:\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        ___ ___",
+                "blanks": ["raise", "StopIteration"],
+                "extra": ["return", "None"],
+                "explanation": "Lance StopIteration."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "class Um:",
+                    "    def __iter__(self):",
+                    "        return 1",
+                    "for x in Um():",
+                    "    print(x)"
+                ],
+                "bug": 3,
+                "fix": "        return iter([1])",
+                "explanation": "__iter__ deve devolver um iterador."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Crie a classe Contagem(n), um iterável cujo __iter__ usa yield de n até 1. Mostre list(Contagem(4)).",
+                "starter": "",
+                "solution": "class Contagem:\n    def __init__(self, n):\n        self.n = n\n\n    def __iter__(self):\n        for i in range(self.n, 0, -1):\n            yield i\n\nprint(list(Contagem(4)))",
+                "hint": "__iter__ pode ser um gerador.",
+                "explanation": "A lista é [4, 3, 2, 1]."
+            }
+        ]
+    },
+    {
+        "id": "contextos-desafio",
+        "intro": "Hora de controlar recursos e percursos.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "with cuida de entrada e saída e o for usa o protocolo de iteração.",
+                "code": "from contextlib import nullcontext\n\nwith nullcontext(1) as x:\n    print(x)",
+                "output": "1"
+            },
+            {
+                "title": "Iterável e iterador",
+                "text": "O iterável cria iteradores; o iterador é consumido uma vez.",
+                "code": "n = [1]\nprint(iter(n) is n)",
+                "output": "False"
+            },
+            {
+                "title": "Quando usar with",
+                "text": "Sempre que algo precisar ser liberado no fim."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "it = iter([1, 2, 3])\nfor x in it:\n    break\nprint(list(it))",
+                "options": ["[2, 3]", "[1, 2, 3]", "[]", "[1]"],
+                "explanation": "O iterador continua de onde parou."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para ignorar o erro.",
+                "template": "from contextlib import suppress\n\nwith ___(ZeroDivisionError):\n    1 / 0",
+                "blanks": ["suppress"],
+                "extra": ["contextmanager", "iter"],
+                "explanation": "suppress engole o erro indicado."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene as linhas para mostrar 1.",
+                "items": [
+                    "dados = [1, 2]",
+                    "it = iter(dados)",
+                    "print(next(it))"
+                ],
+                "explanation": "Lista, iterador e próximo."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada ferramenta ao uso.",
+                "pairs": [
+                    {
+                        "left": "with",
+                        "right": "Abrir e fechar com segurança"
+                    },
+                    {
+                        "left": "yield",
+                        "right": "Pausar um gerador"
+                    },
+                    {
+                        "left": "iter",
+                        "right": "Obter iterador"
+                    },
+                    {
+                        "left": "suppress",
+                        "right": "Ignorar um erro"
+                    }
+                ],
+                "explanation": "Ferramentas vistas."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "class C:",
+                    "    def __enter__(self):",
+                    "        return self",
+                    "    def __exit__(self):",
+                    "        print('fim')"
+                ],
+                "bug": 4,
+                "fix": "    def __exit__(self, tipo, erro, tb):",
+                "explanation": "__exit__ recebe três informações do erro."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Com contextmanager e try/finally, crie log(), que mostra abrir e, ao sair, fechar. Dentro do with gere um ValueError e capture-o fora, mostrando erro.",
+                "starter": "",
+                "solution": "from contextlib import contextmanager\n\n@contextmanager\ndef log():\n    print('abrir')\n    try:\n        yield\n    finally:\n        print('fechar')\n\ntry:\n    with log():\n        raise ValueError\nexcept ValueError:\n    print('erro')",
+                "hint": "O finally roda antes de o erro chegar ao except.",
+                "explanation": "A ordem é abrir, fechar e erro."
+            }
+        ]
+    }
+]

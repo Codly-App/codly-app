@@ -1,0 +1,334 @@
+[
+    {
+        "id": "erros-1",
+        "intro": "try protege um trecho e except diz o que fazer quando um erro acontece.",
+        "theory": [
+            {
+                "title": "Capturando",
+                "text": "Se o erro ocorrer no try, o programa pula para o except em vez de parar.",
+                "code": "try:\n    print(10 / 0)\nexcept ZeroDivisionError:\n    print('Não dá para dividir por zero')",
+                "output": "Não dá para dividir por zero"
+            },
+            {
+                "title": "Tipos de erro",
+                "text": "Cada falha tem um nome: ValueError, KeyError, IndexError, TypeError.",
+                "code": "try:\n    int('abc')\nexcept ValueError:\n    print('Não é número')",
+                "output": "Não é número"
+            },
+            {
+                "title": "A mensagem",
+                "text": "Com as, o erro vai para uma variável.",
+                "code": "try:\n    [1][5]\nexcept IndexError as erro:\n    print(erro)",
+                "output": "list index out of range"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "try:\n    int('x')\n    print('ok')\nexcept ValueError:\n    print('erro')",
+                "options": ["erro", "ok", "ok e erro", "x"],
+                "explanation": "A conversão falha antes do print ok."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada erro à sua causa.",
+                "pairs": [
+                    {
+                        "left": "ZeroDivisionError",
+                        "right": "Divisão por zero"
+                    },
+                    {
+                        "left": "KeyError",
+                        "right": "Chave que não existe"
+                    },
+                    {
+                        "left": "IndexError",
+                        "right": "Posição fora da lista"
+                    },
+                    {
+                        "left": "ValueError",
+                        "right": "Valor inválido na conversão"
+                    }
+                ],
+                "explanation": "O nome do erro indica o problema."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para tratar a divisão por zero.",
+                "template": "try:\n    print(1 / 0)\n___ ZeroDivisionError:\n    print('ops')",
+                "blanks": ["except"],
+                "extra": ["catch", "else"],
+                "explanation": "No Python usa-se except."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "try:",
+                    "    n = int('5')",
+                    "catch ValueError:",
+                    "    n = 0",
+                    "print(n)"
+                ],
+                "bug": 3,
+                "fix": "except ValueError:",
+                "explanation": "Python não usa catch."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Percorra a lista valores e mostre cada um convertido para int. Quando não der, mostre inválido.",
+                "starter": "valores = ['3', 'a', '7']\n",
+                "solution": "valores = ['3', 'a', '7']\nfor v in valores:\n    try:\n        print(int(v))\n    except ValueError:\n        print('inválido')",
+                "hint": "Coloque o try dentro do for.",
+                "explanation": "Aparecem 3, inválido e 7."
+            }
+        ]
+    },
+    {
+        "id": "erros-2",
+        "intro": "else roda quando não houve erro e finally roda sempre.",
+        "theory": [
+            {
+                "title": "else",
+                "text": "Útil para separar o que só faz sentido se tudo deu certo.",
+                "code": "try:\n    n = int('4')\nexcept ValueError:\n    print('erro')\nelse:\n    print(n * 2)",
+                "output": "8"
+            },
+            {
+                "title": "finally",
+                "text": "Roda com ou sem erro, bom para encerrar tarefas.",
+                "code": "try:\n    print(1 / 0)\nexcept ZeroDivisionError:\n    print('erro')\nfinally:\n    print('fim')",
+                "output": "erro\nfim"
+            },
+            {
+                "title": "Vários except",
+                "text": "Você pode tratar cada erro de um jeito.",
+                "code": "try:\n    {'a': 1}['b']\nexcept (IndexError, KeyError):\n    print('não achei')",
+                "output": "não achei"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "try:\n    print('a')\nexcept ValueError:\n    print('b')\nelse:\n    print('c')\nfinally:\n    print('d')",
+                "options": ["a, c e d", "a, b e d", "a e d", "a, c"],
+                "explanation": "Sem erro, rodam try, else e finally."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quando o bloco finally roda?",
+                "options": [
+                    "Sempre",
+                    "Só quando há erro",
+                    "Só quando não há erro",
+                    "Nunca depois de um except"
+                ],
+                "explanation": "finally roda nos dois casos."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para mostrar fim em qualquer caso.",
+                "template": "try:\n    x = 1\n___:\n    print('fim')",
+                "blanks": ["finally"],
+                "extra": ["else", "except"],
+                "explanation": "finally é executado sempre."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene as linhas para mostrar erro e depois fim.",
+                "items": [
+                    "try:",
+                    "    int('z')",
+                    "except ValueError:",
+                    "    print('erro')",
+                    "finally:",
+                    "    print('fim')"
+                ],
+                "explanation": "A ordem é try, except e finally."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Tente dividir a por b. Se b for zero, mostre erro. Em qualquer caso, mostre fim na linha seguinte.",
+                "starter": "a = 8\nb = 0\n",
+                "solution": "a = 8\nb = 0\ntry:\n    print(a / b)\nexcept ZeroDivisionError:\n    print('erro')\nfinally:\n    print('fim')",
+                "hint": "Use try, except ZeroDivisionError e finally.",
+                "explanation": "Aparecem erro e fim."
+            }
+        ]
+    },
+    {
+        "id": "erros-3",
+        "intro": "raise lança um erro de propósito quando algo está errado.",
+        "theory": [
+            {
+                "title": "raise",
+                "text": "Use para recusar valores inválidos.",
+                "code": "def sacar(v):\n    if v <= 0:\n        raise ValueError('valor inválido')\n    return v\n\ntry:\n    sacar(-1)\nexcept ValueError as e:\n    print(e)",
+                "output": "valor inválido"
+            },
+            {
+                "title": "Sua exceção",
+                "text": "Crie uma classe que herda de Exception para dar nome ao problema.",
+                "code": "class SemSaldo(Exception):\n    pass\n\ntry:\n    raise SemSaldo('saldo baixo')\nexcept SemSaldo as e:\n    print(e)",
+                "output": "saldo baixo"
+            },
+            {
+                "title": "Não esconda erros",
+                "text": "Evite except sem tipo: ele esconde falhas que você precisa ver."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "try:\n    raise ValueError('ruim')\nexcept ValueError as e:\n    print(e)",
+                "options": ["ruim", "ValueError", "Nada", "e"],
+                "explanation": "A mensagem passada ao erro é mostrada."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para lançar um erro.",
+                "template": "idade = -1\nif idade < 0:\n    ___ ValueError('idade negativa')",
+                "blanks": ["raise"],
+                "extra": ["throw", "return"],
+                "explanation": "Python usa raise."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para criar uma exceção própria.",
+                "template": "class EstoqueVazio(___):\n    pass",
+                "blanks": ["Exception"],
+                "extra": ["object", "Error"],
+                "explanation": "Exceções herdam de Exception."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "def raiz(n):",
+                    "    if n < 0:",
+                    "        throw ValueError('negativo')",
+                    "    return n ** 0.5"
+                ],
+                "bug": 3,
+                "fix": "        raise ValueError('negativo')",
+                "explanation": "throw não existe em Python."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Crie a função checar(idade), que lança ValueError com a mensagem menor de idade quando idade for menor que 18. Chame checar(15) num try e mostre a mensagem do erro.",
+                "starter": "",
+                "solution": "def checar(idade):\n    if idade < 18:\n        raise ValueError('menor de idade')\n\ntry:\n    checar(15)\nexcept ValueError as e:\n    print(e)",
+                "hint": "Use raise dentro do if e except ... as e.",
+                "explanation": "A mensagem do erro é mostrada."
+            }
+        ]
+    },
+    {
+        "id": "erros-desafio",
+        "intro": "Hora de proteger o programa.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "try protege, except trata, else segue quando deu certo e finally sempre roda.",
+                "code": "try:\n    print(int('2'))\nfinally:\n    print('ok')",
+                "output": "2\nok"
+            },
+            {
+                "title": "Erro sobe",
+                "text": "Um erro não tratado dentro da função sobe para quem a chamou.",
+                "code": "def f():\n    return 1 / 0\n\ntry:\n    f()\nexcept ZeroDivisionError:\n    print('pego fora')",
+                "output": "pego fora"
+            },
+            {
+                "title": "Seja específico",
+                "text": "Capture apenas o erro que você sabe resolver."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "def f():\n    try:\n        return 'try'\n    finally:\n        print('finally')\n\nprint(f())",
+                "options": [
+                    "finally e depois try",
+                    "try e depois finally",
+                    "só try",
+                    "só finally"
+                ],
+                "explanation": "O finally roda antes de a função devolver."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para capturar e mostrar o erro.",
+                "template": "try:\n    int('q')\n___ ValueError ___ e:\n    print(e)",
+                "blanks": ["except", "as"],
+                "extra": ["catch", "in"],
+                "explanation": "except Tipo as nome."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene as linhas para mostrar falta a chave.",
+                "items": [
+                    "dados = {}",
+                    "try:",
+                    "    print(dados['x'])",
+                    "except KeyError:",
+                    "    print('falta a chave')"
+                ],
+                "explanation": "O dicionário vem antes do bloco try."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada bloco a quando ele roda.",
+                "pairs": [
+                    {
+                        "left": "try",
+                        "right": "Trecho protegido"
+                    },
+                    {
+                        "left": "except",
+                        "right": "Quando há erro"
+                    },
+                    {
+                        "left": "else",
+                        "right": "Quando não há erro"
+                    },
+                    {
+                        "left": "finally",
+                        "right": "Sempre"
+                    }
+                ],
+                "explanation": "Cada bloco tem um momento."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "try:",
+                    "    lista = [1, 2]",
+                    "    print(lista[2])",
+                    "except KeyError:",
+                    "    print('fora')"
+                ],
+                "bug": 4,
+                "fix": "except IndexError:",
+                "explanation": "Posição inexistente em lista gera IndexError."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Some os itens de dados que puderem ser convertidos para int e mostre o total. Ignore os outros.",
+                "starter": "dados = ['10', 'x', '5', '']\n",
+                "solution": "dados = ['10', 'x', '5', '']\ntotal = 0\nfor d in dados:\n    try:\n        total += int(d)\n    except ValueError:\n        pass\nprint(total)",
+                "hint": "Dentro do except use pass.",
+                "explanation": "10 + 5 = 15."
+            }
+        ]
+    }
+]

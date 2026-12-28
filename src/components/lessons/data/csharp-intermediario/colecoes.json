@@ -1,0 +1,280 @@
+[
+    {
+        "id": "colecoes-1",
+        "intro": "List<T> é uma lista de tamanho variável.",
+        "theory": [
+            {
+                "title": "Criar e adicionar",
+                "text": "T é o tipo dos itens. Add acrescenta no fim.",
+                "code": "List<string> frutas = [\"uva\"];\nfrutas.Add(\"kiwi\");\nConsole.WriteLine(frutas.Count);",
+                "output": "2"
+            },
+            {
+                "title": "Acessar e remover",
+                "text": "O índice começa em 0. Remove apaga pelo valor e RemoveAt pela posição.",
+                "code": "List<int> n = [5, 6, 7];\nn.Remove(6);\nn.RemoveAt(0);\nConsole.WriteLine(n[0]);",
+                "output": "7"
+            },
+            {
+                "title": "Outros métodos",
+                "text": "Contains testa se há um item, Insert coloca numa posição e Sort ordena.",
+                "code": "List<int> n = [3, 1];\nn.Sort();\nConsole.WriteLine(n[0]);\nConsole.WriteLine(n.Contains(3));",
+                "output": "1\nTrue"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada método à ação.",
+                "pairs": [
+                    {
+                        "left": "Add",
+                        "right": "Acrescenta no fim"
+                    },
+                    {
+                        "left": "Insert",
+                        "right": "Coloca numa posição"
+                    },
+                    {
+                        "left": "Remove",
+                        "right": "Apaga pelo valor"
+                    },
+                    {
+                        "left": "RemoveAt",
+                        "right": "Apaga pelo índice"
+                    }
+                ],
+                "explanation": "Esses são os métodos mais usados."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "List<int> v = [10, 20];\nv.Add(30);\nConsole.WriteLine($\"{v.Count} {v[1]}\");",
+                "options": ["3 20", "2 20", "3 10", "3 30"],
+                "explanation": "São três itens e o índice 1 é o 20."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para criar a lista e adicionar um nome:",
+                "template": "___<string> nomes = new();\nnomes.___(\"Ivo\");",
+                "blanks": ["List", "Add"],
+                "extra": ["Array", "Push"],
+                "explanation": "List<string> usa Add."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "List<int> v = [1, 2];",
+                    "v.Add(3);",
+                    "Console.WriteLine(v.Length);"
+                ],
+                "bug": 3,
+                "fix": "Console.WriteLine(v.Count);",
+                "explanation": "Listas usam Count; arrays usam Length."
+            }
+        ]
+    },
+    {
+        "id": "colecoes-2",
+        "intro": "Um Dictionary associa chaves a valores.",
+        "theory": [
+            {
+                "title": "Criar",
+                "text": "São dois tipos: o da chave e o do valor. Chaves não se repetem.",
+                "code": "var idades = new Dictionary<string, int>();\nidades[\"Ana\"] = 31;\nidades.Add(\"Leo\", 25);"
+            },
+            {
+                "title": "Consultar com segurança",
+                "text": "Ler uma chave inexistente gera erro. TryGetValue evita isso.",
+                "code": "if (idades.TryGetValue(\"Ana\", out int idade))\n{\n    Console.WriteLine(idade);\n}",
+                "output": "31"
+            },
+            {
+                "title": "Percorrer",
+                "text": "Cada item tem Key e Value.",
+                "code": "foreach (var par in idades)\n{\n    Console.WriteLine($\"{par.Key}: {par.Value}\");\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete a consulta segura:",
+                "template": "if (estoque.___(\"café\", ___ int qtd))\n{\n    Console.WriteLine(qtd);\n}",
+                "blanks": ["TryGetValue", "out"],
+                "extra": ["Contains", "ref"],
+                "explanation": "TryGetValue devolve true e preenche a variável out."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que acontece na terceira linha?",
+                "code": "var d = new Dictionary<string, int>();\nd.Add(\"a\", 1);\nd.Add(\"a\", 2);",
+                "options": [
+                    "Lança uma exceção de chave repetida",
+                    "Substitui o valor por 2",
+                    "Ignora o comando",
+                    "Cria duas entradas"
+                ],
+                "explanation": "Add não aceita chave existente; já o indexador substitui."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "var d = new Dictionary<string, int>();\nd[\"x\"] = 2;\nd[\"x\"] = 5;\nConsole.WriteLine(d[\"x\"]);",
+                "options": ["5", "2", "7", "1"],
+                "explanation": "O indexador substitui o valor da mesma chave."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "var precos = new Dictionary<string, decimal>();",
+                    "precos[\"pão\"] = 1.5m;",
+                    "foreach (var p in precos)",
+                    "    Console.WriteLine(p.Chave);"
+                ],
+                "bug": 4,
+                "fix": "    Console.WriteLine(p.Key);",
+                "explanation": "O par tem as propriedades Key e Value."
+            }
+        ]
+    },
+    {
+        "id": "colecoes-3",
+        "intro": "HashSet, Queue e Stack resolvem casos específicos.",
+        "theory": [
+            {
+                "title": "HashSet",
+                "text": "Guarda itens sem repetição. Add devolve false se o item já existe.",
+                "code": "var s = new HashSet<int> { 1, 2 };\nConsole.WriteLine(s.Add(2));\nConsole.WriteLine(s.Count);",
+                "output": "False\n2"
+            },
+            {
+                "title": "Queue",
+                "text": "Fila: o primeiro a entrar é o primeiro a sair.",
+                "code": "var fila = new Queue<string>();\nfila.Enqueue(\"A\");\nfila.Enqueue(\"B\");\nConsole.WriteLine(fila.Dequeue());",
+                "output": "A"
+            },
+            {
+                "title": "Stack",
+                "text": "Pilha: o último a entrar é o primeiro a sair.",
+                "code": "var pilha = new Stack<int>();\npilha.Push(1);\npilha.Push(2);\nConsole.WriteLine(pilha.Pop());",
+                "output": "2"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada situação à coleção.",
+                "pairs": [
+                    {
+                        "left": "Atender na ordem de chegada",
+                        "right": "Queue<T>"
+                    },
+                    {
+                        "left": "Desfazer a última ação",
+                        "right": "Stack<T>"
+                    },
+                    {
+                        "left": "Guardar e-mails sem repetir",
+                        "right": "HashSet<T>"
+                    },
+                    {
+                        "left": "Achar telefone pelo nome",
+                        "right": "Dictionary<TKey, TValue>"
+                    }
+                ],
+                "explanation": "Cada coleção favorece um padrão de uso."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "var s = new HashSet<int> { 5, 5, 8, 9 };\nConsole.WriteLine(s.Count);",
+                "options": ["3", "4", "2", "1"],
+                "explanation": "O número 5 repetido não entra de novo."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete as operações da pilha:",
+                "template": "var p = new Stack<string>();\np.___(\"home\");\nstring ultima = p.___();",
+                "blanks": ["Push", "Pop"],
+                "extra": ["Enqueue", "Dequeue"],
+                "explanation": "Stack usa Push e Pop."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece?",
+                "code": "var q = new Queue<int>();\nq.Enqueue(1);\nq.Enqueue(2);\nConsole.Write(q.Dequeue());\nConsole.Write(q.Dequeue());",
+                "options": ["12", "21", "11", "22"],
+                "explanation": "A fila sai na ordem em que entrou."
+            }
+        ]
+    },
+    {
+        "id": "colecoes-desafio",
+        "intro": "Desafio: use coleções do jeito certo.",
+        "theory": [
+            {
+                "title": "Revisão: listas",
+                "text": "Add, Remove, Count e índice."
+            },
+            {
+                "title": "Revisão: dicionários",
+                "text": "Chaves únicas e TryGetValue."
+            },
+            {
+                "title": "Revisão: especiais",
+                "text": "HashSet sem repetição, Queue FIFO e Stack LIFO.",
+                "code": "var s = new Stack<char>();"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "var s = new Stack<char>();\nforeach (var c in \"abc\") s.Push(c);\nwhile (s.Count > 0) Console.Write(s.Pop());",
+                "options": ["cba", "abc", "a", "c"],
+                "explanation": "A pilha devolve na ordem inversa."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para contar quantas vezes cada letra aparece.",
+                "items": [
+                    "var total = new Dictionary<char, int>();",
+                    "foreach (var c in \"banana\")",
+                    "{",
+                    "    total.TryGetValue(c, out int atual);",
+                    "    total[c] = atual + 1;",
+                    "}"
+                ],
+                "explanation": "Lê o valor atual (0 se não houver) e grava somando 1."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para remover a posição 0 e mostrar o tamanho:",
+                "template": "v.___(0);\nConsole.WriteLine(v.___);",
+                "blanks": ["RemoveAt", "Count"],
+                "extra": ["Remove", "Length"],
+                "explanation": "RemoveAt trabalha com índice e Count dá o tamanho."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "var fila = new Queue<int>();",
+                    "fila.Push(10);",
+                    "int primeiro = fila.Dequeue();"
+                ],
+                "bug": 2,
+                "fix": "fila.Enqueue(10);",
+                "explanation": "Filas usam Enqueue; Push é da pilha."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual coleção impede itens duplicados?",
+                "options": ["HashSet<T>", "List<T>", "Queue<T>", "Stack<T>"],
+                "explanation": "O conjunto mantém cada valor uma única vez."
+            }
+        ]
+    }
+]

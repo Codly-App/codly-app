@@ -1,0 +1,297 @@
+[
+    {
+        "id": "estado-1",
+        "intro": "Estado é a memória do componente: quando ele muda, a tela é atualizada.",
+        "theory": [
+            {
+                "title": "Por que uma variável comum não basta",
+                "text": "Mudar uma variável local não faz o React desenhar de novo, e o valor se perde no próximo desenho. O estado resolve os dois problemas."
+            },
+            {
+                "title": "useState",
+                "text": "useState recebe o valor inicial e devolve um par: o valor atual e a função que o altera.",
+                "code": "import { useState } from \"react\";\n\nfunction Contador() {\n  const [total, setTotal] = useState(0);\n  return (\n    <button onClick={() => setTotal(total + 1)}>\n      {total}\n    </button>\n  );\n}"
+            },
+            {
+                "title": "Cada componente tem o seu",
+                "text": "Usar <Contador /> duas vezes cria dois estados independentes."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que useState devolve?",
+                "options": [
+                    "O valor atual e a função que o altera",
+                    "Só o valor atual",
+                    "Só a função de alteração",
+                    "O componente desenhado"
+                ],
+                "explanation": "Por isso se usa a desestruturação com colchetes."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o estado:",
+                "template": "const [nome, ___] = ___(\"\");",
+                "blanks": ["setNome", "useState"],
+                "extra": ["getNome", "useRef"],
+                "explanation": "Por convenção, a função se chama set mais o nome."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Por que o número não muda na tela?",
+                "code": "let curtidas = 0;\nreturn <button onClick={() => curtidas++}>{curtidas}</button>;",
+                "options": [
+                    "curtidas é uma variável comum, não um estado",
+                    "O operador ++ não existe",
+                    "onClick não aceita arrow function",
+                    "Falta a prop key"
+                ],
+                "explanation": "Mudar uma variável comum não faz o React desenhar de novo."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Dois <Contador /> estão na tela. Você clica no primeiro. O que muda?",
+                "options": [
+                    "Só o primeiro",
+                    "Os dois",
+                    "Só o segundo",
+                    "Nenhum"
+                ],
+                "explanation": "Cada instância tem o próprio estado."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o ciclo de uma atualização.",
+                "items": [
+                    "A pessoa clica no botão",
+                    "A função set é chamada",
+                    "O React executa o componente de novo",
+                    "A tela mostra o valor novo"
+                ],
+                "explanation": "Mudar o estado dispara um novo desenho."
+            }
+        ]
+    },
+    {
+        "id": "estado-2",
+        "intro": "O valor do estado é fixo durante cada desenho. A mudança aparece no próximo.",
+        "theory": [
+            {
+                "title": "Uma foto do momento",
+                "text": "Depois de chamar set, a variável ainda guarda o valor antigo até o componente ser executado de novo.",
+                "code": "setTotal(total + 1);\nconsole.log(total); // valor antigo"
+            },
+            {
+                "title": "Função atualizadora",
+                "text": "Quando o novo valor depende do anterior, passe uma função. Ela recebe o valor mais recente.",
+                "code": "setTotal((atual) => atual + 1);\nsetTotal((atual) => atual + 1); // soma 2"
+            },
+            {
+                "title": "Booleanos",
+                "text": "Para alternar entre ligado e desligado, inverta o valor anterior com !.",
+                "code": "const [aberto, setAberto] = useState(false);\nsetAberto((a) => !a);"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "total vale 0. Depois do clique, quanto vale?",
+                "code": "function clicar() {\n  setTotal(total + 1);\n  setTotal(total + 1);\n}",
+                "options": ["1", "2", "0", "3"],
+                "explanation": "As duas chamadas usam o mesmo total, que vale 0."
+            },
+            {
+                "kind": "choice",
+                "prompt": "total vale 0. Depois do clique, quanto vale agora?",
+                "code": "function clicar() {\n  setTotal((t) => t + 1);\n  setTotal((t) => t + 1);\n}",
+                "options": ["2", "1", "0", "4"],
+                "explanation": "Cada função recebe o resultado da anterior."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para alternar o menu:",
+                "template": "const [aberto, setAberto] = useState(___);\nconst alternar = () => setAberto((a) => ___a);",
+                "blanks": ["false", "!"],
+                "extra": ["0", "-"],
+                "explanation": "! inverte o booleano."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "const [pontos, setPontos] = useState(10);",
+                    "function ganhar() {",
+                    "  pontos = pontos + 5;",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "  setPontos(pontos + 5);",
+                "explanation": "O estado só muda pela função set."
+            }
+        ]
+    },
+    {
+        "id": "estado-3",
+        "intro": "Um componente pode ter quantos estados precisar, um para cada informação.",
+        "theory": [
+            {
+                "title": "Um useState para cada dado",
+                "text": "Estados independentes ficam mais claros separados.",
+                "code": "const [nome, setNome] = useState(\"\");\nconst [idade, setIdade] = useState(0);"
+            },
+            {
+                "title": "Regra dos hooks",
+                "text": "Chame hooks sempre no topo do componente, nunca dentro de if, laço ou função interna. O React identifica cada estado pela ordem das chamadas."
+            },
+            {
+                "title": "Calcule o que puder",
+                "text": "Se um valor pode ser calculado a partir de outros, não crie estado para ele.",
+                "code": "const [itens, setItens] = useState(2);\nconst [preco] = useState(10);\nconst total = itens * preco;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Onde o useState deve ser chamado?",
+                "options": [
+                    "No topo do componente",
+                    "Dentro de um if",
+                    "Dentro do onClick",
+                    "Fora de qualquer função"
+                ],
+                "explanation": "A ordem das chamadas precisa ser a mesma em todo desenho."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que há de errado neste código?",
+                "code": "if (mostrar) {\n  const [texto, setTexto] = useState(\"\");\n}",
+                "options": [
+                    "O useState está dentro de um if",
+                    "O estado começa com texto vazio",
+                    "O componente recebe props",
+                    "Falta um segundo useState"
+                ],
+                "explanation": "Hooks são chamados sempre no topo, sem condições."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Há estados para preco e quantidade. Como obter o total?",
+                "options": [
+                    "const total = preco * quantidade;",
+                    "const [total] = useState(0);",
+                    "setTotal(preco * quantidade) no return",
+                    "useState(preco * quantidade) e nunca atualizar"
+                ],
+                "explanation": "Valores derivados são calculados a cada desenho."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o componente.",
+                "items": [
+                    "function Placar() {",
+                    "const [gols, setGols] = useState(0);",
+                    "const marcar = () => setGols(gols + 1);",
+                    "return <button onClick={marcar}>{gols}</button>;",
+                    "}"
+                ],
+                "explanation": "O estado vem antes da função que o usa e do return."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o valor inicial ao uso mais natural.",
+                "pairs": [
+                    {
+                        "left": "useState(0)",
+                        "right": "Um contador"
+                    },
+                    {
+                        "left": "useState(\"\")",
+                        "right": "Um texto digitado"
+                    },
+                    {
+                        "left": "useState(false)",
+                        "right": "Um painel fechado"
+                    },
+                    {
+                        "left": "useState([])",
+                        "right": "Uma lista vazia"
+                    }
+                ],
+                "explanation": "O valor inicial indica o tipo de dado."
+            }
+        ]
+    },
+    {
+        "id": "estado-desafio",
+        "intro": "Desafio: estado, atualizações e regras dos hooks.",
+        "theory": [
+            {
+                "title": "Revisão: useState",
+                "text": "Devolve o valor e a função set."
+            },
+            {
+                "title": "Revisão: atualização",
+                "text": "Use a função atualizadora quando depender do valor anterior."
+            },
+            {
+                "title": "Revisão: regras",
+                "text": "Hooks no topo e sem estado para o que pode ser calculado.",
+                "code": "const [n, setN] = useState(0);\nconst dobro = n * 2;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "order",
+                "prompt": "Ordene o contador.",
+                "items": [
+                    "import { useState } from \"react\";",
+                    "export function Contador() {",
+                    "const [n, setN] = useState(0);",
+                    "return <button onClick={() => setN(n + 1)}>{n}</button>;",
+                    "}"
+                ],
+                "explanation": "Importação, componente, estado e retorno."
+            },
+            {
+                "kind": "choice",
+                "prompt": "n vale 5. Quanto vale depois do clique?",
+                "code": "setN(n + 2);\nsetN((v) => v + 1);",
+                "options": ["8", "6", "7", "16"],
+                "explanation": "Primeiro 5 + 2 = 7, depois 7 + 1 = 8."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o botão de zerar:",
+                "template": "const [n, ___] = useState(0);\nreturn <button onClick={___ => setN(0)}>Zerar</button>;",
+                "blanks": ["setN", "()"],
+                "extra": ["getN", "{}"],
+                "explanation": "A arrow function chama set só no clique."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "function Luz() {",
+                    "  const [acesa, setAcesa] = useState(false);",
+                    "  return (",
+                    "    <button onClick={setAcesa(!acesa)}>",
+                    "      Luz",
+                    "    </button>",
+                    "  );",
+                    "}"
+                ],
+                "bug": 4,
+                "fix": "    <button onClick={() => setAcesa(!acesa)}>",
+                "explanation": "Chamar set durante o desenho gera um laço de atualizações."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que o console mostra no primeiro clique, com x começando em 1?",
+                "code": "setX(x + 1);\nconsole.log(x);",
+                "options": ["1", "2", "0", "undefined"],
+                "explanation": "x continua 1 até o próximo desenho."
+            }
+        ]
+    }
+]

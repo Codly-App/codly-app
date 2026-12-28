@@ -1,0 +1,278 @@
+[
+    {
+        "id": "variaveis-1",
+        "intro": "Uma variável é um espaço com nome para guardar um valor. O tipo int guarda números inteiros.",
+        "theory": [
+            {
+                "title": "Declarar",
+                "text": "Antes de usar, informe o tipo e o nome. Você pode dar um valor logo na declaração.",
+                "code": "int idade = 20;\nint pontos;\npontos = 100;"
+            },
+            {
+                "title": "Mostrar um número",
+                "text": "No printf, %d marca o lugar onde o valor de um int aparece.",
+                "code": "int idade = 20;\nprintf(\"Idade: %d\\n\", idade);",
+                "output": "Idade: 20"
+            },
+            {
+                "title": "Nomes",
+                "text": "Nomes podem ter letras, números e _, mas não começam com número nem têm espaços. Maiúsculas e minúsculas são diferentes."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["8", "5", "13", "x"],
+                "code": "int x = 5;\nx = 8;\nprintf(\"%d\", x);",
+                "explanation": "A segunda atribuição substitui o valor anterior."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para criar e mostrar a variável:",
+                "template": "___ vidas = 3;\nprintf(\"___\\n\", vidas);",
+                "blanks": ["int", "%d"],
+                "extra": ["text", "%s"],
+                "explanation": "int declara um inteiro e %d o mostra."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é um nome de variável válido?",
+                "options": ["total_2", "2total", "total final", "int"],
+                "explanation": "Não pode começar com número, ter espaço nem ser uma palavra reservada."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "int main(void) {",
+                    "    int preco = 10;",
+                    "    printf(\"%d\\n\", Preco);",
+                    "    return 0;",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "    printf(\"%d\\n\", preco);",
+                "explanation": "C diferencia maiúsculas de minúsculas: Preco não foi declarada."
+            }
+        ]
+    },
+    {
+        "id": "variaveis-2",
+        "intro": "Para números com casas decimais use double. Para um único caractere use char.",
+        "theory": [
+            {
+                "title": "double",
+                "text": "A parte decimal é escrita com ponto. No printf, use %f, e %.2f para mostrar duas casas.",
+                "code": "double altura = 1.75;\nprintf(\"%.2f\\n\", altura);",
+                "output": "1.75"
+            },
+            {
+                "title": "char",
+                "text": "Um char guarda um caractere entre aspas simples. O marcador é %c.",
+                "code": "char letra = 'A';\nprintf(\"%c\\n\", letra);",
+                "output": "A"
+            },
+            {
+                "title": "Vários valores",
+                "text": "Os marcadores são preenchidos na ordem dos argumentos.",
+                "code": "printf(\"%c %d\\n\", 'B', 7);",
+                "output": "B 7"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada marcador ao tipo.",
+                "pairs": [
+                    {
+                        "left": "%d",
+                        "right": "int"
+                    },
+                    {
+                        "left": "%f",
+                        "right": "double"
+                    },
+                    {
+                        "left": "%c",
+                        "right": "char"
+                    },
+                    {
+                        "left": "%%",
+                        "right": "O próprio sinal de porcentagem"
+                    }
+                ],
+                "explanation": "Cada tipo tem o seu marcador no printf."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["3.5", "3", "3.50", "4"],
+                "code": "double v = 3.5;\nprintf(\"%.1f\", v);",
+                "explanation": "%.1f mostra uma casa decimal."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete as declarações:",
+                "template": "___ nota = 8.5;\n___ conceito = 'B';",
+                "blanks": ["double", "char"],
+                "extra": ["int", "string"],
+                "explanation": "double guarda decimais e char guarda um caractere."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "double peso = 70.5;",
+                    "char sexo = \"F\";",
+                    "printf(\"%.1f %c\\n\", peso, sexo);"
+                ],
+                "bug": 2,
+                "fix": "char sexo = 'F';",
+                "explanation": "Um char usa aspas simples."
+            }
+        ]
+    },
+    {
+        "id": "variaveis-3",
+        "intro": "A função scanf lê o que a pessoa digita e guarda em uma variável.",
+        "theory": [
+            {
+                "title": "scanf",
+                "text": "Passe o marcador e o endereço da variável, usando & antes do nome.",
+                "code": "int n;\nscanf(\"%d\", &n);"
+            },
+            {
+                "title": "Decimais no scanf",
+                "text": "Para ler um double, o marcador é %lf. Para um char, use \" %c\", com um espaço que ignora quebras de linha pendentes.",
+                "code": "double d;\nchar c;\nscanf(\"%lf\", &d);\nscanf(\" %c\", &c);"
+            },
+            {
+                "title": "Perguntar antes",
+                "text": "Mostre uma mensagem antes de ler, para a pessoa saber o que digitar.",
+                "code": "int idade;\nprintf(\"Idade: \");\nscanf(\"%d\", &idade);"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Para que serve o & em scanf(\"%d\", &n)?",
+                "options": [
+                    "Passa o endereço de n, para o valor ser guardado nela",
+                    "Soma n ao valor digitado",
+                    "Transforma n em texto",
+                    "Mostra n na tela"
+                ],
+                "explanation": "scanf precisa saber onde gravar o que foi lido."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para ler um número decimal:",
+                "template": "double preco;\nscanf(\"___\", ___preco);",
+                "blanks": ["%lf", "&"],
+                "extra": ["%d", "*"],
+                "explanation": "No scanf, double usa %lf e o nome vem com &."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para perguntar, ler e mostrar o número.",
+                "items": [
+                    "int n; printf(\"Digite: \");",
+                    "scanf(\"%d\", &n);",
+                    "printf(\"Você digitou %d\\n\", n);"
+                ],
+                "explanation": "Declara, pergunta, lê e só então mostra."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "int ano;",
+                    "printf(\"Ano: \");",
+                    "scanf(\"%d\", ano);",
+                    "printf(\"%d\\n\", ano);"
+                ],
+                "bug": 3,
+                "fix": "scanf(\"%d\", &ano);",
+                "explanation": "Faltava o & para passar o endereço da variável."
+            }
+        ]
+    },
+    {
+        "id": "variaveis-desafio",
+        "intro": "Desafio: use os tipos e marcadores certos.",
+        "theory": [
+            {
+                "title": "Revisão: tipos",
+                "text": "int para inteiros, double para decimais e char para um caractere."
+            },
+            {
+                "title": "Revisão: printf",
+                "text": "%d, %f e %c marcam onde os valores aparecem."
+            },
+            {
+                "title": "Revisão: scanf",
+                "text": "Use & antes do nome, e %lf para ler um double."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada dado ao melhor tipo.",
+                "pairs": [
+                    {
+                        "left": "Quantidade de alunos",
+                        "right": "int"
+                    },
+                    {
+                        "left": "Preço com centavos (simples)",
+                        "right": "double"
+                    },
+                    {
+                        "left": "Inicial de um nome",
+                        "right": "char"
+                    }
+                ],
+                "explanation": "O tipo depende do que você precisa guardar."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["3 10", "10 10", "2 10", "3 3"],
+                "code": "int a = 2, b = 3;\na = b;\nb = 10;\nprintf(\"%d %d\", a, b);",
+                "explanation": "a recebeu o valor que b tinha naquele momento."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "int idade;\n___(\"%d\", &idade);\nprintf(\"Tenho ___ anos\\n\", idade);",
+                "blanks": ["scanf", "%d"],
+                "extra": ["printf", "%c"],
+                "explanation": "scanf lê e %d mostra um inteiro."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "int total = 4;",
+                    "double media = 7.25;",
+                    "printf(\"%d %.2f\\n\", total);"
+                ],
+                "bug": 3,
+                "fix": "printf(\"%d %.2f\\n\", total, media);",
+                "explanation": "Cada marcador precisa de um argumento correspondente."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual declaração cria um inteiro já com valor zero?",
+                "options": [
+                    "int soma = 0;",
+                    "soma int = 0;",
+                    "int soma == 0;",
+                    "int = soma 0;"
+                ],
+                "explanation": "A ordem é tipo, nome, sinal de atribuição e valor."
+            }
+        ]
+    }
+]

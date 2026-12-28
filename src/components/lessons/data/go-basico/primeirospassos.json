@@ -1,0 +1,293 @@
+[
+    {
+        "id": "primeirospassos-1",
+        "intro": "Um programa é uma lista de instruções que o computador segue. Em Go, todo programa executável tem a mesma estrutura básica.",
+        "theory": [
+            {
+                "title": "O que é Go",
+                "text": "Go (ou Golang) é uma linguagem criada no Google, conhecida por ser simples e rápida. Você escreve o código em um arquivo terminado em .go e o compilador o transforma em um programa."
+            },
+            {
+                "title": "A estrutura mínima",
+                "text": "Todo programa executável começa com package main e precisa de uma função chamada main. É por ela que a execução começa.",
+                "code": "package main\n\nfunc main() {\n}"
+            },
+            {
+                "title": "Executando",
+                "text": "O comando go run compila e executa o arquivo de uma vez. Já o go build gera o arquivo executável sem rodá-lo.",
+                "code": "go run main.go"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que é um programa?",
+                "options": [
+                    "Uma lista de instruções que o computador segue",
+                    "Uma peça física do computador",
+                    "Um tipo de internet",
+                    "Um desenho na tela"
+                ],
+                "explanation": "O computador executa as instruções na ordem em que foram escritas."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual função é o ponto de partida de um programa Go?",
+                "options": ["main", "start", "init_program", "run"],
+                "explanation": "A execução começa na função main do pacote main."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte o menor programa Go.",
+                "items": ["package main", "func main() {", "}"],
+                "explanation": "Primeiro vem o pacote, depois a função main com suas chaves."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada item à sua função.",
+                "pairs": [
+                    {
+                        "left": "package main",
+                        "right": "Indica que o programa é executável"
+                    },
+                    {
+                        "left": "func",
+                        "right": "Declara uma função"
+                    },
+                    {
+                        "left": "go run",
+                        "right": "Compila e executa"
+                    },
+                    {
+                        "left": "go build",
+                        "right": "Gera o arquivo executável"
+                    }
+                ],
+                "explanation": "Essas são as peças básicas do dia a dia em Go."
+            }
+        ]
+    },
+    {
+        "id": "primeirospassos-2",
+        "intro": "Para o programa conversar com a gente, ele precisa escrever na tela. Em Go isso é feito com o pacote fmt.",
+        "theory": [
+            {
+                "title": "Importando o fmt",
+                "text": "Um pacote é um conjunto de ferramentas prontas. A linha import \"fmt\" traz o pacote que escreve e formata textos.",
+                "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    fmt.Println(\"Olá!\")\n}",
+                "output": "Olá!"
+            },
+            {
+                "title": "Textos entre aspas",
+                "text": "Um texto fixo vai entre aspas duplas. O Println escreve o que recebe e pula uma linha no final.",
+                "code": "fmt.Println(\"Bom\")\nfmt.Println(\"dia\")",
+                "output": "Bom\ndia"
+            },
+            {
+                "title": "Vários valores",
+                "text": "Separando valores por vírgula, o Println os escreve na mesma linha, com um espaço entre eles.",
+                "code": "fmt.Println(\"Tenho\", 3, \"gatos\")",
+                "output": "Tenho 3 gatos"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "fmt.Println(\"Nota\", 10)",
+                "options": ["Nota 10", "Nota10", "\"Nota\" 10", "Nota, 10"],
+                "explanation": "O Println coloca um espaço entre os valores."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para mostrar Oi na tela:",
+                "template": "import \"___\"\n\nfunc main() {\n    fmt.___(\"Oi\")\n}",
+                "blanks": ["fmt", "Println"],
+                "extra": ["print", "Scan"],
+                "explanation": "O pacote é fmt e a função que escreve uma linha é Println."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro neste programa.",
+                "lines": [
+                    "package main",
+                    "import \"fmt\"",
+                    "func main() {",
+                    "    fmt.println(\"Olá\")",
+                    "}"
+                ],
+                "bug": 4,
+                "fix": "    fmt.Println(\"Olá\")",
+                "explanation": "Go diferencia maiúsculas de minúsculas: a função se chama Println."
+            },
+            {
+                "kind": "order",
+                "prompt": "Coloque em ordem para escrever Um e depois Dois.",
+                "items": [
+                    "func main() {",
+                    "fmt.Println(\"Um\")",
+                    "fmt.Println(\"Dois\")",
+                    "}"
+                ],
+                "explanation": "As instruções são executadas de cima para baixo."
+            }
+        ]
+    },
+    {
+        "id": "primeirospassos-3",
+        "intro": "Comentários explicam o código para pessoas. E conhecer os erros mais comuns evita muita dor de cabeça.",
+        "theory": [
+            {
+                "title": "Comentários",
+                "text": "Tudo que vem depois de // em uma linha é ignorado pelo compilador. Entre /* e */ o comentário pode ter várias linhas.",
+                "code": "// Mostra uma saudação\nfmt.Println(\"Oi\") // na tela",
+                "output": "Oi"
+            },
+            {
+                "title": "Chaves no lugar certo",
+                "text": "Em Go, a chave que abre uma função fica na mesma linha da declaração. Colocá-la na linha de baixo dá erro de compilação.",
+                "code": "func main() {\n    fmt.Println(\"Certo\")\n}"
+            },
+            {
+                "title": "Import sem uso",
+                "text": "Go não deixa compilar um programa que importa um pacote e não o usa. Isso ajuda a manter o código limpo."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual linha é um comentário?",
+                "options": [
+                    "// total da compra",
+                    "# total da compra",
+                    "-- total da compra",
+                    "<!-- total da compra -->"
+                ],
+                "explanation": "Em Go o comentário de uma linha começa com //."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "// fmt.Println(\"A\")\nfmt.Println(\"B\")",
+                "options": ["B", "A e B", "A", "Nada"],
+                "explanation": "A primeira linha está comentada, então só a segunda é executada."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o comentário escrito do jeito errado.",
+                "lines": [
+                    "package main",
+                    "import \"fmt\"",
+                    "# Mostra a saudação",
+                    "func main() {",
+                    "    fmt.Println(\"Oi\")",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "// Mostra a saudação",
+                "explanation": "Em Go o comentário de uma linha começa com //, e não com #."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que acontece se você importar \"fmt\" e não usar?",
+                "options": [
+                    "O programa não compila",
+                    "O programa roda e avisa no final",
+                    "O import é ignorado",
+                    "O programa trava ao rodar"
+                ],
+                "explanation": "Import não utilizado é erro de compilação em Go."
+            }
+        ]
+    },
+    {
+        "id": "primeirospassos-desafio",
+        "intro": "Hora de juntar estrutura, saída de texto e comentários.",
+        "theory": [
+            {
+                "title": "Revisando a estrutura",
+                "text": "Primeiro o package main, depois os imports e por fim as funções.",
+                "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n    fmt.Println(\"Pronto\")\n}",
+                "output": "Pronto"
+            },
+            {
+                "title": "Print e Println",
+                "text": "O Print escreve sem pular linha no final. O Println pula.",
+                "code": "fmt.Print(\"Go\")\nfmt.Print(\"lang\")\nfmt.Println()",
+                "output": "Golang"
+            },
+            {
+                "title": "Aspas dentro do texto",
+                "text": "Para escrever aspas dentro de um texto, use a barra invertida antes delas. Já \\n quebra a linha.",
+                "code": "fmt.Println(\"Ela disse \\\"oi\\\"\")",
+                "output": "Ela disse \"oi\""
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "order",
+                "prompt": "Monte o programa completo.",
+                "items": [
+                    "package main",
+                    "import \"fmt\"",
+                    "func main() {",
+                    "fmt.Println(\"Fim\")",
+                    "}"
+                ],
+                "explanation": "Pacote, imports e depois as funções."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "fmt.Print(\"a\")\nfmt.Print(\"b\")\nfmt.Print(\"c\")",
+                "options": ["abc", "a b c", "a\nb\nc", "ab c"],
+                "explanation": "O Print com um texto por chamada não acrescenta espaço nem linha."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para o texto sair em duas linhas:",
+                "template": "fmt.Println(\"Sol___Lua\")",
+                "blanks": ["\\n"],
+                "extra": ["/n", "//"],
+                "explanation": "A sequência \\n representa uma quebra de linha."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "package main",
+                    "import \"fmt\"",
+                    "func main() {",
+                    "    fmt.Println('Bem-vindo')",
+                    "}"
+                ],
+                "bug": 4,
+                "fix": "    fmt.Println(\"Bem-vindo\")",
+                "explanation": "Aspas simples representam um único caractere. Texto usa aspas duplas."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada escrita ao resultado.",
+                "pairs": [
+                    {
+                        "left": "//",
+                        "right": "Comentário de uma linha"
+                    },
+                    {
+                        "left": "\\n",
+                        "right": "Quebra de linha"
+                    },
+                    {
+                        "left": "\\\"",
+                        "right": "Aspas dentro do texto"
+                    },
+                    {
+                        "left": "Print",
+                        "right": "Escreve sem pular linha"
+                    }
+                ],
+                "explanation": "São detalhes pequenos, mas muito usados."
+            }
+        ]
+    }
+]

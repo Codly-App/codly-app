@@ -1,0 +1,272 @@
+[
+    {
+        "id": "colecoes-1",
+        "intro": "List é uma sequência ordenada que aceita repetidos. ArrayList é a implementação mais usada.",
+        "theory": [
+            {
+                "title": "Declare pela interface",
+                "text": "Use o tipo List na variável e ArrayList na criação.",
+                "code": "List<String> nomes = new ArrayList<>();\nnomes.add(\"Ana\");\nnomes.add(\"Bia\");"
+            },
+            {
+                "title": "Alterando",
+                "text": "set troca, remove apaga e contains procura.",
+                "code": "nomes.set(0, \"Ari\");\nnomes.remove(\"Bia\");\nSystem.out.println(nomes);",
+                "output": "[Ari]"
+            },
+            {
+                "title": "Lista pronta",
+                "text": "List.of cria uma lista que não pode ser modificada: add nela lança exceção.",
+                "code": "List<Integer> n = List.of(1, 2, 3);"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "List<String> l = new ArrayList<>(List.of(\"a\", \"b\", \"c\"));\nl.remove(0);\nSystem.out.println(l);",
+                "options": ["[b, c]", "[a, c]", "[a, b]", "[c]"],
+                "explanation": "remove(0) tira o elemento da posição 0."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que acontece ao chamar add em List.of(1, 2)?",
+                "options": [
+                    "Lança UnsupportedOperationException",
+                    "Adiciona no fim",
+                    "Adiciona no começo",
+                    "Não compila"
+                ],
+                "explanation": "A lista de List.of é imutável."
+            },
+            {
+                "kind": "code",
+                "prompt": "Crie a lista e adicione um nome.",
+                "template": "___<String> l = new ___<>();\nl.add(\"Lia\");",
+                "blanks": ["List", "ArrayList"],
+                "extra": ["Map", "Array"],
+                "explanation": "List é a interface; ArrayList, a classe."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "List<Integer> l = new ArrayList<>();",
+                    "l.add(5);",
+                    "int t = l.length();"
+                ],
+                "bug": 3,
+                "fix": "int t = l.size();",
+                "explanation": "Coleções usam size()."
+            }
+        ]
+    },
+    {
+        "id": "colecoes-2",
+        "intro": "Set guarda elementos sem repetição.",
+        "theory": [
+            {
+                "title": "HashSet",
+                "text": "add devolve false quando o elemento já existe. HashSet não garante ordem.",
+                "code": "Set<String> s = new HashSet<>();\ns.add(\"x\");\ns.add(\"x\");\nSystem.out.println(s.size());",
+                "output": "1"
+            },
+            {
+                "title": "Ordem",
+                "text": "LinkedHashSet mantém a ordem de inserção e TreeSet mantém os elementos ordenados.",
+                "code": "Set<Integer> t = new TreeSet<>(List.of(3, 1, 2));\nSystem.out.println(t);",
+                "output": "[1, 2, 3]"
+            },
+            {
+                "title": "contains",
+                "text": "Perguntar se um elemento está em um HashSet é muito rápido, mesmo com muitos dados.",
+                "code": "boolean tem = s.contains(\"x\");"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "Set<Integer> s = new HashSet<>(List.of(1, 2, 2, 3, 1));\nSystem.out.println(s.size());",
+                "options": ["3", "5", "4", "2"],
+                "explanation": "Os valores distintos são 1, 2 e 3."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada conjunto à ordem.",
+                "pairs": [
+                    {
+                        "left": "HashSet",
+                        "right": "sem ordem garantida"
+                    },
+                    {
+                        "left": "LinkedHashSet",
+                        "right": "ordem de inserção"
+                    },
+                    {
+                        "left": "TreeSet",
+                        "right": "ordem crescente"
+                    }
+                ],
+                "explanation": "Escolha pelo tipo de ordem que precisa."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que o segundo add devolve?",
+                "code": "Set<String> s = new HashSet<>();\ns.add(\"a\");\nboolean r = s.add(\"a\");",
+                "options": ["false", "true", "null", "Lança exceção"],
+                "explanation": "O elemento já estava no conjunto."
+            },
+            {
+                "kind": "code",
+                "prompt": "Crie um conjunto ordenado.",
+                "template": "Set<Integer> s = new ___<>();\ns.___(10);",
+                "blanks": ["TreeSet", "add"],
+                "extra": ["ArrayList", "put"],
+                "explanation": "TreeSet ordena; conjuntos usam add."
+            }
+        ]
+    },
+    {
+        "id": "colecoes-3",
+        "intro": "Map liga uma chave a um valor. Cada chave aparece uma única vez.",
+        "theory": [
+            {
+                "title": "put e get",
+                "text": "put grava; get busca pela chave e devolve null se ela não existir.",
+                "code": "Map<String, Integer> idade = new HashMap<>();\nidade.put(\"Ana\", 20);\nSystem.out.println(idade.get(\"Ana\"));",
+                "output": "20"
+            },
+            {
+                "title": "getOrDefault",
+                "text": "Devolve um valor padrão quando a chave não existe. Ótimo para contar.",
+                "code": "m.put(k, m.getOrDefault(k, 0) + 1);"
+            },
+            {
+                "title": "Percorrendo",
+                "text": "entrySet entrega os pares; keySet, as chaves; values, os valores.",
+                "code": "for (var e : idade.entrySet()) {\n    System.out.println(e.getKey() + \" \" + e.getValue());\n}",
+                "output": "Ana 20"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "Map<String, Integer> m = new HashMap<>();\nm.put(\"a\", 1);\nm.put(\"a\", 2);\nSystem.out.println(m.get(\"a\"));",
+                "options": ["2", "1", "3", "null"],
+                "explanation": "O segundo put substitui o valor da mesma chave."
+            },
+            {
+                "kind": "code",
+                "prompt": "Conte mais uma ocorrência da palavra.",
+                "template": "m.___(p, m.___(p, 0) + 1);",
+                "blanks": ["put", "getOrDefault"],
+                "extra": ["add", "contains"],
+                "explanation": "getOrDefault evita somar com null."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "Map<String, String> m = new HashMap<>();",
+                    "m.add(\"br\", \"Brasil\");",
+                    "String p = m.get(\"br\");"
+                ],
+                "bug": 2,
+                "fix": "m.put(\"br\", \"Brasil\");",
+                "explanation": "Map usa put, não add."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o método ao que ele dá.",
+                "pairs": [
+                    {
+                        "left": "keySet()",
+                        "right": "as chaves"
+                    },
+                    {
+                        "left": "values()",
+                        "right": "os valores"
+                    },
+                    {
+                        "left": "entrySet()",
+                        "right": "os pares"
+                    },
+                    {
+                        "left": "containsKey(k)",
+                        "right": "se a chave existe"
+                    }
+                ],
+                "explanation": "São as formas de consultar um Map."
+            }
+        ]
+    },
+    {
+        "id": "colecoes-desafio",
+        "intro": "Escolha a coleção certa e acompanhe o que cada operação faz.",
+        "theory": [
+            {
+                "title": "Qual usar?",
+                "text": "List para sequência, Set para itens únicos, Map para buscar por chave."
+            },
+            {
+                "title": "Remover no laço",
+                "text": "Remover de uma lista dentro de um for-each lança ConcurrentModificationException. Use removeIf.",
+                "code": "l.removeIf(x -> x % 2 == 0);"
+            },
+            {
+                "title": "Ordenar",
+                "text": "Collections.sort ordena a própria lista.",
+                "code": "List<Integer> l = new ArrayList<>(List.of(3, 1, 2));\nCollections.sort(l);\nSystem.out.println(l);",
+                "output": "[1, 2, 3]"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual coleção guarda CPF e nome, para buscar pelo CPF?",
+                "options": ["Map", "Set", "List", "Array de char"],
+                "explanation": "A busca por chave é o papel do Map."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "List<Integer> l = new ArrayList<>(List.of(1, 2, 3, 4));\nl.removeIf(x -> x % 2 == 0);\nSystem.out.println(l);",
+                "options": ["[1, 3]", "[2, 4]", "[1, 2, 3, 4]", "[]"],
+                "explanation": "removeIf tira os pares."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "Map<String, Integer> m = new TreeMap<>();\nfor (String s : List.of(\"a\", \"a\")) {\n    m.put(s, m.getOrDefault(s, 0) + 1);\n}\nSystem.out.println(\"a=\" + m.get(\"a\"));",
+                "options": ["a=2", "a=1", "a=3", "b=1"],
+                "explanation": "A chave a é contada duas vezes."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para mostrar uma lista ordenada.",
+                "items": [
+                    "List<Integer> l = new ArrayList<>();",
+                    "l.addAll(List.of(9, 4));",
+                    "Collections.sort(l);",
+                    "System.out.println(l);"
+                ],
+                "explanation": "Criar, preencher, ordenar e mostrar."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "List<Integer> l = new ArrayList<>(List.of(1, 2));",
+                    "for (Integer x : l) {",
+                    "    if (x == 1) l.remove(x);",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "    if (x == 1) System.out.println(x);",
+                "explanation": "Não se remove da lista durante o for-each; use removeIf fora do laço."
+            }
+        ]
+    }
+]

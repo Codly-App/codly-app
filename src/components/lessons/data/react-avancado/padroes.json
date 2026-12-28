@@ -1,0 +1,290 @@
+[
+    {
+        "id": "padroes-1",
+        "intro": "createPortal desenha filhos em outro lugar do DOM, mantendo-os na árvore React.",
+        "theory": [
+            {
+                "title": "Fora da caixa",
+                "text": "Útil para modais e tooltips que não podem ser cortados por overflow do pai.",
+                "code": "import { createPortal } from \"react-dom\";\n\nreturn createPortal(\n  <div className=\"modal\">Aviso</div>,\n  document.body,\n);"
+            },
+            {
+                "title": "Eventos e contexto",
+                "text": "O portal continua filho do componente React: recebe o mesmo contexto e os eventos sobem pela árvore React."
+            },
+            {
+                "title": "Acessibilidade",
+                "text": "O portal não cria um modal acessível sozinho. Cuide do foco, da tecla Esc e dos atributos, ou use o elemento dialog."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "return ___(<Modal />, document.___);",
+                "blanks": ["createPortal", "body"],
+                "extra": ["createRoot", "root()"],
+                "explanation": "O segundo argumento é o nó de destino."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Um clique dentro de um portal chega ao onClick do componente pai no React?",
+                "options": [
+                    "Sim, sobe pela árvore React",
+                    "Não, nunca",
+                    "Só se o pai for o body",
+                    "Só com refs"
+                ],
+                "explanation": "A propagação segue a árvore de componentes."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual problema o portal costuma resolver?",
+                "options": [
+                    "Um modal cortado pelo overflow do pai",
+                    "Estado perdido ao recarregar",
+                    "Keys repetidas",
+                    "Pedidos lentos à rede"
+                ],
+                "explanation": "O elemento sai da caixa que o cortava."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "import { createPortal } from \"react\";",
+                    "export function Aviso() {",
+                    "  return createPortal(<p>Oi</p>, document.body);",
+                    "}"
+                ],
+                "bug": 1,
+                "fix": "import { createPortal } from \"react-dom\";",
+                "explanation": "createPortal pertence ao react-dom."
+            }
+        ]
+    },
+    {
+        "id": "padroes-2",
+        "intro": "Gere ids estáveis e meça o layout antes de a tela ser pintada.",
+        "theory": [
+            {
+                "title": "useId",
+                "text": "Cria um id único por instância, igual no servidor e no cliente, para ligar rótulos e campos. Não use como key de lista.",
+                "code": "const id = useId();\nreturn (\n  <>\n    <label htmlFor={id}>Nome</label>\n    <input id={id} />\n  </>\n);"
+            },
+            {
+                "title": "useLayoutEffect",
+                "text": "Roda depois das mudanças no DOM e antes da pintura. Serve para medir e reposicionar sem piscar.",
+                "code": "useLayoutEffect(() => {\n  setAltura(ref.current.offsetHeight);\n}, []);"
+            },
+            {
+                "title": "Custo",
+                "text": "Ele bloqueia a pintura. Na maioria dos casos, prefira useEffect."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "const id = ___();\n<label ___={id}>E-mail</label>\n<input id={id} />",
+                "blanks": ["useId", "htmlFor"],
+                "extra": ["useRef", "for"],
+                "explanation": "htmlFor liga o rótulo ao campo."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Para que useId não deve ser usado?",
+                "options": [
+                    "Como key de itens de lista",
+                    "Ligar label e input",
+                    "Ligar descrição por aria",
+                    "Evitar ids repetidos"
+                ],
+                "explanation": "Keys devem vir dos dados."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quando useLayoutEffect é indicado?",
+                "options": [
+                    "Medir um elemento e ajustar antes da pintura",
+                    "Buscar dados",
+                    "Salvar no servidor",
+                    "Registrar estatísticas"
+                ],
+                "explanation": "Assim não há salto visível."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada hook ao momento ou uso.",
+                "pairs": [
+                    {
+                        "left": "useLayoutEffect",
+                        "right": "Antes da pintura"
+                    },
+                    {
+                        "left": "useEffect",
+                        "right": "Em geral, sem bloquear a pintura"
+                    },
+                    {
+                        "left": "useId",
+                        "right": "Identificador estável"
+                    }
+                ],
+                "explanation": "Escolha conforme a necessidade."
+            }
+        ]
+    },
+    {
+        "id": "padroes-3",
+        "intro": "Este hook assina com segurança uma fonte de dados fora do React.",
+        "theory": [
+            {
+                "title": "Duas funções",
+                "text": "subscribe registra um aviso de mudança e devolve o cancelamento. getSnapshot lê o valor atual.",
+                "code": "function subscribe(avisar) {\n  window.addEventListener(\"online\", avisar);\n  window.addEventListener(\"offline\", avisar);\n  return () => {\n    window.removeEventListener(\"online\", avisar);\n    window.removeEventListener(\"offline\", avisar);\n  };\n}"
+            },
+            {
+                "title": "Lendo",
+                "text": "O componente atualiza quando o snapshot muda.",
+                "code": "const online = useSyncExternalStore(\n  subscribe,\n  () => navigator.onLine,\n);"
+            },
+            {
+                "title": "Cuidados",
+                "text": "getSnapshot deve devolver o mesmo valor enquanto nada mudar. Para renderizar no servidor, passe um terceiro argumento."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "const online = ___(subscribe, () => navigator.___);",
+                "blanks": ["useSyncExternalStore", "onLine"],
+                "extra": ["useEffect", "status"],
+                "explanation": "O snapshot lê o estado atual do navegador."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que subscribe deve devolver?",
+                "options": [
+                    "Uma função que cancela a assinatura",
+                    "O valor atual",
+                    "Uma promessa",
+                    "Um elemento"
+                ],
+                "explanation": "O React a chama ao desassinar."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "const tema = useSyncExternalStore(",
+                    "  subscribe,",
+                    "  () => ({ modo: store.modo }),",
+                    ");"
+                ],
+                "bug": 3,
+                "fix": "  () => store.modo,",
+                "explanation": "Um objeto novo a cada leitura parece sempre diferente e causa laço."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o papel do terceiro argumento?",
+                "options": [
+                    "Dar o valor usado na renderização no servidor",
+                    "Cancelar a assinatura",
+                    "Definir o intervalo de leitura",
+                    "Guardar em cache no disco"
+                ],
+                "explanation": "No servidor não há como assinar o navegador."
+            }
+        ]
+    },
+    {
+        "id": "padroes-desafio",
+        "intro": "Desafio: portais, ids e efeitos de layout.",
+        "theory": [
+            {
+                "title": "Revisão: portal",
+                "text": "Desenha em outro nó e mantém a árvore React."
+            },
+            {
+                "title": "Revisão: ids e layout",
+                "text": "useId para acessibilidade e useLayoutEffect para medir."
+            },
+            {
+                "title": "Revisão: fontes externas",
+                "text": "useSyncExternalStore assina dados de fora.",
+                "code": "createPortal(<div role=\"dialog\" aria-modal=\"true\" aria-labelledby={id} />, document.body)"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete o modal:",
+                "template": "const id = useId();\nreturn createPortal(\n  <div role=\"dialog\" aria-labelledby={___}>\n    <h2 id={___}>Sair?</h2>\n  </div>,\n  document.body,\n);",
+                "blanks": ["id", "id"],
+                "extra": ["key", "ref"],
+                "explanation": "O título dá nome ao diálogo."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o efeito que fecha com Esc.",
+                "items": [
+                    "useEffect(() => {",
+                    "const ouvir = (e) => e.key === \"Escape\" && fechar();",
+                    "window.addEventListener(\"keydown\", ouvir);",
+                    "return () => window.removeEventListener(\"keydown\", ouvir);",
+                    "}, [fechar]);"
+                ],
+                "explanation": "Cria o ouvinte, registra e devolve a limpeza."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue a necessidade ao recurso.",
+                "pairs": [
+                    {
+                        "left": "Modal fora do contêiner",
+                        "right": "createPortal"
+                    },
+                    {
+                        "left": "Ligar label e campo",
+                        "right": "useId"
+                    },
+                    {
+                        "left": "Medir antes de pintar",
+                        "right": "useLayoutEffect"
+                    },
+                    {
+                        "left": "Assinar uma loja externa",
+                        "right": "useSyncExternalStore"
+                    }
+                ],
+                "explanation": "Cada recurso resolve um problema específico."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "function Modal({ aberto }) {",
+                    "  if (!aberto) return null;",
+                    "  return createPortal(<dialog open>Oi</dialog>);",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "  return createPortal(<dialog open>Oi</dialog>, document.body);",
+                "explanation": "Faltou o nó de destino."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Ao fechar um modal, o que melhora a acessibilidade?",
+                "options": [
+                    "Devolver o foco ao botão que o abriu",
+                    "Recarregar a página",
+                    "Remover todos os ids",
+                    "Trocar as keys"
+                ],
+                "explanation": "Quem usa teclado continua de onde estava."
+            }
+        ]
+    }
+]

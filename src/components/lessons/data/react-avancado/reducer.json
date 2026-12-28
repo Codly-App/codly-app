@@ -1,0 +1,301 @@
+[
+    {
+        "id": "reducer-1",
+        "intro": "Um reducer reúne numa função todas as formas de atualizar um estado.",
+        "theory": [
+            {
+                "title": "Estado, ação, novo estado",
+                "text": "O reducer recebe o estado atual e uma ação, e devolve o próximo estado.",
+                "code": "function reducer(total, action) {\n  switch (action.type) {\n    case \"somar\": return total + 1;\n    case \"zerar\": return 0;\n    default: return total;\n  }\n}"
+            },
+            {
+                "title": "O hook",
+                "text": "useReducer recebe o reducer e o estado inicial, e devolve o estado e a função dispatch.",
+                "code": "const [total, dispatch] = useReducer(reducer, 0);"
+            },
+            {
+                "title": "Disparando ações",
+                "text": "Os eventos descrevem o que aconteceu; o reducer decide como o estado muda.",
+                "code": "<button onClick={() => dispatch({ type: \"somar\" })}>+1</button>"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete o hook:",
+                "template": "const [estado, ___] = ___(reducer, inicial);",
+                "blanks": ["dispatch", "useReducer"],
+                "extra": ["setEstado", "useState"],
+                "explanation": "dispatch envia ações ao reducer."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o fluxo de uma ação.",
+                "items": [
+                    "Um evento chama dispatch",
+                    "O React chama o reducer com o estado e a ação",
+                    "O reducer devolve o novo estado",
+                    "O componente é desenhado de novo"
+                ],
+                "explanation": "A tela reflete o que o reducer devolveu."
+            },
+            {
+                "kind": "choice",
+                "prompt": "total vale 4 e é disparada a ação { type: \"somar\" }. Qual o novo valor, com o reducer da explicação?",
+                "options": ["5", "4", "1", "0"],
+                "explanation": "O caso somar devolve total + 1."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "function reducer(n, action) {",
+                    "  if (action.type === \"mais\") n + 1;",
+                    "  return n;",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "  if (action.type === \"mais\") return n + 1;",
+                "explanation": "Sem return, a soma é descartada."
+            }
+        ]
+    },
+    {
+        "id": "reducer-2",
+        "intro": "O reducer deve ser puro: mesmo estado e ação, mesmo resultado, sem efeitos.",
+        "theory": [
+            {
+                "title": "Sem mutação",
+                "text": "Devolva objetos e arrays novos.",
+                "code": "case \"adicionar\":\n  return { ...state, itens: [...state.itens, action.item] };"
+            },
+            {
+                "title": "Sem efeitos",
+                "text": "Pedidos à rede, temporizadores e valores aleatórios ficam no evento ou no efeito. No StrictMode o reducer é chamado duas vezes para revelar impurezas."
+            },
+            {
+                "title": "Ações bem nomeadas",
+                "text": "Cada ação representa um acontecimento, como item_removido, e traz só os dados necessários.",
+                "code": "dispatch({ type: \"item_removido\", id: 3 });"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que não deve estar dentro de um reducer?",
+                "options": ["Um fetch", "Um switch", "Um spread", "Um filter"],
+                "explanation": "Reducers não fazem efeitos colaterais."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o caso de remoção:",
+                "template": "case \"removido\":\n  return state.___((i) => i.id !== action.___);",
+                "blanks": ["filter", "id"],
+                "extra": ["splice", "type"],
+                "explanation": "filter devolve um array novo."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "function reducer(state, action) {",
+                    "  if (action.type === \"novo\") {",
+                    "    state.push(action.item);",
+                    "    return [...state];",
+                    "  }",
+                    "  return state;",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "    state = [...state, action.item];",
+                "explanation": "push altera o estado atual; crie um array novo."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Onde gerar o id aleatório de um novo item?",
+                "options": [
+                    "No evento, antes do dispatch",
+                    "Dentro do reducer",
+                    "Durante o desenho",
+                    "No createRoot"
+                ],
+                "explanation": "Assim o reducer continua previsível."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue a ação ao retorno esperado.",
+                "pairs": [
+                    {
+                        "left": "adicionado",
+                        "right": "[...state, action.item]"
+                    },
+                    {
+                        "left": "removido",
+                        "right": "state.filter(...)"
+                    },
+                    {
+                        "left": "editado",
+                        "right": "state.map(...)"
+                    },
+                    {
+                        "left": "desconhecida",
+                        "right": "state"
+                    }
+                ],
+                "explanation": "Cada acontecimento gera um estado novo ou mantém o atual."
+            }
+        ]
+    },
+    {
+        "id": "reducer-3",
+        "intro": "Juntando useReducer e context, várias telas leem o estado e disparam ações.",
+        "theory": [
+            {
+                "title": "Dois contextos",
+                "text": "Um contexto leva o estado e outro leva o dispatch.",
+                "code": "<Estado value={estado}>\n  <Disparo value={dispatch}>\n    {children}\n  </Disparo>\n</Estado>"
+            },
+            {
+                "title": "dispatch é estável",
+                "text": "A função dispatch não muda entre desenhos. Quem só consome o contexto dela não é atualizado quando o estado muda."
+            },
+            {
+                "title": "Hooks de acesso",
+                "text": "Crie pequenos hooks para ler os contextos.",
+                "code": "function useCarrinho() {\n  return useContext(Estado);\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Por que separar estado e dispatch em dois contextos?",
+                "options": [
+                    "Quem só dispara ações não redesenha a cada mudança",
+                    "Porque um contexto não aceita objetos",
+                    "Para o reducer rodar mais de uma vez",
+                    "Porque dispatch muda sempre"
+                ],
+                "explanation": "O valor de dispatch é sempre o mesmo."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o provedor:",
+                "template": "const [estado, dispatch] = useReducer(reducer, []);\nreturn <Disparo ___={___}>{children}</Disparo>;",
+                "blanks": ["value", "dispatch"],
+                "extra": ["state", "reducer"],
+                "explanation": "O provedor entrega o dispatch em value."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "function Botao({ item }) {",
+                    "  const dispatch = useContext(Disparo);",
+                    "  return <button onClick={dispatch({ type: \"novo\", item })}>Add</button>;",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "  return <button onClick={() => dispatch({ type: \"novo\", item })}>Add</button>;",
+                "explanation": "Sem a arrow function, a ação dispara durante o desenho."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada peça ao papel.",
+                "pairs": [
+                    {
+                        "left": "reducer",
+                        "right": "Calcula o próximo estado"
+                    },
+                    {
+                        "left": "dispatch",
+                        "right": "Envia uma ação"
+                    },
+                    {
+                        "left": "Contexto",
+                        "right": "Distribui pela árvore"
+                    },
+                    {
+                        "left": "action",
+                        "right": "Descreve o que aconteceu"
+                    }
+                ],
+                "explanation": "Juntas formam uma pequena arquitetura de estado."
+            }
+        ]
+    },
+    {
+        "id": "reducer-desafio",
+        "intro": "Desafio: reducer puro, ações e context.",
+        "theory": [
+            {
+                "title": "Revisão: reducer",
+                "text": "Recebe estado e ação, devolve o próximo estado."
+            },
+            {
+                "title": "Revisão: pureza",
+                "text": "Sem mutação e sem efeitos."
+            },
+            {
+                "title": "Revisão: distribuição",
+                "text": "Context leva estado e dispatch.",
+                "code": "const [itens, dispatch] = useReducer(carrinho, []);"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "order",
+                "prompt": "Ordene o reducer.",
+                "items": [
+                    "function carrinho(itens, action) {",
+                    "if (action.type === \"limpar\") return [];",
+                    "return itens;",
+                    "}"
+                ],
+                "explanation": "O caso específico é testado antes de devolver o estado atual."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o caso de quantidade:",
+                "template": "case \"somar\":\n  return itens.___((i) =>\n    i.id === action.id ? { ___i, qtd: i.qtd + 1 } : i\n  );",
+                "blanks": ["map", "..."],
+                "extra": ["filter", "="],
+                "explanation": "Só o item certo é copiado com a mudança."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "switch (action.type) {",
+                    "  case \"limpar\":",
+                    "    return state.splice(0);",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "    return [];",
+                "explanation": "splice altera o estado e ainda devolve os itens removidos."
+            },
+            {
+                "kind": "choice",
+                "prompt": "dispatch acabou de ser chamado. Na linha seguinte, o que a variável estado contém?",
+                "options": [
+                    "O estado antigo",
+                    "O estado novo",
+                    "A ação enviada",
+                    "undefined"
+                ],
+                "explanation": "A mudança aparece no próximo desenho."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quando useReducer tende a ser melhor que useState?",
+                "options": [
+                    "Há várias ações que mudam um estado relacionado",
+                    "Há um único booleano",
+                    "O valor nunca muda",
+                    "O dado é uma ref"
+                ],
+                "explanation": "Centralizar as transições facilita entender e testar."
+            }
+        ]
+    }
+]

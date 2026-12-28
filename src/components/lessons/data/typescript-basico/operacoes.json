@@ -1,0 +1,285 @@
+[
+    {
+        "id": "operacoes-1",
+        "intro": "O computador faz contas com os operadores +, -, * e /, e ainda calcula restos e potências.",
+        "theory": [
+            {
+                "title": "As quatro operações",
+                "text": "Use + para somar, - para subtrair, * para multiplicar e / para dividir. A divisão pode ter casas decimais.",
+                "code": "console.log(8 * 3);\nconsole.log(7 / 2);",
+                "output": "24\n3.5"
+            },
+            {
+                "title": "Resto e potência",
+                "text": "O operador % devolve o resto de uma divisão e ** calcula potências.",
+                "code": "console.log(10 % 3);\nconsole.log(2 ** 4);",
+                "output": "1\n16"
+            },
+            {
+                "title": "Ordem das contas",
+                "text": "Multiplicação e divisão acontecem antes de soma e subtração. Parênteses mudam essa ordem. O atalho += soma ao valor atual.",
+                "code": "let total = (2 + 3) * 4;\ntotal += 5;\nconsole.log(total);",
+                "output": "25"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é o resultado?",
+                "code": "console.log(2 + 3 * 4);",
+                "options": ["14", "20", "24", "10"],
+                "explanation": "A multiplicação é feita antes da soma."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Para que serve o operador %?",
+                "options": [
+                    "Obter o resto de uma divisão",
+                    "Calcular uma porcentagem",
+                    "Dividir sem casas decimais",
+                    "Elevar a uma potência"
+                ],
+                "explanation": "17 % 5 é 2, o que sobra da divisão."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para somar 10 ao saldo e depois calcular o dobro:",
+                "template": "let saldo = 50;\nsaldo ___ 10;\nconst dobro = saldo ___ 2;",
+                "blanks": ["+=", "*"],
+                "extra": ["=", "%"],
+                "explanation": "+= soma ao valor atual e * multiplica."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada conta ao resultado.",
+                "pairs": [
+                    {
+                        "left": "9 % 4",
+                        "right": "1"
+                    },
+                    {
+                        "left": "3 ** 2",
+                        "right": "9"
+                    },
+                    {
+                        "left": "9 / 2",
+                        "right": "4.5"
+                    },
+                    {
+                        "left": "(1 + 2) * 2",
+                        "right": "6"
+                    }
+                ],
+                "explanation": "Cada operador tem um comportamento próprio."
+            }
+        ]
+    },
+    {
+        "id": "operacoes-2",
+        "intro": "Textos podem ser juntados e misturados com valores de variáveis.",
+        "theory": [
+            {
+                "title": "Juntando textos",
+                "text": "O operador + também junta textos. Os espaços precisam ser escritos por você.",
+                "code": "const nome = \"Ana\";\nconsole.log(\"Oi, \" + nome);",
+                "output": "Oi, Ana"
+            },
+            {
+                "title": "Template strings",
+                "text": "Com crases, você coloca valores dentro do texto usando ${ }. Fica mais fácil de ler que várias somas.",
+                "code": "const idade = 20;\nconsole.log(`Tenho ${idade} anos`);",
+                "output": "Tenho 20 anos"
+            },
+            {
+                "title": "Propriedades e métodos",
+                "text": "length informa a quantidade de caracteres. toUpperCase() devolve o texto em maiúsculas e toLowerCase() em minúsculas.",
+                "code": "const palavra = \"codigo\";\nconsole.log(palavra.length);\nconsole.log(palavra.toUpperCase());",
+                "output": "6\nCODIGO"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "console.log(\"2\" + \"3\");",
+                "options": ["23", "5", "2 3", "Um erro"],
+                "explanation": "Com dois textos, + junta em vez de somar."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a template string:",
+                "template": "const item = \"livro\";\nconsole.log(___Comprei um ___{item}___);",
+                "blanks": ["`", "$", "`"],
+                "extra": ["\"", "#"],
+                "explanation": "Template strings usam crases e inserem valores com ${ }."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o resultado?",
+                "code": "console.log(\"sol!\".length);",
+                "options": ["4", "3", "5", "\"sol!\""],
+                "explanation": "length conta todos os caracteres, inclusive o ponto de exclamação."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A saudação deve aparecer em maiúsculas. Encontre a linha com erro.",
+                "lines": [
+                    "const nome = \"Rui\";",
+                    "const saudacao = `Olá, ${nome}`;",
+                    "console.log(saudacao.toUpperCase);"
+                ],
+                "bug": 3,
+                "fix": "console.log(saudacao.toUpperCase());",
+                "explanation": "toUpperCase é um método e precisa dos parênteses para ser executado."
+            }
+        ]
+    },
+    {
+        "id": "operacoes-3",
+        "intro": "Comparações produzem valores boolean, que podem ser combinados com E, OU e NÃO.",
+        "theory": [
+            {
+                "title": "Comparando",
+                "text": "Use >, <, >= e <= para comparar. Para igualdade, prefira === e para diferença !==.",
+                "code": "const x = 5 as number;\nconsole.log(x > 3);\nconsole.log(x === 4);",
+                "output": "true\nfalse"
+            },
+            {
+                "title": "E, OU e NÃO",
+                "text": "&& exige que os dois lados sejam verdadeiros. || exige pelo menos um. ! inverte o valor.",
+                "code": "const idade = 20;\nconst temIngresso = false;\nconsole.log(idade >= 18 && temIngresso);\nconsole.log(!temIngresso);",
+                "output": "false\ntrue"
+            },
+            {
+                "title": "= não é ===",
+                "text": "O sinal = guarda um valor em uma variável. O === pergunta se dois valores são iguais e têm o mesmo tipo.",
+                "code": "const senha = 123;\nconst certa = senha === 123;\nconsole.log(certa);",
+                "output": "true"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada operador ao significado.",
+                "pairs": [
+                    {
+                        "left": "===",
+                        "right": "É igual"
+                    },
+                    {
+                        "left": "!==",
+                        "right": "É diferente"
+                    },
+                    {
+                        "left": ">=",
+                        "right": "É maior ou igual"
+                    },
+                    {
+                        "left": "!",
+                        "right": "Inverte o valor"
+                    }
+                ],
+                "explanation": "São os operadores de comparação e negação mais usados."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual expressão resulta em true?",
+                "options": [
+                    "10 > 5 && 2 < 3",
+                    "10 > 5 && 2 > 3",
+                    "1 === 2 || 3 < 1",
+                    "!(4 === 4)"
+                ],
+                "explanation": "Só a primeira tem os dois lados verdadeiros."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete: libera se for maior de idade E tiver convite.",
+                "template": "const libera = idade ___ 18 ___ temConvite;",
+                "blanks": [">=", "&&"],
+                "extra": ["<", "||"],
+                "explanation": ">= inclui o 18 e && exige as duas condições."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "const admin = false;\nconst dono = true;\nconsole.log(admin || dono);",
+                "options": ["true", "false", "admin", "Um erro"],
+                "explanation": "Basta um dos lados ser verdadeiro no operador ||."
+            }
+        ]
+    },
+    {
+        "id": "operacoes-desafio",
+        "intro": "Desafio: contas, textos e comparações.",
+        "theory": [
+            {
+                "title": "Revisão: contas",
+                "text": "+, -, *, /, % e ** seguem a ordem da matemática, e os parênteses vêm primeiro."
+            },
+            {
+                "title": "Revisão: textos",
+                "text": "Crases e ${ } montam frases com valores.",
+                "code": "const total = 4 * 5;\nconsole.log(`Total: ${total}`);",
+                "output": "Total: 20"
+            },
+            {
+                "title": "Revisão: lógica",
+                "text": "Comparações geram boolean, combinados com &&, || e !."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "const media = (6 + 8) / 2;\nconsole.log(`Média: ${media}`);",
+                "options": [
+                    "Média: 7",
+                    "Média: 11",
+                    "Média: ${media}",
+                    "Média: (6 + 8) / 2"
+                ],
+                "explanation": "Os parênteses somam antes de dividir."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para saber se o número é par:",
+                "template": "const par: ___ = numero ___ 2 ___ 0;",
+                "blanks": ["boolean", "%", "==="],
+                "extra": ["number", "/"],
+                "explanation": "Um número é par quando o resto da divisão por 2 é zero."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "const preco = 30;",
+                    "const quantidade = 3;",
+                    "const total: string = preco * quantidade;",
+                    "console.log(total);"
+                ],
+                "bug": 3,
+                "fix": "const total: number = preco * quantidade;",
+                "explanation": "Uma multiplicação de números resulta em number."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o resultado?",
+                "code": "console.log(18 > 18);",
+                "options": ["false", "true", "18", "Um erro"],
+                "explanation": "18 não é maior que 18."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para calcular o total com frete e mostrar a frase.",
+                "items": [
+                    "const preco = 40;",
+                    "const total = preco + 10;",
+                    "const frase = `Total: ${total}`;",
+                    "console.log(frase);"
+                ],
+                "explanation": "Cada linha usa o valor criado na anterior."
+            }
+        ]
+    }
+]

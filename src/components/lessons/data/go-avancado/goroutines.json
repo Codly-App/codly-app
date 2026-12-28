@@ -1,0 +1,328 @@
+[
+    {
+        "id": "goroutines-1",
+        "intro": "Uma goroutine é uma função que executa de forma concorrente, gerenciada pelo runtime do Go.",
+        "theory": [
+            {
+                "title": "A palavra go",
+                "text": "Colocar go antes de uma chamada inicia uma nova goroutine e segue em frente sem esperar.",
+                "code": "go enviarEmail(\"ana\")\nfmt.Println(\"pedido aceito\")"
+            },
+            {
+                "title": "Leves",
+                "text": "Cada goroutine começa com uma pilha pequena, que cresce quando preciso. Um programa pode ter milhares delas."
+            },
+            {
+                "title": "Fim da main",
+                "text": "Quando a função main retorna, o programa termina, mesmo que outras goroutines não tenham acabado. A ordem entre elas também não é garantida."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Como iniciar tarefa() em uma goroutine?",
+                "options": [
+                    "go tarefa()",
+                    "async tarefa()",
+                    "thread tarefa()",
+                    "tarefa().go()"
+                ],
+                "explanation": "A palavra go antecede a chamada."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que acontece se main retornar antes das outras goroutines?",
+                "options": [
+                    "O programa termina e elas são interrompidas",
+                    "O Go espera todas terminarem",
+                    "Elas continuam em segundo plano",
+                    "Ocorre um erro de compilação"
+                ],
+                "explanation": "O fim da main encerra o processo."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para executar uma função anônima concorrentemente:",
+                "template": "___ func() {\n    fmt.Println(\"oi\")\n}___",
+                "blanks": ["go", "()"],
+                "extra": ["defer", "{}"],
+                "explanation": "A função anônima precisa ser chamada com parênteses."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "func main() {",
+                    "    go salvar",
+                    "    fmt.Println(\"fim\")",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "    go salvar()",
+                "explanation": "go exige uma chamada de função."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o conceito à descrição.",
+                "pairs": [
+                    {
+                        "left": "Goroutine",
+                        "right": "Função concorrente leve"
+                    },
+                    {
+                        "left": "go f()",
+                        "right": "Inicia sem esperar"
+                    },
+                    {
+                        "left": "Fim da main",
+                        "right": "Encerra o programa"
+                    },
+                    {
+                        "left": "Escalonador",
+                        "right": "Distribui goroutines entre threads"
+                    }
+                ],
+                "explanation": "O runtime cuida da execução."
+            }
+        ]
+    },
+    {
+        "id": "goroutines-2",
+        "intro": "sync.WaitGroup permite esperar um conjunto de goroutines terminar.",
+        "theory": [
+            {
+                "title": "Add, Done, Wait",
+                "text": "Add soma ao contador, Done subtrai um e Wait bloqueia até zerar.",
+                "code": "var wg sync.WaitGroup\nwg.Add(1)\ngo func() {\n    defer wg.Done()\n    fmt.Println(\"feito\")\n}()\nwg.Wait()",
+                "output": "feito"
+            },
+            {
+                "title": "Add antes do go",
+                "text": "Chame Add antes de iniciar a goroutine. Se ele ficar dentro dela, Wait pode passar cedo demais."
+            },
+            {
+                "title": "wg.Go",
+                "text": "Desde o Go 1.25, wg.Go(f) faz o Add, inicia a goroutine e chama Done ao final.",
+                "code": "var wg sync.WaitGroup\nwg.Go(func() {\n    fmt.Println(\"ok\")\n})\nwg.Wait()",
+                "output": "ok"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "order",
+                "prompt": "Ordene o uso clássico do WaitGroup.",
+                "items": [
+                    "var wg sync.WaitGroup",
+                    "wg.Add(1)",
+                    "go func() {",
+                    "defer wg.Done()",
+                    "}()",
+                    "wg.Wait()"
+                ],
+                "explanation": "Registra, inicia, marca o fim e espera."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "wg.___(1)\ngo func() {\n    defer wg.___()\n    processar()\n}()\nwg.Wait()",
+                "blanks": ["Add", "Done"],
+                "extra": ["Wait", "Close"],
+                "explanation": "Add registra e Done avisa que terminou."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Este programa trava no Wait. Ache o erro.",
+                "lines": [
+                    "var wg sync.WaitGroup",
+                    "wg.Add(2)",
+                    "go func() {",
+                    "    defer wg.Done()",
+                    "}()",
+                    "wg.Wait()"
+                ],
+                "bug": 2,
+                "fix": "wg.Add(1)",
+                "explanation": "Há uma só goroutine, então o contador precisa ser 1 para chegar a zero."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Por que usar defer wg.Done()?",
+                "options": [
+                    "Para garantir o Done em qualquer saída da função",
+                    "Para executar o Done antes de tudo",
+                    "Para criar outra goroutine",
+                    "Para dispensar o Wait"
+                ],
+                "explanation": "Mesmo com return antecipado, o contador é reduzido."
+            }
+        ]
+    },
+    {
+        "id": "goroutines-3",
+        "intro": "Goroutines costumam usar closures. É preciso cuidado com os dados compartilhados.",
+        "theory": [
+            {
+                "title": "Variável do laço",
+                "text": "Desde o Go 1.22, cada volta do for cria uma nova variável de laço, então cada closure vê o seu valor.",
+                "code": "for i := range 3 {\n    wg.Go(func() {\n        fmt.Println(i)\n    })\n}\nwg.Wait()"
+            },
+            {
+                "title": "Resultados em posições próprias",
+                "text": "Cada goroutine pode escrever em um índice diferente de um slice sem conflito.",
+                "code": "res := make([]int, 3)\nfor i := range 3 {\n    wg.Go(func() { res[i] = i * i })\n}\nwg.Wait()\nfmt.Println(res)",
+                "output": "[0 1 4]"
+            },
+            {
+                "title": "Corrida de dados",
+                "text": "Há corrida quando duas goroutines acessam o mesmo dado sem sincronização e ao menos uma escreve. A flag -race ajuda a encontrar.",
+                "code": "go test -race ./..."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "res := make([]int, 3)\nfor i := range 3 {\n    wg.Go(func() { res[i] = i + 1 })\n}\nwg.Wait()\nfmt.Println(res)",
+                "options": [
+                    "[1 2 3]",
+                    "[3 3 3]",
+                    "[0 0 0]",
+                    "A ordem muda a cada execução"
+                ],
+                "explanation": "Cada goroutine escreve em sua posição e o Wait espera todas."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual situação é uma corrida de dados?",
+                "options": [
+                    "Duas goroutines fazem n++ sem proteção",
+                    "Duas goroutines só leem o mesmo slice",
+                    "Cada goroutine escreve em um índice próprio",
+                    "Uma goroutine usa apenas variáveis locais"
+                ],
+                "explanation": "n++ lê e escreve, e precisa de sincronização."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o comando que detecta corridas:",
+                "template": "go run ___ main.go",
+                "blanks": ["-race"],
+                "extra": ["-vet", "-fast"],
+                "explanation": "-race liga o detector de corridas."
+            },
+            {
+                "kind": "bug",
+                "prompt": "res precisa ter espaço antes de receber os valores. Ache o erro.",
+                "lines": [
+                    "var res []int",
+                    "for i := range 3 {",
+                    "    wg.Go(func() { res[i] = i })",
+                    "}",
+                    "wg.Wait()"
+                ],
+                "bug": 1,
+                "fix": "res := make([]int, 3)",
+                "explanation": "Escrever em um índice de um slice nil causa pânico."
+            }
+        ]
+    },
+    {
+        "id": "goroutines-desafio",
+        "intro": "Aplique goroutines com segurança.",
+        "theory": [
+            {
+                "title": "Ordem de saída",
+                "text": "Sem sincronização entre elas, a ordem das mensagens de goroutines diferentes pode variar."
+            },
+            {
+                "title": "Pânico em goroutine",
+                "text": "Um pânico não recuperado em qualquer goroutine encerra o programa. O recover precisa estar na própria goroutine."
+            },
+            {
+                "title": "Vazamentos",
+                "text": "Uma goroutine bloqueada para sempre continua ocupando memória. Sempre planeje como ela termina."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Onde o recover deve estar para capturar o pânico de uma goroutine?",
+                "options": [
+                    "Em um defer dentro dela mesma",
+                    "Em um defer na main",
+                    "Depois do wg.Wait",
+                    "Antes da palavra go"
+                ],
+                "explanation": "Cada goroutine tem sua própria pilha."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Em que ordem a e b são mostrados?",
+                "code": "wg.Go(func() { fmt.Println(\"a\") })\nwg.Wait()\nfmt.Println(\"b\")",
+                "options": [
+                    "a antes de b",
+                    "b antes de a",
+                    "Somente a",
+                    "Somente b"
+                ],
+                "explanation": "O Wait garante que a goroutine terminou antes do último Println."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete usando o método do Go 1.25:",
+                "template": "for _, url := range urls {\n    wg.___(func() { baixar(url) })\n}\nwg.___()",
+                "blanks": ["Go", "Wait"],
+                "extra": ["Run", "Done"],
+                "explanation": "wg.Go inicia e wg.Wait espera."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O WaitGroup não pode ser copiado. Ache o erro na assinatura.",
+                "lines": [
+                    "func trabalho(wg sync.WaitGroup) {",
+                    "    defer wg.Done()",
+                    "    processar()",
+                    "}"
+                ],
+                "bug": 1,
+                "fix": "func trabalho(wg *sync.WaitGroup) {",
+                "explanation": "Passe o ponteiro, senão o Done age em uma cópia."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o problema à solução.",
+                "pairs": [
+                    {
+                        "left": "main termina cedo",
+                        "right": "Usar WaitGroup"
+                    },
+                    {
+                        "left": "Corrida de dados",
+                        "right": "Sincronizar o acesso"
+                    },
+                    {
+                        "left": "Goroutine presa",
+                        "right": "Definir como ela termina"
+                    },
+                    {
+                        "left": "Pânico isolado",
+                        "right": "defer com recover"
+                    }
+                ],
+                "explanation": "Concorrência exige planejar o ciclo de vida."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para iniciar A, depois B, e esperar as duas.",
+                "items": [
+                    "var wg sync.WaitGroup",
+                    "wg.Go(tarefaA)",
+                    "wg.Go(tarefaB)",
+                    "wg.Wait()",
+                    "fmt.Println(\"prontas\")"
+                ],
+                "explanation": "Neste exemplo A é iniciada antes de B, e o aviso vem após a espera."
+            }
+        ]
+    }
+]

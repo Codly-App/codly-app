@@ -1,0 +1,285 @@
+[
+    {
+        "id": "acoes-1",
+        "intro": "useActionState liga uma action ao estado que ela devolve e informa a pendência.",
+        "theory": [
+            {
+                "title": "A assinatura",
+                "text": "Recebe a action e o estado inicial; devolve o estado, a action pronta e isPending.",
+                "code": "const [erro, enviar, pendente] = useActionState(\n  async (anterior, formData) => {\n    const r = await salvar(formData.get(\"nome\"));\n    return r.erro ?? null;\n  },\n  null,\n);"
+            },
+            {
+                "title": "Ligando ao form",
+                "text": "Passe a action devolvida ao formulário.",
+                "code": "<form action={enviar}>\n  <input name=\"nome\" />\n  <button disabled={pendente}>Salvar</button>\n  {erro && <p>{erro}</p>}\n</form>"
+            },
+            {
+                "title": "Ordem dos argumentos",
+                "text": "O primeiro é o estado anterior e o segundo é o que foi enviado. Envios seguidos são processados em fila."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "const [estado, acao, pendente] = ___(cadastrar, ___);",
+                "blanks": ["useActionState", "null"],
+                "extra": ["useReducer", "formData"],
+                "explanation": "O segundo argumento é o estado inicial."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quais são os parâmetros da função passada ao useActionState com um form?",
+                "options": [
+                    "Estado anterior e formData",
+                    "formData e estado anterior",
+                    "Só o evento",
+                    "dispatch e ação"
+                ],
+                "explanation": "O estado anterior vem primeiro."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "async function criar(formData) {",
+                    "  const titulo = formData.get(\"titulo\");",
+                    "  return titulo;",
+                    "}",
+                    "const [s, acao] = useActionState(criar, \"\");"
+                ],
+                "bug": 1,
+                "fix": "async function criar(anterior, formData) {",
+                "explanation": "Sem o primeiro parâmetro, formData receberia o estado anterior."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Onde fica o valor devolvido pela action?",
+                "options": [
+                    "No primeiro item do array do hook",
+                    "Em isPending",
+                    "No atributo name",
+                    "No fallback"
+                ],
+                "explanation": "Ele se torna o novo estado."
+            }
+        ]
+    },
+    {
+        "id": "acoes-2",
+        "intro": "useFormStatus informa, a um componente dentro do form, se o envio está pendente.",
+        "theory": [
+            {
+                "title": "Botão que sabe",
+                "text": "O hook vem de react-dom.",
+                "code": "import { useFormStatus } from \"react-dom\";\n\nfunction Enviar() {\n  const { pending } = useFormStatus();\n  return <button disabled={pending}>Enviar</button>;\n}"
+            },
+            {
+                "title": "Precisa ser filho",
+                "text": "Ele lê o form pai. Chamado no mesmo componente que declara o form, pending fica sempre false."
+            },
+            {
+                "title": "Componentes reutilizáveis",
+                "text": "Assim um botão de envio funciona em qualquer formulário, sem receber props."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete o botão:",
+                "template": "const { ___ } = useFormStatus();\nreturn <button disabled={___}>Ok</button>;",
+                "blanks": ["pending", "pending"],
+                "extra": ["loading", "sending"],
+                "explanation": "A propriedade se chama pending."
+            },
+            {
+                "kind": "choice",
+                "prompt": "De qual pacote vem useFormStatus?",
+                "options": [
+                    "react-dom",
+                    "react",
+                    "react-form",
+                    "react-dom/client"
+                ],
+                "explanation": "É um hook específico de formulários no DOM."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Por que pending fica sempre false aqui?",
+                "code": "function Tela() {\n  const { pending } = useFormStatus();\n  return <form action={salvar}><button disabled={pending}>Ok</button></form>;\n}",
+                "options": [
+                    "O hook está no mesmo componente que declara o form",
+                    "Faltou o atributo name",
+                    "A action é assíncrona",
+                    "O botão não tem onClick"
+                ],
+                "explanation": "O hook só enxerga um form acima dele."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a montagem.",
+                "items": [
+                    "function Botao() {",
+                    "const { pending } = useFormStatus();",
+                    "return <button disabled={pending}>Ir</button>;",
+                    "}",
+                    "<form action={ir}><Botao /></form>"
+                ],
+                "explanation": "O botão é um filho do form."
+            }
+        ]
+    },
+    {
+        "id": "acoes-3",
+        "intro": "useOptimistic mostra o resultado esperado antes de o servidor confirmar.",
+        "theory": [
+            {
+                "title": "Estado temporário",
+                "text": "Recebe o estado real e uma função que aplica a mudança prevista.",
+                "code": "const [lista, adicionar] = useOptimistic(\n  mensagens,\n  (atual, texto) => [...atual, { texto, enviando: true }],\n);"
+            },
+            {
+                "title": "Dentro de uma action",
+                "text": "Chame a função otimista dentro de uma action ou transição, antes do await.",
+                "code": "async function enviar(formData) {\n  const texto = formData.get(\"texto\");\n  adicionar(texto);\n  const nova = await api.enviar(texto);\n  setMensagens((m) => [...m, nova]);\n}"
+            },
+            {
+                "title": "Volta sozinho",
+                "text": "Quando a action termina, vale de novo o estado real. Se o envio falhar e o estado não mudar, o item previsto some; mostre o erro."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "const [otimista, addOtimista] = ___(curtidas, (atual, n) => atual ___ n);",
+                "blanks": ["useOptimistic", "+"],
+                "extra": ["useState", "="],
+                "explanation": "A função combina o estado atual com a mudança."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Se o envio falha e o estado real não muda, o que ocorre com o item otimista?",
+                "options": [
+                    "Ele desaparece quando a action termina",
+                    "Ele fica para sempre",
+                    "Ele é salvo no servidor",
+                    "A página recarrega"
+                ],
+                "explanation": "O estado otimista é temporário."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o envio otimista.",
+                "items": [
+                    "A pessoa envia a mensagem",
+                    "A mensagem prevista aparece",
+                    "O servidor responde",
+                    "O estado real é atualizado"
+                ],
+                "explanation": "A tela responde antes da rede."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Por que o retorno imediato não acontece?",
+                "code": "async function curtir() {\n  await api.curtir();\n  addOtimista(1);\n}",
+                "options": [
+                    "A atualização otimista vem depois do await",
+                    "Faltou um useState",
+                    "addOtimista precisa de key",
+                    "await não pode ser usado em actions"
+                ],
+                "explanation": "A previsão deve ser aplicada antes da espera."
+            }
+        ]
+    },
+    {
+        "id": "acoes-desafio",
+        "intro": "Desafio: actions, pendência e otimismo.",
+        "theory": [
+            {
+                "title": "Revisão: useActionState",
+                "text": "Estado devolvido, action e pendência."
+            },
+            {
+                "title": "Revisão: useFormStatus",
+                "text": "Lê o form pai."
+            },
+            {
+                "title": "Revisão: useOptimistic",
+                "text": "Mostra o esperado enquanto a action roda.",
+                "code": "const [msg, enviar, pendente] = useActionState(acao, \"\");"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada recurso ao uso.",
+                "pairs": [
+                    {
+                        "left": "useActionState",
+                        "right": "Resultado do envio"
+                    },
+                    {
+                        "left": "useFormStatus",
+                        "right": "Pendência lida por um filho do form"
+                    },
+                    {
+                        "left": "useOptimistic",
+                        "right": "Retorno antes da confirmação"
+                    },
+                    {
+                        "left": "FormData",
+                        "right": "Valores dos campos"
+                    }
+                ],
+                "explanation": "Juntos cobrem um envio completo."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "<form ___={acao}>\n  <input ___=\"email\" />\n</form>",
+                "blanks": ["action", "name"],
+                "extra": ["onSubmit", "key"],
+                "explanation": "A action recebe o FormData com os campos nomeados."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "const [erro, acao] = useActionState(entrar, null);",
+                    "return (",
+                    "  <form action={entrar}>",
+                    "    <button>Entrar</button>",
+                    "  </form>",
+                    ");"
+                ],
+                "bug": 3,
+                "fix": "  <form action={acao}>",
+                "explanation": "O form deve usar a action devolvida pelo hook."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é um bom caso para interface otimista?",
+                "options": [
+                    "Curtir uma publicação",
+                    "Confirmar um pagamento",
+                    "Apagar uma conta sem volta",
+                    "Mostrar um saldo bancário"
+                ],
+                "explanation": "A ação é simples e reversível."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Como uma Server Function é marcada num framework com suporte?",
+                "options": [
+                    "Com a diretiva \"use server\"",
+                    "Com a diretiva \"use client\"",
+                    "Com o hook useServer",
+                    "Com a prop server"
+                ],
+                "explanation": "use server marca funções que o cliente chama e o servidor executa; elas precisam validar os dados e a permissão."
+            }
+        ]
+    }
+]

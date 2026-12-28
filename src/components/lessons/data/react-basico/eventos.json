@@ -1,0 +1,326 @@
+[
+    {
+        "id": "eventos-1",
+        "intro": "Para reagir a um clique, passe uma função para a prop onClick.",
+        "theory": [
+            {
+                "title": "onClick recebe uma função",
+                "text": "O React chama a função quando o clique acontece.",
+                "code": "function Botao() {\n  function cumprimentar() {\n    alert(\"Oi!\");\n  }\n  return <button onClick={cumprimentar}>Clique</button>;\n}"
+            },
+            {
+                "title": "Passar não é chamar",
+                "text": "onClick={cumprimentar} entrega a função. onClick={cumprimentar()} a executa durante o desenho da tela, antes de qualquer clique."
+            },
+            {
+                "title": "Nomes e função direta",
+                "text": "Eventos usam camelCase: onClick, onChange, onSubmit. Funções curtas podem ser escritas no próprio atributo.",
+                "code": "<button onClick={() => alert(\"Salvo\")}>Salvar</button>"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual está correto?",
+                "options": [
+                    "onClick={salvar}",
+                    "onClick={salvar()}",
+                    "onclick={salvar}",
+                    "onClick=\"salvar()\""
+                ],
+                "explanation": "Passe a função, sem chamá-la."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "function App() {",
+                    "  function tocar() {",
+                    "    console.log(\"som\");",
+                    "  }",
+                    "  return <button onClick={tocar()}>Play</button>;",
+                    "}"
+                ],
+                "bug": 5,
+                "fix": "  return <button onClick={tocar}>Play</button>;",
+                "explanation": "Com parênteses, a função roda ao desenhar e não no clique."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o botão:",
+                "template": "<button ___={___ => alert(\"Tchau\")}>Sair</button>",
+                "blanks": ["onClick", "()"],
+                "extra": ["onclick", "{}"],
+                "explanation": "A arrow function só roda quando o botão é clicado."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o que acontece.",
+                "items": [
+                    "O React desenha o botão",
+                    "A pessoa clica no botão",
+                    "O React chama a função do onClick",
+                    "A função mostra o alerta"
+                ],
+                "explanation": "A função fica guardada até o clique."
+            }
+        ]
+    },
+    {
+        "id": "eventos-2",
+        "intro": "Para passar um valor ao responder um evento, envolva a chamada numa arrow function.",
+        "theory": [
+            {
+                "title": "Envolvendo a chamada",
+                "text": "A arrow function é entregue ao onClick e só ela chama escolher, com o argumento.",
+                "code": "<button onClick={() => escolher(\"azul\")}>Azul</button>"
+            },
+            {
+                "title": "Funções como props",
+                "text": "Um pai pode passar uma função ao filho. Por convenção, a prop começa com on.",
+                "code": "function Item({ onRemover }) {\n  return <button onClick={onRemover}>X</button>;\n}\n\n<Item onRemover={() => remover(3)} />"
+            },
+            {
+                "title": "Propagação",
+                "text": "Um clique num filho também chega aos pais. Para parar, chame e.stopPropagation() no filho.",
+                "code": "<button onClick={(e) => {\n  e.stopPropagation();\n  curtir();\n}}>Curtir</button>"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Como chamar apagar(7) só no clique?",
+                "options": [
+                    "onClick={() => apagar(7)}",
+                    "onClick={apagar(7)}",
+                    "onClick={apagar, 7}",
+                    "onClick=\"apagar(7)\""
+                ],
+                "explanation": "A arrow function adia a chamada."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o filho para usar a função recebida:",
+                "template": "function Fechar({ ___ }) {\n  return <button onClick={___}>Fechar</button>;\n}",
+                "blanks": ["onFechar", "onFechar"],
+                "extra": ["fechar()", "onClick"],
+                "explanation": "A função chega como prop e vai para o onClick."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Uma div com onClick tem um botão com onClick. Ao clicar no botão, sem stopPropagation, o que roda?",
+                "options": [
+                    "A função do botão e depois a da div",
+                    "Só a função do botão",
+                    "Só a função da div",
+                    "A da div e depois a do botão"
+                ],
+                "explanation": "O evento sobe do filho para o pai."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "function Cores({ onEscolher }) {",
+                    "  return (",
+                    "    <button onClick={onEscolher(\"verde\")}>",
+                    "      Verde",
+                    "    </button>",
+                    "  );",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "    <button onClick={() => onEscolher(\"verde\")}>",
+                "explanation": "Sem a arrow function, onEscolher roda durante o desenho."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada escrita ao efeito.",
+                "pairs": [
+                    {
+                        "left": "onClick={f}",
+                        "right": "Entrega f para o clique"
+                    },
+                    {
+                        "left": "onClick={f()}",
+                        "right": "Executa f ao desenhar"
+                    },
+                    {
+                        "left": "onClick={() => f(1)}",
+                        "right": "Chama f com 1 no clique"
+                    },
+                    {
+                        "left": "e.stopPropagation()",
+                        "right": "Impede que o evento suba"
+                    }
+                ],
+                "explanation": "Atenção aos parênteses."
+            }
+        ]
+    },
+    {
+        "id": "eventos-3",
+        "intro": "Eventos entregam um objeto com informações, como o texto digitado.",
+        "theory": [
+            {
+                "title": "onChange",
+                "text": "O evento onChange acontece a cada mudança no campo. O texto está em e.target.value.",
+                "code": "<input onChange={(e) => console.log(e.target.value)} />"
+            },
+            {
+                "title": "onSubmit",
+                "text": "Ao enviar um formulário, o navegador recarrega a página. Chame e.preventDefault() para impedir.",
+                "code": "function enviar(e) {\n  e.preventDefault();\n  console.log(\"enviado\");\n}\n\n<form onSubmit={enviar}>\n  <button>Enviar</button>\n</form>"
+            },
+            {
+                "title": "Teclado",
+                "text": "onKeyDown avisa quando uma tecla é pressionada, e e.key informa qual.",
+                "code": "<input onKeyDown={(e) => {\n  if (e.key === \"Enter\") buscar();\n}} />"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete para ler o texto digitado:",
+                "template": "<input ___={(e) => salvar(e.___.value)} />",
+                "blanks": ["onChange", "target"],
+                "extra": ["onClick", "text"],
+                "explanation": "e.target é o campo e value é o conteúdo."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Para que serve e.preventDefault() no onSubmit?",
+                "options": [
+                    "Impedir o recarregamento da página",
+                    "Apagar o formulário",
+                    "Parar a propagação para o pai",
+                    "Validar os campos sozinho"
+                ],
+                "explanation": "Ele cancela o comportamento padrão do navegador."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "function Login() {",
+                    "  function entrar(e) {",
+                    "    e.preventDefault;",
+                    "  }",
+                    "  return <form onSubmit={entrar}><button>Ok</button></form>;",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "    e.preventDefault();",
+                "explanation": "Sem os parênteses, o método não é chamado."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a função de envio.",
+                "items": [
+                    "function enviar(e) {",
+                    "e.preventDefault();",
+                    "console.log(\"ok\");",
+                    "}"
+                ],
+                "explanation": "Primeiro cancele o padrão e depois faça o seu trabalho."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual propriedade diz qual tecla foi pressionada?",
+                "options": ["e.key", "e.target.value", "e.name", "e.button"],
+                "explanation": "e.key traz o nome da tecla, como Enter."
+            }
+        ]
+    },
+    {
+        "id": "eventos-desafio",
+        "intro": "Desafio: eventos de clique, digitação e envio.",
+        "theory": [
+            {
+                "title": "Revisão: passar funções",
+                "text": "Entregue a função ao evento; use arrow function para argumentos."
+            },
+            {
+                "title": "Revisão: objeto do evento",
+                "text": "e.target.value, e.key e e.preventDefault são os mais usados."
+            },
+            {
+                "title": "Revisão: propagação",
+                "text": "Eventos sobem para os pais, a menos que você chame e.stopPropagation().",
+                "code": "<input onChange={(e) => filtrar(e.target.value)} />"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "function Menu({ onAbrir }) {",
+                    "  return (",
+                    "    <button onclick={onAbrir}>",
+                    "      Abrir",
+                    "    </button>",
+                    "  );",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "    <button onClick={onAbrir}>",
+                "explanation": "No React o nome é onClick, em camelCase."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada evento ao momento em que ocorre.",
+                "pairs": [
+                    {
+                        "left": "onClick",
+                        "right": "Ao clicar"
+                    },
+                    {
+                        "left": "onChange",
+                        "right": "Ao mudar o valor do campo"
+                    },
+                    {
+                        "left": "onSubmit",
+                        "right": "Ao enviar o formulário"
+                    },
+                    {
+                        "left": "onKeyDown",
+                        "right": "Ao pressionar uma tecla"
+                    }
+                ],
+                "explanation": "Cada interação tem um evento."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o formulário:",
+                "template": "function enviar(e) {\n  e.___();\n}\nreturn <form ___={enviar}><button>Ir</button></form>;",
+                "blanks": ["preventDefault", "onSubmit"],
+                "extra": ["stopPropagation", "onClick"],
+                "explanation": "O evento de envio fica no form."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código faz ao desenhar a tela?",
+                "code": "<button onClick={votar(1)}>Votar</button>",
+                "options": [
+                    "Chama votar imediatamente",
+                    "Só espera o clique",
+                    "Ignora o botão",
+                    "Chama votar duas vezes a cada clique"
+                ],
+                "explanation": "Os parênteses executam a função durante o desenho."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual chama a busca apenas quando a tecla é Enter?",
+                "options": [
+                    "(e) => { if (e.key === \"Enter\") buscar(); }",
+                    "(e) => buscar(e.key === \"Enter\")",
+                    "buscar(\"Enter\")",
+                    "(e) => { buscar(); e.key = \"Enter\"; }"
+                ],
+                "explanation": "A condição testa a tecla antes de buscar."
+            }
+        ]
+    }
+]

@@ -1,0 +1,275 @@
+[
+    {
+        "id": "formularios-1",
+        "intro": "Num campo controlado, o estado é a fonte do valor mostrado.",
+        "theory": [
+            {
+                "title": "value e onChange",
+                "text": "O campo mostra o estado e cada digitação o atualiza.",
+                "code": "const [email, setEmail] = useState(\"\");\n<input value={email} onChange={(e) => setEmail(e.target.value)} />"
+            },
+            {
+                "title": "Controlado ou não",
+                "text": "Com value sem onChange, o campo fica travado. Para um valor apenas inicial, use defaultValue: o navegador passa a controlar o campo."
+            },
+            {
+                "title": "Vantagens",
+                "text": "Com o valor no estado, dá para validar, formatar ou habilitar botões enquanto a pessoa digita.",
+                "code": "<button disabled={email === \"\"}>Entrar</button>"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete o campo controlado:",
+                "template": "<input ___={nome} onChange={(e) => setNome(e.target.___)} />",
+                "blanks": ["value", "value"],
+                "extra": ["text", "name"],
+                "explanation": "O atributo e a leitura usam value."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que acontece com <input value=\"Ana\" /> sem onChange?",
+                "options": [
+                    "Não é possível digitar nele",
+                    "Funciona normalmente",
+                    "Fica invisível",
+                    "Apaga o texto a cada tecla"
+                ],
+                "explanation": "O React mantém o valor fixo."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Como dar só um valor inicial, sem controlar o campo?",
+                "options": ["defaultValue", "value", "initial", "placeholder"],
+                "explanation": "defaultValue vale apenas na primeira exibição."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "const [cidade, setCidade] = useState(\"\");",
+                    "return (",
+                    "  <input value={cidade} onChange={(e) => setCidade(e.value)} />",
+                    ");"
+                ],
+                "bug": 3,
+                "fix": "  <input value={cidade} onChange={(e) => setCidade(e.target.value)} />",
+                "explanation": "O texto está em e.target.value."
+            }
+        ]
+    },
+    {
+        "id": "formularios-2",
+        "intro": "Checkbox, select e textarea também podem ser controlados.",
+        "theory": [
+            {
+                "title": "Checkbox e radio",
+                "text": "Usam checked em vez de value, e a leitura é e.target.checked.",
+                "code": "<input\n  type=\"checkbox\"\n  checked={aceito}\n  onChange={(e) => setAceito(e.target.checked)}\n/>"
+            },
+            {
+                "title": "Select e textarea",
+                "text": "Ambos usam value no próprio elemento.",
+                "code": "<select value={uf} onChange={(e) => setUf(e.target.value)}>\n  <option value=\"SP\">São Paulo</option>\n  <option value=\"BA\">Bahia</option>\n</select>"
+            },
+            {
+                "title": "Validação derivada",
+                "text": "A mensagem de erro pode ser calculada a partir do valor, sem estado próprio.",
+                "code": "const erro = senha.length < 6 ? \"Mínimo de 6\" : null;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue o campo à propriedade que o controla.",
+                "pairs": [
+                    {
+                        "left": "Texto",
+                        "right": "value={texto}"
+                    },
+                    {
+                        "left": "Checkbox",
+                        "right": "checked={aceito}"
+                    },
+                    {
+                        "left": "Select",
+                        "right": "value={opcao} no select"
+                    },
+                    {
+                        "left": "Campo não controlado",
+                        "right": "defaultValue"
+                    }
+                ],
+                "explanation": "Cada tipo de campo tem sua propriedade."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o checkbox:",
+                "template": "<input type=\"checkbox\" ___={ok} onChange={(e) => setOk(e.target.___)} />",
+                "blanks": ["checked", "checked"],
+                "extra": ["value", "selected"],
+                "explanation": "checked indica se está marcado."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "<select value={cor} onChange={(e) => setCor(e.target.checked)}>",
+                    "  <option value=\"azul\">Azul</option>",
+                    "</select>"
+                ],
+                "bug": 1,
+                "fix": "<select value={cor} onChange={(e) => setCor(e.target.value)}>",
+                "explanation": "Num select se lê value."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Onde guardar a mensagem “senha curta”?",
+                "options": [
+                    "Calcular a partir da senha no desenho",
+                    "Num estado atualizado por outro estado",
+                    "Numa variável global",
+                    "No atributo key"
+                ],
+                "explanation": "Valores derivados não precisam de estado."
+            }
+        ]
+    },
+    {
+        "id": "formularios-3",
+        "intro": "No React 19, a prop action do form aceita uma função que recebe os dados.",
+        "theory": [
+            {
+                "title": "action com função",
+                "text": "A função recebe um FormData e o React cuida de impedir o recarregamento.",
+                "code": "function buscar(formData) {\n  const termo = formData.get(\"q\");\n}\n\n<form action={buscar}>\n  <input name=\"q\" />\n  <button>Buscar</button>\n</form>"
+            },
+            {
+                "title": "O atributo name",
+                "text": "formData.get usa o name do campo. Sem name, o valor não é incluído."
+            },
+            {
+                "title": "Funções assíncronas e reset",
+                "text": "A action pode ser async. Quando ela termina com sucesso, o React limpa os campos não controlados.",
+                "code": "async function salvar(formData) {\n  await api.salvar(formData.get(\"titulo\"));\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete o formulário:",
+                "template": "<form ___={enviar}>\n  <input ___=\"email\" />\n  <button>Enviar</button>\n</form>",
+                "blanks": ["action", "name"],
+                "extra": ["onClick", "id"],
+                "explanation": "action recebe a função e name identifica o campo."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Como ler o campo name=\"idade\" dentro da action?",
+                "options": [
+                    "formData.get(\"idade\")",
+                    "formData.idade.value",
+                    "e.target.idade",
+                    "formData[\"idade\"]"
+                ],
+                "explanation": "FormData usa o método get."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "function enviar(formData) {",
+                    "  const nome = formData.nome;",
+                    "  console.log(nome);",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "  const nome = formData.get(\"nome\");",
+                "explanation": "FormData não expõe os campos como propriedades."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Ao usar action com uma função, preciso chamar preventDefault?",
+                "options": [
+                    "Não, o React já trata o envio",
+                    "Sim, sempre",
+                    "Só em funções async",
+                    "Só com um campo"
+                ],
+                "explanation": "A action substitui o envio tradicional do navegador."
+            }
+        ]
+    },
+    {
+        "id": "formularios-desafio",
+        "intro": "Desafio: campos controlados, validação e actions.",
+        "theory": [
+            {
+                "title": "Revisão: controlados",
+                "text": "value ou checked com onChange."
+            },
+            {
+                "title": "Revisão: validação",
+                "text": "Calcule os erros a partir dos valores."
+            },
+            {
+                "title": "Revisão: actions",
+                "text": "A action recebe FormData com os campos que têm name.",
+                "code": "<form action={(fd) => criar(fd.get(\"nome\"))}>\n  <input name=\"nome\" />\n  <button>Criar</button>\n</form>"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "order",
+                "prompt": "Ordene o componente controlado.",
+                "items": [
+                    "function Campo() {",
+                    "const [v, setV] = useState(\"\");",
+                    "return <input value={v} onChange={(e) => setV(e.target.value)} />;",
+                    "}"
+                ],
+                "explanation": "Estado primeiro, campo depois."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para desabilitar o botão:",
+                "template": "const valido = senha.length ___ 8;\nreturn <button ___={!valido}>Criar</button>;",
+                "blanks": [">=", "disabled"],
+                "extra": ["<", "enabled"],
+                "explanation": "O botão fica desabilitado enquanto não for válido."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "<form action={salvar}>",
+                    "  <input id=\"titulo\" />",
+                    "  <button>Salvar</button>",
+                    "</form>"
+                ],
+                "bug": 2,
+                "fix": "  <input name=\"titulo\" />",
+                "explanation": "Sem name, o campo não entra no FormData."
+            },
+            {
+                "kind": "choice",
+                "prompt": "senha é \"abc\". O que erro vale?",
+                "code": "const erro = senha.length < 6 ? \"Curta\" : null;",
+                "options": ["Curta", "null", "abc", "3"],
+                "explanation": "3 é menor que 6."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual campo é não controlado?",
+                "options": [
+                    "<input defaultValue=\"x\" />",
+                    "<input value={x} onChange={f} />",
+                    "<input type=\"checkbox\" checked={x} onChange={f} />",
+                    "<textarea value={x} onChange={f} />"
+                ],
+                "explanation": "Com defaultValue, o navegador guarda o valor."
+            }
+        ]
+    }
+]

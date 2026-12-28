@@ -1,0 +1,294 @@
+[
+    {
+        "id": "seguranca-1",
+        "intro": "Funções podem ensinar o compilador a refinar tipos.",
+        "theory": [
+            {
+                "title": "Predicado de tipo",
+                "text": "O retorno valor is Tipo refina o argumento quando a função devolve true.",
+                "code": "function ehTexto(v: unknown): v is string {\n    return typeof v === \"string\";\n}\nconst x: unknown = \"oi\";\nif (ehTexto(x)) console.log(x.toUpperCase());",
+                "output": "OI"
+            },
+            {
+                "title": "asserts",
+                "text": "Uma função de asserção lança erro se a condição falhar. Depois dela o tipo fica refinado.",
+                "code": "function exigirNumero(v: unknown): asserts v is number {\n    if (typeof v !== \"number\") throw new Error(\"não é número\");\n}\nconst y: unknown = 2;\nexigirNumero(y);\nconsole.log(y + 1);",
+                "output": "3"
+            },
+            {
+                "title": "Responsabilidade sua",
+                "text": "O compilador confia no predicado. Se a verificação estiver errada, o tipo também estará."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete o type guard:",
+                "template": "function ehData(v: unknown): v ___ Date {\n    return v ___ Date;\n}",
+                "blanks": ["is", "instanceof"],
+                "extra": ["as", "typeof"],
+                "explanation": "v is Date declara o predicado e instanceof verifica."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "function ehNum(v: unknown): v is number {",
+                    "    return typeof v === \"string\";",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "    return typeof v === \"number\";",
+                "explanation": "A verificação precisa corresponder ao predicado."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o tipo de v depois da chamada?",
+                "code": "declare function exigir(v: unknown): asserts v is string;\ndeclare const v: unknown;\nexigir(v);\nv;",
+                "options": ["string", "unknown", "boolean", "never"],
+                "explanation": "A asserção garante o tipo para as linhas seguintes."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual assinatura refina o argumento no ramo verdadeiro de um if?",
+                "options": [
+                    "(v: unknown): v is User",
+                    "(v: unknown): boolean",
+                    "(v: unknown): User",
+                    "(v: User): void"
+                ],
+                "explanation": "Só o predicado informa a relação entre o retorno e o argumento."
+            }
+        ]
+    },
+    {
+        "id": "seguranca-2",
+        "intro": "Uma propriedade literal comum identifica cada variante de uma união.",
+        "theory": [
+            {
+                "title": "O discriminante",
+                "text": "Testar o campo tipo revela quais outras propriedades existem.",
+                "code": "type Forma =\n    | { tipo: \"circulo\"; raio: number }\n    | { tipo: \"quadrado\"; lado: number };\nfunction area(f: Forma) {\n    return f.tipo === \"circulo\" ? 3.14 * f.raio ** 2 : f.lado ** 2;\n}\nconsole.log(area({ tipo: \"quadrado\", lado: 3 }));",
+                "output": "9"
+            },
+            {
+                "title": "Exaustividade",
+                "text": "Depois de tratar todas as variantes, o valor é never. Atribuí-lo a never faz o compilador acusar variantes esquecidas.",
+                "code": "type S = \"a\" | \"b\";\nfunction f(s: S) {\n    switch (s) {\n        case \"a\": return 1;\n        case \"b\": return 2;\n        default: {\n            const nunca: never = s;\n            return nunca;\n        }\n    }\n}"
+            },
+            {
+                "title": "Estados impossíveis",
+                "text": "Modelar cada estado como uma variante evita combinações inválidas, como carregando com erro e dados ao mesmo tempo."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "type R = { ok: true; valor: number } | { ok: false; erro: string };",
+                    "function ler(r: R) {",
+                    "    if (r.ok) return r.valor;",
+                    "    return r.valor;",
+                    "}"
+                ],
+                "bug": 4,
+                "fix": "    return r.erro;",
+                "explanation": "Quando ok é false, só existe erro."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a verificação de exaustividade:",
+                "template": "default: {\n    const resto: ___ = forma;\n    return resto;\n}",
+                "blanks": ["never"],
+                "extra": ["any", "unknown"],
+                "explanation": "Só never pode ser atribuído a never."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Se uma nova variante for adicionada e não tratada, o que acontece na linha com never?",
+                "options": [
+                    "Erro de compilação",
+                    "Erro só na execução",
+                    "Nada, é ignorada",
+                    "O tipo vira any"
+                ],
+                "explanation": "O valor restante deixa de ser never."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o tratamento de um resultado.",
+                "items": [
+                    "type R = { status: \"ok\"; dado: string } | { status: \"erro\"; msg: string };",
+                    "function texto(r: R): string {",
+                    "    if (r.status === \"ok\") return r.dado;",
+                    "    return r.msg;",
+                    "}"
+                ],
+                "explanation": "Depois do if, só resta a variante de erro."
+            }
+        ]
+    },
+    {
+        "id": "seguranca-3",
+        "intro": "unknown obriga a verificar, e satisfies confere sem perder informação.",
+        "theory": [
+            {
+                "title": "unknown em vez de any",
+                "text": "Dados externos devem entrar como unknown. any desliga a checagem e se espalha.",
+                "code": "const dado: unknown = JSON.parse('{\"n\":1}');\nif (typeof dado === \"object\" && dado !== null && \"n\" in dado) {\n    console.log(dado.n);\n}",
+                "output": "1"
+            },
+            {
+                "title": "as não valida",
+                "text": "Uma asserção com as apenas convence o compilador. Nada é conferido na execução."
+            },
+            {
+                "title": "satisfies",
+                "text": "Verifica se o valor cumpre um tipo e mantém o tipo mais específico inferido.",
+                "code": "type Cores = Record<string, string | number[]>;\nconst c = {\n    a: \"roxo\",\n    b: [0, 0, 255],\n} satisfies Cores;\nconsole.log(c.a.toUpperCase());",
+                "output": "ROXO"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada recurso ao comportamento.",
+                "pairs": [
+                    {
+                        "left": "any",
+                        "right": "Desliga a checagem"
+                    },
+                    {
+                        "left": "unknown",
+                        "right": "Exige verificação antes do uso"
+                    },
+                    {
+                        "left": "as",
+                        "right": "Afirma sem verificar"
+                    },
+                    {
+                        "left": "satisfies",
+                        "right": "Confere sem ampliar o tipo"
+                    }
+                ],
+                "explanation": "Entender a diferença evita erros em execução."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para validar as chaves sem perder os tipos:",
+                "template": "const rotas = {\n    home: \"/\",\n} ___ ___<string, string>;",
+                "blanks": ["satisfies", "Record"],
+                "extra": ["extends", "Pick"],
+                "explanation": "satisfies confere o objeto contra o Record."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "const d: unknown = \"abc\";",
+                    "const n = d.length;",
+                    "console.log(n);"
+                ],
+                "bug": 2,
+                "fix": "const n = typeof d === \"string\" ? d.length : 0;",
+                "explanation": "unknown precisa ser refinado antes do acesso."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "const x = \"5\" as unknown as number;\nconsole.log(typeof x);",
+                "options": [
+                    "string",
+                    "number",
+                    "undefined",
+                    "Um erro em execução"
+                ],
+                "explanation": "as não converte o valor, só muda o tipo para o compilador."
+            }
+        ]
+    },
+    {
+        "id": "seguranca-desafio",
+        "intro": "Desafio: proteger dados e estados.",
+        "theory": [
+            {
+                "title": "Revisão: guards",
+                "text": "v is T e asserts v is T refinam tipos."
+            },
+            {
+                "title": "Revisão: variantes",
+                "text": "Um campo literal discrimina a união e never garante que nada foi esquecido."
+            },
+            {
+                "title": "Revisão: fronteiras",
+                "text": "unknown para dados externos e satisfies para conferir constantes."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "const ehS = (v: unknown): v is string => typeof v === \"string\";\nconsole.log([1, \"a\", \"b\"].filter(ehS).length);",
+                "options": ["2", "3", "undefined", "1"],
+                "explanation": "O guard filtra a lista, deixando só os textos."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a função de asserção:",
+                "template": "function exigir(v: unknown): ___ v ___ string {\n    if (typeof v !== \"string\") ___ new Error(\"inválido\");\n}",
+                "blanks": ["asserts", "is", "throw"],
+                "extra": ["returns", "return"],
+                "explanation": "asserts v is string refina, e throw interrompe quando falha."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "type E = { t: \"clique\"; x: number } | { t: \"tecla\"; k: string };",
+                    "function f(e: E) {",
+                    "    if (e.t === \"clique\") return e.k;",
+                    "    return e.k;",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "    if (e.t === \"clique\") return e.x;",
+                "explanation": "Um clique tem x, não k."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual a melhor forma de receber o resultado de JSON.parse?",
+                "options": [
+                    "Como unknown e validar",
+                    "Com as User direto",
+                    "Como any",
+                    "Como never"
+                ],
+                "explanation": "O conteúdo externo não é garantido."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada situação à ferramenta.",
+                "pairs": [
+                    {
+                        "left": "Validar um dado desconhecido",
+                        "right": "Type guard"
+                    },
+                    {
+                        "left": "Modelar estados exclusivos",
+                        "right": "União discriminada"
+                    },
+                    {
+                        "left": "Detectar caso esquecido",
+                        "right": "never"
+                    },
+                    {
+                        "left": "Conferir um objeto literal",
+                        "right": "satisfies"
+                    }
+                ],
+                "explanation": "Juntas, essas ferramentas fecham as brechas."
+            }
+        ]
+    }
+]

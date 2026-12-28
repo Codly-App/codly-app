@@ -1,0 +1,314 @@
+[
+    {
+        "id": "numeros-1",
+        "intro": "O objeto Math traz funções para arredondar.",
+        "theory": [
+            {
+                "title": "round",
+                "text": "Vai para o inteiro mais próximo.",
+                "code": "console.log(Math.round(2.4));\nconsole.log(Math.round(2.5));",
+                "output": "2\n3"
+            },
+            {
+                "title": "floor e ceil",
+                "text": "floor desce e ceil sobe.",
+                "code": "console.log(Math.floor(2.9));\nconsole.log(Math.ceil(2.1));",
+                "output": "2\n3"
+            },
+            {
+                "title": "Uso real",
+                "text": "ceil ajuda a saber quantas páginas são necessárias.",
+                "code": "const itens = 23;\nconsole.log(Math.ceil(itens / 10));",
+                "output": "3"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada chamada ao resultado.",
+                "pairs": [
+                    {
+                        "left": "Math.floor(7.8)",
+                        "right": "7"
+                    },
+                    {
+                        "left": "Math.ceil(7.2)",
+                        "right": "8"
+                    },
+                    {
+                        "left": "Math.round(7.5)",
+                        "right": "8 (metade sobe)"
+                    },
+                    {
+                        "left": "Math.trunc(-7.8)",
+                        "right": "-7"
+                    }
+                ],
+                "explanation": "trunc só corta as casas."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "console.log(Math.floor(-2.5));",
+                "options": ["-3", "-2", "3", "2"],
+                "explanation": "floor sempre desce, mesmo nos negativos."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quantas caixas de 6 cabem 20 ovos?",
+                "options": [
+                    "Math.ceil(20 / 6), que dá 4",
+                    "Math.floor(20 / 6), que dá 3",
+                    "Math.round(20 / 6), que dá 3",
+                    "20 % 6, que dá 2"
+                ],
+                "explanation": "A sobra também precisa de uma caixa."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para obter só a parte inteira de horas:",
+                "template": "const horas = Math.___(135 / 60);\nconst minutos = 135 ___ 60;",
+                "blanks": ["floor", "%"],
+                "extra": ["ceil", "/"],
+                "explanation": "O resto dá os minutos que sobram."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Com const segundos = 200, mostre no formato 3min 20s.",
+                "starter": "const segundos = 200;\n",
+                "solution": "const segundos = 200;\nconst min = Math.floor(segundos / 60);\nconsole.log(min + \"min \" + (segundos % 60) + \"s\");",
+                "hint": "floor para os minutos e % para os segundos.",
+                "explanation": "200 segundos são 3 minutos e 20."
+            }
+        ]
+    },
+    {
+        "id": "numeros-2",
+        "intro": "Math.max e Math.min acham o maior e o menor. Math.abs tira o sinal.",
+        "theory": [
+            {
+                "title": "max e min",
+                "text": "Recebem os números separados.",
+                "code": "console.log(Math.max(3, 9, 1));\nconsole.log(Math.min(3, 9, 1));",
+                "output": "9\n1"
+            },
+            {
+                "title": "Com listas",
+                "text": "Use spread para abrir a lista.",
+                "code": "const n = [4, 7];\nconsole.log(Math.max(...n));",
+                "output": "7"
+            },
+            {
+                "title": "abs e potência",
+                "text": "abs dá o valor sem sinal; ** eleva.",
+                "code": "console.log(Math.abs(-5));\nconsole.log(2 ** 3);",
+                "output": "5\n8"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "console.log(Math.max([1, 9]));",
+                "options": ["NaN", "9", "1", "undefined"],
+                "explanation": "Math.max não abre listas sozinho."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para limitar a nota a no máximo 10:",
+                "template": "const nota = Math.___(12, 10);",
+                "blanks": ["min"],
+                "extra": ["max", "abs"],
+                "explanation": "min devolve o menor entre os dois."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "console.log(Math.abs(3 - 7));",
+                "options": ["4", "-4", "10", "3"],
+                "explanation": "A distância entre 3 e 7 é 4."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Deveria mostrar o maior da lista. Qual linha está errada?",
+                "lines": [
+                    "const n = [2, 8, 5];",
+                    "const maior = Math.max(n);",
+                    "console.log(maior);"
+                ],
+                "bug": 2,
+                "fix": "const maior = Math.max(...n);",
+                "explanation": "Falta o spread."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Com const temps = [22, 31, 18, 27], mostre a diferença entre a maior e a menor.",
+                "starter": "const temps = [22, 31, 18, 27];\n",
+                "solution": "const temps = [22, 31, 18, 27];\nconsole.log(Math.max(...temps) - Math.min(...temps));",
+                "hint": "Use max e min com spread.",
+                "explanation": "31 menos 18 é 13."
+            }
+        ]
+    },
+    {
+        "id": "numeros-3",
+        "intro": "toFixed formata casas decimais e devolve um texto.",
+        "theory": [
+            {
+                "title": "toFixed",
+                "text": "Bom para mostrar preços.",
+                "code": "const preco = 9.5;\nconsole.log(preco.toFixed(2));\nconsole.log(typeof preco.toFixed(2));",
+                "output": "9.50\nstring"
+            },
+            {
+                "title": "Decimais",
+                "text": "Contas com decimais podem ter pequenas diferenças.",
+                "code": "console.log(0.1 + 0.2);\nconsole.log((0.1 + 0.2).toFixed(2));",
+                "output": "0.30000000000000004\n0.30"
+            },
+            {
+                "title": "padStart",
+                "text": "Completa um texto à esquerda, como em horários.",
+                "code": "console.log(String(7).padStart(2, \"0\"));",
+                "output": "07"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual o tipo de (5).toFixed(2)?",
+                "options": ["string", "number", "boolean", "object"],
+                "explanation": "toFixed devolve texto."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "console.log(0.1 + 0.2 === 0.3);",
+                "options": ["false", "true", "0.3", "erro"],
+                "explanation": "A soma não dá exatamente 0.3."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para mostrar o preço com 2 casas:",
+                "template": "console.log('R$ ' + preco.___(___));",
+                "blanks": ["toFixed", "2"],
+                "extra": ["round", "0"],
+                "explanation": "toFixed(2) mantém duas casas."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para mostrar 09:05:",
+                "items": [
+                    "const h = 9;",
+                    "const hh = String(h).padStart(2, \"0\");",
+                    "const hora = hh + \":05\";",
+                    "console.log(hora);"
+                ],
+                "explanation": "Cada linha usa o valor criado na anterior."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Com const total = 100 e const pessoas = 3, mostre quanto cada um paga no formato R$ 33.33.",
+                "starter": "const total = 100;\nconst pessoas = 3;\n",
+                "solution": "const total = 100;\nconst pessoas = 3;\nconsole.log(\"R$ \" + (total / pessoas).toFixed(2));",
+                "hint": "Divida e use toFixed(2).",
+                "explanation": "toFixed arredonda para duas casas."
+            }
+        ]
+    },
+    {
+        "id": "numeros-desafio",
+        "intro": "Arredonde, compare e formate.",
+        "theory": [
+            {
+                "title": "Arredondar",
+                "text": "round, floor, ceil e trunc.",
+                "code": "console.log(Math.ceil(4.01));",
+                "output": "5"
+            },
+            {
+                "title": "Comparar",
+                "text": "max, min e abs.",
+                "code": "console.log(Math.min(0, -1));",
+                "output": "-1"
+            },
+            {
+                "title": "Formatar",
+                "text": "toFixed e padStart preparam a exibição.",
+                "code": "console.log((2).toFixed(1));",
+                "output": "2.0"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "console.log(Math.round(12.6));",
+                "options": ["13", "12", "12.6", "14"],
+                "explanation": "12.6 arredonda para 13."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "console.log((1.5).toFixed(2));",
+                "options": ["1.50", "1.5", "2", "1,50"],
+                "explanation": "toFixed completa com zero."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada tarefa à função.",
+                "pairs": [
+                    {
+                        "left": "Arredondar para cima",
+                        "right": "Math.ceil"
+                    },
+                    {
+                        "left": "Achar o maior",
+                        "right": "Math.max"
+                    },
+                    {
+                        "left": "Tirar o sinal",
+                        "right": "Math.abs"
+                    },
+                    {
+                        "left": "Fixar casas",
+                        "right": "toFixed"
+                    }
+                ],
+                "explanation": "Cada uma resolve uma tarefa."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para manter a nota entre 0 e 10:",
+                "template": "const final = Math.___(0, Math.___(nota, 10));",
+                "blanks": ["max", "min"],
+                "extra": ["abs", "ceil"],
+                "explanation": "min limita por cima e max por baixo."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Deveria somar os preços formatados como números. Qual linha está errada?",
+                "lines": [
+                    "const a = (2).toFixed(2);",
+                    "const b = (3).toFixed(2);",
+                    "console.log(a + b);"
+                ],
+                "bug": 3,
+                "fix": "console.log(Number(a) + Number(b));",
+                "explanation": "toFixed devolve texto."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Com const carrinho = [19.9, 5.5, 10], mostre o total com 2 casas. Na linha seguinte, mostre o item mais caro com 2 casas.",
+                "starter": "const carrinho = [19.9, 5.5, 10];\n",
+                "solution": "const carrinho = [19.9, 5.5, 10];\nlet total = 0;\nfor (const p of carrinho) total += p;\nconsole.log(total.toFixed(2));\nconsole.log(Math.max(...carrinho).toFixed(2));",
+                "hint": "Some com for...of e use Math.max com spread.",
+                "explanation": "O total é 35.40 e o mais caro 19.90."
+            }
+        ]
+    }
+]

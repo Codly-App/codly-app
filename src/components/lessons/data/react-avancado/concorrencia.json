@@ -1,0 +1,287 @@
+[
+    {
+        "id": "concorrencia-1",
+        "intro": "Uma transição marca uma atualização como não urgente, sem bloquear a interface.",
+        "theory": [
+            {
+                "title": "Urgente e não urgente",
+                "text": "Digitar precisa responder na hora. Trocar uma aba pesada pode esperar um pouco.",
+                "code": "const [pendente, startTransition] = useTransition();\nstartTransition(() => {\n  setAba(\"relatorios\");\n});"
+            },
+            {
+                "title": "isPending",
+                "text": "O primeiro valor indica que a transição ainda está em andamento. Use-o para mostrar um aviso discreto."
+            },
+            {
+                "title": "Interrompível",
+                "text": "Se chega uma atualização urgente, o React pausa o trabalho da transição e atende primeiro a urgente. Não use transição para o valor de um campo controlado."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "const [isPending, ___] = ___();",
+                "blanks": ["startTransition", "useTransition"],
+                "extra": ["setPending", "useState"],
+                "explanation": "O hook devolve o indicador e a função."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual atualização é boa candidata a transição?",
+                "options": [
+                    "Trocar para uma aba pesada",
+                    "O texto de um input controlado",
+                    "O estado marcado de um checkbox clicado",
+                    "O foco de um campo"
+                ],
+                "explanation": "Entradas do usuário precisam ser imediatas."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "const [isPending, startTransition] = useTransition();",
+                    "function abrir() {",
+                    "  startTransition(setAba(\"fotos\"));",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "  startTransition(() => setAba(\"fotos\"));",
+                "explanation": "startTransition recebe uma função."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Para que serve isPending?",
+                "options": [
+                    "Indicar que a transição não terminou",
+                    "Cancelar a transição",
+                    "Guardar o resultado",
+                    "Contar renderizações"
+                ],
+                "explanation": "Permite dar retorno visual."
+            }
+        ]
+    },
+    {
+        "id": "concorrencia-2",
+        "intro": "useDeferredValue cria uma versão atrasada de um valor para a parte lenta da tela.",
+        "theory": [
+            {
+                "title": "Valor adiado",
+                "text": "O campo atualiza na hora, e a lista pesada acompanha assim que possível.",
+                "code": "const [termo, setTermo] = useState(\"\");\nconst adiado = useDeferredValue(termo);\nreturn <Resultados termo={adiado} />;"
+            },
+            {
+                "title": "Mostrando que está atrasado",
+                "text": "Compare os dois valores para saber se a lista ainda é a antiga.",
+                "code": "const atrasado = termo !== adiado;"
+            },
+            {
+                "title": "Não é debounce",
+                "text": "Não há tempo fixo de espera: o React atualiza quando puder. A parte lenta precisa poder pular renderizações, com memo ou o compilador. Ele não reduz pedidos de rede por si só."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "const adiado = ___(termo);\nconst atrasado = termo ___ adiado;",
+                "blanks": ["useDeferredValue", "!=="],
+                "extra": ["useTransition", "==="],
+                "explanation": "Valores diferentes indicam lista ainda antiga."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a diferença para um debounce?",
+                "options": [
+                    "Não há um tempo fixo de espera",
+                    "Ele sempre espera um segundo",
+                    "Ele cancela a digitação",
+                    "Ele só funciona com números"
+                ],
+                "explanation": "A atualização é feita assim que o React puder."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue a ferramenta ao caso.",
+                "pairs": [
+                    {
+                        "left": "useTransition",
+                        "right": "Você controla a chamada do set"
+                    },
+                    {
+                        "left": "useDeferredValue",
+                        "right": "Você recebe o valor pronto"
+                    },
+                    {
+                        "left": "debounce",
+                        "right": "Esperar pausa antes de um pedido"
+                    }
+                ],
+                "explanation": "Escolha conforme quem controla o dado."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "const [q, setQ] = useState(\"\");",
+                    "const lento = useDeferredValue(q);",
+                    "return <input value={lento} onChange={(e) => setQ(e.target.value)} />;"
+                ],
+                "bug": 3,
+                "fix": "return <input value={q} onChange={(e) => setQ(e.target.value)} />;",
+                "explanation": "O campo deve usar o valor imediato."
+            }
+        ]
+    },
+    {
+        "id": "concorrencia-3",
+        "intro": "Carregue partes do app só quando forem necessárias, mostrando algo enquanto isso.",
+        "theory": [
+            {
+                "title": "lazy",
+                "text": "lazy recebe uma função que importa um módulo com exportação padrão.",
+                "code": "const Grafico = lazy(() => import(\"./Grafico\"));"
+            },
+            {
+                "title": "Suspense",
+                "text": "O fallback aparece enquanto o componente filho não está pronto.",
+                "code": "<Suspense fallback={<p>Carregando...</p>}>\n  <Grafico />\n</Suspense>"
+            },
+            {
+                "title": "Onde declarar",
+                "text": "Declare o lazy fora dos componentes. Com uma transição, o React mantém o conteúdo já visível em vez de trocá-lo pelo fallback."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "const Mapa = ___(() => import(\"./Mapa\"));\n<Suspense ___={<p>...</p>}><Mapa /></Suspense>",
+                "blanks": ["lazy", "fallback"],
+                "extra": ["memo", "loading"],
+                "explanation": "lazy adia o download e fallback cobre a espera."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que lazy exige do módulo importado, na forma básica?",
+                "options": [
+                    "Uma exportação padrão",
+                    "Uma classe",
+                    "Um arquivo JSON",
+                    "Uma variável global"
+                ],
+                "explanation": "É o default que vira o componente."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o problema deste código?",
+                "code": "function App() {\n  const Chat = lazy(() => import(\"./Chat\"));\n  return <Chat />;\n}",
+                "options": [
+                    "O lazy é declarado dentro do componente",
+                    "O import usa caminho relativo",
+                    "lazy não aceita arrow function",
+                    "Chat começa com maiúscula"
+                ],
+                "explanation": "Declarado dentro, o componente é recriado a cada renderização."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que é mostrado enquanto o código ainda baixa?",
+                "options": [
+                    "O fallback do Suspense mais próximo",
+                    "Uma página de erro",
+                    "O componente vazio",
+                    "O código fonte"
+                ],
+                "explanation": "Suspense trata a espera."
+            }
+        ]
+    },
+    {
+        "id": "concorrencia-desafio",
+        "intro": "Desafio: transições, valores adiados e Suspense.",
+        "theory": [
+            {
+                "title": "Revisão: transição",
+                "text": "Marca atualizações que podem esperar."
+            },
+            {
+                "title": "Revisão: valor adiado",
+                "text": "A parte pesada usa uma versão que pode atrasar."
+            },
+            {
+                "title": "Revisão: Suspense",
+                "text": "Mostra um fallback durante a espera.",
+                "code": "startTransition(() => setPagina(\"loja\"));"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "order",
+                "prompt": "Ordene o que acontece ao digitar com useDeferredValue.",
+                "items": [
+                    "O estado do campo muda",
+                    "O campo é atualizado na hora",
+                    "O React prepara a lista com o valor novo",
+                    "A lista nova aparece"
+                ],
+                "explanation": "A entrada tem prioridade sobre a lista."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada item ao papel.",
+                "pairs": [
+                    {
+                        "left": "isPending",
+                        "right": "Transição em andamento"
+                    },
+                    {
+                        "left": "fallback",
+                        "right": "Conteúdo de espera"
+                    },
+                    {
+                        "left": "lazy",
+                        "right": "Divide o código"
+                    },
+                    {
+                        "left": "useDeferredValue",
+                        "right": "Atrasa uma parte da tela"
+                    }
+                ],
+                "explanation": "Recursos que trabalham juntos."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a troca de aba:",
+                "template": "___(() => {\n  ___(\"perfil\");\n});",
+                "blanks": ["startTransition", "setAba"],
+                "extra": ["useTransition", "aba"],
+                "explanation": "A mudança de estado fica dentro da função."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual estado não deve ser atualizado só dentro de uma transição?",
+                "options": [
+                    "O texto do campo que a pessoa digita",
+                    "A aba selecionada",
+                    "A página de resultados",
+                    "O filtro de um relatório"
+                ],
+                "explanation": "Campos controlados precisam de atualização síncrona."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Onde colocar o Suspense?",
+                "options": [
+                    "Ao redor da parte que pode esperar",
+                    "Dentro do componente lazy, abaixo da espera",
+                    "No reducer",
+                    "Dentro do fallback"
+                ],
+                "explanation": "O limite precisa estar acima de quem suspende."
+            }
+        ]
+    }
+]

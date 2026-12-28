@@ -1,0 +1,309 @@
+[
+    {
+        "id": "cascata-1",
+        "intro": "A cascata decide qual declaração vence: primeiro a origem e a importância, depois as camadas, a especificidade e por último a ordem. @layer permite definir a prioridade sem brigar com seletores.",
+        "theory": [
+            {
+                "title": "Declarando camadas",
+                "text": "A ordem da primeira declaração define a prioridade: a última camada vence.",
+                "code": "@layer base, componentes, utilitarios;\n\n@layer base {\n  p { color: gray; }\n}"
+            },
+            {
+                "title": "Camada acima da especificidade",
+                "text": "Entre camadas diferentes, a especificidade não importa: uma regra simples de uma camada posterior vence um id de uma camada anterior.",
+                "code": "@layer a { #x { color: red; } }\n@layer b { p  { color: blue; } }\n/* vence blue */"
+            },
+            {
+                "title": "Fora de camada e !important",
+                "text": "CSS fora de qualquer camada vence as declarações normais em camadas. Com !important a lógica se inverte.",
+                "code": "p { color: green; } /* vence as camadas */"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Com @layer base, tema; qual camada tem mais prioridade?",
+                "options": [
+                    "tema",
+                    "base",
+                    "As duas têm a mesma",
+                    "A que tiver seletores maiores"
+                ],
+                "explanation": "A última declarada vence."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual cor o p com id=\"x\" terá?",
+                "code": "@layer a, b;\n@layer a { #x { color: red; } }\n@layer b { p { color: blue; } }",
+                "options": [
+                    "Azul",
+                    "Vermelho",
+                    "Preto",
+                    "Depende do navegador"
+                ],
+                "explanation": "A camada b vem depois, então vence mesmo com seletor mais fraco."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene da menor para a maior prioridade (declarações sem !important).",
+                "items": [
+                    "Primeira camada declarada",
+                    "Segunda camada declarada",
+                    "CSS fora de camadas"
+                ],
+                "explanation": "CSS sem camada vence as camadas."
+            },
+            {
+                "kind": "code",
+                "prompt": "Declare a ordem das camadas reset e site.",
+                "template": "@___ reset, ___;",
+                "blanks": ["layer", "site"],
+                "extra": ["import", "reset"],
+                "explanation": "A instrução @layer com nomes fixa a ordem."
+            },
+            {
+                "kind": "page",
+                "prompt": "No <style>, sem apagar nada: declare @layer base, tema; e, dentro de @layer tema, pinte o p de green.",
+                "starter": "<style>\n@layer base {\n  #aviso { color: red; }\n}\n</style>\n<p id=\"aviso\">Atenção</p>",
+                "solution": "<style>\n@layer base, tema;\n@layer base {\n  #aviso { color: red; }\n}\n@layer tema {\n  p { color: green; }\n}\n</style>\n<p id=\"aviso\">Atenção</p>",
+                "checks": [
+                    {
+                        "label": "Texto verde",
+                        "selector": "#aviso",
+                        "property": "color"
+                    }
+                ],
+                "hint": "A camada tema precisa vir depois de base.",
+                "explanation": "A camada posterior vence mesmo usando um seletor de tag."
+            }
+        ]
+    },
+    {
+        "id": "cascata-2",
+        "intro": "A especificidade é contada em três colunas: ids, classes (e atributos e pseudo-classes) e elementos. :is, :where e :not têm regras próprias.",
+        "theory": [
+            {
+                "title": "Contando",
+                "text": "Compare primeiro os ids, depois as classes e por fim os elementos.",
+                "code": "#menu a      /* 1,0,1 */\n.menu a.ativo /* 0,2,1 */"
+            },
+            {
+                "title": ":is e :where",
+                "text": ":is() vale a especificidade do argumento mais específico. :where() vale sempre zero.",
+                "code": ":is(#a, .b) p    /* 1,0,1 */\n:where(#a, .b) p /* 0,0,1 */"
+            },
+            {
+                "title": ":not",
+                "text": ":not() não soma nada por si: vale o que estiver dentro dele.",
+                "code": "p:not(.x)  /* 0,1,1 */"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a especificidade de .card h2:hover?",
+                "options": ["0,2,1", "0,1,2", "1,1,1", "0,3,0"],
+                "explanation": "Uma classe, uma pseudo-classe e um elemento."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual função tem especificidade sempre zero?",
+                "options": [":where()", ":is()", ":not()", ":has()"],
+                "explanation": ":where é ideal para estilos base fáceis de sobrescrever."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o seletor à especificidade.",
+                "pairs": [
+                    {
+                        "left": "#topo",
+                        "right": "1,0,0"
+                    },
+                    {
+                        "left": ".a.b",
+                        "right": "0,2,0"
+                    },
+                    {
+                        "left": "ul li",
+                        "right": "0,0,2"
+                    },
+                    {
+                        "left": ":where(#x) p",
+                        "right": "0,0,1"
+                    }
+                ],
+                "explanation": "As colunas são ids, classes e elementos."
+            },
+            {
+                "kind": "code",
+                "prompt": "Estilo base fácil de sobrescrever para títulos.",
+                "template": ":___(h1, h2, h3) { margin: 0; }",
+                "blanks": ["where"],
+                "extra": ["is", "not"],
+                "explanation": "Com :where a regra tem especificidade zero."
+            }
+        ]
+    },
+    {
+        "id": "cascata-3",
+        "intro": ":has() escolhe um elemento pelo que ele contém ou pelo que vem depois dele. É o seletor de pai que faltava no CSS.",
+        "theory": [
+            {
+                "title": "Pai por conteúdo",
+                "text": "O estilo vai para quem está antes do :has.",
+                "code": ".card:has(img) { padding: 0; }"
+            },
+            {
+                "title": "Com estados",
+                "text": "Combine com estados para reagir sem JavaScript.",
+                "code": "form:has(input:invalid) button {\n  opacity: 0.5;\n}"
+            },
+            {
+                "title": "Irmãos anteriores",
+                "text": "Com um combinador dentro dos parênteses, dá para olhar para o lado.",
+                "code": "h2:has(+ p) { margin-bottom: 4px; }"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Em .card:has(img), quem recebe o estilo?",
+                "options": [
+                    "O .card que contém uma imagem",
+                    "A imagem dentro do .card",
+                    "Toda imagem da página",
+                    "O pai do .card"
+                ],
+                "explanation": "O alvo é o elemento antes do :has."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que h2:has(+ p) escolhe?",
+                "options": [
+                    "Um h2 seguido imediatamente por um p",
+                    "Um p logo após um h2",
+                    "Um h2 que contém um p",
+                    "Todos os h2 e p"
+                ],
+                "explanation": "O + dentro do :has olha o próximo irmão."
+            },
+            {
+                "kind": "code",
+                "prompt": "Destaque o rótulo que contém uma caixa marcada.",
+                "template": "label:___(input:___) { font-weight: bold; }",
+                "blanks": ["has", "checked"],
+                "extra": ["is", "focus"],
+                "explanation": "O rótulo muda conforme o estado do filho."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A borda deveria ir para o cartão que tem imagem. Qual linha está errada?",
+                "lines": [
+                    ".card { padding: 8px; }",
+                    ".card img:has(.card) {",
+                    "  border: 2px solid purple;",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": ".card:has(img) {",
+                "explanation": "O :has vai no elemento que receberá o estilo."
+            }
+        ]
+    },
+    {
+        "id": "cascata-desafio",
+        "intro": "Camadas, especificidade, :is, :where, :not e :has juntos.",
+        "theory": [
+            {
+                "title": "Revisão: camadas",
+                "text": "A última camada vence e o CSS sem camada vence todas (sem !important).",
+                "code": "@layer base, site;"
+            },
+            {
+                "title": "Revisão: especificidade",
+                "text": "ids, depois classes, depois elementos. Empate: vence o último.",
+                "code": ".a p { }  /* 0,1,1 */"
+            },
+            {
+                "title": "Revisão: funções",
+                "text": ":is pega o mais específico, :where zera e :has olha para dentro.",
+                "code": "nav:has(.ativo) { }"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual vence em um <p class=\"a\" id=\"b\">?",
+                "options": ["#b { }", "p.a { }", ".a { }", "p { }"],
+                "explanation": "Um id vale mais que qualquer quantidade menor de classes e elementos."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual a especificidade de :is(.x, #y)?",
+                "options": ["1,0,0", "0,1,0", "0,0,0", "1,1,0"],
+                "explanation": "Vale o argumento mais específico."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene do menos ao mais específico.",
+                "items": [":where(#a)", "p", ".a", "#a"],
+                "explanation": "0,0,0 < 0,0,1 < 0,1,0 < 1,0,0."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o recurso à ideia.",
+                "pairs": [
+                    {
+                        "left": "@layer",
+                        "right": "Ordem de prioridade"
+                    },
+                    {
+                        "left": ":where()",
+                        "right": "Especificidade zero"
+                    },
+                    {
+                        "left": ":has()",
+                        "right": "Estilo conforme o conteúdo"
+                    },
+                    {
+                        "left": ":not()",
+                        "right": "Exclui o que combina"
+                    }
+                ],
+                "explanation": "Cada recurso resolve um problema diferente."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O azul do .link deveria vencer. Qual linha está errada?",
+                "lines": [
+                    "@layer componentes, base;",
+                    "@layer base { a { color: black; } }",
+                    "@layer componentes { .link { color: blue; } }"
+                ],
+                "bug": 1,
+                "fix": "@layer base, componentes;",
+                "explanation": "A camada dos componentes precisa ser declarada por último."
+            },
+            {
+                "kind": "page",
+                "prompt": "Sem usar !important e sem apagar a regra existente, deixe o #titulo azul (blue) e o .sub cinza (gray) com um :is(.sub) no seletor.",
+                "starter": "<style>\nh1 { color: red; }\n</style>\n<h1 id=\"titulo\">Título</h1>\n<p class=\"sub\">Subtítulo</p>",
+                "solution": "<style>\nh1 { color: red; }\n#titulo { color: blue; }\n:is(.sub) { color: gray; }\n</style>\n<h1 id=\"titulo\">Título</h1>\n<p class=\"sub\">Subtítulo</p>",
+                "checks": [
+                    {
+                        "label": "Título azul",
+                        "selector": "#titulo",
+                        "property": "color"
+                    },
+                    {
+                        "label": "Subtítulo cinza",
+                        "selector": ".sub",
+                        "property": "color"
+                    }
+                ],
+                "hint": "Um id vence um seletor de tag.",
+                "explanation": "A especificidade maior resolve sem !important."
+            }
+        ]
+    }
+]

@@ -1,0 +1,341 @@
+[
+    {
+        "id": "efeitos-1",
+        "intro": "Fundos podem ter imagens e gradientes. Um gradiente é uma imagem criada pelo CSS.",
+        "theory": [
+            {
+                "title": "linear-gradient",
+                "text": "Recebe a direção e as cores. A direção pode ser um ângulo ou to right, to bottom etc.",
+                "code": "background-image:\n  linear-gradient(to right, #7c3aed, #5b21b6);"
+            },
+            {
+                "title": "Outros gradientes",
+                "text": "radial-gradient espalha as cores a partir de um ponto e conic-gradient gira em volta dele.",
+                "code": "background-image:\n  radial-gradient(white, purple);"
+            },
+            {
+                "title": "Imagens de fundo",
+                "text": "background-size: cover cobre a área toda (pode cortar); contain mostra a imagem inteira (pode sobrar espaço).",
+                "code": ".capa {\n  background-image: url(\"foto.jpg\");\n  background-size: cover;\n  background-position: center;\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue o valor ao resultado.",
+                "pairs": [
+                    {
+                        "left": "cover",
+                        "right": "Cobre a área, podendo cortar"
+                    },
+                    {
+                        "left": "contain",
+                        "right": "Mostra a imagem inteira"
+                    },
+                    {
+                        "left": "no-repeat",
+                        "right": "Não repete o fundo"
+                    }
+                ],
+                "explanation": "cover e contain são valores de background-size; no-repeat é de background-repeat."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Em linear-gradient(to bottom, red, blue), onde fica o vermelho?",
+                "options": ["No topo", "Embaixo", "À esquerda", "No centro"],
+                "explanation": "A transição vai em direção à base."
+            },
+            {
+                "kind": "code",
+                "prompt": "Crie um gradiente da esquerda para a direita.",
+                "template": "background-image: ___(to ___, red, blue);",
+                "blanks": ["linear-gradient", "right"],
+                "extra": ["gradient", "left"],
+                "explanation": "to right indica para onde o gradiente vai."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha está errada?",
+                "lines": [
+                    ".capa {",
+                    "  background-image: url(\"foto.jpg\");",
+                    "  background-size: fill;",
+                    "  background-position: center;",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "  background-size: cover;",
+                "explanation": "fill não é um valor de background-size."
+            },
+            {
+                "kind": "page",
+                "prompt": "Na .banner, use background-image: linear-gradient(to right, red, blue) e texto na cor white.",
+                "starter": "<style>\n.banner { height: 80px; }\n</style>\n<div class=\"banner\">Promoção</div>",
+                "solution": "<style>\n.banner { height: 80px; background-image: linear-gradient(to right, red, blue); color: white; }\n</style>\n<div class=\"banner\">Promoção</div>",
+                "checks": [
+                    {
+                        "label": "Gradiente",
+                        "selector": ".banner",
+                        "property": "background-image"
+                    },
+                    {
+                        "label": "Texto branco",
+                        "selector": ".banner",
+                        "property": "color"
+                    }
+                ],
+                "hint": "Use to right.",
+                "explanation": "O gradiente é aplicado como imagem de fundo."
+            }
+        ]
+    },
+    {
+        "id": "efeitos-2",
+        "intro": "box-shadow e border-radius dão profundidade e suavizam cantos.",
+        "theory": [
+            {
+                "title": "box-shadow",
+                "text": "A ordem é: deslocamento horizontal, vertical, desfoque, espalhamento (opcional) e cor.",
+                "code": "box-shadow: 0 4px 12px gray;"
+            },
+            {
+                "title": "border-radius",
+                "text": "Arredonda os cantos. 50% em um quadrado faz um círculo.",
+                "code": ".avatar {\n  width: 80px;\n  height: 80px;\n  border-radius: 50%;\n}"
+            },
+            {
+                "title": "inset e texto",
+                "text": "A palavra inset coloca a sombra por dentro. text-shadow faz sombra no texto.",
+                "code": "box-shadow: inset 0 0 8px black;\ntext-shadow: 1px 1px 2px gray;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Em box-shadow: 2px 4px 8px black, o que é o 8px?",
+                "options": [
+                    "O desfoque",
+                    "O deslocamento horizontal",
+                    "O espalhamento",
+                    "A borda"
+                ],
+                "explanation": "O terceiro valor é o desfoque."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Como transformar uma imagem quadrada em um círculo?",
+                "options": [
+                    "border-radius: 50%",
+                    "border: circle",
+                    "box-shadow: 50%",
+                    "shape: round"
+                ],
+                "explanation": "Metade da largura em cada canto."
+            },
+            {
+                "kind": "code",
+                "prompt": "Sombra interna no campo.",
+                "template": "box-shadow: ___ 0 0 4px gray;",
+                "blanks": ["inset"],
+                "extra": ["inner", "inside"],
+                "explanation": "inset põe a sombra dentro da caixa."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene os valores de box-shadow.",
+                "items": [
+                    "deslocamento horizontal",
+                    "deslocamento vertical",
+                    "desfoque",
+                    "espalhamento",
+                    "cor"
+                ],
+                "explanation": "É a ordem usual, com a cor no fim."
+            }
+        ]
+    },
+    {
+        "id": "efeitos-3",
+        "intro": "transform move, gira e escala sem mexer no layout dos vizinhos, e transition faz a mudança acontecer aos poucos.",
+        "theory": [
+            {
+                "title": "transform",
+                "text": "translate move, rotate gira e scale aumenta ou diminui.",
+                "code": "transform: translateY(-4px);\ntransform: rotate(10deg) scale(1.1);"
+            },
+            {
+                "title": "transition",
+                "text": "Informe a propriedade, a duração e, se quiser, o ritmo. Coloque no estado normal, não só no :hover.",
+                "code": ".botao {\n  transition: transform 0.3s ease;\n}\n.botao:hover {\n  transform: scale(1.05);\n}"
+            },
+            {
+                "title": "Ritmos",
+                "text": "ease (padrão) começa e termina suave, linear mantém a mesma velocidade, ease-in começa devagar e ease-out termina devagar.",
+                "code": "transition: opacity 200ms linear;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada função ao efeito.",
+                "pairs": [
+                    {
+                        "left": "translate()",
+                        "right": "Move"
+                    },
+                    {
+                        "left": "rotate()",
+                        "right": "Gira"
+                    },
+                    {
+                        "left": "scale()",
+                        "right": "Muda o tamanho"
+                    },
+                    {
+                        "left": "skew()",
+                        "right": "Inclina"
+                    }
+                ],
+                "explanation": "São funções de transform."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Onde colocar transition para animar a entrada e a saída do mouse?",
+                "options": [
+                    "Na regra normal do elemento",
+                    "Somente no :hover",
+                    "No body",
+                    "No HTML"
+                ],
+                "explanation": "Assim a transição vale nos dois sentidos."
+            },
+            {
+                "kind": "code",
+                "prompt": "Faça o botão subir suavemente.",
+                "template": ".botao { ___: transform 0.3s; }\n.botao:hover { transform: ___(-4px); }",
+                "blanks": ["transition", "translateY"],
+                "extra": ["animation", "translateX"],
+                "explanation": "Y negativo move para cima."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha está errada?",
+                "lines": [
+                    ".card {",
+                    "  transition: transform 0.3;",
+                    "}",
+                    ".card:hover { transform: scale(1.1); }"
+                ],
+                "bug": 2,
+                "fix": "  transition: transform 0.3s;",
+                "explanation": "A duração precisa de unidade (s ou ms)."
+            }
+        ]
+    },
+    {
+        "id": "efeitos-desafio",
+        "intro": "Gradientes, sombras, cantos, transform e transition juntos.",
+        "theory": [
+            {
+                "title": "Revisão: fundo",
+                "text": "Gradientes são imagens de fundo; cover e contain ajustam fotos.",
+                "code": "background-image: linear-gradient(45deg, red, blue);"
+            },
+            {
+                "title": "Revisão: profundidade",
+                "text": "box-shadow cria a sombra e border-radius suaviza os cantos.",
+                "code": "box-shadow: 0 8px 24px gray;"
+            },
+            {
+                "title": "Revisão: movimento",
+                "text": "transform muda o visual e transition suaviza a mudança.",
+                "code": "transition: transform 200ms ease-out;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual propriedade NÃO empurra os vizinhos ao aumentar o elemento?",
+                "options": [
+                    "transform: scale(1.2)",
+                    "width: 120%",
+                    "padding: 20px",
+                    "margin: 20px"
+                ],
+                "explanation": "transform não altera o espaço ocupado no layout."
+            },
+            {
+                "kind": "choice",
+                "prompt": "200ms é o mesmo que:",
+                "options": ["0.2s", "2s", "0.02s", "20s"],
+                "explanation": "1 segundo tem 1000 milissegundos."
+            },
+            {
+                "kind": "code",
+                "prompt": "Cubra o cartão com a foto, centralizada.",
+                "template": "background-size: ___;\nbackground-position: ___;",
+                "blanks": ["cover", "center"],
+                "extra": ["contain", "top"],
+                "explanation": "cover preenche e center mantém o meio visível."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o ritmo ao comportamento.",
+                "pairs": [
+                    {
+                        "left": "linear",
+                        "right": "Velocidade constante"
+                    },
+                    {
+                        "left": "ease-in",
+                        "right": "Começa devagar"
+                    },
+                    {
+                        "left": "ease-out",
+                        "right": "Termina devagar"
+                    }
+                ],
+                "explanation": "O ritmo muda a sensação da animação."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha está errada?",
+                "lines": [
+                    ".card {",
+                    "  border-radius: 12px;",
+                    "  box-shadow: 0 4px 12px gray;",
+                    "  transform: move(4px);",
+                    "}"
+                ],
+                "bug": 4,
+                "fix": "  transform: translate(4px);",
+                "explanation": "A função para mover é translate."
+            },
+            {
+                "kind": "page",
+                "prompt": "Estilize a .card: border-radius 12px, box-shadow 0 4px 12px gray e transition-duration 0.2s.",
+                "starter": "<style>\n.card { width: 200px; padding: 16px; }\n</style>\n<div class=\"card\">Curso</div>",
+                "solution": "<style>\n.card { width: 200px; padding: 16px; border-radius: 12px; box-shadow: 0 4px 12px gray; transition-duration: 0.2s; }\n</style>\n<div class=\"card\">Curso</div>",
+                "checks": [
+                    {
+                        "label": "Cantos de 12px",
+                        "selector": ".card",
+                        "property": "border-top-left-radius"
+                    },
+                    {
+                        "label": "Sombra",
+                        "selector": ".card",
+                        "property": "box-shadow"
+                    },
+                    {
+                        "label": "Transição de 0.2s",
+                        "selector": ".card",
+                        "property": "transition-duration"
+                    }
+                ],
+                "hint": "Três declarações.",
+                "explanation": "Cantos, sombra e transição dão acabamento ao cartão."
+            }
+        ]
+    }
+]

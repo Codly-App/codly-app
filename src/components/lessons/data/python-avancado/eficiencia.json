@@ -1,0 +1,347 @@
+[
+    {
+        "id": "eficiencia-1",
+        "intro": "O módulo collections tem estruturas prontas para contar, agrupar e enfileirar.",
+        "theory": [
+            {
+                "title": "Counter",
+                "text": "Conta ocorrências.",
+                "code": "from collections import Counter\n\nc = Counter('banana')\nprint(c['a'])\nprint(c.most_common(1))",
+                "output": "3\n[('a', 3)]"
+            },
+            {
+                "title": "defaultdict",
+                "text": "Cria o valor padrão sozinho.",
+                "code": "from collections import defaultdict\n\ng = defaultdict(list)\ng['a'].append(1)\nprint(dict(g))",
+                "output": "{'a': [1]}"
+            },
+            {
+                "title": "deque",
+                "text": "Insere e remove nas duas pontas com rapidez.",
+                "code": "from collections import deque\n\nf = deque([1, 2])\nf.append(3)\nprint(f.popleft())",
+                "output": "1"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "from collections import Counter\n\nprint(Counter([1, 1, 2])[3])",
+                "options": ["0", "None", "Dá KeyError", "1"],
+                "explanation": "Counter devolve 0 para o que não existe."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada estrutura ao uso.",
+                "pairs": [
+                    {
+                        "left": "Counter",
+                        "right": "Contar ocorrências"
+                    },
+                    {
+                        "left": "defaultdict",
+                        "right": "Padrão automático"
+                    },
+                    {
+                        "left": "deque",
+                        "right": "Fila nas duas pontas"
+                    },
+                    {
+                        "left": "namedtuple",
+                        "right": "Tupla com nomes"
+                    }
+                ],
+                "explanation": "Cada uma resolve um problema."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para remover o primeiro da fila.",
+                "template": "from collections import deque\n\nfila = deque(['a', 'b'])\nprint(fila.___())",
+                "blanks": ["popleft"],
+                "extra": ["pop", "shift"],
+                "explanation": "popleft remove da esquerda."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "from collections import defaultdict",
+                    "c = defaultdict(0)",
+                    "c['a'] += 1"
+                ],
+                "bug": 2,
+                "fix": "c = defaultdict(int)",
+                "explanation": "defaultdict recebe uma função, como int."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Mostre com Counter a palavra mais frequente de texto.",
+                "starter": "texto = 'sol mar sol céu sol mar'\n",
+                "solution": "from collections import Counter\n\ntexto = 'sol mar sol céu sol mar'\nprint(Counter(texto.split()).most_common(1)[0][0])",
+                "hint": "most_common(1) devolve uma lista com um par.",
+                "explanation": "A palavra é sol."
+            }
+        ]
+    },
+    {
+        "id": "eficiencia-2",
+        "intro": "functools ajuda a guardar resultados, fixar argumentos e reduzir coleções.",
+        "theory": [
+            {
+                "title": "cache",
+                "text": "@cache guarda o resultado de cada argumento.",
+                "code": "from functools import cache\n\n@cache\ndef fib(n):\n    return n if n < 2 else fib(n - 1) + fib(n - 2)\n\nprint(fib(30))",
+                "output": "832040"
+            },
+            {
+                "title": "partial",
+                "text": "Fixa alguns argumentos de uma função.",
+                "code": "from functools import partial\n\nbinario = partial(int, base=2)\nprint(binario('101'))",
+                "output": "5"
+            },
+            {
+                "title": "reduce",
+                "text": "Combina os itens de dois em dois.",
+                "code": "from functools import reduce\n\nprint(reduce(lambda a, b: a * b, [1, 2, 3, 4]))",
+                "output": "24"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "from functools import reduce\n\nprint(reduce(lambda a, b: a + b, [1, 2, 3], 10))",
+                "options": ["16", "6", "10", "13"],
+                "explanation": "O acumulador começa em 10."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para guardar os resultados.",
+                "template": "from functools import cache\n\n@___\ndef f(n):\n    return n * n",
+                "blanks": ["cache"],
+                "extra": ["wraps", "partial"],
+                "explanation": "cache memoriza cada argumento."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "from functools import cache\n\n@cache\ndef f(x):\n    print('calc')\n    return x\n\nf(1)\nf(1)",
+                "options": [
+                    "calc uma vez",
+                    "calc duas vezes",
+                    "Nada",
+                    "1 duas vezes"
+                ],
+                "explanation": "A segunda chamada usa o valor guardado."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "from functools import partial",
+                    "def soma(a, b):",
+                    "    return a + b",
+                    "mais = partial(soma(5))",
+                    "print(mais(1))"
+                ],
+                "bug": 4,
+                "fix": "mais = partial(soma, 5)",
+                "explanation": "partial recebe a função e depois os argumentos."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Use partial para criar cubo a partir de pow, fixando exp=3, e mostre cubo(4).",
+                "starter": "",
+                "solution": "from functools import partial\n\ncubo = partial(pow, exp=3)\nprint(cubo(4))",
+                "hint": "pow aceita o argumento com nome exp.",
+                "explanation": "O cubo de 4 é 64."
+            }
+        ]
+    },
+    {
+        "id": "eficiencia-3",
+        "intro": "O custo mostra como o trabalho cresce quando os dados crescem.",
+        "theory": [
+            {
+                "title": "Busca em lista e conjunto",
+                "text": "Procurar em lista percorre item por item, O(n). Em conjunto ou dicionário é em média O(1).",
+                "code": "vistos = {1, 2, 3}\nprint(3 in vistos)",
+                "output": "True"
+            },
+            {
+                "title": "Laços aninhados",
+                "text": "Dois laços sobre os mesmos dados custam O(n²).",
+                "code": "n = 100\nprint(sum(1 for i in range(n) for j in range(n)))",
+                "output": "10000"
+            },
+            {
+                "title": "Busca binária",
+                "text": "Em dados ordenados, cortar pela metade custa O(log n).",
+                "code": "from bisect import bisect_left\n\nprint(bisect_left([10, 20, 30, 40], 30))",
+                "output": "2"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual busca costuma ser mais rápida com um milhão de itens?",
+                "options": [
+                    "x in conjunto",
+                    "x in lista",
+                    "Um for na lista",
+                    "Ordenar a cada busca"
+                ],
+                "explanation": "O conjunto usa uma tabela de espalhamento."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada operação ao custo médio.",
+                "pairs": [
+                    {
+                        "left": "Acessar chave no dicionário",
+                        "right": "O(1)"
+                    },
+                    {
+                        "left": "Percorrer uma lista",
+                        "right": "O(n)"
+                    },
+                    {
+                        "left": "Dois laços aninhados",
+                        "right": "O(n²)"
+                    },
+                    {
+                        "left": "Busca binária",
+                        "right": "O(log n)"
+                    }
+                ],
+                "explanation": "Custos mais comuns."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quantas vezes o print roda?",
+                "code": "for i in range(3):\n    for j in range(4):\n        print(i, j)",
+                "options": ["12", "7", "3", "4"],
+                "explanation": "São 3 voltas de 4."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene as linhas para achar repetidos com um só laço.",
+                "items": [
+                    "vistos = set()",
+                    "for n in [1, 2, 1]:",
+                    "    if n in vistos:",
+                    "        print(n)",
+                    "    vistos.add(n)"
+                ],
+                "explanation": "Teste antes de adicionar."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Mostre o primeiro número repetido de nums usando um conjunto e um só laço.",
+                "starter": "nums = [4, 7, 2, 7, 4]\n",
+                "solution": "nums = [4, 7, 2, 7, 4]\nvistos = set()\nfor n in nums:\n    if n in vistos:\n        print(n)\n        break\n    vistos.add(n)",
+                "hint": "Pare no primeiro que já estiver no conjunto.",
+                "explanation": "O primeiro a se repetir é 7."
+            }
+        ]
+    },
+    {
+        "id": "eficiencia-desafio",
+        "intro": "Hora de escolher a ferramenta certa.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "Escolher a estrutura certa costuma valer mais que otimizar detalhes.",
+                "code": "from collections import Counter\n\nprint(Counter('aab').most_common(1))",
+                "output": "[('a', 2)]"
+            },
+            {
+                "title": "Somar dois",
+                "text": "Um dicionário troca dois laços por um.",
+                "code": "vistos = {}\nfor i, n in enumerate([2, 7, 11]):\n    if 9 - n in vistos:\n        print(vistos[9 - n], i)\n    vistos[n] = i",
+                "output": "0 1"
+            },
+            {
+                "title": "Medir",
+                "text": "Antes de otimizar, meça onde está o tempo."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "from collections import deque\n\nd = deque(maxlen=2)\nfor i in range(4):\n    d.append(i)\nprint(list(d))",
+                "options": ["[2, 3]", "[0, 1]", "[0, 1, 2, 3]", "[3]"],
+                "explanation": "Com tamanho máximo, os antigos saem."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para agrupar palavras pela inicial.",
+                "template": "from collections import defaultdict\n\ng = defaultdict(___)\nfor p in ['ana', 'alice']:\n    g[p[0]].___(p)",
+                "blanks": ["list", "append"],
+                "extra": ["int", "add"],
+                "explanation": "O padrão é uma lista vazia."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene as linhas para mostrar 6.",
+                "items": [
+                    "from functools import reduce",
+                    "nums = [1, 2, 3]",
+                    "total = reduce(lambda a, b: a + b, nums)",
+                    "print(total)"
+                ],
+                "explanation": "Importe, crie os dados e reduza."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada problema à ferramenta.",
+                "pairs": [
+                    {
+                        "left": "Contar votos",
+                        "right": "Counter"
+                    },
+                    {
+                        "left": "Fila de atendimento",
+                        "right": "deque"
+                    },
+                    {
+                        "left": "Recursão repetida",
+                        "right": "cache"
+                    },
+                    {
+                        "left": "Fixar um argumento",
+                        "right": "partial"
+                    }
+                ],
+                "explanation": "Ferramentas prontas."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "from functools import cache",
+                    "@cache",
+                    "def total(itens):",
+                    "    return sum(itens)",
+                    "print(total([1, 2]))"
+                ],
+                "bug": 5,
+                "fix": "print(total((1, 2)))",
+                "explanation": "cache precisa de argumentos imutáveis, como tupla."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Dadas as vendas, some o valor por vendedor com defaultdict e mostre cada nome e total, um por linha, na ordem em que apareceram.",
+                "starter": "vendas = [('ana', 5), ('bia', 3), ('ana', 4)]\n",
+                "solution": "from collections import defaultdict\n\nvendas = [('ana', 5), ('bia', 3), ('ana', 4)]\ntotais = defaultdict(int)\nfor nome, valor in vendas:\n    totais[nome] += valor\nfor nome, total in totais.items():\n    print(nome, total)",
+                "hint": "Use defaultdict(int) e items().",
+                "explanation": "Aparecem ana 9 e bia 3."
+            }
+        ]
+    }
+]

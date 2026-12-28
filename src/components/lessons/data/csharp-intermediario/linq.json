@@ -1,0 +1,273 @@
+[
+    {
+        "id": "linq-1",
+        "intro": "Uma lambda é uma função curta, escrita no lugar onde é usada.",
+        "theory": [
+            {
+                "title": "Sintaxe",
+                "text": "Parâmetros, a seta => e o resultado.",
+                "code": "Func<int, int> dobro = x => x * 2;\nConsole.WriteLine(dobro(4));",
+                "output": "8"
+            },
+            {
+                "title": "Func e Action",
+                "text": "Em Func, o último tipo é o retorno. Action não devolve valor.",
+                "code": "Func<int, int, int> soma = (a, b) => a + b;\nAction<string> diz = t => Console.WriteLine(t);\ndiz(\"oi\");",
+                "output": "oi"
+            },
+            {
+                "title": "Passar como argumento",
+                "text": "Muitos métodos recebem lambdas, como o Find de List<T>.",
+                "code": "List<int> v = [3, 8, 9];\nConsole.WriteLine(v.Find(n => n > 5));",
+                "output": "8"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete a lambda que soma:",
+                "template": "Func<int, int, int> s = (a, b) ___ a + b;",
+                "blanks": ["=>"],
+                "extra": ["->", "=="],
+                "explanation": "A seta separa parâmetros e corpo."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada tipo à assinatura.",
+                "pairs": [
+                    {
+                        "left": "Func<int>",
+                        "right": "Sem parâmetros, devolve int"
+                    },
+                    {
+                        "left": "Func<int, bool>",
+                        "right": "Recebe int, devolve bool"
+                    },
+                    {
+                        "left": "Action<int>",
+                        "right": "Recebe int, não devolve"
+                    },
+                    {
+                        "left": "Action",
+                        "right": "Sem parâmetros e sem retorno"
+                    }
+                ],
+                "explanation": "O último tipo de Func é o retorno."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "Func<int, int> q = n => n * n;\nConsole.WriteLine(q(5));",
+                "options": ["25", "10", "7", "55"],
+                "explanation": "5 elevado ao quadrado."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "Func<int, bool> par = n => n % 2 == 0;",
+                    "Action<string> log = m => Console.WriteLine(m);",
+                    "Func<int, string> t = n => n;"
+                ],
+                "bug": 3,
+                "fix": "Func<int, string> t = n => n.ToString();",
+                "explanation": "A lambda precisa devolver o tipo declarado, uma string."
+            }
+        ]
+    },
+    {
+        "id": "linq-2",
+        "intro": "LINQ oferece métodos para consultar coleções.",
+        "theory": [
+            {
+                "title": "Where",
+                "text": "Mantém os itens que atendem à condição.",
+                "code": "List<int> n = [1, 2, 3, 4];\nvar pares = n.Where(x => x % 2 == 0);\nConsole.WriteLine(string.Join(\",\", pares));",
+                "output": "2,4"
+            },
+            {
+                "title": "Select",
+                "text": "Transforma cada item.",
+                "code": "var d = n.Select(x => x * 10);\nConsole.WriteLine(string.Join(\",\", d));",
+                "output": "10,20,30,40"
+            },
+            {
+                "title": "Encadear",
+                "text": "Dá para filtrar e depois transformar. ToList cria uma lista com o resultado.",
+                "code": "var r = n.Where(x => x > 2).Select(x => x * x).ToList();"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete: nomes longos em maiúsculas.",
+                "template": "var r = nomes.___(n => n.Length > 3)\n    .___(n => n.ToUpper());",
+                "blanks": ["Where", "Select"],
+                "extra": ["Find", "Sort"],
+                "explanation": "Where filtra e Select transforma."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "int[] v = [1, 2, 3, 4, 5];\nConsole.WriteLine(string.Join(\",\", v.Where(x => x > 3)));",
+                "options": ["4,5", "1,2,3", "3,4,5", "5"],
+                "explanation": "Só 4 e 5 são maiores que 3."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "int[] v = [1, 2, 3];\nConsole.WriteLine(string.Join(\",\", v.Select(x => x + 1)));",
+                "options": ["2,3,4", "1,2,3", "1,2,3,1", "6"],
+                "explanation": "Select soma 1 a cada item."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "int[] v = [1, 2, 3];",
+                    "var q = v.Where(x => x * 2);",
+                    "Console.WriteLine(string.Join(\",\", q));"
+                ],
+                "bug": 2,
+                "fix": "var q = v.Select(x => x * 2);",
+                "explanation": "Where exige um bool; para transformar, use Select."
+            }
+        ]
+    },
+    {
+        "id": "linq-3",
+        "intro": "Também é possível ordenar e calcular resumos.",
+        "theory": [
+            {
+                "title": "Ordenar",
+                "text": "OrderBy ordena crescente e OrderByDescending, decrescente. O original não muda.",
+                "code": "int[] v = [3, 1, 2];\nConsole.WriteLine(string.Join(\"\", v.OrderBy(x => x)));",
+                "output": "123"
+            },
+            {
+                "title": "Agregar",
+                "text": "Sum, Count, Min, Max e Average calculam um valor.",
+                "code": "Console.WriteLine(v.Sum());\nConsole.WriteLine(v.Max());\nConsole.WriteLine(v.Count(x => x > 1));",
+                "output": "6\n3\n2"
+            },
+            {
+                "title": "Buscar",
+                "text": "First devolve o primeiro que atende e falha se não houver; FirstOrDefault devolve o valor padrão. Any testa se existe algum.",
+                "code": "Console.WriteLine(v.FirstOrDefault(x => x > 9));\nConsole.WriteLine(v.Any(x => x == 2));",
+                "output": "0\nTrue"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada método ao resultado para [4, 2, 6].",
+                "pairs": [
+                    {
+                        "left": "Sum()",
+                        "right": "12"
+                    },
+                    {
+                        "left": "Min()",
+                        "right": "2"
+                    },
+                    {
+                        "left": "Max()",
+                        "right": "6"
+                    },
+                    {
+                        "left": "Count()",
+                        "right": "3"
+                    }
+                ],
+                "explanation": "São os resumos mais comuns."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "int[] v = [3, 9, 1];\nConsole.Write(string.Join(\"\", v.OrderByDescending(x => x)));",
+                "options": ["931", "139", "391", "13"],
+                "explanation": "A ordem é decrescente."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete: existe algum negativo? e qual é o total?",
+                "template": "bool tem = v.___(x => x < 0);\nint total = v.___();",
+                "blanks": ["Any", "Sum"],
+                "extra": ["All", "Count"],
+                "explanation": "Any testa existência e Sum soma."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual chamada lança exceção se nada for encontrado?",
+                "options": ["First", "FirstOrDefault", "Where", "Any"],
+                "explanation": "First exige que haja um item."
+            }
+        ]
+    },
+    {
+        "id": "linq-desafio",
+        "intro": "Desafio: combine lambdas e consultas.",
+        "theory": [
+            {
+                "title": "Revisão: lambdas",
+                "text": "Func devolve valor; Action não."
+            },
+            {
+                "title": "Revisão: consulta",
+                "text": "Where filtra e Select transforma."
+            },
+            {
+                "title": "Revisão: resumo",
+                "text": "OrderBy, Sum, Any e First.",
+                "code": "var top = notas.OrderByDescending(n => n).Take(3);"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "int[] v = [3, 4, 5, 6];\nConsole.WriteLine(v.Where(x => x % 2 == 0).Sum(x => x * 2));",
+                "options": ["20", "6", "12", "30"],
+                "explanation": "Os pares são 4 e 6; multiplicados por 2 somam 20."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a consulta: dos adultos, os nomes em ordem.",
+                "items": [
+                    "var r = pessoas",
+                    "    .Where(p => p.Idade >= 18)",
+                    "    .Select(p => p.Nome)",
+                    "    .OrderBy(n => n)",
+                    "    .ToList();"
+                ],
+                "explanation": "Filtra pela idade antes de pegar só o nome, e depois ordena."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para pegar os 2 maiores:",
+                "template": "var top = v.___(x => x).___(2);",
+                "blanks": ["OrderByDescending", "Take"],
+                "extra": ["OrderBy", "Skip"],
+                "explanation": "Ordena do maior ao menor e toma dois."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "int[] v = [1, 2];",
+                    "var r = v.Select(x => x * 3);",
+                    "Console.WriteLine(r.Count);"
+                ],
+                "bug": 3,
+                "fix": "Console.WriteLine(r.Count());",
+                "explanation": "O resultado do LINQ usa o método Count()."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que v.All(x => x > 0) devolve para [2, 0, 5]?",
+                "options": ["False", "True", "2", "7"],
+                "explanation": "All exige que todos atendam, e 0 não é maior que 0."
+            }
+        ]
+    }
+]

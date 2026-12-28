@@ -1,0 +1,326 @@
+[
+    {
+        "id": "listas-1",
+        "intro": "Mostre partes diferentes da tela de acordo com os dados.",
+        "theory": [
+            {
+                "title": "if antes do return",
+                "text": "Você pode devolver JSX diferente. Devolver null não mostra nada.",
+                "code": "function Saudacao({ logado }) {\n  if (!logado) {\n    return <p>Faça login</p>;\n  }\n  return <p>Bem-vindo</p>;\n}"
+            },
+            {
+                "title": "Operador ternário",
+                "text": "Dentro do JSX, use condição ? a : b para escolher entre dois trechos.",
+                "code": "<p>{online ? \"Disponível\" : \"Ausente\"}</p>"
+            },
+            {
+                "title": "Operador &&",
+                "text": "Para mostrar algo ou nada, use &&. Cuidado: se o lado esquerdo for 0, o número 0 aparece na tela.",
+                "code": "{total > 0 && <p>{total} itens</p>}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece se logado for false?",
+                "code": "<button>{logado ? \"Sair\" : \"Entrar\"}</button>",
+                "options": ["Entrar", "Sair", "false", "Nada"],
+                "explanation": "O ternário escolhe o segundo valor."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece se total for 0?",
+                "code": "{total && <p>Itens</p>}",
+                "options": ["0", "Nada", "O parágrafo Itens", "false"],
+                "explanation": "O && devolve o 0, e o React mostra números."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para mostrar o aviso só quando houver erro:",
+                "template": "<div>\n  {erro ___ <p>{erro}</p>}\n</div>",
+                "blanks": ["&&"],
+                "extra": ["||", "??"],
+                "explanation": "Se erro for vazio ou nulo, o parágrafo não aparece."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Como um componente não mostra nada?",
+                "options": [
+                    "return null;",
+                    "return 0;",
+                    "return \"null\";",
+                    "return {};"
+                ],
+                "explanation": "null é ignorado pelo React."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "function Nota({ n }) {",
+                    "  return (",
+                    "    <p>{if (n >= 7) \"Aprovado\"}</p>",
+                    "  );",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "    <p>{n >= 7 ? \"Aprovado\" : \"Reprovado\"}</p>",
+                "explanation": "if não é uma expressão; dentro das chaves use o ternário."
+            }
+        ]
+    },
+    {
+        "id": "listas-2",
+        "intro": "Use map para transformar um array em elementos.",
+        "theory": [
+            {
+                "title": "De dados para elementos",
+                "text": "map devolve um novo array, e o React mostra cada elemento dele.",
+                "code": "const frutas = [\"Uva\", \"Kiwi\"];\nreturn (\n  <ul>\n    {frutas.map((f) => <li key={f}>{f}</li>)}\n  </ul>\n);"
+            },
+            {
+                "title": "Objetos",
+                "text": "Cada item pode ser um objeto. Mostre as propriedades, não o objeto inteiro, que causaria erro.",
+                "code": "{alunos.map((a) => (\n  <li key={a.id}>{a.nome}: {a.nota}</li>\n))}"
+            },
+            {
+                "title": "Filtrando",
+                "text": "Encadeie filter antes do map para mostrar só parte dos itens.",
+                "code": "{alunos\n  .filter((a) => a.nota >= 7)\n  .map((a) => <li key={a.id}>{a.nome}</li>)}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete a lista:",
+                "template": "<ul>\n  {nomes.___((n) => <li ___={n}>{n}</li>)}\n</ul>",
+                "blanks": ["map", "key"],
+                "extra": ["forEach", "id"],
+                "explanation": "map devolve os elementos e key identifica cada um."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Por que forEach não serve para desenhar a lista?",
+                "options": [
+                    "Ele não devolve um novo array",
+                    "Ele não percorre o array",
+                    "Ele só funciona com números",
+                    "Ele apaga o array"
+                ],
+                "explanation": "forEach devolve undefined."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "<ul>",
+                    "  {pessoas.map((p) => {",
+                    "    <li key={p.id}>{p.nome}</li>;",
+                    "  })}",
+                    "</ul>"
+                ],
+                "bug": 3,
+                "fix": "    return <li key={p.id}>{p.nome}</li>;",
+                "explanation": "Com chaves no corpo da arrow function, é preciso usar return."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o trecho que lista só os ativos.",
+                "items": [
+                    "{usuarios",
+                    ".filter((u) => u.ativo)",
+                    ".map((u) => <li key={u.id}>{u.nome}</li>)}"
+                ],
+                "explanation": "Primeiro filtra e depois transforma em elementos."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quantos li são criados com [3, 8, 10].filter((n) => n > 5).map(...)?",
+                "options": ["2", "3", "1", "0"],
+                "explanation": "Passam no filtro apenas 8 e 10."
+            }
+        ]
+    },
+    {
+        "id": "listas-3",
+        "intro": "A key ajuda o React a saber qual item é qual quando a lista muda.",
+        "theory": [
+            {
+                "title": "Para que serve",
+                "text": "Com keys estáveis, o React reconhece itens movidos, novos e removidos, sem confundir o estado de um com o de outro."
+            },
+            {
+                "title": "Boas keys",
+                "text": "Use um identificador que venha dos dados e seja único entre os irmãos.",
+                "code": "{produtos.map((p) => (\n  <Produto key={p.id} nome={p.nome} />\n))}"
+            },
+            {
+                "title": "O que evitar",
+                "text": "Math.random() cria uma key nova a cada desenho e recria tudo. O índice do array causa problemas se a lista for reordenada ou filtrada."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a melhor key?",
+                "options": [
+                    "item.id",
+                    "Math.random()",
+                    "O índice, numa lista reordenável",
+                    "Date.now()"
+                ],
+                "explanation": "O id é único e não muda."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Onde a key deve ficar?",
+                "options": [
+                    "No elemento mais externo devolvido pelo map",
+                    "Só no elemento mais interno",
+                    "Na tag ul",
+                    "Dentro do componente filho"
+                ],
+                "explanation": "É ali que o React compara os irmãos."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "{tarefas.map((t) => (",
+                    "  <li key={Math.random()}>",
+                    "    {t.titulo}",
+                    "  </li>",
+                    "))}"
+                ],
+                "bug": 2,
+                "fix": "  <li key={t.id}>",
+                "explanation": "A key precisa ser a mesma em todos os desenhos."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O componente filho consegue ler props.key?",
+                "options": [
+                    "Não, key é usada só pelo React",
+                    "Sim, sempre",
+                    "Só se for um número",
+                    "Só em listas com mais de um item"
+                ],
+                "explanation": "Se o filho precisa do id, passe também em outra prop."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada escolha de key à consequência.",
+                "pairs": [
+                    {
+                        "left": "id do banco",
+                        "right": "Itens identificados corretamente"
+                    },
+                    {
+                        "left": "Índice",
+                        "right": "Confusão ao reordenar"
+                    },
+                    {
+                        "left": "Math.random()",
+                        "right": "Itens recriados a cada desenho"
+                    },
+                    {
+                        "left": "Sem key",
+                        "right": "Aviso no console"
+                    }
+                ],
+                "explanation": "Keys estáveis evitam erros difíceis de achar."
+            }
+        ]
+    },
+    {
+        "id": "listas-desafio",
+        "intro": "Desafio: condições, listas e keys.",
+        "theory": [
+            {
+                "title": "Revisão: condições",
+                "text": "Use if, ternário ou && conforme o caso."
+            },
+            {
+                "title": "Revisão: listas",
+                "text": "filter escolhe e map transforma."
+            },
+            {
+                "title": "Revisão: keys",
+                "text": "Cada item precisa de uma key estável e única.",
+                "code": "{tarefas.length === 0 ? (\n  <p>Nada por fazer</p>\n) : (\n  <ul>\n    {tarefas.map((t) => <li key={t.id}>{t.nome}</li>)}\n  </ul>\n)}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "tarefas é um array vazio. O que aparece?",
+                "code": "{tarefas.length === 0 ? <p>Nada por fazer</p> : <Lista />}",
+                "options": [
+                    "Nada por fazer",
+                    "Uma lista com um item vazio",
+                    "0",
+                    "Um erro"
+                ],
+                "explanation": "O tamanho é 0, então a condição é verdadeira."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "{itens.___((i) => i.feito).___((i) => (\n  <li key={i.id}>{i.nome}</li>\n))}",
+                "blanks": ["filter", "map"],
+                "extra": ["find", "forEach"],
+                "explanation": "filter mantém os feitos e map cria os li."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "function Lista({ nomes }) {",
+                    "  return (",
+                    "    <ul>",
+                    "      {nomes.length && <li>Há nomes</li>}",
+                    "    </ul>",
+                    "  );",
+                    "}"
+                ],
+                "bug": 4,
+                "fix": "      {nomes.length > 0 && <li>Há nomes</li>}",
+                "explanation": "Com lista vazia, o 0 apareceria na tela."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o componente.",
+                "items": [
+                    "function Menu({ itens }) {",
+                    "if (itens.length === 0) return null;",
+                    "return <ul>{itens.map((i) => <li key={i}>{i}</li>)}</ul>;",
+                    "}"
+                ],
+                "explanation": "O retorno antecipado vem antes do retorno principal."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue a necessidade ao recurso.",
+                "pairs": [
+                    {
+                        "left": "Escolher entre dois textos",
+                        "right": "Ternário"
+                    },
+                    {
+                        "left": "Mostrar algo ou nada",
+                        "right": "&&"
+                    },
+                    {
+                        "left": "Criar elementos de um array",
+                        "right": "map"
+                    },
+                    {
+                        "left": "Esconder alguns itens",
+                        "right": "filter"
+                    }
+                ],
+                "explanation": "Cada recurso resolve um caso."
+            }
+        ]
+    }
+]

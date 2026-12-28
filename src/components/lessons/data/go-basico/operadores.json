@@ -1,0 +1,272 @@
+[
+    {
+        "id": "operadores-1",
+        "intro": "Go faz contas com os operadores que você já conhece, e mais o resto da divisão.",
+        "theory": [
+            {
+                "title": "Operadores básicos",
+                "text": "Use + para somar, - para subtrair, * para multiplicar e / para dividir. Parênteses definem o que vem primeiro.",
+                "code": "fmt.Println(2 + 3*4)\nfmt.Println((2 + 3) * 4)",
+                "output": "14\n20"
+            },
+            {
+                "title": "Divisão de inteiros",
+                "text": "Quando os dois números são inteiros, o resultado também é inteiro. O operador % devolve o resto.",
+                "code": "fmt.Println(17/5, 17%5)",
+                "output": "3 2"
+            },
+            {
+                "title": "Atalhos",
+                "text": "x += 5 é o mesmo que x = x + 5. Já x++ soma 1 e x-- subtrai 1.",
+                "code": "x := 10\nx += 5\nx++\nfmt.Println(x)",
+                "output": "16"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é o resultado?",
+                "code": "fmt.Println(7 / 2)",
+                "options": ["3", "3.5", "4", "1"],
+                "explanation": "7 e 2 são inteiros, então a parte decimal é descartada."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "fmt.Println(10 % 3)",
+                "options": ["1", "3", "0", "3.33"],
+                "explanation": "10 dividido por 3 dá 3 e sobra 1."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para saber se sobra algo ao dividir n por 2:",
+                "template": "resto := n ___ 2",
+                "blanks": ["%"],
+                "extra": ["/", "*"],
+                "explanation": "O operador % dá o resto da divisão."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para o resultado ser 12.",
+                "items": ["x := 4", "x *= 2", "x += 4", "fmt.Println(x)"],
+                "explanation": "4 vezes 2 é 8, e 8 mais 4 é 12. Na outra ordem daria 16."
+            }
+        ]
+    },
+    {
+        "id": "operadores-2",
+        "intro": "Comparações respondem verdadeiro ou falso. Os operadores lógicos combinam essas respostas.",
+        "theory": [
+            {
+                "title": "Comparando",
+                "text": "== é igual, != é diferente, além de <, >, <= e >=. O resultado é um bool.",
+                "code": "fmt.Println(5 > 3, 5 == 3, 5 != 3)",
+                "output": "true false true"
+            },
+            {
+                "title": "E, ou e não",
+                "text": "&& só é verdadeiro se os dois lados forem. || basta um. ! inverte o valor.",
+                "code": "temIngresso := true\ntemIdade := false\nfmt.Println(temIngresso && temIdade)\nfmt.Println(temIngresso || temIdade)",
+                "output": "false\ntrue"
+            },
+            {
+                "title": "Atenção ao sinal",
+                "text": "Um só = guarda um valor. Dois == comparam. Trocar um pelo outro é um erro muito comum.",
+                "code": "idade := 18\nfmt.Println(idade == 18)",
+                "output": "true"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue o operador ao significado.",
+                "pairs": [
+                    {
+                        "left": "==",
+                        "right": "Igual"
+                    },
+                    {
+                        "left": "!=",
+                        "right": "Diferente"
+                    },
+                    {
+                        "left": "&&",
+                        "right": "E"
+                    },
+                    {
+                        "left": "||",
+                        "right": "Ou"
+                    }
+                ],
+                "explanation": "São os operadores usados para tomar decisões."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "n := 8\nfmt.Println(n > 0 && n >= 10)",
+                "options": ["false", "true", "8", "Erro de compilação"],
+                "explanation": "8 >= 10 é falso, e o E exige os dois lados verdadeiros."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para ser verdadeiro quando NÃO está chovendo:",
+                "template": "podeSair := ___chovendo",
+                "blanks": ["!"],
+                "extra": ["&", "-"],
+                "explanation": "O ! inverte um valor lógico."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A linha deve comparar a senha. Ache o erro.",
+                "lines": [
+                    "senha := 1234",
+                    "correta := senha = 1234",
+                    "fmt.Println(correta)"
+                ],
+                "bug": 2,
+                "fix": "correta := senha == 1234",
+                "explanation": "Para comparar usa-se ==."
+            }
+        ]
+    },
+    {
+        "id": "operadores-3",
+        "intro": "Textos podem ser unidos, medidos e montados com formatação.",
+        "theory": [
+            {
+                "title": "Juntando textos",
+                "text": "O operador + une duas strings.",
+                "code": "nome := \"Caio\"\nfmt.Println(\"Oi, \" + nome)",
+                "output": "Oi, Caio"
+            },
+            {
+                "title": "Printf",
+                "text": "O Printf usa marcadores: %s para texto, %d para inteiro, %.2f para decimal com 2 casas. O \\n pula a linha.",
+                "code": "fmt.Printf(\"%s tem %d anos\\n\", \"Nina\", 9)",
+                "output": "Nina tem 9 anos"
+            },
+            {
+                "title": "Tamanho de um texto",
+                "text": "len devolve a quantidade de bytes. Letras sem acento ocupam 1 byte, já as acentuadas ocupam mais de um.",
+                "code": "fmt.Println(len(\"casa\"))",
+                "output": "4"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue o marcador ao que ele mostra.",
+                "pairs": [
+                    {
+                        "left": "%s",
+                        "right": "Texto"
+                    },
+                    {
+                        "left": "%d",
+                        "right": "Número inteiro"
+                    },
+                    {
+                        "left": "%.2f",
+                        "right": "Decimal com 2 casas"
+                    },
+                    {
+                        "left": "%t",
+                        "right": "Verdadeiro ou falso"
+                    }
+                ],
+                "explanation": "Cada marcador combina com um tipo de valor."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "fmt.Printf(\"R$ %.2f\\n\", 5.5)",
+                "options": ["R$ 5.50", "R$ 5.5", "R$ 5", "R$ %.2f"],
+                "explanation": "%.2f sempre mostra duas casas decimais."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete os marcadores:",
+                "template": "fmt.Printf(\"___: ___ pontos\\n\", \"Leo\", 90)",
+                "blanks": ["%s", "%d"],
+                "extra": ["%t", "%.2f"],
+                "explanation": "%s recebe o nome e %d o inteiro."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "a := \"5\"\nfmt.Println(a + a)",
+                "options": ["55", "10", "5 5", "Erro de compilação"],
+                "explanation": "Entre textos, o + une os dois."
+            }
+        ]
+    },
+    {
+        "id": "operadores-desafio",
+        "intro": "Misture contas, comparações e textos.",
+        "theory": [
+            {
+                "title": "Precedência",
+                "text": "Multiplicação, divisão e resto vêm antes de soma e subtração. Na dúvida, use parênteses.",
+                "code": "fmt.Println(10 - 2*3)",
+                "output": "4"
+            },
+            {
+                "title": "Média correta",
+                "text": "Para uma média com decimais, converta antes de dividir.",
+                "code": "soma := 15\nfmt.Println(float64(soma) / 2)",
+                "output": "7.5"
+            },
+            {
+                "title": "Sprintf",
+                "text": "O Sprintf formata como o Printf, mas devolve o texto em vez de mostrar.",
+                "code": "msg := fmt.Sprintf(\"Nível %d\", 3)\nfmt.Println(msg)",
+                "output": "Nível 3"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "t := 5\nfmt.Println(float64(t) / 2)",
+                "options": ["2.5", "2", "3", "5"],
+                "explanation": "A conversão acontece antes da divisão."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual expressão diz se n é par?",
+                "options": ["n%2 == 0", "n/2 == 0", "n%2 == 1", "n*2 == 0"],
+                "explanation": "Um número par tem resto zero na divisão por 2."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para guardar o texto formatado:",
+                "template": "placar := fmt.___(\"%d a %d\", 2, 1)",
+                "blanks": ["Sprintf"],
+                "extra": ["Printf", "Println"],
+                "explanation": "Sprintf devolve a string."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A média deveria ser 7.5. Ache o erro.",
+                "lines": [
+                    "a, b := 7, 8",
+                    "media := (a + b) / 2",
+                    "fmt.Println(media)"
+                ],
+                "bug": 2,
+                "fix": "media := float64(a+b) / 2",
+                "explanation": "Com inteiros, a divisão descarta o .5."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para mostrar Total: 30.",
+                "items": [
+                    "preco := 10",
+                    "total := preco * 3",
+                    "fmt.Println(\"Total:\", total)"
+                ],
+                "explanation": "Cada valor precisa existir antes de ser usado."
+            }
+        ]
+    }
+]

@@ -1,0 +1,307 @@
+[
+    {
+        "id": "decisoes-1",
+        "intro": "Com if, um trecho só é executado quando uma condição é verdadeira.",
+        "theory": [
+            {
+                "title": "Comparações",
+                "text": "==, !=, >, <, >= e <= comparam valores e devolvem true ou false. Um = atribui; dois == comparam.",
+                "code": "Console.WriteLine(5 > 3);\nConsole.WriteLine(2 == 4);",
+                "output": "True\nFalse"
+            },
+            {
+                "title": "if",
+                "text": "A condição vai entre parênteses e o bloco entre chaves.",
+                "code": "int idade = 20;\nif (idade >= 18)\n{\n    Console.WriteLine(\"Adulto\");\n}",
+                "output": "Adulto"
+            },
+            {
+                "title": "else",
+                "text": "O else é executado quando a condição do if é falsa.",
+                "code": "int nota = 4;\nif (nota >= 6)\n{\n    Console.WriteLine(\"Passou\");\n}\nelse\n{\n    Console.WriteLine(\"Recuperação\");\n}",
+                "output": "Recuperação"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada operador ao significado.",
+                "pairs": [
+                    {
+                        "left": "==",
+                        "right": "É igual a"
+                    },
+                    {
+                        "left": "!=",
+                        "right": "É diferente de"
+                    },
+                    {
+                        "left": ">=",
+                        "right": "É maior ou igual a"
+                    },
+                    {
+                        "left": "<",
+                        "right": "É menor que"
+                    }
+                ],
+                "explanation": "Os operadores de comparação devolvem true ou false."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece?",
+                "code": "int temp = 30;\nif (temp < 15)\n{\n    Console.WriteLine(\"Frio\");\n}\nConsole.WriteLine(\"Fim\");",
+                "options": ["Fim", "Frio\nFim", "Frio", "Nada"],
+                "explanation": "A condição é falsa, mas a linha depois do bloco sempre roda."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a decisão:",
+                "template": "___ (saldo > 0)\n{\n    Console.WriteLine(\"Positivo\");\n}\n___\n{\n    Console.WriteLine(\"Zerado ou negativo\");\n}",
+                "blanks": ["if", "else"],
+                "extra": ["for", "then"],
+                "explanation": "if testa a condição e else cobre o caso contrário."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "int senha = 123;",
+                    "if (senha = 123)",
+                    "{",
+                    "    Console.WriteLine(\"Ok\");",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "if (senha == 123)",
+                "explanation": "Para comparar, use ==."
+            }
+        ]
+    },
+    {
+        "id": "decisoes-2",
+        "intro": "Dá para testar várias situações e combinar condições.",
+        "theory": [
+            {
+                "title": "else if",
+                "text": "As condições são testadas em ordem e só o primeiro bloco verdadeiro é executado.",
+                "code": "int n = 0;\nif (n > 0) Console.WriteLine(\"Positivo\");\nelse if (n < 0) Console.WriteLine(\"Negativo\");\nelse Console.WriteLine(\"Zero\");",
+                "output": "Zero"
+            },
+            {
+                "title": "E, OU e NÃO",
+                "text": "&& exige as duas condições, || aceita qualquer uma e ! inverte o valor.",
+                "code": "bool temCafe = true;\nbool temLeite = false;\nConsole.WriteLine(temCafe && temLeite);\nConsole.WriteLine(temCafe || temLeite);\nConsole.WriteLine(!temLeite);",
+                "output": "False\nTrue\nTrue"
+            },
+            {
+                "title": "Intervalos",
+                "text": "Para saber se um número está entre dois valores, faça duas comparações com &&.",
+                "code": "bool valido = nota >= 0 && nota <= 10;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada expressão ao valor.",
+                "pairs": [
+                    {
+                        "left": "true && false",
+                        "right": "false, pois falta uma"
+                    },
+                    {
+                        "left": "true || false",
+                        "right": "true, pois uma basta"
+                    },
+                    {
+                        "left": "!true",
+                        "right": "false, pois inverte"
+                    },
+                    {
+                        "left": "!false && true",
+                        "right": "true, pois as duas valem"
+                    }
+                ],
+                "explanation": "&& precisa de tudo, || de uma parte e ! inverte."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual texto aparece?",
+                "code": "int p = 75;\nif (p >= 90) Console.WriteLine(\"A\");\nelse if (p >= 70) Console.WriteLine(\"B\");\nelse if (p >= 50) Console.WriteLine(\"C\");",
+                "options": ["B", "C", "A", "B e C"],
+                "explanation": "Só o primeiro bloco verdadeiro roda."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete: entra quem tem 18 anos ou mais e tem ingresso.",
+                "template": "bool entra = idade ___ 18 ___ temIngresso;",
+                "blanks": [">=", "&&"],
+                "extra": ["||", "<"],
+                "explanation": "As duas exigências precisam ser verdadeiras."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual condição é verdadeira só para números de 1 a 5?",
+                "options": [
+                    "n >= 1 && n <= 5",
+                    "n >= 1 || n <= 5",
+                    "n > 1 && n < 5",
+                    "n <= 1 && n >= 5"
+                ],
+                "explanation": "Os limites entram na faixa e as duas comparações precisam valer."
+            }
+        ]
+    },
+    {
+        "id": "decisoes-3",
+        "intro": "Quando um mesmo valor tem várias opções, o switch deixa o código organizado.",
+        "theory": [
+            {
+                "title": "case",
+                "text": "O switch compara o valor com cada case. O break encerra o caso.",
+                "code": "int dia = 2;\nswitch (dia)\n{\n    case 1:\n        Console.WriteLine(\"Domingo\");\n        break;\n    case 2:\n        Console.WriteLine(\"Segunda\");\n        break;\n}",
+                "output": "Segunda"
+            },
+            {
+                "title": "default",
+                "text": "O default roda quando nenhum case combina.",
+                "code": "switch (cor)\n{\n    case \"azul\":\n        Console.WriteLine(\"Frio\");\n        break;\n    default:\n        Console.WriteLine(\"Outra cor\");\n        break;\n}"
+            },
+            {
+                "title": "Casos juntos",
+                "text": "Vários case seguidos, sem código entre eles, compartilham o mesmo bloco.",
+                "code": "case 6:\ncase 7:\n    Console.WriteLine(\"Fim de semana\");\n    break;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece?",
+                "code": "int n = 9;\nswitch (n)\n{\n    case 1: Console.WriteLine(\"Um\"); break;\n    case 2: Console.WriteLine(\"Dois\"); break;\n    default: Console.WriteLine(\"Outro\"); break;\n}",
+                "options": ["Outro", "Um", "Dois", "Nada"],
+                "explanation": "Nenhum case é igual a 9, então vale o default."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o switch:",
+                "template": "switch (opcao)\n{\n    ___ 1:\n        Console.WriteLine(\"Jogar\");\n        ___;\n    ___:\n        Console.WriteLine(\"Sair\");\n        break;\n}",
+                "blanks": ["case", "break", "default"],
+                "extra": ["else", "if"],
+                "explanation": "case define a opção, break encerra e default cobre o resto."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene as linhas do switch de uma única opção.",
+                "items": [
+                    "switch (letra)",
+                    "{",
+                    "    case 'a':",
+                    "        Console.WriteLine(\"Vogal\");",
+                    "        break;",
+                    "}"
+                ],
+                "explanation": "Primeiro o switch, depois o case, o código e o break."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "switch (nivel)",
+                    "{",
+                    "    case 1",
+                    "        Console.WriteLine(\"Fácil\");",
+                    "        break;",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "    case 1:",
+                "explanation": "Todo case termina com dois-pontos."
+            }
+        ]
+    },
+    {
+        "id": "decisoes-desafio",
+        "intro": "Desafio: decida o que o programa deve fazer.",
+        "theory": [
+            {
+                "title": "Revisão: comparações",
+                "text": "== compara e != testa diferença."
+            },
+            {
+                "title": "Revisão: lógica",
+                "text": "&& exige tudo, || aceita uma e ! inverte."
+            },
+            {
+                "title": "Revisão: estruturas",
+                "text": "if, else if e else testam condições; switch escolhe por valor.",
+                "code": "int x = 10;\nif (x % 2 == 0) Console.WriteLine(\"Par\");",
+                "output": "Par"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete o teste de número ímpar:",
+                "template": "if (n ___ 2 ___ 0)",
+                "blanks": ["%", "!="],
+                "extra": ["/", "="],
+                "explanation": "O resto da divisão por 2 é diferente de zero nos ímpares."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece?",
+                "code": "int idade = 8;\nif (idade < 6) Console.WriteLine(\"Grátis\");\nelse if (idade < 12) Console.WriteLine(\"Meia\");\nelse Console.WriteLine(\"Inteira\");",
+                "options": ["Meia", "Inteira", "Grátis", "Meia\nInteira"],
+                "explanation": "8 não é menor que 6, mas é menor que 12."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "bool chove = false;",
+                    "if (!chove)",
+                    "{",
+                    "    Console.WriteLine(\"Passeio\");",
+                    "}",
+                    "else (chove)"
+                ],
+                "bug": 6,
+                "fix": "else",
+                "explanation": "O else não recebe condição."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quando (admin || dono) é falso?",
+                "options": [
+                    "Quando os dois são falsos",
+                    "Quando só admin é falso",
+                    "Quando só dono é falso",
+                    "Quando os dois são verdadeiros"
+                ],
+                "explanation": "O || só é falso se nenhum lado for verdadeiro."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada palavra ao seu papel.",
+                "pairs": [
+                    {
+                        "left": "if",
+                        "right": "Testa uma condição"
+                    },
+                    {
+                        "left": "else",
+                        "right": "Cobre o caso contrário do if"
+                    },
+                    {
+                        "left": "switch",
+                        "right": "Escolhe entre valores"
+                    },
+                    {
+                        "left": "default",
+                        "right": "Caso sem correspondência no switch"
+                    }
+                ],
+                "explanation": "Cada palavra controla um caminho do programa."
+            }
+        ]
+    }
+]

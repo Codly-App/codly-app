@@ -1,0 +1,282 @@
+[
+    {
+        "id": "unioes-1",
+        "intro": "Uma união diz que um valor pode ser de um tipo ou de outro.",
+        "theory": [
+            {
+                "title": "O operador |",
+                "text": "string | number aceita textos ou números.",
+                "code": "let codigo: string | number = 10;\ncodigo = \"A10\";\nconsole.log(codigo);",
+                "output": "A10"
+            },
+            {
+                "title": "Só o que é comum",
+                "text": "Antes de refinar, você só pode usar o que existe em todos os tipos da união.",
+                "code": "function mostrar(v: string | number) {\n    console.log(v.toString());\n}\nmostrar(5);",
+                "output": "5"
+            },
+            {
+                "title": "Arrays de união",
+                "text": "Os parênteses fazem diferença: (string | number)[] é uma lista que mistura os dois.",
+                "code": "const dados: (string | number)[] = [1, \"dois\", 3];\nconsole.log(dados.length);",
+                "output": "3"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual tipo aceita texto ou verdadeiro/falso?",
+                "options": [
+                    "string | boolean",
+                    "string & boolean",
+                    "string, boolean",
+                    "[string | boolean]"
+                ],
+                "explanation": "A barra vertical cria a união."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "function f(v: string | number) {",
+                    "    console.log(v);",
+                    "    console.log(v.toUpperCase());",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "    console.log(v.toString());",
+                "explanation": "toUpperCase não existe em number."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete: uma lista que mistura textos e números.",
+                "template": "const itens: ___string ___ number___ = [];",
+                "blanks": ["(", "|", ")[]"],
+                "extra": ["&", "{"],
+                "explanation": "Os parênteses agrupam a união antes dos colchetes."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que significa o tipo string | number[]?",
+                "options": [
+                    "Uma string ou uma lista de números",
+                    "Uma lista de strings e números",
+                    "Uma string e uma lista juntas",
+                    "Uma lista de strings ou um número"
+                ],
+                "explanation": "Sem parênteses, [] se aplica só a number."
+            }
+        ]
+    },
+    {
+        "id": "unioes-2",
+        "intro": "Um tipo literal aceita apenas um valor específico.",
+        "theory": [
+            {
+                "title": "Valores como tipos",
+                "text": "Combinando literais em uma união, você limita as opções possíveis.",
+                "code": "type Direcao = \"esquerda\" | \"direita\";\nconst d: Direcao = \"esquerda\";"
+            },
+            {
+                "title": "Autocompletar e erros",
+                "text": "O editor sugere as opções e aponta valores fora da lista, como erros de digitação.",
+                "code": "type Status = \"aberto\" | \"fechado\";\nfunction mudar(s: Status) {\n    console.log(s);\n}\nmudar(\"aberto\");",
+                "output": "aberto"
+            },
+            {
+                "title": "let e const",
+                "text": "Com const, o tipo inferido é o próprio literal. Com let, é o tipo geral.",
+                "code": "const a = \"sim\"; // tipo \"sim\"\nlet b = \"sim\"; // tipo string"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "type Tamanho = \"P\" | \"M\" | \"G\";",
+                    "const a: Tamanho = \"P\";",
+                    "const b: Tamanho = \"GG\";"
+                ],
+                "bug": 3,
+                "fix": "const b: Tamanho = \"G\";",
+                "explanation": "GG não está entre os literais permitidos."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o tipo do dado de seis lados:",
+                "template": "type Dado = 1 ___ 2 ___ 3 ___ 4 ___ 5 ___ 6;",
+                "blanks": ["|", "|", "|", "|", "|"],
+                "extra": ["&", ","],
+                "explanation": "Cada valor é um literal, unido com |."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o tipo inferido de modo?",
+                "code": "const modo = \"escuro\";",
+                "options": ["\"escuro\"", "string", "any", "boolean"],
+                "explanation": "Uma const com texto recebe o tipo literal."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual a vantagem de usar \"baixa\" | \"alta\" no lugar de string?",
+                "options": [
+                    "Só os valores previstos são aceitos",
+                    "O programa roda mais rápido",
+                    "O valor não pode mais ser lido",
+                    "Os textos viram números"
+                ],
+                "explanation": "O compilador rejeita qualquer outro texto."
+            }
+        ]
+    },
+    {
+        "id": "unioes-3",
+        "intro": "Refinar (narrowing) é testar o valor para o TypeScript saber qual é o tipo ali dentro.",
+        "theory": [
+            {
+                "title": "typeof",
+                "text": "Dentro do if, o tipo fica específico.",
+                "code": "function formatar(v: string | number): string {\n    if (typeof v === \"number\") {\n        return v.toFixed(2);\n    }\n    return v.toUpperCase();\n}\nconsole.log(formatar(3));",
+                "output": "3.00"
+            },
+            {
+                "title": "in e instanceof",
+                "text": "in testa se o objeto tem uma propriedade. instanceof testa se foi criado por uma classe.",
+                "code": "type Gato = { miar: () => string };\ntype Cao = { latir: () => string };\nfunction som(a: Gato | Cao) {\n    return \"miar\" in a ? a.miar() : a.latir();\n}"
+            },
+            {
+                "title": "Arrays e null",
+                "text": "Array.isArray identifica listas, e comparar com null remove o null do tipo.",
+                "code": "function tamanho(v: string[] | null): number {\n    if (v === null) return 0;\n    return v.length;\n}\nconsole.log(tamanho(null));",
+                "output": "0"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada teste ao que ele verifica.",
+                "pairs": [
+                    {
+                        "left": "typeof x",
+                        "right": "Tipo primitivo"
+                    },
+                    {
+                        "left": "x instanceof Date",
+                        "right": "Se foi criado pela classe"
+                    },
+                    {
+                        "left": "\"nome\" in x",
+                        "right": "Se há a propriedade"
+                    },
+                    {
+                        "left": "Array.isArray(x)",
+                        "right": "Se é uma lista"
+                    }
+                ],
+                "explanation": "Cada teste serve a um tipo de valor."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o refinamento:",
+                "template": "function dobro(v: string | number) {\n    if (___ v === \"___\") {\n        return v * 2;\n    }\n    return v.repeat(2);\n}",
+                "blanks": ["typeof", "number"],
+                "extra": ["instanceof", "string"],
+                "explanation": "Dentro do if, v é number e pode ser multiplicado."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o tipo de v na linha marcada?",
+                "code": "function f(v: string | null) {\n    if (v === null) return;\n    v; // aqui\n}",
+                "options": ["string", "string | null", "null", "unknown"],
+                "explanation": "O return anterior já eliminou o caso null."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a função que trata texto e número.",
+                "items": [
+                    "function info(v: string | number) {",
+                    "    if (typeof v === \"string\") {",
+                    "        return v.length;",
+                    "    }",
+                    "    return Math.round(v);",
+                    "}"
+                ],
+                "explanation": "Depois do if, só resta o número."
+            }
+        ]
+    },
+    {
+        "id": "unioes-desafio",
+        "intro": "Desafio: uniões, literais e refinamento.",
+        "theory": [
+            {
+                "title": "Revisão: união",
+                "text": "A | B aceita qualquer um dos dois."
+            },
+            {
+                "title": "Revisão: literais",
+                "text": "Valores exatos podem ser tipos."
+            },
+            {
+                "title": "Revisão: refinamento",
+                "text": "typeof, in, instanceof e comparações estreitam o tipo."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "function f(v: string | number) {\n    return typeof v === \"string\" ? v.length : v * 2;\n}\nconsole.log(f(\"a7\"));",
+                "options": ["2", "14", "7", "a7a7"],
+                "explanation": "v é um texto, então roda o ramo com length."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "function f(v: number | null) {",
+                    "    if (v !== null) {",
+                    "        return v.toFixed(1);",
+                    "    }",
+                    "    return v.toFixed(1);",
+                    "}"
+                ],
+                "bug": 5,
+                "fix": "    return \"vazio\";",
+                "explanation": "Depois do if, v só pode ser null."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o tipo e o teste:",
+                "template": "type Forma = \"circulo\" ___ \"quadrado\";\nfunction lados(f: Forma) {\n    return f ___ \"quadrado\" ? 4 : 0;\n}",
+                "blanks": ["|", "==="],
+                "extra": ["&", "="],
+                "explanation": "A união lista as formas e === compara."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Por que typeof não distingue um array de um objeto comum?",
+                "options": [
+                    "Os dois retornam \"object\"",
+                    "Arrays retornam \"array\"",
+                    "typeof não funciona com listas",
+                    "Os dois retornam \"undefined\""
+                ],
+                "explanation": "Para listas, use Array.isArray."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a função que devolve um rótulo para cada status.",
+                "items": [
+                    "type S = \"on\" | \"off\";",
+                    "function rotulo(s: S): string {",
+                    "    if (s === \"on\") return \"Ligado\";",
+                    "    return \"Desligado\";",
+                    "}"
+                ],
+                "explanation": "O tipo vem antes da função que o usa."
+            }
+        ]
+    }
+]

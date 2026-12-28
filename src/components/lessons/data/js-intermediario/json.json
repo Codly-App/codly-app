@@ -1,0 +1,302 @@
+[
+    {
+        "id": "json-1",
+        "intro": "JSON é um formato de texto para guardar e enviar dados. JSON.stringify converte um valor para esse texto.",
+        "theory": [
+            {
+                "title": "Objeto em texto",
+                "text": "As chaves ganham aspas duplas.",
+                "code": "console.log(JSON.stringify({ nome: \"Ana\", idade: 20 }));",
+                "output": "{\"nome\":\"Ana\",\"idade\":20}"
+            },
+            {
+                "title": "Listas",
+                "text": "Arrays também viram texto.",
+                "code": "console.log(JSON.stringify([1, \"a\", true]));",
+                "output": "[1,\"a\",true]"
+            },
+            {
+                "title": "O que fica de fora",
+                "text": "Funções e undefined são omitidos de objetos.",
+                "code": "console.log(JSON.stringify({ a: 1, b: undefined, c() {} }));",
+                "output": "{\"a\":1}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que JSON.stringify devolve?",
+                "options": ["Um texto", "Um objeto", "Uma lista", "Um número"],
+                "explanation": "O resultado é sempre uma string."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "console.log(JSON.stringify({ x: 1 }));",
+                "options": ["{\"x\":1}", "{x:1}", "{x: 1}", "x=1"],
+                "explanation": "Em JSON as chaves têm aspas."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "const texto = ___.___(usuario);",
+                "blanks": ["JSON", "stringify"],
+                "extra": ["Object", "parse"],
+                "explanation": "JSON.stringify gera o texto."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Deveria mostrar o objeto como texto JSON. Qual linha está errada?",
+                "lines": ["const u = { id: 1 };", "console.log(String(u));"],
+                "bug": 2,
+                "fix": "console.log(JSON.stringify(u));",
+                "explanation": "String(objeto) mostra [object Object]."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Crie o objeto produto com nome \"Caneta\" e preco 3, nessa ordem, e mostre o JSON dele.",
+                "starter": "",
+                "solution": "const produto = { nome: \"Caneta\", preco: 3 };\nconsole.log(JSON.stringify(produto));",
+                "hint": "Use JSON.stringify.",
+                "explanation": "A ordem das chaves é mantida."
+            }
+        ]
+    },
+    {
+        "id": "json-2",
+        "intro": "JSON.parse faz o caminho de volta: transforma o texto em valor.",
+        "theory": [
+            {
+                "title": "Texto em objeto",
+                "text": "Depois de converter, acesse as propriedades.",
+                "code": "const u = JSON.parse('{\"nome\":\"Bia\"}');\nconsole.log(u.nome);",
+                "output": "Bia"
+            },
+            {
+                "title": "Texto inválido",
+                "text": "JSON quebrado gera erro. Use try e catch.",
+                "code": "try {\n  JSON.parse(\"{nome: 1}\");\n} catch {\n  console.log(\"inválido\");\n}",
+                "output": "inválido"
+            },
+            {
+                "title": "Cópia profunda",
+                "text": "Ir e voltar cria uma cópia separada de dados simples.",
+                "code": "const a = { n: [1] };\nconst b = JSON.parse(JSON.stringify(a));\nb.n.push(2);\nconsole.log(a.n.length);",
+                "output": "1"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual texto é um JSON válido?",
+                "options": ["{\"a\": 1}", "{a: 1}", "{'a': 1}", "{\"a\": 1,}"],
+                "explanation": "Chaves com aspas duplas e sem vírgula sobrando."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "console.log(JSON.parse(\"[1,2,3]\").length);",
+                "options": ["3", "[1,2,3]", "1", "undefined"],
+                "explanation": "O texto vira uma lista de 3 itens."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada ação à função.",
+                "pairs": [
+                    {
+                        "left": "Objeto para texto",
+                        "right": "JSON.stringify"
+                    },
+                    {
+                        "left": "Texto para objeto",
+                        "right": "JSON.parse"
+                    },
+                    {
+                        "left": "Tratar texto inválido",
+                        "right": "try e catch"
+                    }
+                ],
+                "explanation": "Cada uma cobre uma etapa."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para mostrar o total:",
+                "items": [
+                    "const texto = '{\"total\":5}';",
+                    "const dados = JSON.parse(texto);",
+                    "console.log(dados.total);"
+                ],
+                "explanation": "Converta antes de acessar."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Com const texto = '[{\"nome\":\"Ana\",\"nota\":8},{\"nome\":\"Leo\",\"nota\":5}]', converta e mostre o nome de quem tem nota 6 ou mais.",
+                "starter": "const texto = '[{\"nome\":\"Ana\",\"nota\":8},{\"nome\":\"Leo\",\"nota\":5}]';\n",
+                "solution": "const texto = '[{\"nome\":\"Ana\",\"nota\":8},{\"nome\":\"Leo\",\"nota\":5}]';\nfor (const aluno of JSON.parse(texto)) {\n  if (aluno.nota >= 6) console.log(aluno.nome);\n}",
+                "hint": "JSON.parse e um for...of com if.",
+                "explanation": "Só Ana passa."
+            }
+        ]
+    },
+    {
+        "id": "json-3",
+        "intro": "Date representa datas. Os meses começam em 0: janeiro é 0.",
+        "theory": [
+            {
+                "title": "Criar",
+                "text": "Passe ano, mês e dia. O mês 2 é março.",
+                "code": "const d = new Date(2026, 2, 15);\nconsole.log(d.getFullYear());\nconsole.log(d.getMonth());\nconsole.log(d.getDate());",
+                "output": "2026\n2\n15"
+            },
+            {
+                "title": "Somar dias",
+                "text": "setDate ajusta o mês sozinho quando o dia passa do fim.",
+                "code": "const d = new Date(2026, 0, 31);\nd.setDate(d.getDate() + 1);\nconsole.log(d.getDate());\nconsole.log(d.getMonth());",
+                "output": "1\n1"
+            },
+            {
+                "title": "Diferença",
+                "text": "Subtrair datas dá milissegundos.",
+                "code": "const a = new Date(Date.UTC(2026, 0, 1));\nconst b = new Date(Date.UTC(2026, 0, 11));\nconsole.log((b - a) / 86400000);",
+                "output": "10"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Que mês é new Date(2026, 0, 1)?",
+                "options": ["Janeiro", "Dezembro", "Fevereiro", "Não existe"],
+                "explanation": "O mês 0 é janeiro."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "console.log(new Date(2026, 4, 10).getMonth());",
+                "options": ["4", "5", "3", "10"],
+                "explanation": "getMonth devolve o índice, 4 é maio."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada método ao que devolve.",
+                "pairs": [
+                    {
+                        "left": "getFullYear",
+                        "right": "O ano"
+                    },
+                    {
+                        "left": "getMonth",
+                        "right": "O mês, de 0 a 11"
+                    },
+                    {
+                        "left": "getDate",
+                        "right": "O dia do mês"
+                    },
+                    {
+                        "left": "getDay",
+                        "right": "O dia da semana"
+                    }
+                ],
+                "explanation": "getDate e getDay são diferentes."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para mostrar o número do mês como no calendário:",
+                "template": "console.log(d.___() + ___);",
+                "blanks": ["getMonth", "1"],
+                "extra": ["getDate", "0"],
+                "explanation": "Some 1 porque janeiro é 0."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Com const d = new Date(2026, 6, 5), mostre a data no formato 05/07/2026.",
+                "starter": "const d = new Date(2026, 6, 5);\n",
+                "solution": "const d = new Date(2026, 6, 5);\nconst dia = String(d.getDate()).padStart(2, \"0\");\nconst mes = String(d.getMonth() + 1).padStart(2, \"0\");\nconsole.log(dia + \"/\" + mes + \"/\" + d.getFullYear());",
+                "hint": "padStart no dia e no mês, e some 1 ao mês.",
+                "explanation": "O mês 6 é julho."
+            }
+        ]
+    },
+    {
+        "id": "json-desafio",
+        "intro": "Converta JSON nos dois sentidos e trabalhe com datas.",
+        "theory": [
+            {
+                "title": "Enviar",
+                "text": "stringify prepara o texto.",
+                "code": "console.log(JSON.stringify({ ok: true }));",
+                "output": "{\"ok\":true}"
+            },
+            {
+                "title": "Receber",
+                "text": "parse devolve o valor.",
+                "code": "console.log(JSON.parse('{\"ok\":false}').ok);",
+                "output": "false"
+            },
+            {
+                "title": "Datas",
+                "text": "Lembre que o mês começa em 0.",
+                "code": "console.log(new Date(2026, 11, 1).getMonth());",
+                "output": "11"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "console.log(typeof JSON.stringify([1]));",
+                "options": ["string", "object", "array", "json"],
+                "explanation": "stringify sempre devolve texto."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "console.log(typeof JSON.parse(\"[1]\"));",
+                "options": ["object", "string", "array", "undefined"],
+                "explanation": "Listas têm typeof object."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para copiar o objeto:",
+                "template": "const copia = JSON.___(JSON.___(original));",
+                "blanks": ["parse", "stringify"],
+                "extra": ["copy", "clone"],
+                "explanation": "Primeiro vira texto, depois volta."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para tratar um JSON ruim:",
+                "items": [
+                    "try {",
+                    "  JSON.parse(\"{\");",
+                    "} catch {",
+                    "  console.log(\"erro\");",
+                    "}"
+                ],
+                "explanation": "O parse fica dentro do try."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Deveria mostrar 2026. Qual linha está errada?",
+                "lines": [
+                    "const d = new Date(2026, 0, 1);",
+                    "console.log(d.getDate());"
+                ],
+                "bug": 2,
+                "fix": "console.log(d.getFullYear());",
+                "explanation": "getDate devolve o dia do mês."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Com const texto = '{\"itens\":[{\"preco\":10},{\"preco\":25}]}', converta, some os preços e mostre o JSON de um objeto com a chave total.",
+                "starter": "const texto = '{\"itens\":[{\"preco\":10},{\"preco\":25}]}';\n",
+                "solution": "const texto = '{\"itens\":[{\"preco\":10},{\"preco\":25}]}';\nlet total = 0;\nfor (const item of JSON.parse(texto).itens) total += item.preco;\nconsole.log(JSON.stringify({ total }));",
+                "hint": "parse, some com for...of e stringify.",
+                "explanation": "A saída é o JSON com total 35."
+            }
+        ]
+    }
+]

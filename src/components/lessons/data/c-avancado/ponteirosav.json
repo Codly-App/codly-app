@@ -1,0 +1,280 @@
+[
+    {
+        "id": "ponteirosav-1",
+        "intro": "Um ponteiro também tem endereço, que pode ser guardado em outro ponteiro.",
+        "theory": [
+            {
+                "title": "Dois níveis",
+                "text": "int **pp guarda o endereço de um int *.",
+                "code": "int x = 5;\nint *p = &x;\nint **pp = &p;\nprintf(\"%d\\n\", **pp);",
+                "output": "5"
+            },
+            {
+                "title": "Alterar um ponteiro",
+                "text": "Para uma função mudar o ponteiro de quem chamou, ela precisa receber o endereço dele.",
+                "code": "void cria(int **p) {\n    *p = malloc(sizeof **p);\n}"
+            },
+            {
+                "title": "argv",
+                "text": "Os argumentos do programa chegam como um vetor de strings: char **argv. argv[0] costuma ser o nome do programa."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["2", "1", "3", "0"],
+                "code": "int a = 1, b = 2;\nint *p = &a;\nint **pp = &p;\n*pp = &b;\nprintf(\"%d\", *p);",
+                "explanation": "*pp é o próprio p, que passou a apontar para b."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para acessar x pelos dois níveis:",
+                "template": "int x = 3;\nint *p = &x;\nint ___pp = &p;\n___pp = 8;",
+                "blanks": ["**", "**"],
+                "extra": ["*", "&"],
+                "explanation": "Cada asterisco desce um nível."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada expressão, com int **pp = &p e int *p = &x.",
+                "pairs": [
+                    {
+                        "left": "pp",
+                        "right": "Endereço de p"
+                    },
+                    {
+                        "left": "*pp",
+                        "right": "O conteúdo de p"
+                    },
+                    {
+                        "left": "**pp",
+                        "right": "O valor de x"
+                    },
+                    {
+                        "left": "&pp",
+                        "right": "Endereço de pp"
+                    }
+                ],
+                "explanation": "Cada * desce um nível."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro. A função deve entregar o ponteiro.",
+                "lines": [
+                    "void aloca(int **saida) {",
+                    "    int *n = malloc(sizeof *n);",
+                    "    saida = &n;",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "    *saida = n;",
+                "explanation": "É preciso escrever no ponteiro de quem chamou."
+            }
+        ]
+    },
+    {
+        "id": "ponteirosav-2",
+        "intro": "É possível guardar o endereço de uma função e chamá-la depois.",
+        "theory": [
+            {
+                "title": "Declaração",
+                "text": "Os parênteses em volta de *op são obrigatórios.",
+                "code": "int soma(int a, int b) { return a + b; }\nint (*op)(int, int) = soma;\nprintf(\"%d\\n\", op(2, 3));",
+                "output": "5"
+            },
+            {
+                "title": "Callbacks",
+                "text": "Uma função pode receber outra como parâmetro.",
+                "code": "int aplica(int (*f)(int), int v) {\n    return f(v);\n}"
+            },
+            {
+                "title": "typedef",
+                "text": "Um apelido deixa a declaração mais legível.",
+                "code": "typedef int (*Operacao)(int, int);"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual declaração é um ponteiro para função que recebe int e devolve int?",
+                "options": [
+                    "int (*f)(int);",
+                    "int *f(int);",
+                    "int f(*int);",
+                    "(int*) f int;"
+                ],
+                "explanation": "Sem os parênteses, seria uma função que devolve int *."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["-7", "7", "0", "14"],
+                "code": "int neg(int x) { return -x; }\nint aplica(int (*f)(int), int v) { return f(v); }\n\nint main(void) {\n    printf(\"%d\", aplica(neg, 7));\n}",
+                "explanation": "aplica chama neg(7)."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o apelido para uma função que recebe um int e não devolve nada:",
+                "template": "___ void (___Acao)(int);",
+                "blanks": ["typedef", "*"],
+                "extra": ["define", "&"],
+                "explanation": "O asterisco indica que Acao é um ponteiro para função."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para chamar uma operação escolhida em um vetor.",
+                "items": [
+                    "int sub(int a, int b) { return a - b; }",
+                    "int (*ops[])(int, int) = {sub};",
+                    "int r = ops[0](9, 4);",
+                    "printf(\"%d\\n\", r);"
+                ],
+                "explanation": "A função é declarada, entra no vetor, é chamada e o resultado é mostrado."
+            }
+        ]
+    },
+    {
+        "id": "ponteirosav-3",
+        "intro": "A função qsort, de stdlib.h, ordena qualquer vetor usando um comparador seu.",
+        "theory": [
+            {
+                "title": "Assinatura",
+                "text": "Ela recebe o vetor, a quantidade, o tamanho de cada item e o comparador.",
+                "code": "qsort(v, n, sizeof v[0], cmp);"
+            },
+            {
+                "title": "Comparador",
+                "text": "Devolve um número negativo, zero ou positivo. Os parâmetros são const void *.",
+                "code": "int cmp(const void *a, const void *b) {\n    int x = *(const int *)a;\n    int y = *(const int *)b;\n    return (x > y) - (x < y);\n}"
+            },
+            {
+                "title": "void *",
+                "text": "Aponta para qualquer tipo de dado. É preciso converter antes de acessar. A forma (x > y) - (x < y) evita estouro da subtração."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que o comparador deve devolver quando o primeiro vem antes?",
+                "options": [
+                    "Um número negativo",
+                    "Um número positivo",
+                    "Sempre zero",
+                    "O próprio elemento"
+                ],
+                "explanation": "Negativo indica que o primeiro é menor."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a chamada para ordenar 5 inteiros:",
+                "template": "qsort(v, ___, ___ v[0], cmp);",
+                "blanks": ["5", "sizeof"],
+                "extra": ["4", "strlen"],
+                "explanation": "Informe a quantidade e o tamanho de cada item."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Como fica o comparador para ordem decrescente?",
+                "options": [
+                    "return (y > x) - (y < x);",
+                    "return (x > y) - (x < y);",
+                    "return x + y;",
+                    "return x == y;"
+                ],
+                "explanation": "Invertendo os lados, a ordem se inverte."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "int cmp(const void *a, const void *b) {",
+                    "    int x = *(const int *)a;",
+                    "    int y = b;",
+                    "    return (x > y) - (x < y);",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "    int y = *(const int *)b;",
+                "explanation": "É preciso converter o ponteiro e acessar o valor."
+            }
+        ]
+    },
+    {
+        "id": "ponteirosav-desafio",
+        "intro": "Desafio: dois níveis, callbacks e ordenação.",
+        "theory": [
+            {
+                "title": "Revisão: dois níveis",
+                "text": "int ** guarda o endereço de um int *."
+            },
+            {
+                "title": "Revisão: funções",
+                "text": "int (*f)(int) é um ponteiro para função."
+            },
+            {
+                "title": "Revisão: qsort",
+                "text": "O comparador devolve negativo, zero ou positivo."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["12", "21", "11", "3"],
+                "code": "int um(void) { return 1; }\nint dois(void) { return 2; }\n\nint main(void) {\n    int (*f)(void) = um;\n    int a = f();\n    f = dois;\n    printf(\"%d%d\", a, f());\n}",
+                "explanation": "f aponta primeiro para um e depois para dois."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["lua", "sol", "mar", "ol"],
+                "code": "const char *n[] = {\"sol\", \"lua\", \"mar\"};\nconst char **p = n;\np++;\nprintf(\"%s\", *p);",
+                "explanation": "p avançou para a segunda string."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a função que libera e anula o ponteiro:",
+                "template": "void solta(int ___p) {\n    free(___p);\n    *p = NULL;\n}",
+                "blanks": ["**", "*"],
+                "extra": ["&", "&&"],
+                "explanation": "Recebendo o endereço do ponteiro, ela pode anulá-lo."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada declaração ao que ela é.",
+                "pairs": [
+                    {
+                        "left": "int *f(void)",
+                        "right": "Função que devolve ponteiro"
+                    },
+                    {
+                        "left": "int (*f)(void)",
+                        "right": "Ponteiro para função"
+                    },
+                    {
+                        "left": "int **p",
+                        "right": "Ponteiro para ponteiro"
+                    },
+                    {
+                        "left": "void *p",
+                        "right": "Ponteiro genérico"
+                    }
+                ],
+                "explanation": "A posição dos parênteses muda o sentido."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "int soma(int a, int b) { return a + b; }",
+                    "int *op(int, int) = soma;",
+                    "printf(\"%d\", op(1, 1));"
+                ],
+                "bug": 2,
+                "fix": "int (*op)(int, int) = soma;",
+                "explanation": "Sem parênteses, a linha declara uma função."
+            }
+        ]
+    }
+]

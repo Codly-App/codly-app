@@ -1,0 +1,314 @@
+[
+    {
+        "id": "conjuntos-1",
+        "intro": "Um Set guarda valores sem repetição.",
+        "theory": [
+            {
+                "title": "Criar",
+                "text": "Repetidos são ignorados.",
+                "code": "const s = new Set([1, 2, 2, 3]);\nconsole.log(s.size);",
+                "output": "3"
+            },
+            {
+                "title": "add, has e delete",
+                "text": "add inclui, has pergunta e delete remove.",
+                "code": "const s = new Set();\ns.add(\"a\");\ns.add(\"a\");\nconsole.log(s.has(\"a\"));\ns.delete(\"a\");\nconsole.log(s.size);",
+                "output": "true\n0"
+            },
+            {
+                "title": "Voltar para lista",
+                "text": "O spread transforma o Set em array.",
+                "code": "console.log([...new Set([\"b\", \"a\", \"b\"])].join());",
+                "output": "b,a"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Quantos itens o Set tem?",
+                "code": "const s = new Set([\"a\", \"b\", \"a\", \"a\"]);",
+                "options": ["2", "4", "1", "3"],
+                "explanation": "Só a e b são diferentes."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para remover os repetidos:",
+                "template": "const unicos = [...___ ___(lista)];",
+                "blanks": ["new", "Set"],
+                "extra": ["Map", "Array"],
+                "explanation": "new Set e depois spread."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada item ao seu papel.",
+                "pairs": [
+                    {
+                        "left": "add",
+                        "right": "Incluir"
+                    },
+                    {
+                        "left": "has",
+                        "right": "Perguntar se existe"
+                    },
+                    {
+                        "left": "delete",
+                        "right": "Remover"
+                    },
+                    {
+                        "left": "size",
+                        "right": "Quantidade"
+                    }
+                ],
+                "explanation": "Set usa size, não length."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Deveria mostrar o tamanho. Qual linha está errada?",
+                "lines": [
+                    "const s = new Set([1, 2]);",
+                    "console.log(s.length);"
+                ],
+                "bug": 2,
+                "fix": "console.log(s.size);",
+                "explanation": "Set não tem length."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Com const votos = [3, 1, 3, 2, 1], mostre quantos números diferentes há e depois a lista sem repetidos juntada com vírgula.",
+                "starter": "const votos = [3, 1, 3, 2, 1];\n",
+                "solution": "const votos = [3, 1, 3, 2, 1];\nconst unicos = new Set(votos);\nconsole.log(unicos.size);\nconsole.log([...unicos].join(\",\"));",
+                "hint": "Crie um Set e use size.",
+                "explanation": "A ordem é a da primeira aparição."
+            }
+        ]
+    },
+    {
+        "id": "conjuntos-2",
+        "intro": "Um Map liga chaves a valores, e a chave pode ser de qualquer tipo.",
+        "theory": [
+            {
+                "title": "set e get",
+                "text": "set grava e get lê.",
+                "code": "const m = new Map();\nm.set(\"ana\", 9);\nconsole.log(m.get(\"ana\"));\nconsole.log(m.get(\"bia\"));",
+                "output": "9\nundefined"
+            },
+            {
+                "title": "has e size",
+                "text": "has testa a chave e size conta os pares.",
+                "code": "const m = new Map([[\"a\", 1], [\"b\", 2]]);\nconsole.log(m.has(\"a\"));\nconsole.log(m.size);",
+                "output": "true\n2"
+            },
+            {
+                "title": "Percorrer",
+                "text": "for...of entrega pares que podem ser desestruturados.",
+                "code": "const m = new Map([[\"uva\", 3]]);\nfor (const [fruta, qtd] of m) {\n  console.log(fruta + \" \" + qtd);\n}",
+                "output": "uva 3"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "const m = new Map();\nm.set(\"x\", 1);\nm.set(\"x\", 2);\nconsole.log(m.get(\"x\"));",
+                "options": ["2", "1", "undefined", "3"],
+                "explanation": "set na mesma chave troca o valor."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "const precos = ___ Map();\nprecos.___('pao', 5);",
+                "blanks": ["new", "set"],
+                "extra": ["add", "put"],
+                "explanation": "Map usa set para gravar."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que get devolve para uma chave que não existe?",
+                "options": ["undefined", "null", "0", "Um erro"],
+                "explanation": "Use has para testar antes."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para mostrar o preço:",
+                "items": [
+                    "const m = new Map();",
+                    "m.set(\"cafe\", 4);",
+                    "console.log(m.get(\"cafe\"));"
+                ],
+                "explanation": "Crie, grave e leia."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Crie um Map com os pares ana 9 e bia 7. Depois percorra com for...of e mostre uma linha por aluno no formato ana: 9.",
+                "starter": "",
+                "solution": "const notas = new Map([[\"ana\", 9], [\"bia\", 7]]);\nfor (const [nome, nota] of notas) {\n  console.log(nome + \": \" + nota);\n}",
+                "hint": "Desestruture [nome, nota] no for...of.",
+                "explanation": "O Map mantém a ordem de inserção."
+            }
+        ]
+    },
+    {
+        "id": "conjuntos-3",
+        "intro": "Objetos também servem para contar quantas vezes cada item aparece.",
+        "theory": [
+            {
+                "title": "Chave dinâmica",
+                "text": "Os colchetes usam o valor de uma variável como chave.",
+                "code": "const o = {};\nconst chave = \"a\";\no[chave] = 1;\nconsole.log(o.a);",
+                "output": "1"
+            },
+            {
+                "title": "Contar",
+                "text": "Some 1 ao valor atual, começando em 0.",
+                "code": "const cont = {};\nfor (const l of \"aab\") {\n  cont[l] = (cont[l] || 0) + 1;\n}\nconsole.log(cont.a);\nconsole.log(cont.b);",
+                "output": "2\n1"
+            },
+            {
+                "title": "for...in",
+                "text": "Percorre as chaves de um objeto.",
+                "code": "const o = { x: 1, y: 2 };\nfor (const k in o) {\n  console.log(k + o[k]);\n}",
+                "output": "x1\ny2"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Por que usar (cont[l] || 0) + 1?",
+                "options": [
+                    "Na primeira vez o valor é undefined",
+                    "Para somar 2",
+                    "Para apagar a chave",
+                    "Para converter em texto"
+                ],
+                "explanation": "undefined + 1 daria NaN."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o laço sobre as chaves:",
+                "template": "for (const chave ___ estoque) {\n  console.log(estoque___);\n}",
+                "blanks": ["in", "[chave]"],
+                "extra": ["of", ".chave"],
+                "explanation": "for...in dá as chaves e os colchetes leem o valor."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "for (const k in { a: 1 }) console.log(k);",
+                "options": ["a", "0", "b", "1"],
+                "explanation": "for...in entrega a chave, não o valor."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Deveria contar os votos. Qual linha está errada?",
+                "lines": [
+                    "const c = {};",
+                    "for (const v of [\"x\", \"x\"]) {",
+                    "  c[v] = c[v] + 1;",
+                    "}",
+                    "console.log(c.x);"
+                ],
+                "bug": 3,
+                "fix": "  c[v] = (c[v] || 0) + 1;",
+                "explanation": "Sem o 0 inicial o resultado é NaN."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Com const frutas = [\"uva\", \"kiwi\", \"uva\", \"uva\"], conte com um objeto e mostre uma linha por fruta no formato uva 3.",
+                "starter": "const frutas = [\"uva\", \"kiwi\", \"uva\", \"uva\"];\n",
+                "solution": "const frutas = [\"uva\", \"kiwi\", \"uva\", \"uva\"];\nconst total = {};\nfor (const f of frutas) total[f] = (total[f] || 0) + 1;\nfor (const f in total) console.log(f + \" \" + total[f]);",
+                "hint": "Conte no primeiro laço e mostre com for...in.",
+                "explanation": "As chaves seguem a ordem de criação."
+            }
+        ]
+    },
+    {
+        "id": "conjuntos-desafio",
+        "intro": "Escolha a coleção certa: Set para únicos, Map para pares e objeto para registros simples.",
+        "theory": [
+            {
+                "title": "Set",
+                "text": "Itens sem repetição.",
+                "code": "console.log(new Set(\"banana\").size);",
+                "output": "3"
+            },
+            {
+                "title": "Map",
+                "text": "Pares com qualquer tipo de chave.",
+                "code": "const m = new Map([[1, \"um\"]]);\nconsole.log(m.get(1));",
+                "output": "um"
+            },
+            {
+                "title": "Objeto",
+                "text": "Chaves de texto, fácil de escrever.",
+                "code": "const o = { a: 1 };\no.a += 1;\nconsole.log(o.a);",
+                "output": "2"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual guarda só valores únicos?",
+                "options": ["Set", "Array", "Objeto", "String"],
+                "explanation": "O Set ignora repetidos."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "console.log(new Set(\"ovo\").size);",
+                "options": ["2", "5", "3", "1"],
+                "explanation": "ovo tem as letras o e v."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada necessidade à coleção.",
+                "pairs": [
+                    {
+                        "left": "Lista ordenada com repetidos",
+                        "right": "Array"
+                    },
+                    {
+                        "left": "Itens únicos",
+                        "right": "Set"
+                    },
+                    {
+                        "left": "Chave de qualquer tipo",
+                        "right": "Map"
+                    }
+                ],
+                "explanation": "Cada estrutura tem um uso."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "if (!vistos.___(x)) {\n  vistos.___(x);\n}",
+                "blanks": ["has", "add"],
+                "extra": ["get", "set"],
+                "explanation": "has e add são do Set."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para contar as letras:",
+                "items": [
+                    "const c = {};",
+                    "for (const l of \"oi\") {",
+                    "  c[l] = (c[l] || 0) + 1;",
+                    "}",
+                    "console.log(c.o);"
+                ],
+                "explanation": "O objeto é criado antes do laço."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Com const texto = \"banana\", mostre a primeira letra que se repete (a primeira que aparece pela segunda vez). Use um Set.",
+                "starter": "const texto = \"banana\";\n",
+                "solution": "const texto = \"banana\";\nconst vistas = new Set();\nfor (const letra of texto) {\n  if (vistas.has(letra)) {\n    console.log(letra);\n    break;\n  }\n  vistas.add(letra);\n}",
+                "hint": "Guarde as letras vistas e pare na primeira repetida.",
+                "explanation": "O a aparece de novo antes do n."
+            }
+        ]
+    }
+]

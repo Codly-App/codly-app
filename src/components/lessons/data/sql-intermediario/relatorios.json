@@ -1,0 +1,310 @@
+[
+    {
+        "id": "relatorios-1",
+        "intro": "COUNT(DISTINCT coluna) conta quantos valores diferentes existem.",
+        "theory": [
+            {
+                "title": "Sem repetição",
+                "text": "Há 8 matrículas, mas menos alunos diferentes.",
+                "query": "SELECT COUNT(aluno_id) AS matriculas, COUNT(DISTINCT aluno_id) AS alunos FROM matriculas;"
+            },
+            {
+                "title": "NULL fica de fora",
+                "text": "COUNT(coluna) ignora os valores NULL. COUNT(*) conta todas as linhas.",
+                "query": "SELECT COUNT(*) AS linhas, COUNT(indicado_por) AS indicados FROM alunos;"
+            },
+            {
+                "title": "Por grupo",
+                "text": "Dá para contar diferentes dentro de cada grupo.",
+                "query": "SELECT curso_id, COUNT(DISTINCT nota) FROM matriculas GROUP BY curso_id;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "As cidades são A, B, A, C. Quanto dá COUNT(DISTINCT cidade)?",
+                "options": ["3", "4", "2", "1"],
+                "explanation": "Os diferentes são A, B e C."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada contagem ao que ela conta.",
+                "pairs": [
+                    {
+                        "left": "COUNT(*)",
+                        "right": "Todas as linhas"
+                    },
+                    {
+                        "left": "COUNT(x)",
+                        "right": "Valores preenchidos de x"
+                    },
+                    {
+                        "left": "COUNT(DISTINCT x)",
+                        "right": "Valores diferentes de x"
+                    }
+                ],
+                "explanation": "Cada forma responde uma pergunta."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para contar as cidades diferentes:",
+                "template": "SELECT COUNT(___ cidade) FROM ___;",
+                "blanks": ["DISTINCT", "alunos"],
+                "extra": ["UNIQUE", "cursos"],
+                "explanation": "DISTINCT vai dentro do COUNT."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quantas linhas COUNT(indicado_por) conta em alunos, se 2 dos 6 têm NULL?",
+                "options": ["4", "6", "2", "0"],
+                "explanation": "NULL não é contado."
+            },
+            {
+                "kind": "query",
+                "prompt": "Tabela matriculas (aluno_id, curso_id, nota, data). Mostre quantos cursos diferentes têm pelo menos uma matrícula.",
+                "dataset": "escola",
+                "starter": "",
+                "solution": "SELECT COUNT(DISTINCT curso_id) FROM matriculas;",
+                "ordered": false,
+                "hint": "Use DISTINCT dentro do COUNT.",
+                "explanation": "O resultado é 3: o curso Design não tem matrícula."
+            }
+        ]
+    },
+    {
+        "id": "relatorios-2",
+        "intro": "GROUP BY com duas colunas cria um grupo para cada combinação de valores.",
+        "theory": [
+            {
+                "title": "Combinações",
+                "text": "Cada par cidade e idade diferente é um grupo.",
+                "query": "SELECT cidade, indicado_por IS NULL AS sem_indicacao, COUNT(*) FROM alunos GROUP BY cidade, sem_indicacao;"
+            },
+            {
+                "title": "Por mês",
+                "text": "substr(data, 1, 7) pega o ano e o mês de uma data em texto.",
+                "query": "SELECT substr(data, 1, 7) AS mes, COUNT(*) FROM matriculas GROUP BY mes;"
+            },
+            {
+                "title": "Mês e curso",
+                "text": "Combine as duas colunas para detalhar o relatório.",
+                "query": "SELECT substr(data, 1, 7) AS mes, curso_id, COUNT(*) AS total FROM matriculas GROUP BY mes, curso_id;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que forma um grupo em GROUP BY a, b?",
+                "options": [
+                    "Cada combinação diferente de a e b",
+                    "Só os valores de a",
+                    "Só os valores de b",
+                    "Todas as linhas juntas"
+                ],
+                "explanation": "As duas colunas definem o grupo."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que substr('2026-03-05', 1, 7) devolve?",
+                "options": ["2026-03", "2026", "03-05", "2026-03-05"],
+                "explanation": "Começa na posição 1 e pega 7 caracteres."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte o total por mês:",
+                "items": [
+                    "SELECT substr(data, 1, 7) AS mes, COUNT(*)",
+                    "FROM matriculas",
+                    "GROUP BY mes",
+                    "ORDER BY mes;"
+                ],
+                "explanation": "Agrupa e depois ordena."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha está errada?",
+                "lines": [
+                    "SELECT curso_id, nota, COUNT(*)",
+                    "FROM matriculas",
+                    "GROUP BY curso_id AND nota;"
+                ],
+                "bug": 3,
+                "fix": "GROUP BY curso_id, nota;",
+                "explanation": "As colunas do GROUP BY são separadas por vírgula."
+            },
+            {
+                "kind": "query",
+                "prompt": "Tabela matriculas (aluno_id, curso_id, nota, data). Mostre o mês (substr(data, 1, 7), chamado mes), a quantidade de matrículas e a maior nota de cada mês.",
+                "dataset": "escola",
+                "starter": "",
+                "solution": "SELECT substr(data, 1, 7) AS mes, COUNT(*), MAX(nota) FROM matriculas GROUP BY mes;",
+                "ordered": false,
+                "hint": "Agrupe por mes e use COUNT e MAX.",
+                "explanation": "São três meses: janeiro, fevereiro e março."
+            }
+        ]
+    },
+    {
+        "id": "relatorios-3",
+        "intro": "Junte as tabelas, agrupe e use HAVING para filtrar os grupos.",
+        "theory": [
+            {
+                "title": "Nome no lugar do id",
+                "text": "O relatório fica legível com o título do curso.",
+                "query": "SELECT c.titulo, COUNT(*) AS total FROM matriculas m JOIN cursos c ON c.id = m.curso_id GROUP BY c.titulo;"
+            },
+            {
+                "title": "Filtrar grupos",
+                "text": "HAVING olha o resultado do grupo.",
+                "query": "SELECT c.titulo, ROUND(AVG(m.nota), 1) AS media FROM matriculas m JOIN cursos c ON c.id = m.curso_id GROUP BY c.titulo HAVING AVG(m.nota) > 7;"
+            },
+            {
+                "title": "Receita",
+                "text": "Somar o preço das matrículas dá quanto cada curso arrecadou.",
+                "query": "SELECT c.titulo, SUM(c.preco) AS receita FROM matriculas m JOIN cursos c ON c.id = m.curso_id GROUP BY c.titulo ORDER BY receita DESC;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Para mostrar só cursos com 3 ou mais matrículas, o filtro vai em:",
+                "options": [
+                    "HAVING COUNT(*) >= 3",
+                    "WHERE COUNT(*) >= 3",
+                    "ON COUNT(*) >= 3",
+                    "ORDER BY COUNT(*) >= 3"
+                ],
+                "explanation": "A contagem só existe depois de agrupar."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene as partes da consulta:",
+                "items": [
+                    "SELECT c.titulo, COUNT(*)",
+                    "FROM matriculas m JOIN cursos c ON c.id = m.curso_id",
+                    "WHERE m.nota >= 6",
+                    "GROUP BY c.titulo",
+                    "HAVING COUNT(*) > 1;"
+                ],
+                "explanation": "WHERE filtra linhas antes e HAVING filtra grupos depois."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "SELECT aluno_id, SUM(nota) FROM matriculas ___ BY aluno_id ___ SUM(nota) > 10;",
+                "blanks": ["GROUP", "HAVING"],
+                "extra": ["ORDER", "WHERE"],
+                "explanation": "Agrupa e filtra o grupo."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que o m representa em FROM matriculas m?",
+                "options": [
+                    "Um apelido para a tabela matriculas",
+                    "Uma coluna",
+                    "Outra tabela",
+                    "A média"
+                ],
+                "explanation": "O apelido encurta a escrita."
+            },
+            {
+                "kind": "query",
+                "prompt": "Tabela alunos (id, nome, cidade, idade, indicado_por). Tabela matriculas (aluno_id, curso_id, nota, data). Mostre o nome de cada aluno com 2 ou mais matrículas e a média das notas dele.",
+                "dataset": "escola",
+                "starter": "",
+                "solution": "SELECT a.nome, AVG(m.nota) FROM matriculas m JOIN alunos a ON a.id = m.aluno_id GROUP BY a.id, a.nome HAVING COUNT(*) >= 2;",
+                "ordered": false,
+                "hint": "JOIN alunos, GROUP BY aluno e HAVING COUNT(*) >= 2.",
+                "explanation": "Ana e Elisa têm duas matrículas cada."
+            }
+        ]
+    },
+    {
+        "id": "relatorios-desafio",
+        "intro": "Use JOIN, GROUP BY e HAVING para responder perguntas.",
+        "theory": [
+            {
+                "title": "Contar",
+                "text": "DISTINCT evita contar a mesma coisa duas vezes.",
+                "query": "SELECT COUNT(DISTINCT a.cidade) FROM matriculas m JOIN alunos a ON a.id = m.aluno_id;"
+            },
+            {
+                "title": "Por cidade",
+                "text": "Junte e agrupe pela coluna da outra tabela.",
+                "query": "SELECT a.cidade, COUNT(*) AS total FROM matriculas m JOIN alunos a ON a.id = m.aluno_id GROUP BY a.cidade ORDER BY total DESC;"
+            },
+            {
+                "title": "Ordem das partes",
+                "text": "FROM, WHERE, GROUP BY, HAVING, ORDER BY e LIMIT.",
+                "code": "SELECT ... FROM ... WHERE ...\nGROUP BY ... HAVING ...\nORDER BY ... LIMIT ...;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que é filtrado pelo WHERE?",
+                "options": [
+                    "Linhas, antes de agrupar",
+                    "Grupos, depois de agrupar",
+                    "Só colunas",
+                    "A ordem do resultado"
+                ],
+                "explanation": "Grupos são filtrados pelo HAVING."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para contar alunos diferentes em cada curso:",
+                "template": "SELECT curso_id, COUNT(___ aluno_id) FROM matriculas ___ BY curso_id;",
+                "blanks": ["DISTINCT", "GROUP"],
+                "extra": ["ALL", "ORDER"],
+                "explanation": "Um grupo por curso, contando sem repetir."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha está errada?",
+                "lines": [
+                    "SELECT curso_id, AVG(nota)",
+                    "FROM matriculas",
+                    "GROUP BY curso_id",
+                    "WHERE AVG(nota) > 7;"
+                ],
+                "bug": 4,
+                "fix": "HAVING AVG(nota) > 7;",
+                "explanation": "Depois do GROUP BY, o filtro é HAVING."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte o ranking de cursos mais procurados:",
+                "items": [
+                    "SELECT curso_id, COUNT(*) AS total",
+                    "FROM matriculas",
+                    "GROUP BY curso_id",
+                    "ORDER BY total DESC",
+                    "LIMIT 1;"
+                ],
+                "explanation": "Agrupa, ordena e pega o primeiro."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual cidade tem mais matrículas no banco escola? (Ana e Carla: Fortaleza; Bruno e Elisa: Recife. Ana tem 2, Elisa 2, Bruno 1, Carla 1.)",
+                "options": [
+                    "Empate entre Fortaleza e Recife",
+                    "Só Fortaleza",
+                    "Só Recife",
+                    "Salvador"
+                ],
+                "explanation": "Cada uma soma 3."
+            },
+            {
+                "kind": "query",
+                "prompt": "Tabela cursos (id, titulo, preco). Tabela matriculas (aluno_id, curso_id, nota, data). Mostre o titulo e a receita (soma do preco, chamada receita) dos cursos com receita acima de 250, da maior para a menor.",
+                "dataset": "escola",
+                "starter": "",
+                "solution": "SELECT c.titulo, SUM(c.preco) AS receita FROM matriculas m JOIN cursos c ON c.id = m.curso_id GROUP BY c.id, c.titulo HAVING SUM(c.preco) > 250 ORDER BY receita DESC;",
+                "ordered": true,
+                "hint": "SUM(c.preco), HAVING e ORDER BY receita DESC.",
+                "explanation": "SQL soma 400 e JavaScript 300."
+            }
+        ]
+    }
+]

@@ -1,0 +1,330 @@
+[
+    {
+        "id": "decoradores-1",
+        "intro": "Em Python, funções podem ser guardadas em variáveis, passadas e devolvidas.",
+        "theory": [
+            {
+                "title": "Passando funções",
+                "text": "Sem parênteses, você passa a própria função.",
+                "code": "def aplicar(f, x):\n    return f(x)\n\nprint(aplicar(len, 'abc'))",
+                "output": "3"
+            },
+            {
+                "title": "Closure",
+                "text": "Uma função interna lembra as variáveis da externa.",
+                "code": "def multiplicador(k):\n    def f(x):\n        return x * k\n    return f\n\ntriplo = multiplicador(3)\nprint(triplo(5))",
+                "output": "15"
+            },
+            {
+                "title": "nonlocal",
+                "text": "Para mudar a variável de fora, declare nonlocal.",
+                "code": "def contador():\n    n = 0\n    def f():\n        nonlocal n\n        n += 1\n        return n\n    return f\n\nc = contador()\nc()\nprint(c())",
+                "output": "2"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "def somar(a):\n    def f(b):\n        return a + b\n    return f\n\nprint(somar(2)(3))",
+                "options": ["5", "23", "2", "Dá erro"],
+                "explanation": "a continua valendo 2 dentro de f."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para a função interna alterar total.",
+                "template": "def acumulador():\n    total = 0\n    def f(v):\n        ___ total\n        total += v\n        return total\n    return f",
+                "blanks": ["nonlocal"],
+                "extra": ["global", "return"],
+                "explanation": "nonlocal aponta para a variável de fora."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que a variável x guarda?",
+                "code": "x = print",
+                "options": [
+                    "A própria função print",
+                    "O texto 'print'",
+                    "O resultado de print()",
+                    "Nada, dá erro"
+                ],
+                "explanation": "Sem parênteses a função não é chamada."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "def fabrica(n):",
+                    "    def f():",
+                    "        return n",
+                    "    return f()",
+                    "g = fabrica(1)",
+                    "print(g())"
+                ],
+                "bug": 4,
+                "fix": "    return f",
+                "explanation": "Devolva a função, sem chamá-la."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Crie potencia(e), que devolve uma função que eleva um número a e. Mostre potencia(2)(7) e potencia(3)(2), um por linha.",
+                "starter": "",
+                "solution": "def potencia(e):\n    def f(x):\n        return x ** e\n    return f\n\nprint(potencia(2)(7))\nprint(potencia(3)(2))",
+                "hint": "Devolva a função interna.",
+                "explanation": "Aparecem 49 e 8."
+            }
+        ]
+    },
+    {
+        "id": "decoradores-2",
+        "intro": "Um decorador recebe uma função e devolve outra com algo a mais. A sintaxe é @nome.",
+        "theory": [
+            {
+                "title": "Envolvendo",
+                "text": "@decorador equivale a funcao = decorador(funcao).",
+                "code": "def aviso(f):\n    def nova():\n        print('antes')\n        f()\n        print('depois')\n    return nova\n\n@aviso\ndef oi():\n    print('oi')\n\noi()",
+                "output": "antes\noi\ndepois"
+            },
+            {
+                "title": "Argumentos",
+                "text": "Use *args e **kwargs para aceitar qualquer assinatura e devolva o resultado.",
+                "code": "def dobrar(f):\n    def nova(*args):\n        return f(*args) * 2\n    return nova\n\n@dobrar\ndef soma(a, b):\n    return a + b\n\nprint(soma(1, 2))",
+                "output": "6"
+            },
+            {
+                "title": "wraps",
+                "text": "functools.wraps mantém o nome da função original.",
+                "code": "from functools import wraps\n\ndef d(f):\n    @wraps(f)\n    def nova():\n        return f()\n    return nova\n\n@d\ndef ola():\n    return 1\n\nprint(ola.__name__)",
+                "output": "ola"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "def grita(f):\n    def nova():\n        return f().upper()\n    return nova\n\n@grita\ndef oi():\n    return 'oi'\n\nprint(oi())",
+                "options": ["OI", "oi", "Oi", "nova"],
+                "explanation": "O decorador transforma o retorno."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para aplicar o decorador.",
+                "template": "def d(f):\n    return f\n\n___d\ndef x():\n    pass",
+                "blanks": ["@"],
+                "extra": ["#", "&"],
+                "explanation": "O arroba aplica o decorador."
+            },
+            {
+                "kind": "choice",
+                "prompt": "@log acima de def f equivale a quê?",
+                "options": ["f = log(f)", "log = f(log)", "f(log)", "log.f()"],
+                "explanation": "A função é trocada pelo resultado do decorador."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "def d(f):",
+                    "    def nova(x):",
+                    "        return f(x)",
+                    "    return nova(x)",
+                    "@d",
+                    "def g(x):",
+                    "    return x"
+                ],
+                "bug": 4,
+                "fix": "    return nova",
+                "explanation": "O decorador devolve a função nova, sem chamá-la."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Crie o decorador contar, que mostra chamando antes de executar a função. Decore ola(), que mostra olá, e chame ola().",
+                "starter": "",
+                "solution": "def contar(f):\n    def nova():\n        print('chamando')\n        f()\n    return nova\n\n@contar\ndef ola():\n    print('olá')\n\nola()",
+                "hint": "Dentro de nova, faça o print e chame f().",
+                "explanation": "Aparecem chamando e olá."
+            }
+        ]
+    },
+    {
+        "id": "decoradores-3",
+        "intro": "Para configurar um decorador, crie uma função que devolve o decorador.",
+        "theory": [
+            {
+                "title": "Três níveis",
+                "text": "A externa recebe a configuração, a do meio a função e a interna os argumentos.",
+                "code": "def repetir(n):\n    def decorador(f):\n        def nova():\n            for _ in range(n):\n                f()\n        return nova\n    return decorador\n\n@repetir(2)\ndef oi():\n    print('oi')\n\noi()",
+                "output": "oi\noi"
+            },
+            {
+                "title": "Empilhando",
+                "text": "O decorador de baixo é aplicado primeiro.",
+                "code": "def a(f):\n    return lambda: 'a(' + f() + ')'\n\ndef b(f):\n    return lambda: 'b(' + f() + ')'\n\n@a\n@b\ndef x():\n    return 'x'\n\nprint(x())",
+                "output": "a(b(x))"
+            },
+            {
+                "title": "Uso real",
+                "text": "Decoradores servem para registrar, validar permissões e guardar resultados."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "def vezes(n):\n    def d(f):\n        def nova(x):\n            return f(x) * n\n        return nova\n    return d\n\n@vezes(3)\ndef id_(x):\n    return x\n\nprint(id_(4))",
+                "options": ["12", "4", "7", "444"],
+                "explanation": "O resultado é multiplicado por 3."
+            },
+            {
+                "kind": "match",
+                "prompt": "Em um decorador com argumentos, ligue cada nível ao que recebe.",
+                "pairs": [
+                    {
+                        "left": "Externo",
+                        "right": "A configuração"
+                    },
+                    {
+                        "left": "Do meio",
+                        "right": "A função decorada"
+                    },
+                    {
+                        "left": "Interno",
+                        "right": "Os argumentos da chamada"
+                    }
+                ],
+                "explanation": "Cada nível tem um papel."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete os retornos do decorador.",
+                "template": "def prefixo(p):\n    def d(f):\n        def nova():\n            return p + f()\n        return ___\n    return ___",
+                "blanks": ["nova", "d"],
+                "extra": ["f", "p"],
+                "explanation": "Cada nível devolve a função de dentro."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "def um(f):\n    return lambda: f() + '1'\n\ndef dois(f):\n    return lambda: f() + '2'\n\n@um\n@dois\ndef x():\n    return 'x'\n\nprint(x())",
+                "options": ["x21", "x12", "12x", "x"],
+                "explanation": "dois é aplicado primeiro e um por fora."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Crie o decorador limitar(m), que devolve o resultado da função, mas nunca maior que m. Decore dobro(x) com limitar(10) e mostre dobro(3) e dobro(8), um por linha.",
+                "starter": "",
+                "solution": "def limitar(m):\n    def d(f):\n        def nova(x):\n            return min(f(x), m)\n        return nova\n    return d\n\n@limitar(10)\ndef dobro(x):\n    return x * 2\n\nprint(dobro(3))\nprint(dobro(8))",
+                "hint": "Use min entre o resultado e m.",
+                "explanation": "Aparecem 6 e 10."
+            }
+        ]
+    },
+    {
+        "id": "decoradores-desafio",
+        "intro": "Hora de adicionar comportamento às funções.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "Closures lembram variáveis, decoradores trocam funções e argumentos pedem mais um nível.",
+                "code": "def d(f):\n    return lambda x: f(x) + 1\n\n@d\ndef g(x):\n    return x\n\nprint(g(1))",
+                "output": "2"
+            },
+            {
+                "title": "Registrando",
+                "text": "Um decorador pode apenas anotar a função e devolvê-la.",
+                "code": "nomes = []\n\ndef registrar(f):\n    nomes.append(f.__name__)\n    return f\n\n@registrar\ndef a():\n    pass\n\nprint(nomes)",
+                "output": "['a']"
+            },
+            {
+                "title": "Cuidado",
+                "text": "O código do decorador roda quando a função é definida."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Quando aparece a palavra decorando?",
+                "code": "def d(f):\n    print('decorando')\n    return f\n\n@d\ndef g():\n    pass",
+                "options": [
+                    "Na definição de g, mesmo sem chamá-la",
+                    "Só quando g é chamada",
+                    "Nunca",
+                    "Toda vez que g é chamada"
+                ],
+                "explanation": "O decorador roda na definição."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para aceitar qualquer argumento.",
+                "template": "def d(f):\n    def nova(___args, ___kwargs):\n        return f(*args, **kwargs)\n    return nova",
+                "blanks": ["*", "**"],
+                "extra": ["&", "@"],
+                "explanation": "Um asterisco para posição e dois para nomes."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene as linhas para mostrar 8.",
+                "items": [
+                    "def dobrar(f):",
+                    "    return lambda x: f(x) * 2",
+                    "@dobrar",
+                    "def mesmo(x):",
+                    "    return x",
+                    "print(mesmo(4))"
+                ],
+                "explanation": "O decorador precisa existir antes de ser usado."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada recurso ao seu uso.",
+                "pairs": [
+                    {
+                        "left": "nonlocal",
+                        "right": "Mudar variável da função de fora"
+                    },
+                    {
+                        "left": "wraps",
+                        "right": "Manter o nome original"
+                    },
+                    {
+                        "left": "@",
+                        "right": "Aplicar decorador"
+                    },
+                    {
+                        "left": "*args",
+                        "right": "Receber vários valores"
+                    }
+                ],
+                "explanation": "Peças dos decoradores."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "def cont():",
+                    "    n = 0",
+                    "    def f():",
+                    "        global n",
+                    "        n += 1",
+                    "        return n",
+                    "    return f"
+                ],
+                "bug": 4,
+                "fix": "        nonlocal n",
+                "explanation": "n pertence à função de fora, não ao módulo."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Crie o decorador memoria, que guarda num dicionário o resultado por argumento e mostra calculando só quando precisa calcular. Decore quadrado(x) e mostre quadrado(4) duas vezes.",
+                "starter": "",
+                "solution": "def memoria(f):\n    cache = {}\n    def nova(x):\n        if x not in cache:\n            print('calculando')\n            cache[x] = f(x)\n        return cache[x]\n    return nova\n\n@memoria\ndef quadrado(x):\n    return x * x\n\nprint(quadrado(4))\nprint(quadrado(4))",
+                "hint": "Teste se x está no dicionário antes de chamar f.",
+                "explanation": "Aparecem calculando, 16 e 16."
+            }
+        ]
+    }
+]

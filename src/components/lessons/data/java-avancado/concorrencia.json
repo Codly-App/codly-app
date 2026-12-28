@@ -1,0 +1,269 @@
+[
+    {
+        "id": "concorrencia-1",
+        "intro": "Uma thread é uma linha de execução. Várias podem avançar ao mesmo tempo.",
+        "theory": [
+            {
+                "title": "Criando",
+                "text": "Passe um Runnable e chame start.",
+                "code": "Thread t = new Thread(() -> System.out.println(\"oi\"));\nt.start();"
+            },
+            {
+                "title": "start e run",
+                "text": "start cria a nova thread; chamar run executa na thread atual."
+            },
+            {
+                "title": "join",
+                "text": "join espera a thread terminar.",
+                "code": "t.join(); // pode lançar InterruptedException"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que acontece ao chamar t.run() em vez de t.start()?",
+                "options": [
+                    "O código roda na thread atual",
+                    "Cria duas threads",
+                    "Não compila",
+                    "Nada é executado"
+                ],
+                "explanation": "Só start cria uma nova linha de execução."
+            },
+            {
+                "kind": "code",
+                "prompt": "Inicie a thread e espere por ela.",
+                "template": "Thread t = new Thread(tarefa);\nt.___();\nt.___();",
+                "blanks": ["start", "join"],
+                "extra": ["run", "stop"],
+                "explanation": "start inicia; join aguarda."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída garantida?",
+                "code": "Thread t = new Thread(() -> System.out.print(\"A\"));\nt.start();\nt.join();\nSystem.out.print(\"B\");",
+                "options": ["AB", "BA", "Varia a cada execução", "A"],
+                "explanation": "join faz o main esperar antes de imprimir B."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "Runnable r = () -> salvar();",
+                    "Thread t = new Thread(r);",
+                    "r.start();"
+                ],
+                "bug": 3,
+                "fix": "t.start();",
+                "explanation": "Quem tem start é a Thread, não o Runnable."
+            }
+        ]
+    },
+    {
+        "id": "concorrencia-2",
+        "intro": "Quando threads alteram o mesmo dado sem coordenação, o resultado fica errado: é a condição de corrida.",
+        "theory": [
+            {
+                "title": "contador++",
+                "text": "São três passos: ler, somar e gravar. Outra thread pode entrar no meio."
+            },
+            {
+                "title": "synchronized",
+                "text": "Só uma thread por vez executa o método no mesmo objeto.",
+                "code": "synchronized void somar() { total++; }"
+            },
+            {
+                "title": "Atomic",
+                "text": "AtomicInteger faz a operação de forma indivisível.",
+                "code": "var n = new AtomicInteger();\nn.incrementAndGet();"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Por que total++ não é seguro entre threads?",
+                "options": [
+                    "Porque são várias etapas que podem se misturar",
+                    "Porque int é pequeno demais",
+                    "Porque ++ é proibido em threads",
+                    "Porque usa o heap"
+                ],
+                "explanation": "Ler, somar e gravar não é uma operação única."
+            },
+            {
+                "kind": "code",
+                "prompt": "Proteja o método.",
+                "template": "private int total;\n___ void somar() {\n    total++;\n}",
+                "blanks": ["synchronized"],
+                "extra": ["volatile", "static"],
+                "explanation": "volatile só garante visibilidade, não atomicidade."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o recurso à garantia.",
+                "pairs": [
+                    {
+                        "left": "synchronized",
+                        "right": "exclusão mútua"
+                    },
+                    {
+                        "left": "volatile",
+                        "right": "visibilidade do valor"
+                    },
+                    {
+                        "left": "AtomicInteger",
+                        "right": "incremento indivisível"
+                    },
+                    {
+                        "left": "ConcurrentHashMap",
+                        "right": "mapa seguro entre threads"
+                    }
+                ],
+                "explanation": "Cada um protege de um jeito."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "AtomicInteger n = new AtomicInteger();",
+                    "// executado por várias threads:",
+                    "n.set(n.get() + 1);"
+                ],
+                "bug": 3,
+                "fix": "n.incrementAndGet();",
+                "explanation": "get seguido de set não é indivisível."
+            }
+        ]
+    },
+    {
+        "id": "concorrencia-3",
+        "intro": "ExecutorService administra um grupo de threads para você.",
+        "theory": [
+            {
+                "title": "Pool",
+                "text": "Envie tarefas com submit e encerre com shutdown.",
+                "code": "ExecutorService ex = Executors.newFixedThreadPool(2);\nex.submit(() -> trabalhar());\nex.shutdown();"
+            },
+            {
+                "title": "Future",
+                "text": "Uma tarefa com retorno entrega um Future; get bloqueia até o resultado.",
+                "code": "Future<Integer> f = ex.submit(() -> 6 * 7);\nSystem.out.println(f.get());",
+                "output": "42"
+            },
+            {
+                "title": "CompletableFuture",
+                "text": "Permite encadear etapas sem bloquear.",
+                "code": "CompletableFuture.supplyAsync(() -> 2)\n    .thenApply(n -> n * 5)\n    .join(); // 10"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que f.get() faz?",
+                "options": [
+                    "Espera a tarefa e devolve o resultado",
+                    "Cancela a tarefa",
+                    "Inicia a tarefa",
+                    "Devolve null se não acabou"
+                ],
+                "explanation": "get bloqueia até haver resultado."
+            },
+            {
+                "kind": "code",
+                "prompt": "Envie a tarefa e encerre o pool.",
+                "template": "var f = ex.___(() -> 10);\nex.___();",
+                "blanks": ["submit", "shutdown"],
+                "extra": ["start", "join"],
+                "explanation": "submit envia; shutdown encerra."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "System.out.println(CompletableFuture\n    .supplyAsync(() -> 3)\n    .thenApply(n -> n + 1)\n    .join());",
+                "options": ["4", "3", "31", "Erro"],
+                "explanation": "thenApply soma 1 ao 3."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o uso de um executor.",
+                "items": [
+                    "var ex = Executors.newFixedThreadPool(2);",
+                    "var f = ex.submit(() -> 5);",
+                    "System.out.println(f.get());",
+                    "ex.shutdown();"
+                ],
+                "explanation": "Criar, enviar, ler e encerrar."
+            }
+        ]
+    },
+    {
+        "id": "concorrencia-desafio",
+        "intro": "Junte threads, proteção de dados e executores.",
+        "theory": [
+            {
+                "title": "Deadlock",
+                "text": "Duas threads travam quando cada uma espera o recurso da outra. Pegue os locks sempre na mesma ordem."
+            },
+            {
+                "title": "Virtual threads",
+                "text": "No Java 21, threads virtuais são leves e boas para muitas tarefas que esperam rede ou disco.",
+                "code": "try (var ex = Executors.newVirtualThreadPerTaskExecutor()) {\n    ex.submit(() -> baixar());\n}"
+            },
+            {
+                "title": "Imutabilidade",
+                "text": "Dados que não mudam podem ser compartilhados sem lock."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Como reduzir o risco de deadlock?",
+                "options": [
+                    "Adquirir os locks sempre na mesma ordem",
+                    "Criar mais threads",
+                    "Usar run em vez de submit",
+                    "Remover o join"
+                ],
+                "explanation": "A ordem única impede a espera circular."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Para que servem bem as threads virtuais?",
+                "options": [
+                    "Muitas tarefas que esperam E/S",
+                    "Acelerar um único cálculo",
+                    "Substituir o coletor de lixo",
+                    "Evitar toda condição de corrida"
+                ],
+                "explanation": "Elas são baratas enquanto esperam."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "var n = new AtomicInteger();\nRunnable r = () -> n.incrementAndGet();\nThread a = new Thread(r), b = new Thread(r);\na.start(); b.start();\na.join(); b.join();\nSystem.out.println(n.get());",
+                "options": ["2", "1", "0", "Varia"],
+                "explanation": "O incremento atômico é feito duas vezes, com join das duas."
+            },
+            {
+                "kind": "code",
+                "prompt": "Feche o executor automaticamente.",
+                "template": "___ (var ex = Executors.___()) {\n    ex.submit(tarefa);\n}",
+                "blanks": ["try", "newVirtualThreadPerTaskExecutor"],
+                "extra": ["for", "newThread"],
+                "explanation": "ExecutorService é AutoCloseable desde o Java 19."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "var ex = Executors.newFixedThreadPool(4);",
+                    "ex.submit(tarefa);",
+                    "ex.stop();"
+                ],
+                "bug": 3,
+                "fix": "ex.shutdown();",
+                "explanation": "O método de encerramento é shutdown."
+            }
+        ]
+    }
+]

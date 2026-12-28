@@ -1,0 +1,275 @@
+[
+    {
+        "id": "generics-1",
+        "intro": "Generics permitem escrever um algoritmo uma vez e usá-lo com muitos tipos.",
+        "theory": [
+            {
+                "title": "Parâmetro de tipo",
+                "text": "O T entre < > é um espaço para o tipo escolhido no uso.",
+                "code": "T Primeiro<T>(T[] itens) => itens[0];\nConsole.WriteLine(Primeiro(new[] { 7, 8 }));",
+                "output": "7"
+            },
+            {
+                "title": "Inferência",
+                "text": "Em geral o compilador deduz T pelos argumentos, mas dá para informar.",
+                "code": "Primeiro<string>([\"a\", \"b\"]);"
+            },
+            {
+                "title": "Segurança",
+                "text": "Diferente de usar object, os generics detectam tipos errados na compilação e evitam conversões."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete o método genérico que troca valores:",
+                "template": "void Trocar___(ref T a, ref T b)\n{\n    T tmp = a;\n    a = b;\n    b = ___;\n}",
+                "blanks": ["<T>", "tmp"],
+                "extra": ["<object>", "a"],
+                "explanation": "O parâmetro de tipo é declarado após o nome."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o T inferido em Eco(3.5), com T Eco<T>(T x)?",
+                "options": ["double", "int", "decimal", "float"],
+                "explanation": "Um literal com ponto e sem sufixo é double."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual vantagem de List<int> sobre uma lista de object?",
+                "options": [
+                    "Checagem de tipo na compilação e sem boxing",
+                    "Aceita qualquer tipo misturado",
+                    "Ocupa posições negativas dentro dela",
+                    "Dispensa o namespace do sistema"
+                ],
+                "explanation": "O tipo fica fixo e os inteiros não precisam ser embalados."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "T Ultimo<T>(T[] v) => v[^1];",
+                    "int n = Ultimo(new[] { 1, 2 });",
+                    "string s = Ultimo(new[] { 3, 4 });"
+                ],
+                "bug": 3,
+                "fix": "int s = Ultimo(new[] { 3, 4 });",
+                "explanation": "Com um array de int, o retorno também é int."
+            }
+        ]
+    },
+    {
+        "id": "generics-2",
+        "intro": "Classes inteiras também podem ser genéricas.",
+        "theory": [
+            {
+                "title": "Declarar",
+                "text": "O parâmetro fica depois do nome da classe.",
+                "code": "class Caixa<T>(T valor)\n{\n    public T Valor => valor;\n}"
+            },
+            {
+                "title": "Usar",
+                "text": "Cada tipo escolhido gera um uso tipado.",
+                "code": "var c = new Caixa<string>(\"chave\");\nConsole.WriteLine(c.Valor.Length);",
+                "output": "5"
+            },
+            {
+                "title": "Vários parâmetros",
+                "text": "Um tipo pode ter mais de um parâmetro, como Dictionary<TKey, TValue>. default devolve o valor padrão de T.",
+                "code": "class Par<TA, TB>\n{\n    public TA? A;\n    public TB? B;\n}\nint x = default;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete a classe genérica:",
+                "template": "class Pilha___\n{\n    private List<___> itens = new();\n}",
+                "blanks": ["<T>", "T"],
+                "extra": ["<int>", "object"],
+                "explanation": "O T declarado na classe é usado nos membros."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quanto vale default(int)?",
+                "options": ["0", "null", "-1", "1"],
+                "explanation": "O padrão dos tipos numéricos é zero."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Caixa<int> e Caixa<string> são:",
+                "options": [
+                    "Tipos diferentes",
+                    "O mesmo tipo em tudo",
+                    "Herança uma da outra",
+                    "Interfaces vazias"
+                ],
+                "explanation": "Cada argumento de tipo forma um tipo construído distinto."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "class Guarda<T>",
+                    "{",
+                    "    public T? Item { get; set; }",
+                    "}",
+                    "var g = new Guarda<int>();",
+                    "g.Item = \"dez\";"
+                ],
+                "bug": 6,
+                "fix": "g.Item = 10;",
+                "explanation": "O tipo foi fixado em int."
+            }
+        ]
+    },
+    {
+        "id": "generics-3",
+        "intro": "Restrições dizem o que o tipo T precisa oferecer.",
+        "theory": [
+            {
+                "title": "where",
+                "text": "A cláusula where limita os tipos aceitos.",
+                "code": "T Maior<T>(T a, T b) where T : IComparable<T>\n    => a.CompareTo(b) >= 0 ? a : b;\nConsole.WriteLine(Maior(4, 9));",
+                "output": "9"
+            },
+            {
+                "title": "class, struct e new()",
+                "text": "class exige tipo de referência, struct exige tipo de valor e new() exige construtor público sem parâmetros.",
+                "code": "T Criar<T>() where T : new() => new T();"
+            },
+            {
+                "title": "Combinar",
+                "text": "Várias restrições são separadas por vírgula, e new() vem por último.",
+                "code": "where T : class, IDisposable, new()"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada restrição ao que exige.",
+                "pairs": [
+                    {
+                        "left": "where T : class",
+                        "right": "Tipo de referência"
+                    },
+                    {
+                        "left": "where T : struct",
+                        "right": "Tipo de valor não nulo"
+                    },
+                    {
+                        "left": "where T : new()",
+                        "right": "Construtor sem parâmetros"
+                    },
+                    {
+                        "left": "where T : Animal",
+                        "right": "Animal ou uma derivada"
+                    }
+                ],
+                "explanation": "A restrição libera operações e filtra tipos."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para poder comparar valores:",
+                "template": "bool Menor<T>(T a, T b) ___ T : ___<T>\n    => a.CompareTo(b) < 0;",
+                "blanks": ["where", "IComparable"],
+                "extra": ["when", "IDisposable"],
+                "explanation": "CompareTo vem de IComparable<T>."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual chamada não compila com where T : struct?",
+                "options": [
+                    "Usar<string>()",
+                    "Usar<int>()",
+                    "Usar<bool>()",
+                    "Usar<DateTime>()"
+                ],
+                "explanation": "string é um tipo de referência."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "class Fabrica<T>",
+                    "    where T : new(), class",
+                    "{",
+                    "    public T Fazer() => new T();",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "    where T : class, new()",
+                "explanation": "A restrição new() precisa ser a última."
+            }
+        ]
+    },
+    {
+        "id": "generics-desafio",
+        "intro": "Desafio: use generics com as garantias certas.",
+        "theory": [
+            {
+                "title": "Revisão: métodos",
+                "text": "T é deduzido pelos argumentos."
+            },
+            {
+                "title": "Revisão: classes",
+                "text": "Cada argumento de tipo cria um tipo próprio."
+            },
+            {
+                "title": "Revisão: restrições",
+                "text": "where habilita membros e limita tipos.",
+                "code": "where T : IComparable<T>"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "int Conta<T>(params T[] v) => v.Length;\nConsole.WriteLine(Conta(\"a\", \"b\"));",
+                "options": ["2", "1", "3", "0"],
+                "explanation": "Conta<T> devolve o número de itens recebidos."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o método genérico que acha o maior.",
+                "items": [
+                    "T Maior<T>(T[] v) where T : IComparable<T>",
+                    "{",
+                    "    T m = v[0];",
+                    "    foreach (var x in v) if (x.CompareTo(m) > 0) m = x;",
+                    "    return m;",
+                    "}"
+                ],
+                "explanation": "Começa no primeiro, compara os demais e devolve."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a restrição para descartar o recurso:",
+                "template": "void Fechar<T>(T r) where T : ___\n{\n    r.___();\n}",
+                "blanks": ["IDisposable", "Dispose"],
+                "extra": ["IComparable", "Close"],
+                "explanation": "Com a restrição, Dispose fica disponível."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que default(string) devolve?",
+                "options": ["null", "Texto vazio", "0", "Um espaço"],
+                "explanation": "O padrão de tipos de referência é null."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "T Somar<T>(T a, T b)",
+                    "    where T : System.Numerics.INumber<T>",
+                    "{",
+                    "    return a & b;",
+                    "}"
+                ],
+                "bug": 4,
+                "fix": "    return a + b;",
+                "explanation": "INumber garante a soma; o operador & não faz parte dela."
+            }
+        ]
+    }
+]

@@ -1,0 +1,270 @@
+[
+    {
+        "id": "delegados-1",
+        "intro": "Um delegate é um tipo que representa uma referência a métodos com certa assinatura.",
+        "theory": [
+            {
+                "title": "Declarar",
+                "text": "A declaração define parâmetros e retorno.",
+                "code": "delegate int Operacao(int a, int b);"
+            },
+            {
+                "title": "Atribuir e invocar",
+                "text": "Qualquer método ou lambda compatível pode ser guardado e chamado.",
+                "code": "Operacao op = Math.Max;\nConsole.WriteLine(op(3, 8));",
+                "output": "8"
+            },
+            {
+                "title": "Multicast",
+                "text": "Com +=, um delegate guarda vários métodos, chamados em ordem. -= remove.",
+                "code": "Action a = () => Console.Write(\"1\");\na += () => Console.Write(\"2\");\na();",
+                "output": "12"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete a declaração e o uso:",
+                "template": "___ bool Filtro(int n);\nFiltro positivo = n ___ n > 0;",
+                "blanks": ["delegate", "=>"],
+                "extra": ["class", "->"],
+                "explanation": "delegate cria o tipo e a lambda o implementa."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "Action a = () => Console.Write(\"A\");\nAction b = () => Console.Write(\"B\");\nAction t = a + b + a;\nt();",
+                "options": ["ABA", "AB", "BA", "AAB"],
+                "explanation": "A lista de chamadas é A, B e A."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que retorna um Func multicast com dois métodos?",
+                "options": [
+                    "O resultado do último",
+                    "A soma dos resultados",
+                    "O resultado do primeiro",
+                    "Um array com os dois"
+                ],
+                "explanation": "Todos são executados, mas só o último valor chega ao chamador."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "delegate void Aviso(string texto);",
+                    "Aviso a = t => Console.WriteLine(t);",
+                    "a(10);"
+                ],
+                "bug": 3,
+                "fix": "a(\"10\");",
+                "explanation": "A assinatura pede uma string."
+            }
+        ]
+    },
+    {
+        "id": "delegados-2",
+        "intro": "Eventos usam delegates para avisar quem quiser ouvir.",
+        "theory": [
+            {
+                "title": "Declarar",
+                "text": "event restringe o delegate: de fora, só é possível usar += e -=.",
+                "code": "class Botao\n{\n    public event EventHandler? Clicado;\n    public void Clicar() => Clicado?.Invoke(this, EventArgs.Empty);\n}"
+            },
+            {
+                "title": "Assinar",
+                "text": "Quem se interessa acrescenta um método ao evento.",
+                "code": "var b = new Botao();\nb.Clicado += (s, e) => Console.WriteLine(\"clique\");\nb.Clicar();",
+                "output": "clique"
+            },
+            {
+                "title": "Cancelar",
+                "text": "Para sair, use -= com a mesma referência de método. Sem assinantes o evento é null, por isso ?.Invoke."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete o disparo seguro:",
+                "template": "public ___ Action? Mudou;\nvoid Avisar() => Mudou___Invoke();",
+                "blanks": ["event", "?."],
+                "extra": ["delegate", "."],
+                "explanation": "?. evita erro quando não há assinantes."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que o código de fora da classe pode fazer com um event?",
+                "options": [
+                    "Assinar e cancelar com += e -=",
+                    "Dispará-lo diretamente",
+                    "Substituí-lo com =",
+                    "Ler a lista de assinantes"
+                ],
+                "explanation": "Só a classe que declara pode disparar."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "var b = new Botao();",
+                    "b.Clicado = (s, e) => { };",
+                    "b.Clicar();"
+                ],
+                "bug": 2,
+                "fix": "b.Clicado += (s, e) => { };",
+                "explanation": "Fora da classe, um evento não aceita atribuição com =."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene: criar, assinar e disparar.",
+                "items": [
+                    "var alarme = new Alarme();",
+                    "alarme.Tocou += () => Console.WriteLine(\"Acorde\");",
+                    "alarme.Disparar();"
+                ],
+                "explanation": "Só quem assinou antes do disparo recebe o aviso."
+            }
+        ]
+    },
+    {
+        "id": "delegados-3",
+        "intro": "Uma lambda pode usar variáveis do escopo em que foi criada.",
+        "theory": [
+            {
+                "title": "Captura",
+                "text": "A lambda captura a própria variável, não uma cópia do valor.",
+                "code": "int x = 1;\nFunc<int> ler = () => x;\nx = 5;\nConsole.WriteLine(ler());",
+                "output": "5"
+            },
+            {
+                "title": "Estado preservado",
+                "text": "A variável capturada continua viva enquanto o delegate existir.",
+                "code": "Func<int> Contador()\n{\n    int n = 0;\n    return () => ++n;\n}\nvar c = Contador();\nc();\nConsole.WriteLine(c());",
+                "output": "2"
+            },
+            {
+                "title": "Laços",
+                "text": "No for, há uma única variável i para todas as voltas. No foreach, cada volta tem a sua."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "var l = new List<Func<int>>();\nfor (int i = 1; i < 3; i++) l.Add(() => i);\nforeach (var f in l) Console.Write(f());",
+                "options": ["33", "12", "22", "01"],
+                "explanation": "As duas lambdas capturam o mesmo i, que vale 3 quando elas são chamadas."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "int n = 0;\nFunc<int> f = () => ++n;\nConsole.Write(f());\nConsole.Write(f());",
+                "options": ["12", "11", "21", "00"],
+                "explanation": "O mesmo n é incrementado a cada chamada."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para capturar uma cópia a cada volta:",
+                "template": "for (int i = 0; i < 3; i++)\n{\n    int ___ = i;\n    acoes.Add(() => Console.Write(___));\n}",
+                "blanks": ["copia", "copia"],
+                "extra": ["i", "acoes"],
+                "explanation": "Cada volta cria uma variável nova, capturada separadamente."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada ideia à explicação.",
+                "pairs": [
+                    {
+                        "left": "Closure",
+                        "right": "Lambda que captura variáveis"
+                    },
+                    {
+                        "left": "Captura",
+                        "right": "Usa a variável, não uma cópia"
+                    },
+                    {
+                        "left": "static () => 0",
+                        "right": "Lambda impedida de capturar"
+                    }
+                ],
+                "explanation": "O modificador static evita capturas acidentais."
+            }
+        ]
+    },
+    {
+        "id": "delegados-desafio",
+        "intro": "Desafio: controle assinantes e capturas.",
+        "theory": [
+            {
+                "title": "Revisão: delegates",
+                "text": "Tipos de métodos que podem ser combinados."
+            },
+            {
+                "title": "Revisão: eventos",
+                "text": "De fora só += e -=."
+            },
+            {
+                "title": "Revisão: closures",
+                "text": "Capturam variáveis.",
+                "code": "Action a = () => Console.Write(x);"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "void Um() => Console.Write(\"1\");\nvoid Dois() => Console.Write(\"2\");\nAction a = Um;\na += Dois;\na -= Um;\na();",
+                "options": ["2", "12", "1", "Nada"],
+                "explanation": "O primeiro método foi removido antes da chamada."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "int base1 = 1;\nFunc<int, int> f = x => x * base1;\nbase1 = 2;\nConsole.WriteLine(f(10));",
+                "options": ["20", "10", "0", "30"],
+                "explanation": "A lambda lê o valor atual de base1."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a classe que avisa o progresso:",
+                "template": "public event Action<int>? Progresso;\nvoid Passo(int p) => Progresso?.___(___);",
+                "blanks": ["Invoke", "p"],
+                "extra": ["Run", "int"],
+                "explanation": "Invoke repassa o argumento aos assinantes."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "class Sino",
+                    "{",
+                    "    public event Action? Tocou;",
+                    "    public void Tocar() => Tocou.Invoke();",
+                    "}"
+                ],
+                "bug": 4,
+                "fix": "    public void Tocar() => Tocou?.Invoke();",
+                "explanation": "Sem assinantes o evento é null e a chamada direta falharia."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada operação ao efeito.",
+                "pairs": [
+                    {
+                        "left": "+=",
+                        "right": "Acrescenta um método"
+                    },
+                    {
+                        "left": "-=",
+                        "right": "Remove um método"
+                    },
+                    {
+                        "left": "?.Invoke()",
+                        "right": "Chama apenas se não for nulo"
+                    }
+                ],
+                "explanation": "São as operações centrais de delegates e eventos."
+            }
+        ]
+    }
+]

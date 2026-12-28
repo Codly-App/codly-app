@@ -1,0 +1,296 @@
+[
+    {
+        "id": "refs-1",
+        "intro": "Uma ref guarda um valor entre desenhos sem atualizar a tela quando muda.",
+        "theory": [
+            {
+                "title": "A propriedade current",
+                "text": "useRef devolve um objeto { current }. Você lê e altera current livremente.",
+                "code": "const contador = useRef(0);\ncontador.current += 1;"
+            },
+            {
+                "title": "Ref não é estado",
+                "text": "Mudar a ref não desenha de novo. Se o valor aparece na tela, use estado."
+            },
+            {
+                "title": "Onde usar",
+                "text": "Guarde nela ids de temporizadores e outros dados que só os eventos e efeitos usam. Evite ler ou escrever current durante o desenho.",
+                "code": "const timer = useRef(null);\nfunction iniciar() {\n  timer.current = setInterval(tick, 1000);\n}\nfunction parar() {\n  clearInterval(timer.current);\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que acontece ao mudar ref.current?",
+                "options": [
+                    "O valor muda, mas a tela não é redesenhada",
+                    "A tela é redesenhada",
+                    "O componente é recriado",
+                    "Dá erro"
+                ],
+                "explanation": "Refs ficam fora do ciclo de desenho."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para guardar o temporizador:",
+                "template": "const timer = ___(null);\ntimer.___ = setTimeout(avisar, 2000);",
+                "blanks": ["useRef", "current"],
+                "extra": ["useState", "value"],
+                "explanation": "O valor fica em current."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o dado ao melhor lugar.",
+                "pairs": [
+                    {
+                        "left": "Texto mostrado na tela",
+                        "right": "Estado"
+                    },
+                    {
+                        "left": "Id de um intervalo",
+                        "right": "Ref"
+                    },
+                    {
+                        "left": "Total calculado de itens",
+                        "right": "Variável no desenho"
+                    }
+                ],
+                "explanation": "Pergunte se o dado afeta o que se vê."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "const timer = useRef(null);",
+                    "function parar() {",
+                    "  clearInterval(timer);",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "  clearInterval(timer.current);",
+                "explanation": "O id está em current."
+            }
+        ]
+    },
+    {
+        "id": "refs-2",
+        "intro": "Passe a ref a um elemento para acessá-lo diretamente.",
+        "theory": [
+            {
+                "title": "O atributo ref",
+                "text": "Depois que a tela é montada, current aponta para o elemento da página.",
+                "code": "const campo = useRef(null);\n<input ref={campo} />\n<button onClick={() => campo.current.focus()}>Focar</button>"
+            },
+            {
+                "title": "Usos comuns",
+                "text": "Focar um campo, rolar até um item, medir um elemento ou controlar um vídeo.",
+                "code": "item.current.scrollIntoView({ behavior: \"smooth\" });"
+            },
+            {
+                "title": "ref como prop",
+                "text": "No React 19, um componente de função recebe ref como uma prop comum e a repassa ao elemento.",
+                "code": "function Campo({ ref }) {\n  return <input ref={ref} />;\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "order",
+                "prompt": "Ordene o uso de uma ref no DOM.",
+                "items": [
+                    "const campo = useRef(null);",
+                    "return <input ref={campo} />;",
+                    "O React guarda o input em campo.current",
+                    "Um evento chama campo.current.focus()"
+                ],
+                "explanation": "A ref é criada, ligada e depois usada."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para focar o campo:",
+                "template": "<input ___={campo} />\n<button onClick={() => campo.current.___()}>Ir</button>",
+                "blanks": ["ref", "focus"],
+                "extra": ["key", "select"],
+                "explanation": "ref liga o elemento e focus move o cursor."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "function Player() {",
+                    "  const video = useRef(null);",
+                    "  const tocar = () => video.play();",
+                    "  return <video ref={video} onClick={tocar} />;",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "  const tocar = () => video.current.play();",
+                "explanation": "O elemento está em current."
+            },
+            {
+                "kind": "choice",
+                "prompt": "No React 19, como um componente filho recebe a ref do pai?",
+                "options": [
+                    "Como uma prop chamada ref",
+                    "Só com useState",
+                    "Não é possível",
+                    "Pela prop key"
+                ],
+                "explanation": "forwardRef deixou de ser necessário."
+            }
+        ]
+    },
+    {
+        "id": "refs-3",
+        "intro": "Refs são uma saída de emergência. Prefira o fluxo de dados do React.",
+        "theory": [
+            {
+                "title": "Deixe o React cuidar",
+                "text": "Mostrar, esconder e mudar textos ou classes se faz com estado, não mexendo no DOM."
+            },
+            {
+                "title": "Ações que o React não cobre",
+                "text": "Foco, rolagem, seleção e reprodução de mídia são bons motivos para uma ref."
+            },
+            {
+                "title": "Não mude o que o React controla",
+                "text": "Remover ou trocar filhos de um elemento gerenciado pelo React pode causar erros na próxima atualização."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Como esconder um painel?",
+                "options": [
+                    "Com um estado e renderização condicional",
+                    "Com ref.current.remove()",
+                    "Apagando o HTML com innerHTML",
+                    "Com uma ref e uma key aleatória"
+                ],
+                "explanation": "O estado descreve o que deve aparecer."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é um bom uso de ref?",
+                "options": [
+                    "Rolar até a última mensagem",
+                    "Trocar o texto de um título",
+                    "Guardar o nome digitado exibido na tela",
+                    "Contar os itens de uma lista"
+                ],
+                "explanation": "Rolagem é uma ação imperativa."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha altera o DOM sem necessidade?",
+                "lines": [
+                    "const [texto, setTexto] = useState(\"Editar\");",
+                    "const titulo = useRef(null);",
+                    "const salvar = () => { titulo.current.textContent = \"Salvo\"; };",
+                    "return <h1 ref={titulo} onClick={salvar}>{texto}</h1>;"
+                ],
+                "bug": 3,
+                "fix": "const salvar = () => setTexto(\"Salvo\");",
+                "explanation": "Textos devem vir do estado."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue a tarefa à ferramenta.",
+                "pairs": [
+                    {
+                        "left": "Focar um campo",
+                        "right": "Ref"
+                    },
+                    {
+                        "left": "Mostrar uma mensagem",
+                        "right": "Estado"
+                    },
+                    {
+                        "left": "Calcular um total",
+                        "right": "Expressão no desenho"
+                    },
+                    {
+                        "left": "Ouvir o resize da janela",
+                        "right": "Efeito"
+                    }
+                ],
+                "explanation": "Cada ferramenta tem seu papel."
+            }
+        ]
+    },
+    {
+        "id": "refs-desafio",
+        "intro": "Desafio: refs para temporizadores e elementos.",
+        "theory": [
+            {
+                "title": "Revisão: valores",
+                "text": "current muda sem redesenhar."
+            },
+            {
+                "title": "Revisão: DOM",
+                "text": "ref={x} liga o elemento a x.current."
+            },
+            {
+                "title": "Revisão: estado junto",
+                "text": "O tempo mostrado vai no estado; o id do intervalo vai na ref.",
+                "code": "const [s, setS] = useState(0);\nconst id = useRef(null);"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete o cronômetro:",
+                "template": "const iniciar = () => {\n  id.___ = setInterval(() => setS((v) => v + 1), 1000);\n};\nconst parar = () => ___(id.current);",
+                "blanks": ["current", "clearInterval"],
+                "extra": ["value", "setInterval"],
+                "explanation": "Guarde e cancele pelo mesmo id."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Por que os segundos ficam em estado e não em ref?",
+                "options": [
+                    "Porque aparecem na tela",
+                    "Porque refs não guardam números",
+                    "Porque refs somem a cada desenho",
+                    "Porque setInterval exige"
+                ],
+                "explanation": "Só o estado provoca novo desenho."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "const campo = useRef(null);",
+                    "return (",
+                    "  <input ref=\"campo\" />",
+                    ");"
+                ],
+                "bug": 3,
+                "fix": "  <input ref={campo} />",
+                "explanation": "A ref é o objeto, entre chaves, e não um texto."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o foco automático.",
+                "items": [
+                    "const c = useRef(null);",
+                    "useEffect(() => {",
+                    "c.current.focus();",
+                    "}, []);",
+                    "return <input ref={c} />;"
+                ],
+                "explanation": "O efeito roda depois que o input está na tela."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quanto vale ref.current logo na primeira linha do primeiro desenho, com useRef(null)?",
+                "options": [
+                    "null",
+                    "O elemento input",
+                    "undefined",
+                    "Um objeto vazio"
+                ],
+                "explanation": "O elemento só é ligado depois da montagem."
+            }
+        ]
+    }
+]

@@ -1,0 +1,281 @@
+[
+    {
+        "id": "excecoes-1",
+        "intro": "Uma exceção interrompe o fluxo normal. try e catch permitem reagir a ela.",
+        "theory": [
+            {
+                "title": "try e catch",
+                "text": "Se algo falha no try, a execução salta para o catch compatível.",
+                "code": "try {\n    int x = 10 / 0;\n} catch (ArithmeticException e) {\n    System.out.println(\"Divisão por zero\");\n}",
+                "output": "Divisão por zero"
+            },
+            {
+                "title": "Exceções comuns",
+                "text": "NullPointerException, ArrayIndexOutOfBoundsException e NumberFormatException aparecem muito.",
+                "code": "Integer.parseInt(\"abc\"); // NumberFormatException"
+            },
+            {
+                "title": "Vários catch",
+                "text": "Os blocos são testados em ordem. O mais específico vem antes do genérico.",
+                "code": "catch (NumberFormatException e) { }\ncatch (Exception e) { }"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "try {\n    System.out.print(\"A\");\n    int x = 1 / 0;\n    System.out.print(\"B\");\n} catch (ArithmeticException e) {\n    System.out.print(\"C\");\n}",
+                "options": ["AC", "ABC", "AB", "C"],
+                "explanation": "A falha pula o resto do try e vai para o catch."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o código à exceção.",
+                "pairs": [
+                    {
+                        "left": "Integer.parseInt(\"oi\")",
+                        "right": "NumberFormatException"
+                    },
+                    {
+                        "left": "int[] v = new int[2]; v[5] = 1;",
+                        "right": "ArrayIndexOutOfBoundsException"
+                    },
+                    {
+                        "left": "String s = null; s.length()",
+                        "right": "NullPointerException"
+                    },
+                    {
+                        "left": "5 / 0",
+                        "right": "ArithmeticException"
+                    }
+                ],
+                "explanation": "Cada falha tem um tipo próprio."
+            },
+            {
+                "kind": "code",
+                "prompt": "Capture o erro de conversão.",
+                "template": "___ {\n    int n = Integer.parseInt(t);\n} ___ (NumberFormatException e) {\n    System.out.println(\"inválido\");\n}",
+                "blanks": ["try", "catch"],
+                "extra": ["if", "else"],
+                "explanation": "O par try/catch trata a falha."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O texto pode não ser um número. Ache o erro.",
+                "lines": [
+                    "try {",
+                    "    int n = Integer.parseInt(texto);",
+                    "} catch (ArithmeticException e) {",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "} catch (NumberFormatException e) {",
+                "explanation": "parseInt lança NumberFormatException, não ArithmeticException."
+            }
+        ]
+    },
+    {
+        "id": "excecoes-2",
+        "intro": "O finally roda com ou sem erro. O try-with-resources fecha recursos sozinho.",
+        "theory": [
+            {
+                "title": "finally",
+                "text": "Use para o que precisa acontecer sempre.",
+                "code": "try {\n    System.out.print(\"1\");\n} finally {\n    System.out.print(\"2\");\n}",
+                "output": "12"
+            },
+            {
+                "title": "try-with-resources",
+                "text": "O que é declarado entre parênteses é fechado ao fim do bloco, mesmo com erro.",
+                "code": "try (Scanner sc = new Scanner(System.in)) {\n    String nome = sc.nextLine();\n}"
+            },
+            {
+                "title": "AutoCloseable",
+                "text": "Só tipos que implementam AutoCloseable podem ser usados ali."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "try {\n    Object o = null;\n    o.toString();\n} catch (NullPointerException e) {\n    System.out.print(\"X\");\n} finally {\n    System.out.print(\"F\");\n}",
+                "options": ["XF", "X", "F", "FX"],
+                "explanation": "O catch roda e depois o finally."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Para que serve o try-with-resources?",
+                "options": [
+                    "Fechar recursos automaticamente",
+                    "Ignorar exceções",
+                    "Repetir o bloco após o erro",
+                    "Acelerar a leitura"
+                ],
+                "explanation": "Ele chama close() sozinho."
+            },
+            {
+                "kind": "code",
+                "prompt": "Feche o leitor automaticamente e registre o fim.",
+                "template": "try (Scanner sc = new Scanner(texto)) {\n    sc.next();\n} ___ {\n    System.out.println(\"fim\");\n}",
+                "blanks": ["finally"],
+                "extra": ["catch", "final"],
+                "explanation": "finally roda sempre."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene os blocos.",
+                "items": [
+                    "try {",
+                    "processar();",
+                    "} catch (Exception e) {",
+                    "avisar();",
+                    "} finally {",
+                    "limpar(); }"
+                ],
+                "explanation": "A ordem é sempre try, catch, finally."
+            }
+        ]
+    },
+    {
+        "id": "excecoes-3",
+        "intro": "Seu código também pode avisar que algo está errado lançando uma exceção.",
+        "theory": [
+            {
+                "title": "throw",
+                "text": "throw lança um objeto de exceção.",
+                "code": "if (idade < 0) {\n    throw new IllegalArgumentException(\"Idade inválida\");\n}"
+            },
+            {
+                "title": "Verificadas",
+                "text": "Exceções verificadas (como IOException) precisam ser tratadas ou declaradas com throws. As que herdam de RuntimeException não precisam.",
+                "code": "void ler() throws IOException { }"
+            },
+            {
+                "title": "Sua exceção",
+                "text": "Crie a sua herdando de uma exceção existente.",
+                "code": "class SaldoException extends RuntimeException {\n    SaldoException(String m) { super(m); }\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue a palavra ao uso.",
+                "pairs": [
+                    {
+                        "left": "throw",
+                        "right": "lança a exceção"
+                    },
+                    {
+                        "left": "throws",
+                        "right": "declara na assinatura"
+                    },
+                    {
+                        "left": "catch",
+                        "right": "trata a exceção"
+                    }
+                ],
+                "explanation": "throw e throws são diferentes."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual destas é verificada pelo compilador?",
+                "options": [
+                    "IOException",
+                    "NullPointerException",
+                    "IllegalArgumentException",
+                    "ArithmeticException"
+                ],
+                "explanation": "As outras herdam de RuntimeException."
+            },
+            {
+                "kind": "code",
+                "prompt": "Recuse valores negativos.",
+                "template": "if (v < 0) {\n    ___ new ___(\"negativo\");\n}",
+                "blanks": ["throw", "IllegalArgumentException"],
+                "extra": ["throws", "String"],
+                "explanation": "A exceção é criada com new e lançada com throw."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "class Falha extends RuntimeException { }",
+                    "void f() {",
+                    "    throws new Falha();",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "    throw new Falha();",
+                "explanation": "Dentro do método usa-se throw."
+            }
+        ]
+    },
+    {
+        "id": "excecoes-desafio",
+        "intro": "Combine captura, finally e lançamento.",
+        "theory": [
+            {
+                "title": "getMessage",
+                "text": "Toda exceção pode carregar uma mensagem.",
+                "code": "try {\n    throw new RuntimeException(\"ops\");\n} catch (RuntimeException e) {\n    System.out.println(e.getMessage());\n}",
+                "output": "ops"
+            },
+            {
+                "title": "Propagação",
+                "text": "Se um método não trata a exceção, ela sobe para quem o chamou."
+            },
+            {
+                "title": "Não engula",
+                "text": "Um catch vazio esconde o problema. Trate, registre ou relance."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "static void f() { throw new RuntimeException(); }\n\ntry {\n    System.out.print(\"1\");\n    f();\n    System.out.print(\"3\");\n} catch (RuntimeException e) {\n    System.out.print(\"2\");\n}",
+                "options": ["12", "1", "123", "2"],
+                "explanation": "A exceção sobe de f até o catch do chamador, pulando o print 3."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "class S extends RuntimeException {\n    S(String m) { super(m); }\n}\ntry { throw new S(\"sem saldo\"); }\ncatch (S e) { System.out.println(e.getMessage()); }",
+                "options": ["sem saldo", "SaldoException", "null", "Nada"],
+                "explanation": "getMessage devolve o texto passado ao super."
+            },
+            {
+                "kind": "code",
+                "prompt": "Declare que o método pode falhar.",
+                "template": "void salvar() ___ IOException {\n    ___ new IOException(\"disco\");\n}",
+                "blanks": ["throws", "throw"],
+                "extra": ["catch", "try"],
+                "explanation": "throws na assinatura, throw no corpo."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a criação da exceção própria.",
+                "items": [
+                    "class Erro extends RuntimeException {",
+                    "Erro(String m) {",
+                    "super(m);",
+                    "} }"
+                ],
+                "explanation": "O construtor repassa a mensagem ao pai."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "try {",
+                    "    abrir();",
+                    "} except (Exception e) {",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "} catch (Exception e) {",
+                "explanation": "Em Java a palavra é catch."
+            }
+        ]
+    }
+]

@@ -1,0 +1,294 @@
+[
+    {
+        "id": "heranca-1",
+        "intro": "Uma classe pode herdar membros de outra.",
+        "theory": [
+            {
+                "title": "Sintaxe",
+                "text": "O dois-pontos indica a classe base. Cada classe herda de apenas uma.",
+                "code": "class Animal\n{\n    public void Dormir() => Console.WriteLine(\"Zzz\");\n}\nclass Gato : Animal { }"
+            },
+            {
+                "title": "protected",
+                "text": "Um membro protected é visível na própria classe e nas derivadas.",
+                "code": "class Conta\n{\n    protected decimal saldo;\n}"
+            },
+            {
+                "title": "base no construtor",
+                "text": "A derivada repassa dados ao construtor da base com : base(...).",
+                "code": "class Funcionario(string nome)\n{\n    public string Nome => nome;\n}\nclass Gerente(string nome) : Funcionario(nome) { }"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete para Moto herdar de Veiculo:",
+                "template": "class Moto ___ Veiculo { }",
+                "blanks": [":"],
+                "extra": ["extends", "->"],
+                "explanation": "C# usa dois-pontos para herança."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada modificador à visibilidade.",
+                "pairs": [
+                    {
+                        "left": "public",
+                        "right": "Qualquer código"
+                    },
+                    {
+                        "left": "protected",
+                        "right": "A classe e as derivadas"
+                    },
+                    {
+                        "left": "private",
+                        "right": "Somente a própria classe"
+                    }
+                ],
+                "explanation": "O modificador define quem enxerga o membro."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quantas classes base uma classe pode ter?",
+                "options": ["Uma", "Duas", "Quantas quiser", "Nenhuma"],
+                "explanation": "C# não tem herança múltipla de classes."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "class Forma",
+                    "{",
+                    "    public Forma(string cor) { }",
+                    "}",
+                    "class Circulo : Forma",
+                    "{",
+                    "    public Circulo(string cor) { }",
+                    "}"
+                ],
+                "bug": 7,
+                "fix": "    public Circulo(string cor) : base(cor) { }",
+                "explanation": "A base exige um argumento, que precisa ser repassado com base."
+            }
+        ]
+    },
+    {
+        "id": "heranca-2",
+        "intro": "Polimorfismo é a mesma chamada se comportar de formas diferentes.",
+        "theory": [
+            {
+                "title": "virtual e override",
+                "text": "A base marca o método como virtual e a derivada o substitui com override.",
+                "code": "class Animal\n{\n    public virtual string Som() => \"...\";\n}\nclass Vaca : Animal\n{\n    public override string Som() => \"Muu\";\n}"
+            },
+            {
+                "title": "Tipo da variável",
+                "text": "Com override, vale o objeto real, mesmo numa variável do tipo base.",
+                "code": "Animal a = new Vaca();\nConsole.WriteLine(a.Som());",
+                "output": "Muu"
+            },
+            {
+                "title": "Chamar a versão da base",
+                "text": "base.Metodo() reaproveita o que a base já faz.",
+                "code": "public override string Som() => base.Som() + \"!\";"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete a sobrescrita:",
+                "template": "class A { public ___ string Oi() => \"A\"; }\nclass B : A { public ___ string Oi() => \"B\"; }",
+                "blanks": ["virtual", "override"],
+                "extra": ["static", "new"],
+                "explanation": "virtual permite substituir e override substitui."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída, se B sobrescreve Oi de A retornando \"B\"?",
+                "code": "A x = new B();\nConsole.WriteLine(x.Oi());",
+                "options": ["B", "A", "AB", "Erro de compilação"],
+                "explanation": "O método escolhido é o do objeto real."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "class Base",
+                    "{",
+                    "    public void Rodar() { }",
+                    "}",
+                    "class Filha : Base",
+                    "{",
+                    "    public override void Rodar() { }",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "    public virtual void Rodar() { }",
+                "explanation": "Só dá para sobrescrever métodos virtual, abstract ou override."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que base.Calcular() faz dentro de um override?",
+                "options": [
+                    "Executa a versão da classe base",
+                    "Chama o próprio método de novo",
+                    "Cria um objeto da base",
+                    "Apaga a sobrescrita"
+                ],
+                "explanation": "base dá acesso à implementação herdada."
+            }
+        ]
+    },
+    {
+        "id": "heranca-3",
+        "intro": "Interfaces e classes abstratas definem o que as classes precisam oferecer.",
+        "theory": [
+            {
+                "title": "Interface",
+                "text": "É um contrato. Por convenção, começa com I. Uma classe pode implementar várias.",
+                "code": "interface IVoa\n{\n    void Voar();\n}\nclass Pato : IVoa\n{\n    public void Voar() => Console.WriteLine(\"Voando\");\n}"
+            },
+            {
+                "title": "Classe abstrata",
+                "text": "Não pode ser instanciada. Pode ter código pronto e métodos abstract sem corpo.",
+                "code": "abstract class Forma\n{\n    public abstract double Area();\n    public void Exibir() => Console.WriteLine(Area());\n}"
+            },
+            {
+                "title": "Usar o contrato",
+                "text": "Um método que recebe a interface aceita qualquer classe que a implemente.",
+                "code": "void Decolar(IVoa v) => v.Voar();\nDecolar(new Pato());",
+                "output": "Voando"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada item à sua regra.",
+                "pairs": [
+                    {
+                        "left": "interface",
+                        "right": "Contrato; a classe pode ter várias"
+                    },
+                    {
+                        "left": "abstract class",
+                        "right": "Base que não pode ser instanciada"
+                    },
+                    {
+                        "left": "método abstract",
+                        "right": "Sem corpo; a derivada implementa"
+                    },
+                    {
+                        "left": "método virtual",
+                        "right": "Com corpo; pode ser substituído"
+                    }
+                ],
+                "explanation": "Cada recurso tem um papel no projeto."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a classe abstrata e a derivada:",
+                "template": "___ class Pagamento\n{\n    public abstract void Pagar();\n}\nclass Pix : Pagamento\n{\n    public ___ void Pagar() { }\n}",
+                "blanks": ["abstract", "override"],
+                "extra": ["virtual", "interface"],
+                "explanation": "Métodos abstratos são implementados com override."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que acontece com new IVoa()?",
+                "options": [
+                    "Erro de compilação",
+                    "Cria um objeto vazio",
+                    "Retorna null",
+                    "Cria um Pato"
+                ],
+                "explanation": "Uma interface não pode ser instanciada."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "interface ILiga { void Ligar(); }",
+                    "class Radio : ILiga",
+                    "{",
+                    "    void Ligar() { }",
+                    "}"
+                ],
+                "bug": 4,
+                "fix": "    public void Ligar() { }",
+                "explanation": "A implementação implícita de uma interface precisa ser pública."
+            }
+        ]
+    },
+    {
+        "id": "heranca-desafio",
+        "intro": "Desafio: escolha entre herdar e cumprir contratos.",
+        "theory": [
+            {
+                "title": "Revisão: herança",
+                "text": "Dois-pontos herda; base repassa ao construtor."
+            },
+            {
+                "title": "Revisão: polimorfismo",
+                "text": "virtual na base e override na derivada."
+            },
+            {
+                "title": "Revisão: contratos",
+                "text": "Interfaces podem ser várias; classe base é uma só.",
+                "code": "class Drone : Aparelho, IVoa, ILiga { }"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual declaração é válida, com classes A e B e interfaces I e J?",
+                "options": [
+                    "class C : A, I, J { }",
+                    "class C : A, B { }",
+                    "class C : I, A { }",
+                    "class C extends A { }"
+                ],
+                "explanation": "A classe base vem primeiro e só pode haver uma."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o método da classe derivada que amplia o da base.",
+                "items": [
+                    "public override string Falar()",
+                    "{",
+                    "    string baseTexto = base.Falar();",
+                    "    return baseTexto + \" Au!\";",
+                    "}"
+                ],
+                "explanation": "Primeiro a assinatura, depois a chamada à base e o retorno."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a interface e a implementação:",
+                "template": "___ ISalvavel { void Salvar(); }\nclass Nota ___ ISalvavel\n{\n    public void Salvar() { }\n}",
+                "blanks": ["interface", ":"],
+                "extra": ["abstract", "implements"],
+                "explanation": "interface declara o contrato e : o implementa."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída, se T1.V() é virtual e devolve 1, e T2 : T1 sobrescreve devolvendo base.V() + 10?",
+                "code": "T1 t = new T2();\nConsole.WriteLine(t.V());",
+                "options": ["11", "10", "1", "110"],
+                "explanation": "A versão da base dá 1, somado a 10."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "abstract class Base { }",
+                    "class Filho : Base { }",
+                    "Base a = new Filho();",
+                    "Base b = new Base();"
+                ],
+                "bug": 4,
+                "fix": "Base b = new Filho();",
+                "explanation": "Classes abstratas não podem ser instanciadas."
+            }
+        ]
+    }
+]

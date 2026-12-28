@@ -1,0 +1,332 @@
+[
+    {
+        "id": "primeirospassos-1",
+        "intro": "React é uma biblioteca JavaScript para construir interfaces a partir de pedaços reutilizáveis, chamados componentes.",
+        "theory": [
+            {
+                "title": "Interfaces em componentes",
+                "text": "Em vez de montar a página inteira de uma vez, você a divide em componentes: um botão, um cartão, um menu. Cada um descreve uma parte da tela e pode ser usado várias vezes."
+            },
+            {
+                "title": "Descreva, não manipule",
+                "text": "No React você descreve como a tela deve ficar para os dados atuais. Quando os dados mudam, o React atualiza a página. Você não precisa buscar elementos e trocá-los à mão.",
+                "code": "function Saudacao() {\n  return <h1>Olá, React!</h1>;\n}"
+            },
+            {
+                "title": "A raiz da aplicação",
+                "text": "A aplicação começa num elemento da página, chamado de raiz. A função createRoot, do pacote react-dom/client, cria essa raiz, e render desenha o componente principal nela.",
+                "code": "import { createRoot } from \"react-dom/client\";\n\ncreateRoot(document.getElementById(\"root\")).render(<App />);"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que é o React?",
+                "options": [
+                    "Uma biblioteca para construir interfaces",
+                    "Um banco de dados",
+                    "Uma linguagem de programação",
+                    "Um navegador"
+                ],
+                "explanation": "React é uma biblioteca JavaScript voltada para interfaces."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Como o React atualiza a tela?",
+                "options": [
+                    "Ele redesenha o que mudou a partir dos dados",
+                    "Você precisa recarregar a página",
+                    "Você edita o HTML à mão a cada mudança",
+                    "Ele só atualiza quando o servidor reinicia"
+                ],
+                "explanation": "Você descreve a tela e o React aplica as mudanças necessárias."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para desenhar o App na página:",
+                "template": "___(document.getElementById(\"root\")).___(<App />);",
+                "blanks": ["createRoot", "render"],
+                "extra": ["useState", "return"],
+                "explanation": "createRoot cria a raiz e render desenha o componente nela."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada termo ao significado.",
+                "pairs": [
+                    {
+                        "left": "Componente",
+                        "right": "Um pedaço reutilizável da interface"
+                    },
+                    {
+                        "left": "Raiz",
+                        "right": "O elemento onde a aplicação é desenhada"
+                    },
+                    {
+                        "left": "render",
+                        "right": "Desenha um componente na raiz"
+                    },
+                    {
+                        "left": "Biblioteca",
+                        "right": "Código pronto que você usa no projeto"
+                    }
+                ],
+                "explanation": "Esses termos aparecem em todo projeto React."
+            }
+        ]
+    },
+    {
+        "id": "primeirospassos-2",
+        "intro": "JSX é uma sintaxe que permite escrever algo parecido com HTML dentro do JavaScript.",
+        "theory": [
+            {
+                "title": "HTML dentro do JavaScript",
+                "text": "Com JSX você escreve elementos direto no código. Uma ferramenta de build transforma isso em JavaScript comum antes de rodar no navegador.",
+                "code": "const titulo = <h1>Meu site</h1>;"
+            },
+            {
+                "title": "Um único elemento pai",
+                "text": "Um componente devolve um único elemento raiz. Para não criar uma div só para agrupar, use um Fragment: <> e </>.",
+                "code": "return (\n  <>\n    <h1>Título</h1>\n    <p>Texto</p>\n  </>\n);"
+            },
+            {
+                "title": "Regras diferentes do HTML",
+                "text": "Toda tag precisa ser fechada, inclusive <img /> e <br />. O atributo class vira className, e for vira htmlFor.",
+                "code": "<label htmlFor=\"nome\" className=\"rotulo\">Nome</label>\n<input id=\"nome\" />"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Como escrever o atributo de classe CSS no JSX?",
+                "options": ["className", "class", "classe", "cssClass"],
+                "explanation": "No JSX usa-se className."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "function Foto() {",
+                    "  return (",
+                    "    <img src=\"gato.png\" alt=\"Gato\">",
+                    "  );",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "    <img src=\"gato.png\" alt=\"Gato\" />",
+                "explanation": "No JSX toda tag precisa ser fechada."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete com as marcas de um Fragment:",
+                "template": "return (\n  ___\n    <h2>Nome</h2>\n    <p>Idade</p>\n  ___\n);",
+                "blanks": ["<>", "</>"],
+                "extra": ["<div/>", "<br />"],
+                "explanation": "O Fragment agrupa elementos sem criar um nó extra na página."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este trecho tem de errado?",
+                "code": "return (\n  <h1>Oi</h1>\n  <p>Tchau</p>\n);",
+                "options": [
+                    "Ele devolve dois elementos sem um pai",
+                    "A tag p não existe no JSX",
+                    "Falta o atributo className",
+                    "h1 não pode ficar dentro de return"
+                ],
+                "explanation": "Agrupe os dois em um Fragment ou em um elemento."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o HTML ao equivalente em JSX.",
+                "pairs": [
+                    {
+                        "left": "class",
+                        "right": "className"
+                    },
+                    {
+                        "left": "for",
+                        "right": "htmlFor"
+                    },
+                    {
+                        "left": "<br>",
+                        "right": "<br />"
+                    },
+                    {
+                        "left": "onclick",
+                        "right": "onClick"
+                    }
+                ],
+                "explanation": "O JSX segue os nomes usados pelo JavaScript."
+            }
+        ]
+    },
+    {
+        "id": "primeirospassos-3",
+        "intro": "Dentro do JSX, as chaves { } deixam você usar qualquer expressão JavaScript.",
+        "theory": [
+            {
+                "title": "Chaves mostram valores",
+                "text": "Tudo que estiver entre chaves é calculado e o resultado aparece na tela.",
+                "code": "const nome = \"Ana\";\nreturn <p>Olá, {nome}! 2 + 3 = {2 + 3}</p>;"
+            },
+            {
+                "title": "Chaves em atributos",
+                "text": "Use chaves também em atributos, sem aspas ao redor. Com aspas, o valor vira um texto literal.",
+                "code": "const foto = \"/ana.png\";\nreturn <img src={foto} alt=\"Ana\" />;"
+            },
+            {
+                "title": "Estilos com objeto",
+                "text": "O atributo style recebe um objeto. Por isso aparecem duas chaves: a de fora abre a expressão e a de dentro cria o objeto. As propriedades usam camelCase.",
+                "code": "<p style={{ fontSize: 20, textAlign: \"center\" }}>Oi</p>"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "<p>Total: {2 * 3}</p>",
+                "options": [
+                    "Total: 6",
+                    "Total: {2 * 3}",
+                    "Total: 2 * 3",
+                    "Total: 23"
+                ],
+                "explanation": "A expressão entre chaves é calculada."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "const url = \"/logo.png\";",
+                    "return (",
+                    "  <img src=\"{url}\" alt=\"Logo\" />",
+                    ");"
+                ],
+                "bug": 3,
+                "fix": "  <img src={url} alt=\"Logo\" />",
+                "explanation": "Com aspas, o navegador receberia o texto {url}."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para mostrar o nome em maiúsculas:",
+                "template": "const nome = \"bia\";\nreturn <h1>___nome.___()___</h1>;",
+                "blanks": ["{", "toUpperCase", "}"],
+                "extra": ["(", "toLowerCase"],
+                "explanation": "A expressão JavaScript vai entre chaves."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a forma correta de definir a cor do texto?",
+                "options": [
+                    "style={{ color: \"red\" }}",
+                    "style=\"color: red\"",
+                    "style={color: red}",
+                    "style={\"color\": \"red\"}"
+                ],
+                "explanation": "style recebe um objeto dentro das chaves do JSX."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que pode ir dentro das chaves?",
+                "options": [
+                    "Uma expressão, como preco * 2",
+                    "Uma instrução for",
+                    "Uma declaração com const",
+                    "Um bloco if completo"
+                ],
+                "explanation": "Só expressões, ou seja, algo que produz um valor."
+            }
+        ]
+    },
+    {
+        "id": "primeirospassos-desafio",
+        "intro": "Desafio: junte JSX, Fragment e expressões.",
+        "theory": [
+            {
+                "title": "Revisão: React",
+                "text": "O React desenha componentes numa raiz criada com createRoot."
+            },
+            {
+                "title": "Revisão: JSX",
+                "text": "Feche todas as tags, use className e devolva um único elemento pai, que pode ser um Fragment."
+            },
+            {
+                "title": "Revisão: chaves",
+                "text": "Chaves mostram o valor de expressões, no texto e nos atributos.",
+                "code": "<p className=\"info\">{nome.length} letras</p>"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "order",
+                "prompt": "Ordene as linhas do componente.",
+                "items": [
+                    "function Cartao() {",
+                    "const nome = \"Leo\";",
+                    "return <p>{nome}</p>;",
+                    "}"
+                ],
+                "explanation": "Primeiro a função, depois a variável, o return e o fechamento."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "function Aviso() {",
+                    "  return (",
+                    "    <div class=\"aviso\">",
+                    "      Atenção",
+                    "    </div>",
+                    "  );",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "    <div className=\"aviso\">",
+                "explanation": "No JSX o atributo é className."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "const nome = \"Ana\";\nreturn <p>{nome} tem {nome.length} letras</p>;",
+                "options": [
+                    "Ana tem 3 letras",
+                    "nome tem nome.length letras",
+                    "Ana tem {3} letras",
+                    "Um erro de sintaxe"
+                ],
+                "explanation": "As duas expressões são calculadas."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o componente:",
+                "template": "function Perfil() {\n  const foto = \"/eu.png\";\n  ___ <img ___={foto} alt=\"Eu\" />;\n}",
+                "blanks": ["return", "src"],
+                "extra": ["href", "render"],
+                "explanation": "O componente devolve o JSX e a imagem usa src."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada trecho ao que ele é.",
+                "pairs": [
+                    {
+                        "left": "<></>",
+                        "right": "Fragment"
+                    },
+                    {
+                        "left": "{idade}",
+                        "right": "Expressão JavaScript"
+                    },
+                    {
+                        "left": "createRoot",
+                        "right": "Cria a raiz da aplicação"
+                    },
+                    {
+                        "left": "style={{ margin: 8 }}",
+                        "right": "Estilo escrito como objeto"
+                    }
+                ],
+                "explanation": "Você usará esses recursos o tempo todo."
+            }
+        ]
+    }
+]

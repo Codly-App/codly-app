@@ -1,0 +1,269 @@
+[
+    {
+        "id": "metodos-1",
+        "intro": "Um método é um bloco de código com nome, que você chama quando precisar.",
+        "theory": [
+            {
+                "title": "Declarar e chamar",
+                "text": "void indica que o método não devolve valor. Para executá-lo, escreva o nome seguido de parênteses.",
+                "code": "void Saudar()\n{\n    Console.WriteLine(\"Olá!\");\n}\n\nSaudar();\nSaudar();",
+                "output": "Olá!\nOlá!"
+            },
+            {
+                "title": "Declarar não executa",
+                "text": "O código do método só roda quando ele é chamado."
+            },
+            {
+                "title": "Nomes",
+                "text": "Em C#, nomes de métodos começam com maiúscula e costumam ser verbos, como Mostrar ou Calcular."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece?",
+                "code": "void Mostrar()\n{\n    Console.WriteLine(\"A\");\n}\nConsole.WriteLine(\"B\");\nMostrar();",
+                "options": ["B\nA", "A\nB", "A", "B"],
+                "explanation": "O método só roda na chamada, que vem depois da linha que mostra B."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o método e a chamada:",
+                "template": "___ Avisar()\n{\n    Console.WriteLine(\"Atenção\");\n}\nAvisar___;",
+                "blanks": ["void", "()"],
+                "extra": ["int", "[]"],
+                "explanation": "void não devolve valor e a chamada usa parênteses."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a declaração do método.",
+                "items": [
+                    "void Linha()",
+                    "{",
+                    "    Console.WriteLine(\"-----\");",
+                    "}"
+                ],
+                "explanation": "Primeiro o cabeçalho e depois o corpo entre chaves."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Para que serve um método?",
+                "options": [
+                    "Reaproveitar um trecho de código",
+                    "Guardar vários números",
+                    "Comentar o programa",
+                    "Apagar variáveis"
+                ],
+                "explanation": "Você escreve uma vez e chama quantas vezes quiser."
+            }
+        ]
+    },
+    {
+        "id": "metodos-2",
+        "intro": "Métodos ficam mais úteis quando recebem dados e devolvem resultados.",
+        "theory": [
+            {
+                "title": "Parâmetros",
+                "text": "Parâmetros são variáveis declaradas entre os parênteses. Os valores passados na chamada são os argumentos.",
+                "code": "void Saudar(string nome)\n{\n    Console.WriteLine($\"Oi, {nome}\");\n}\nSaudar(\"Duda\");",
+                "output": "Oi, Duda"
+            },
+            {
+                "title": "return",
+                "text": "No lugar de void, informe o tipo do resultado. O return devolve o valor e encerra o método.",
+                "code": "int Somar(int a, int b)\n{\n    return a + b;\n}\nConsole.WriteLine(Somar(2, 5));",
+                "output": "7"
+            },
+            {
+                "title": "Forma curta",
+                "text": "Quando o método só devolve uma expressão, use =>.",
+                "code": "int Dobro(int n) => n * 2;\nConsole.WriteLine(Dobro(6));",
+                "output": "12"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete o método que devolve a área:",
+                "template": "___ Area(int largura, int altura)\n{\n    ___ largura * altura;\n}",
+                "blanks": ["int", "return"],
+                "extra": ["void", "break"],
+                "explanation": "O tipo de retorno é int e return devolve o resultado."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "int Quadrado(int n) => n * n;\nConsole.WriteLine(Quadrado(3));",
+                "options": ["9", "6", "33", "3"],
+                "explanation": "3 é recebido em n e o método devolve n vezes n."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada termo ao exemplo, em int Menor(int a) e Menor(4).",
+                "pairs": [
+                    {
+                        "left": "Tipo de retorno",
+                        "right": "O int antes do nome"
+                    },
+                    {
+                        "left": "Parâmetro",
+                        "right": "int a"
+                    },
+                    {
+                        "left": "Argumento",
+                        "right": "4"
+                    },
+                    {
+                        "left": "Nome do método",
+                        "right": "Menor"
+                    }
+                ],
+                "explanation": "Parâmetro está na declaração e argumento na chamada."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "int Triplo(int n)",
+                    "{",
+                    "    Console.WriteLine(n * 3);",
+                    "}",
+                    "int r = Triplo(2);"
+                ],
+                "bug": 3,
+                "fix": "    return n * 3;",
+                "explanation": "Um método com tipo int precisa devolver um valor."
+            }
+        ]
+    },
+    {
+        "id": "metodos-3",
+        "intro": "Cada método tem suas próprias variáveis, e alguns parâmetros podem ser opcionais.",
+        "theory": [
+            {
+                "title": "Escopo",
+                "text": "Uma variável criada dentro de um bloco só existe ali dentro.",
+                "code": "void Calcular()\n{\n    int local = 5;\n}\n// local não existe aqui fora"
+            },
+            {
+                "title": "Valor padrão",
+                "text": "Um parâmetro com = tem um valor usado quando nada é passado. Ele fica depois dos obrigatórios.",
+                "code": "void Repetir(string texto, int vezes = 2)\n{\n    for (int i = 0; i < vezes; i++) Console.Write(texto);\n}\nRepetir(\"ha\");",
+                "output": "haha"
+            },
+            {
+                "title": "Argumentos nomeados",
+                "text": "Na chamada, o nome do parâmetro deixa o código mais claro.",
+                "code": "Repetir(texto: \"oi\", vezes: 3);",
+                "output": "oioioi"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "int Somar(int a, int b = 5) => a + b;\nConsole.WriteLine(Somar(5));",
+                "options": ["10", "5", "7", "Um erro"],
+                "explanation": "Sem o segundo argumento, vale o padrão 5."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a chamada com argumentos nomeados:",
+                "template": "Criar(nome___ \"Ana\", idade___ 30);",
+                "blanks": [":", ":"],
+                "extra": ["=", "=>"],
+                "explanation": "Argumentos nomeados usam dois-pontos."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Onde a variável x existe?",
+                "code": "void Testar()\n{\n    int x = 1;\n}",
+                "options": [
+                    "Só dentro do método Testar",
+                    "Em todo o programa",
+                    "Apenas depois da chamada",
+                    "Em nenhum lugar"
+                ],
+                "explanation": "Variáveis declaradas no corpo do método são locais."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "void Exibir(int vezes = 1, string texto)",
+                    "{",
+                    "    Console.WriteLine(texto + vezes);",
+                    "}"
+                ],
+                "bug": 1,
+                "fix": "void Exibir(string texto, int vezes = 1)",
+                "explanation": "Parâmetros opcionais precisam vir depois dos obrigatórios."
+            }
+        ]
+    },
+    {
+        "id": "metodos-desafio",
+        "intro": "Desafio: monte métodos completos.",
+        "theory": [
+            {
+                "title": "Revisão: declaração",
+                "text": "Tipo de retorno, nome e parâmetros."
+            },
+            {
+                "title": "Revisão: retorno",
+                "text": "void não devolve nada; nos outros tipos, return é obrigatório."
+            },
+            {
+                "title": "Revisão: opções",
+                "text": "Parâmetros podem ter valor padrão e ser passados pelo nome.",
+                "code": "int Somar(int a, int b) => a + b;\nConsole.WriteLine(Somar(b: 1, a: 2));",
+                "output": "3"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece?",
+                "code": "bool EhPar(int n) => n % 2 == 0;\nif (EhPar(4)) Console.WriteLine(\"Par\");\nelse Console.WriteLine(\"Ímpar\");",
+                "options": ["Par", "Ímpar", "True", "4"],
+                "explanation": "O método devolve true para 4 e o if mostra Par."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o método que informa se é maior de idade:",
+                "template": "___ Maior(int idade)\n{\n    return idade ___ 18;\n}",
+                "blanks": ["bool", ">="],
+                "extra": ["void", "="],
+                "explanation": "A comparação produz um bool."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o método que soma um array.",
+                "items": [
+                    "int Somar(int[] v)",
+                    "{",
+                    "    int t = 0;",
+                    "    foreach (int x in v) t += x;",
+                    "    return t;",
+                    "}"
+                ],
+                "explanation": "Inicia o total, acumula e devolve."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "int Dobro(int n) => n * 2;\nint Mais2(int n) => n + 2;\nConsole.WriteLine(Mais2(Dobro(3)));",
+                "options": ["8", "6", "5", "10"],
+                "explanation": "Dobro(3) é 6 e Mais2(6) é 8."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": ["string Nome()", "{", "    return 10;", "}"],
+                "bug": 3,
+                "fix": "    return \"10\";",
+                "explanation": "O método promete devolver string, não int."
+            }
+        ]
+    }
+]

@@ -1,0 +1,255 @@
+[
+    {
+        "id": "moderno-1",
+        "intro": "Optional representa um valor que pode ou não existir, sem usar null solto.",
+        "theory": [
+            {
+                "title": "Criando",
+                "text": "of exige valor, ofNullable aceita null e empty é vazio.",
+                "code": "Optional<String> a = Optional.of(\"oi\");\nOptional<String> b = Optional.ofNullable(null);"
+            },
+            {
+                "title": "Usando",
+                "text": "orElse dá um padrão; map transforma só se houver valor.",
+                "code": "System.out.println(b.map(String::length).orElse(0));",
+                "output": "0"
+            },
+            {
+                "title": "Evite get",
+                "text": "get sem verificar lança NoSuchElementException. Prefira orElse, orElseThrow ou ifPresent."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "Optional<String> o = Optional.empty();\nSystem.out.println(o.orElse(\"vazio\"));",
+                "options": ["vazio", "null", "Erro", "Optional.empty"],
+                "explanation": "Sem valor, orElse devolve o padrão."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que acontece em Optional.of(null)?",
+                "options": [
+                    "Lança NullPointerException",
+                    "Cria um Optional vazio",
+                    "Guarda null",
+                    "Não compila"
+                ],
+                "explanation": "Para aceitar null use ofNullable."
+            },
+            {
+                "kind": "code",
+                "prompt": "Mostre o tamanho só se houver nome.",
+                "template": "Optional.ofNullable(nome)\n    .___(String::length)\n    .___(System.out::println);",
+                "blanks": ["map", "ifPresent"],
+                "extra": ["filter", "orElse"],
+                "explanation": "map transforma e ifPresent consome."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "Optional<String> o = buscar();",
+                    "String s = o;",
+                    "usar(s);"
+                ],
+                "bug": 2,
+                "fix": "String s = o.orElse(\"\");",
+                "explanation": "Optional não é uma String; é preciso extrair o valor."
+            }
+        ]
+    },
+    {
+        "id": "moderno-2",
+        "intro": "var deixa o compilador deduzir o tipo local; o switch com seta devolve valores.",
+        "theory": [
+            {
+                "title": "var",
+                "text": "Só para variáveis locais com valor inicial. O tipo continua fixo.",
+                "code": "var n = 10;       // int\nvar l = new ArrayList<String>();"
+            },
+            {
+                "title": "switch expressão",
+                "text": "Cada seta produz um valor, sem break.",
+                "code": "String t = switch (dia) {\n    case 1, 7 -> \"fim de semana\";\n    default -> \"útil\";\n};"
+            },
+            {
+                "title": "yield",
+                "text": "Em um bloco, yield entrega o valor do caso.",
+                "code": "case 2 -> {\n    int d = x * 2;\n    yield d;\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual declaração é válida?",
+                "options": [
+                    "var x = 5;",
+                    "var x;",
+                    "var x = null;",
+                    "class A { var x = 1; }"
+                ],
+                "explanation": "var precisa de um valor com tipo e só vale localmente."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "int n = 2;\nString r = switch (n) {\n    case 1 -> \"A\";\n    case 2 -> \"B\";\n    default -> \"C\";\n};\nSystem.out.println(r);",
+                "options": ["B", "A", "ABC", "BC"],
+                "explanation": "A seta executa só o caso escolhido."
+            },
+            {
+                "kind": "code",
+                "prompt": "Entregue o valor do bloco.",
+                "template": "int r = switch (op) {\n    case \"d\" -> {\n        int t = x * 2;\n        ___ t;\n    }\n    ___ -> 0;\n};",
+                "blanks": ["yield", "default"],
+                "extra": ["return", "else"],
+                "explanation": "yield devolve do bloco; default cobre o resto."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": ["var n = 1;", "var s = \"a\";", "n = s;"],
+                "bug": 3,
+                "fix": "s = String.valueOf(n);",
+                "explanation": "var não muda de tipo: n continua int."
+            }
+        ]
+    },
+    {
+        "id": "moderno-3",
+        "intro": "sealed limita quem pode herdar, e o switch passa a conhecer todos os casos.",
+        "theory": [
+            {
+                "title": "sealed e permits",
+                "text": "Só os tipos listados podem implementar.",
+                "code": "sealed interface Forma permits Circulo, Quadrado { }\nrecord Circulo(double r) implements Forma { }\nrecord Quadrado(double l) implements Forma { }"
+            },
+            {
+                "title": "Padrões no switch",
+                "text": "No Java 21 o switch testa o tipo e declara a variável.",
+                "code": "double a = switch (f) {\n    case Circulo c -> 3.14 * c.r() * c.r();\n    case Quadrado q -> q.l() * q.l();\n};"
+            },
+            {
+                "title": "Exaustivo",
+                "text": "Cobertos todos os permitidos, não é preciso default."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que a palavra permits define?",
+                "options": [
+                    "Quais tipos podem herdar ou implementar",
+                    "Quem pode criar objetos",
+                    "Quais métodos são públicos",
+                    "Quais exceções são aceitas"
+                ],
+                "explanation": "Ela lista os subtipos autorizados."
+            },
+            {
+                "kind": "code",
+                "prompt": "Sele a interface.",
+                "template": "___ interface Pagamento ___ Pix, Cartao { }",
+                "blanks": ["sealed", "permits"],
+                "extra": ["final", "implements"],
+                "explanation": "sealed com permits fecha a hierarquia."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "Object o = \"oi\";\nSystem.out.println(switch (o) {\n    case Integer i -> \"número\";\n    case String s -> \"texto \" + s;\n    default -> \"?\";\n});",
+                "options": ["texto oi", "número", "oi", "Erro"],
+                "explanation": "O objeto é uma String."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o recurso à função.",
+                "pairs": [
+                    {
+                        "left": "sealed",
+                        "right": "fecha a hierarquia"
+                    },
+                    {
+                        "left": "record",
+                        "right": "dados imutáveis"
+                    },
+                    {
+                        "left": "case Tipo v",
+                        "right": "testa e declara"
+                    },
+                    {
+                        "left": "yield",
+                        "right": "valor de um bloco"
+                    }
+                ],
+                "explanation": "São recursos das versões recentes."
+            }
+        ]
+    },
+    {
+        "id": "moderno-desafio",
+        "intro": "Combine Optional, switch, record e sealed.",
+        "theory": [
+            {
+                "title": "Padrão de record",
+                "text": "O record pode ser desmontado no próprio teste.",
+                "code": "if (o instanceof Ponto(int x, int y)) {\n    System.out.println(x + y);\n}"
+            },
+            {
+                "title": "when",
+                "text": "Uma guarda refina o caso.",
+                "code": "case Integer i when i > 0 -> \"positivo\";"
+            },
+            {
+                "title": "Text block",
+                "text": "Três aspas criam textos de várias linhas.",
+                "code": "String j = \"\"\"\n    {\"a\": 1}\n    \"\"\";"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "record P(int x, int y) { }\nObject o = new P(3, 4);\nif (o instanceof P(int x, int y)) {\n    System.out.println(x + y);\n}",
+                "options": ["7", "34", "12", "Erro"],
+                "explanation": "O padrão extrai 3 e 4."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "Object o = -2;\nSystem.out.println(switch (o) {\n    case Integer i when i > 0 -> \"positivo\";\n    case Integer i when i < 0 -> \"negativo\";\n    default -> \"zero\";\n});",
+                "options": ["negativo", "positivo", "zero", "Erro"],
+                "explanation": "A guarda i > 0 falha; a i < 0 passa."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "System.out.println(Optional.of(\"ana\")\n    .filter(s -> s.length() > 5)\n    .map(String::toUpperCase)\n    .orElse(\"-\"));",
+                "options": ["-", "ANA", "ana", "Erro"],
+                "explanation": "O filtro esvazia o Optional."
+            },
+            {
+                "kind": "code",
+                "prompt": "Lance erro se não houver usuário.",
+                "template": "var u = buscar(id).___(() -> new ___(\"sem usuário\"));",
+                "blanks": ["orElseThrow", "IllegalStateException"],
+                "extra": ["orElse", "String"],
+                "explanation": "orElseThrow recebe um fornecedor da exceção."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "sealed interface A permits B { }",
+                    "record B() implements A { }",
+                    "record C() implements A { }"
+                ],
+                "bug": 3,
+                "fix": "record C() { }",
+                "explanation": "C não está na lista permits."
+            }
+        ]
+    }
+]

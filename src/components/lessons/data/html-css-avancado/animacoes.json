@@ -1,0 +1,331 @@
+[
+    {
+        "id": "animacoes-1",
+        "intro": "Com @keyframes você descreve os passos de uma animação, e a propriedade animation a aplica a um elemento. Diferente de transition, ela não precisa de um gatilho.",
+        "theory": [
+            {
+                "title": "Definindo",
+                "text": "from e to são o início e o fim. Também dá para usar porcentagens.",
+                "code": "@keyframes surgir {\n  from { opacity: 0; }\n  to   { opacity: 1; }\n}"
+            },
+            {
+                "title": "Aplicando",
+                "text": "O mínimo é o nome e a duração.",
+                "code": ".caixa { animation: surgir 1s; }"
+            },
+            {
+                "title": "Vários passos",
+                "text": "Com porcentagens há quantos pontos quiser.",
+                "code": "@keyframes pulo {\n  0%   { translate: 0 0; }\n  50%  { translate: 0 -20px; }\n  100% { translate: 0 0; }\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual regra define os passos de uma animação?",
+                "options": [
+                    "@keyframes",
+                    "@animation",
+                    "@frames",
+                    "@transition"
+                ],
+                "explanation": "O nome definido ali é usado em animation-name."
+            },
+            {
+                "kind": "choice",
+                "prompt": "No @keyframes, from equivale a:",
+                "options": ["0%", "100%", "50%", "1%"],
+                "explanation": "from é o começo e to é o fim."
+            },
+            {
+                "kind": "code",
+                "prompt": "Crie e aplique a animação.",
+                "template": "@___ girar {\n  to { rotate: 360deg; }\n}\n.icone { ___: girar 1s; }",
+                "blanks": ["keyframes", "animation"],
+                "extra": ["transition", "media"],
+                "explanation": "O elemento usa o nome criado nos keyframes."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte os keyframes de surgimento.",
+                "items": [
+                    "@keyframes surgir {",
+                    "0% { opacity: 0; }",
+                    "100% { opacity: 1; }",
+                    "}"
+                ],
+                "explanation": "Os passos ficam dentro do bloco, do início ao fim."
+            },
+            {
+                "kind": "page",
+                "prompt": "Crie @keyframes surgir (de opacity 0 a 1) e aplique na .caixa com animation-name surgir e animation-duration 2s.",
+                "starter": "<style>\n</style>\n<div class=\"caixa\">Olá</div>",
+                "solution": "<style>\n@keyframes surgir { from { opacity: 0; } to { opacity: 1; } }\n.caixa { animation-name: surgir; animation-duration: 2s; }\n</style>\n<div class=\"caixa\">Olá</div>",
+                "checks": [
+                    {
+                        "label": "Nome da animação",
+                        "selector": ".caixa",
+                        "property": "animation-name"
+                    },
+                    {
+                        "label": "Duração de 2s",
+                        "selector": ".caixa",
+                        "property": "animation-duration"
+                    }
+                ],
+                "hint": "São duas propriedades na .caixa.",
+                "explanation": "O nome liga o elemento aos keyframes."
+            }
+        ]
+    },
+    {
+        "id": "animacoes-2",
+        "intro": "As propriedades de animation controlam atraso, repetições, direção e o estado antes e depois.",
+        "theory": [
+            {
+                "title": "Repetir",
+                "text": "animation-iteration-count aceita um número ou infinite.",
+                "code": "animation-iteration-count: infinite;"
+            },
+            {
+                "title": "Direção",
+                "text": "normal, reverse, alternate (vai e volta) e alternate-reverse.",
+                "code": "animation-direction: alternate;"
+            },
+            {
+                "title": "Antes e depois",
+                "text": "animation-fill-mode: forwards mantém o último quadro; backwards aplica o primeiro durante o atraso; both faz os dois.",
+                "code": "animation: surgir 1s 0.5s both;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue a propriedade à função.",
+                "pairs": [
+                    {
+                        "left": "animation-delay",
+                        "right": "Espera antes de começar"
+                    },
+                    {
+                        "left": "animation-iteration-count",
+                        "right": "Quantas vezes roda"
+                    },
+                    {
+                        "left": "animation-fill-mode",
+                        "right": "Estado antes e depois"
+                    },
+                    {
+                        "left": "animation-play-state",
+                        "right": "Pausar ou rodar"
+                    }
+                ],
+                "explanation": "Cada uma controla um aspecto."
+            },
+            {
+                "kind": "choice",
+                "prompt": "No atalho animation: surgir 1s 2s, o que é o 2s?",
+                "options": [
+                    "O atraso",
+                    "A duração",
+                    "O número de repetições",
+                    "A velocidade"
+                ],
+                "explanation": "O primeiro tempo é a duração e o segundo o atraso."
+            },
+            {
+                "kind": "code",
+                "prompt": "Faça pulsar para sempre, indo e voltando.",
+                "template": "animation-iteration-count: ___;\nanimation-direction: ___;",
+                "blanks": ["infinite", "alternate"],
+                "extra": ["forever", "reverse"],
+                "explanation": "alternate inverte o sentido a cada volta."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O elemento deveria permanecer visível ao final. Qual linha está errada?",
+                "lines": [
+                    ".aviso {",
+                    "  opacity: 0;",
+                    "  animation: surgir 1s;",
+                    "  animation-fill-mode: keep;",
+                    "}"
+                ],
+                "bug": 4,
+                "fix": "  animation-fill-mode: forwards;",
+                "explanation": "forwards mantém o último quadro."
+            }
+        ]
+    },
+    {
+        "id": "animacoes-3",
+        "intro": "Animações boas são suaves e respeitam quem prefere menos movimento.",
+        "theory": [
+            {
+                "title": "O que animar",
+                "text": "transform e opacity costumam ser baratos. Animar width, top ou margin obriga o navegador a recalcular o layout.",
+                "code": "/* melhor */\ntranslate: 100px 0;\n/* evite animar */\nmargin-left: 100px;"
+            },
+            {
+                "title": "Menos movimento",
+                "text": "A media query prefers-reduced-motion detecta a preferência do sistema.",
+                "code": "@media (prefers-reduced-motion: reduce) {\n  .icone { animation: none; }\n}"
+            },
+            {
+                "title": "Passos fixos",
+                "text": "steps() faz a animação saltar em vez de deslizar, útil em sprites e efeitos de digitação.",
+                "code": "animation: digitar 2s steps(20);"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual costuma ser mais leve de animar?",
+                "options": ["transform", "width", "margin", "top"],
+                "explanation": "transform não recalcula o layout."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que prefers-reduced-motion: reduce indica?",
+                "options": [
+                    "A pessoa pediu menos movimento no sistema",
+                    "A internet está lenta",
+                    "A tela é pequena",
+                    "A bateria está fraca"
+                ],
+                "explanation": "Animações decorativas devem parar."
+            },
+            {
+                "kind": "code",
+                "prompt": "Pare a animação para quem pede menos movimento.",
+                "template": "@media (prefers-reduced-motion: ___) {\n  .bola { animation: ___; }\n}",
+                "blanks": ["reduce", "none"],
+                "extra": ["less", "stop"],
+                "explanation": "reduce é o valor da preferência."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte os keyframes de um pulso.",
+                "items": [
+                    "@keyframes pulso {",
+                    "0% { scale: 1; }",
+                    "50% { scale: 1.2; }",
+                    "100% { scale: 1; }",
+                    "}"
+                ],
+                "explanation": "Os passos vão de 0% a 100% dentro do bloco."
+            }
+        ]
+    },
+    {
+        "id": "animacoes-desafio",
+        "intro": "Keyframes, controle e acessibilidade em movimento.",
+        "theory": [
+            {
+                "title": "Revisão: passos",
+                "text": "@keyframes com from/to ou porcentagens.",
+                "code": "@keyframes x { 50% { opacity: 0.5; } }"
+            },
+            {
+                "title": "Revisão: controle",
+                "text": "duração, atraso, repetições, direção e fill-mode.",
+                "code": "animation: x 1s 0.2s infinite alternate;"
+            },
+            {
+                "title": "Revisão: cuidado",
+                "text": "Prefira transform e opacity e respeite a preferência de movimento.",
+                "code": "@media (prefers-reduced-motion: reduce) { }"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual atalho repete a animação x para sempre, com 1s cada volta?",
+                "options": [
+                    "animation: x 1s infinite;",
+                    "animation: x infinite 0s;",
+                    "animation: 1s forever x;",
+                    "animation: x loop 1s;"
+                ],
+                "explanation": "infinite é o número de repetições."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual mantém o estado final depois de terminar?",
+                "options": ["forwards", "backwards", "alternate", "infinite"],
+                "explanation": "forwards é um valor de fill-mode."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o valor de direção ao efeito.",
+                "pairs": [
+                    {
+                        "left": "normal",
+                        "right": "Do início ao fim"
+                    },
+                    {
+                        "left": "reverse",
+                        "right": "Do fim ao início"
+                    },
+                    {
+                        "left": "alternate",
+                        "right": "Vai e volta"
+                    }
+                ],
+                "explanation": "A direção muda a ordem dos quadros."
+            },
+            {
+                "kind": "code",
+                "prompt": "Pause a animação ao passar o mouse.",
+                "template": ".esteira:hover { animation-___-state: ___; }",
+                "blanks": ["play", "paused"],
+                "extra": ["run", "stopped"],
+                "explanation": "animation-play-state aceita running e paused."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha está errada?",
+                "lines": [
+                    "@keyframes crescer {",
+                    "  from { scale: 1; }",
+                    "  to { scale: 1.2; }",
+                    "}",
+                    ".bola { animation: aumentar 1s; }"
+                ],
+                "bug": 5,
+                "fix": ".bola { animation: crescer 1s; }",
+                "explanation": "O nome precisa ser igual ao dos keyframes."
+            },
+            {
+                "kind": "page",
+                "prompt": "Aplique na .bola: animation-name girar, animation-duration 1s, animation-iteration-count infinite e animation-timing-function linear. Os keyframes já existem.",
+                "starter": "<style>\n@keyframes girar { to { rotate: 360deg; } }\n.bola { width: 40px; height: 40px; }\n</style>\n<div class=\"bola\"></div>",
+                "solution": "<style>\n@keyframes girar { to { rotate: 360deg; } }\n.bola { width: 40px; height: 40px; animation-name: girar; animation-duration: 1s; animation-iteration-count: infinite; animation-timing-function: linear; }\n</style>\n<div class=\"bola\"></div>",
+                "checks": [
+                    {
+                        "label": "Usa girar",
+                        "selector": ".bola",
+                        "property": "animation-name"
+                    },
+                    {
+                        "label": "1s por volta",
+                        "selector": ".bola",
+                        "property": "animation-duration"
+                    },
+                    {
+                        "label": "Sem parar",
+                        "selector": ".bola",
+                        "property": "animation-iteration-count"
+                    },
+                    {
+                        "label": "Ritmo constante",
+                        "selector": ".bola",
+                        "property": "animation-timing-function"
+                    }
+                ],
+                "hint": "São quatro propriedades.",
+                "explanation": "linear evita a sensação de soluço a cada volta."
+            }
+        ]
+    }
+]

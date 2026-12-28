@@ -1,0 +1,294 @@
+[
+    {
+        "id": "variaveis-1",
+        "intro": "Uma variável é uma caixa com nome que guarda um valor.",
+        "theory": [
+            {
+                "title": "Declarar uma variável",
+                "text": "Escreva o tipo, o nome, o sinal = e o valor. int guarda números inteiros e string guarda textos.",
+                "code": "int idade = 20;\nstring nome = \"Lia\";\nConsole.WriteLine(nome);",
+                "output": "Lia"
+            },
+            {
+                "title": "Outros tipos",
+                "text": "double guarda números com casas decimais, decimal é usado para dinheiro (com m no final), bool guarda true ou false e char guarda um único caractere entre aspas simples.",
+                "code": "double altura = 1.75;\ndecimal preco = 9.90m;\nbool ativo = true;\nchar nota = 'A';"
+            },
+            {
+                "title": "Mudar o valor e var",
+                "text": "Depois de criada, a variável pode receber outro valor do mesmo tipo. Com var, o compilador descobre o tipo pelo valor inicial.",
+                "code": "var pontos = 10;\npontos = 25;\nConsole.WriteLine(pontos);",
+                "output": "25"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada tipo a um valor que ele guarda.",
+                "pairs": [
+                    {
+                        "left": "int",
+                        "right": "42"
+                    },
+                    {
+                        "left": "string",
+                        "right": "\"42\""
+                    },
+                    {
+                        "left": "bool",
+                        "right": "false"
+                    },
+                    {
+                        "left": "char",
+                        "right": "'x'"
+                    },
+                    {
+                        "left": "double",
+                        "right": "3.14"
+                    }
+                ],
+                "explanation": "Cada tipo aceita um formato de valor."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete as declarações:",
+                "template": "___ cidade = \"Recife\";\n___ habitantes = 1500000;",
+                "blanks": ["string", "int"],
+                "extra": ["bool", "char"],
+                "explanation": "Texto é string e número inteiro é int."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "int x = 3;\nx = 7;\nConsole.WriteLine(x);",
+                "options": ["7", "3", "10", "x"],
+                "explanation": "A segunda atribuição substitui o valor anterior."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "string curso = \"C#\";",
+                    "int aulas = \"doze\";",
+                    "Console.WriteLine(curso);"
+                ],
+                "bug": 2,
+                "fix": "int aulas = 12;",
+                "explanation": "Um int não aceita texto."
+            }
+        ]
+    },
+    {
+        "id": "variaveis-2",
+        "intro": "Com números você pode somar, subtrair, multiplicar e dividir.",
+        "theory": [
+            {
+                "title": "Operadores",
+                "text": "Use +, -, * e /. O operador % devolve o resto de uma divisão. Multiplicação e divisão são feitas antes de soma e subtração.",
+                "code": "Console.WriteLine(2 + 3 * 4);\nConsole.WriteLine(10 % 3);",
+                "output": "14\n1"
+            },
+            {
+                "title": "Divisão inteira",
+                "text": "Entre dois int, o resultado também é int: a parte decimal é descartada.",
+                "code": "Console.WriteLine(7 / 2);",
+                "output": "3"
+            },
+            {
+                "title": "Atalhos",
+                "text": "total += 5 é o mesmo que total = total + 5. O ++ soma 1.",
+                "code": "int total = 10;\ntotal += 5;\ntotal++;\nConsole.WriteLine(total);",
+                "output": "16"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é o resultado?",
+                "code": "Console.WriteLine((2 + 3) * 4);",
+                "options": ["20", "32", "14", "17"],
+                "explanation": "Os parênteses são resolvidos primeiro: 5 vezes 4."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece?",
+                "code": "Console.WriteLine(12 / 5);",
+                "options": ["2", "2.4", "3", "0"],
+                "explanation": "Divisão entre inteiros descarta a parte decimal."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada expressão ao resultado.",
+                "pairs": [
+                    {
+                        "left": "9 % 4",
+                        "right": "1"
+                    },
+                    {
+                        "left": "9 / 4",
+                        "right": "2"
+                    },
+                    {
+                        "left": "9 - 4",
+                        "right": "5"
+                    },
+                    {
+                        "left": "9 + 4",
+                        "right": "13"
+                    }
+                ],
+                "explanation": "O % é o resto e / entre inteiros dá só a parte inteira."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para somar 10 ao saldo e depois mais 1:",
+                "template": "int saldo = 50;\nsaldo ___ 10;\nsaldo___;",
+                "blanks": ["+=", "++"],
+                "extra": ["-=", "--"],
+                "explanation": "+= soma um valor e ++ soma 1."
+            }
+        ]
+    },
+    {
+        "id": "variaveis-3",
+        "intro": "Um programa fica mais útil quando recebe dados de quem usa.",
+        "theory": [
+            {
+                "title": "Console.ReadLine",
+                "text": "ReadLine espera a pessoa digitar e apertar Enter, e devolve o que foi digitado como texto.",
+                "code": "Console.Write(\"Seu nome: \");\nstring? nome = Console.ReadLine();"
+            },
+            {
+                "title": "Texto para número",
+                "text": "Para fazer contas, converta o texto com int.Parse. Se o texto não for um número, o programa dá erro.",
+                "code": "string texto = \"8\";\nint numero = int.Parse(texto);\nConsole.WriteLine(numero + 2);",
+                "output": "10"
+            },
+            {
+                "title": "Interpolação",
+                "text": "Com $ antes das aspas, o que estiver entre chaves é calculado e colocado no texto.",
+                "code": "int idade = 30;\nConsole.WriteLine($\"Ano que vem: {idade + 1}\");",
+                "output": "Ano que vem: 31"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que Console.ReadLine() devolve?",
+                "options": [
+                    "O texto digitado",
+                    "Sempre um número inteiro",
+                    "A tecla Enter apenas",
+                    "O nome do programa"
+                ],
+                "explanation": "A leitura é sempre em texto."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para ler a idade e convertê-la:",
+                "template": "string? texto = Console.___();\nint idade = int.___(texto!);",
+                "blanks": ["ReadLine", "Parse"],
+                "extra": ["WriteLine", "Read"],
+                "explanation": "ReadLine lê o texto e int.Parse converte."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "int a = 3;\nConsole.WriteLine($\"Total: {a * 2}\");",
+                "options": [
+                    "Total: 6",
+                    "Total: {a * 2}",
+                    "Total: 3 * 2",
+                    "$Total: 6"
+                ],
+                "explanation": "Na interpolação, a expressão entre chaves é calculada."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece?",
+                "code": "string a = \"2\";\nstring b = \"3\";\nConsole.WriteLine(a + b);",
+                "options": ["23", "5", "2 3", "Um erro"],
+                "explanation": "Os dois valores são textos, então o + os junta."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "string item = \"lápis\";",
+                    "Console.WriteLine(\"Item: {item}\");",
+                    "Console.WriteLine($\"Fim\");"
+                ],
+                "bug": 2,
+                "fix": "Console.WriteLine($\"Item: {item}\");",
+                "explanation": "Sem o $, as chaves aparecem como texto."
+            }
+        ]
+    },
+    {
+        "id": "variaveis-desafio",
+        "intro": "Desafio: use variáveis, contas e conversão.",
+        "theory": [
+            {
+                "title": "Revisão: tipos",
+                "text": "int, double, decimal, bool, char e string."
+            },
+            {
+                "title": "Revisão: contas",
+                "text": "Divisão entre inteiros descarta decimais e % devolve o resto."
+            },
+            {
+                "title": "Revisão: entrada",
+                "text": "ReadLine devolve texto; int.Parse converte; $ permite interpolar.",
+                "code": "int n = int.Parse(\"4\");\nConsole.WriteLine($\"Dobro: {n * 2}\");",
+                "output": "Dobro: 8"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Quantos minutos sobram?",
+                "code": "int total = 155;\nConsole.WriteLine(total % 60);",
+                "options": ["35", "2", "155", "25"],
+                "explanation": "155 % 60 é o resto depois de tirar 2 horas."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para ler um número e mostrar o dobro.",
+                "items": [
+                    "string? texto = Console.ReadLine();",
+                    "int numero = int.Parse(texto!);",
+                    "int dobro = numero * 2;",
+                    "Console.WriteLine(dobro);"
+                ],
+                "explanation": "Cada linha usa o resultado da anterior."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para guardar um preço e um estado:",
+                "template": "___ preco = 19.90m;\n___ pago = false;",
+                "blanks": ["decimal", "bool"],
+                "extra": ["int", "char"],
+                "explanation": "O sufixo m indica decimal; false é bool."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "int horas = 3;",
+                    "int minutos = horas * 60;",
+                    "Console.WriteLine($\"Minutos: {minuto}\");"
+                ],
+                "bug": 3,
+                "fix": "Console.WriteLine($\"Minutos: {minutos}\");",
+                "explanation": "O nome usado precisa ser igual ao declarado."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o valor de n no final?",
+                "code": "int n = 3;\nn++;\nn *= 2;\nn += 1;",
+                "options": ["9", "8", "6", "12"],
+                "explanation": "n vira 4, depois 8 e por fim 9."
+            }
+        ]
+    }
+]

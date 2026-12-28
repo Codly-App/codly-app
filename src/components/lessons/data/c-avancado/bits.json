@@ -1,0 +1,280 @@
+[
+    {
+        "id": "bits-1",
+        "intro": "C permite operar diretamente sobre os bits de um inteiro.",
+        "theory": [
+            {
+                "title": "E, OU e XOR",
+                "text": "& liga o bit se os dois estiverem ligados, | se algum estiver e ^ se forem diferentes.",
+                "code": "unsigned a = 6, b = 3;\nprintf(\"%u %u %u\\n\", a & b, a | b, a ^ b);",
+                "output": "2 7 5"
+            },
+            {
+                "title": "Negação",
+                "text": "~ inverte todos os bits. Com 8 bits, inverter 00001111 dá 11110000."
+            },
+            {
+                "title": "Use unsigned",
+                "text": "Para manipular bits, prefira tipos sem sinal, que têm comportamento bem definido."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["8", "14", "6", "22"],
+                "code": "printf(\"%u\", 12u & 10u);",
+                "explanation": "1100 e 1010 só têm o bit 8 em comum."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["0", "5", "10", "25"],
+                "code": "printf(\"%u\", 5u ^ 5u);",
+                "explanation": "Um número XOR ele mesmo dá zero."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada operador à regra.",
+                "pairs": [
+                    {
+                        "left": "&",
+                        "right": "Os dois bits são 1"
+                    },
+                    {
+                        "left": "|",
+                        "right": "Pelo menos um bit é 1"
+                    },
+                    {
+                        "left": "^",
+                        "right": "Os bits são diferentes"
+                    },
+                    {
+                        "left": "~",
+                        "right": "Inverte os bits"
+                    }
+                ],
+                "explanation": "São os operadores bit a bit."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro. Queremos combinar as permissões.",
+                "lines": [
+                    "unsigned ler = 4, gravar = 2;",
+                    "unsigned p = ler && gravar;",
+                    "printf(\"%u\\n\", p);"
+                ],
+                "bug": 2,
+                "fix": "unsigned p = ler | gravar;",
+                "explanation": "&& é lógico e devolve 0 ou 1. O OU de bits é |."
+            }
+        ]
+    },
+    {
+        "id": "bits-2",
+        "intro": "Os operadores << e >> movem os bits para os lados.",
+        "theory": [
+            {
+                "title": "Para a esquerda",
+                "text": "x << n equivale a multiplicar por 2 elevado a n, se o resultado couber no tipo.",
+                "code": "printf(\"%u\\n\", 3u << 2);",
+                "output": "12"
+            },
+            {
+                "title": "Para a direita",
+                "text": "x >> n divide por 2 elevado a n, descartando o resto, em valores sem sinal.",
+                "code": "printf(\"%u\\n\", 20u >> 2);",
+                "output": "5"
+            },
+            {
+                "title": "Limite",
+                "text": "Deslocar pela largura do tipo ou mais é comportamento indefinido."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é o valor de 1u << 4?",
+                "options": ["16", "8", "4", "5"],
+                "explanation": "1 vezes 2 elevado a 4."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o valor de 45u >> 3?",
+                "options": ["5", "15", "6", "360"],
+                "explanation": "45 dividido por 8, descartando o resto."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para multiplicar por 8 com deslocamento:",
+                "template": "unsigned r = x ___ ___;",
+                "blanks": ["<<", "3"],
+                "extra": [">>", "8"],
+                "explanation": "8 é 2 elevado a 3."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para x começar em 1, passar por 8 e 9 e terminar em 4.",
+                "items": [
+                    "x = 1u;",
+                    "x <<= 3;",
+                    "x |= 1u;",
+                    "x >>= 1;",
+                    "printf(\"%u\\n\", x);"
+                ],
+                "explanation": "1, 8, 9 e por fim 4."
+            }
+        ]
+    },
+    {
+        "id": "bits-3",
+        "intro": "Uma máscara seleciona bits para ligar, desligar ou testar.",
+        "theory": [
+            {
+                "title": "Ligar e desligar",
+                "text": "Use | para ligar o bit n e & com a máscara invertida para desligar.",
+                "code": "flags |= 1u << n;\nflags &= ~(1u << n);"
+            },
+            {
+                "title": "Testar e alternar",
+                "text": "& testa o bit e ^ o alterna.",
+                "code": "if (flags & (1u << n)) { }\nflags ^= 1u << n;"
+            },
+            {
+                "title": "Precedência",
+                "text": "Comparações vêm antes de &. Escreva (x & m) == 0 com parênteses."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada expressão à ação sobre o bit n.",
+                "pairs": [
+                    {
+                        "left": "f |= 1u << n",
+                        "right": "Liga o bit"
+                    },
+                    {
+                        "left": "f &= ~(1u << n)",
+                        "right": "Desliga o bit"
+                    },
+                    {
+                        "left": "f ^= 1u << n",
+                        "right": "Alterna o bit"
+                    },
+                    {
+                        "left": "f & (1u << n)",
+                        "right": "Testa o bit"
+                    }
+                ],
+                "explanation": "Essas quatro operações resolvem quase tudo."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["5", "3", "2", "6"],
+                "code": "unsigned f = 0;\nf |= 1u << 0;\nf |= 1u << 2;\nprintf(\"%u\", f);",
+                "explanation": "Os bits 0 e 2 valem 1 + 4."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para desligar o bit 3:",
+                "template": "f ___= ___(1u << 3);",
+                "blanks": ["&", "~"],
+                "extra": ["|", "!"],
+                "explanation": "A máscara invertida preserva os outros bits."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro. Queremos saber se x é par.",
+                "lines": [
+                    "unsigned x = 6;",
+                    "if (x & 1u == 0) {",
+                    "    printf(\"par\");",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "if ((x & 1u) == 0) {",
+                "explanation": "== tem precedência sobre &."
+            }
+        ]
+    },
+    {
+        "id": "bits-desafio",
+        "intro": "Desafio: máscaras e deslocamentos.",
+        "theory": [
+            {
+                "title": "Revisão: operadores",
+                "text": "&, |, ^ e ~."
+            },
+            {
+                "title": "Revisão: deslocamentos",
+                "text": "<< multiplica e >> divide por potências de 2."
+            },
+            {
+                "title": "Revisão: máscaras",
+                "text": "1u << n seleciona o bit n."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["9", "13", "7", "11"],
+                "code": "unsigned x = 10;\nx ^= 3;\nprintf(\"%u\", x);",
+                "explanation": "1010 XOR 0011 dá 1001."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["15", "240", "16", "0"],
+                "code": "unsigned x = 0xF0;\nprintf(\"%u\", x >> 4);",
+                "explanation": "0xF0 deslocado 4 posições vira 0x0F."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para pegar os 4 bits menos significativos:",
+                "template": "unsigned baixo = x ___ 0x___;",
+                "blanks": ["&", "F"],
+                "extra": ["|", "F0"],
+                "explanation": "A máscara 0xF mantém apenas os 4 últimos bits."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro. Queremos testar o bit 2.",
+                "lines": [
+                    "unsigned f = 4;",
+                    "if (f & 2u) {",
+                    "    printf(\"ligado\");",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "if (f & (1u << 2)) {",
+                "explanation": "O valor 2 representa o bit 1, e o bit 2 vale 4."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada expressão ao valor.",
+                "pairs": [
+                    {
+                        "left": "7u & 2u",
+                        "right": "2"
+                    },
+                    {
+                        "left": "8u | 1u",
+                        "right": "9"
+                    },
+                    {
+                        "left": "1u << 5",
+                        "right": "32"
+                    },
+                    {
+                        "left": "9u >> 1",
+                        "right": "4"
+                    }
+                ],
+                "explanation": "Pense nos valores em binário."
+            }
+        ]
+    }
+]

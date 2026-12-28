@@ -1,0 +1,262 @@
+[
+    {
+        "id": "textos-1",
+        "intro": "String tem muitos métodos para comparar, procurar e recortar.",
+        "theory": [
+            {
+                "title": "equals",
+                "text": "== compara se é o mesmo objeto. Para comparar o conteúdo use equals ou equalsIgnoreCase.",
+                "code": "\"Java\".equalsIgnoreCase(\"JAVA\") // true"
+            },
+            {
+                "title": "substring",
+                "text": "substring(início, fim) inclui o início e exclui o fim.",
+                "code": "System.out.println(\"Codly\".substring(0, 3));",
+                "output": "Cod"
+            },
+            {
+                "title": "Procurando",
+                "text": "charAt pega um caractere, indexOf devolve a posição (ou -1) e contains responde sim ou não.",
+                "code": "\"banana\".indexOf(\"n\") // 2"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "System.out.println(\"Java\".substring(1, 3));",
+                "options": ["av", "ava", "va", "Ja"],
+                "explanation": "Pega as posições 1 e 2."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quanto vale \"abc\".indexOf(\"z\")?",
+                "options": ["-1", "0", "null", "3"],
+                "explanation": "-1 indica que não foi encontrado."
+            },
+            {
+                "kind": "code",
+                "prompt": "Compare ignorando maiúsculas.",
+                "template": "if (resposta.___(\"sim\")) { ok(); }",
+                "blanks": ["equalsIgnoreCase"],
+                "extra": ["compare", "=="],
+                "explanation": "Ele compara o conteúdo sem diferenciar maiúsculas."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "String a = new String(\"oi\");",
+                    "String b = \"oi\";",
+                    "boolean igual = a == b;"
+                ],
+                "bug": 3,
+                "fix": "boolean igual = a.equals(b);",
+                "explanation": "== compara referências, que aqui são diferentes."
+            }
+        ]
+    },
+    {
+        "id": "textos-2",
+        "intro": "Uma String é imutável: os métodos devolvem outra String e a original continua igual.",
+        "theory": [
+            {
+                "title": "Guarde o resultado",
+                "text": "Sem atribuir, a mudança se perde.",
+                "code": "String s = \"oi\";\ns.toUpperCase();\nSystem.out.println(s);",
+                "output": "oi"
+            },
+            {
+                "title": "Limpando",
+                "text": "strip remove espaços das pontas, e replace troca trechos.",
+                "code": "\"  a-b  \".strip().replace(\"-\", \"+\") // \"a+b\""
+            },
+            {
+                "title": "split e join",
+                "text": "split quebra o texto em um array; String.join junta.",
+                "code": "String[] p = \"a,b,c\".split(\",\");\nSystem.out.println(String.join(\";\", p));",
+                "output": "a;b;c"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "String s = \"abc\";\ns.toUpperCase();\nSystem.out.println(s);",
+                "options": ["abc", "ABC", "Abc", "Erro"],
+                "explanation": "O resultado de toUpperCase foi descartado."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "System.out.println(\"um dois tres\".split(\" \").length);",
+                "options": ["3", "2", "5", "1"],
+                "explanation": "Há três pedaços."
+            },
+            {
+                "kind": "code",
+                "prompt": "Junte os nomes com vírgula.",
+                "template": "String t = String.___(\", \", nomes);",
+                "blanks": ["join"],
+                "extra": ["split", "concat"],
+                "explanation": "join recebe o separador e os itens."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "String s = \" ana \";",
+                    "s.strip();",
+                    "System.out.println(\"[\" + s + \"]\"); // quer [ana]"
+                ],
+                "bug": 2,
+                "fix": "s = s.strip();",
+                "explanation": "É preciso guardar o novo texto."
+            }
+        ]
+    },
+    {
+        "id": "textos-3",
+        "intro": "StringBuilder monta textos que mudam várias vezes, sem criar um objeto a cada passo.",
+        "theory": [
+            {
+                "title": "append",
+                "text": "append acrescenta no fim e toString entrega a String.",
+                "code": "StringBuilder sb = new StringBuilder();\nsb.append(\"a\").append(1);\nSystem.out.println(sb.toString());",
+                "output": "a1"
+            },
+            {
+                "title": "Outros métodos",
+                "text": "insert coloca no meio, reverse inverte e deleteCharAt apaga.",
+                "code": "new StringBuilder(\"abc\").reverse() // cba"
+            },
+            {
+                "title": "Em laços",
+                "text": "Somar String com + em um laço grande cria muitos objetos. Prefira StringBuilder."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "StringBuilder sb = new StringBuilder();\nfor (int i = 1; i <= 3; i++) sb.append(i);\nSystem.out.println(sb);",
+                "options": ["123", "6", "321", "1 2 3"],
+                "explanation": "Os números são anexados como texto."
+            },
+            {
+                "kind": "code",
+                "prompt": "Inverta a palavra.",
+                "template": "String r = new ___(p).___().toString();",
+                "blanks": ["StringBuilder", "reverse"],
+                "extra": ["String", "invert"],
+                "explanation": "StringBuilder tem reverse()."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o método ao efeito.",
+                "pairs": [
+                    {
+                        "left": "append",
+                        "right": "acrescenta no fim"
+                    },
+                    {
+                        "left": "insert",
+                        "right": "coloca numa posição"
+                    },
+                    {
+                        "left": "reverse",
+                        "right": "inverte a ordem"
+                    },
+                    {
+                        "left": "toString",
+                        "right": "gera a String"
+                    }
+                ],
+                "explanation": "Todos são de StringBuilder."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "StringBuilder sb = new StringBuilder();",
+                    "sb.append(\"x\");",
+                    "String s = sb;"
+                ],
+                "bug": 3,
+                "fix": "String s = sb.toString();",
+                "explanation": "StringBuilder não é uma String."
+            }
+        ]
+    },
+    {
+        "id": "textos-desafio",
+        "intro": "Use os métodos de texto juntos e lembre que String não muda.",
+        "theory": [
+            {
+                "title": "String.format",
+                "text": "%s é texto, %d é inteiro e %.2f é decimal com duas casas.",
+                "code": "String.format(\"%s tem %d anos\", \"Lu\", 30)"
+            },
+            {
+                "title": "Encadeando",
+                "text": "Cada método devolve um novo valor, então dá para encadear.",
+                "code": "\"  Java \".strip().toLowerCase() // \"java\""
+            },
+            {
+                "title": "Vazio",
+                "text": "isEmpty testa tamanho zero; isBlank também considera só espaços como vazio."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "String s = \"  \";\nSystem.out.println(s.isBlank() + \" \" + s.isEmpty());",
+                "options": [
+                    "true false",
+                    "false true",
+                    "true true",
+                    "false false"
+                ],
+                "explanation": "Só há espaços: não está vazia, mas está em branco."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "System.out.println(String.format(\"n=%d\", 7));",
+                "options": ["n=7", "n=%d", "7", "n=d"],
+                "explanation": "%d é substituído pelo inteiro."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "System.out.println(\"AB\".toLowerCase().charAt(0));",
+                "options": ["a", "A", "b", "B"],
+                "explanation": "Primeiro vira minúsculo, depois pega a posição 0."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para mostrar as palavras unidas por hífen.",
+                "items": [
+                    "String frase = \"a b\";",
+                    "String[] p = frase.split(\" \");",
+                    "String r = String.join(\"-\", p);",
+                    "System.out.println(r);"
+                ],
+                "explanation": "Cada linha usa o resultado da anterior."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "String nome = \"Bia\";",
+                    "int n = nome.size();",
+                    "System.out.println(n);"
+                ],
+                "bug": 2,
+                "fix": "int n = nome.length();",
+                "explanation": "String usa length()."
+            }
+        ]
+    }
+]

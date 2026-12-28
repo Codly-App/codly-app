@@ -1,0 +1,357 @@
+[
+    {
+        "id": "combinadores-1",
+        "intro": "Combinadores escolhem elementos pela relação entre eles, e seletores de atributo olham os atributos do HTML. Assim você precisa de menos classes.",
+        "theory": [
+            {
+                "title": "Filho e descendente",
+                "text": "ul li pega qualquer li dentro da ul. ul > li pega só os filhos diretos.",
+                "code": "ul li   { color: gray; }\nul > li { color: black; }"
+            },
+            {
+                "title": "Irmãos",
+                "text": "h2 + p pega o p que vem logo depois de um h2. h2 ~ p pega todos os p irmãos que vêm depois.",
+                "code": "h2 + p { font-weight: bold; }\nh2 ~ p { color: gray; }"
+            },
+            {
+                "title": "Atributos",
+                "text": "[type=\"email\"] escolhe pelo valor. ^= é começa com, $= é termina com e *= é contém.",
+                "code": "a[href^=\"https\"] { color: green; }\na[href$=\".pdf\"]  { color: red; }"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada seletor ao que ele escolhe.",
+                "pairs": [
+                    {
+                        "left": "div > p",
+                        "right": "p filhos diretos da div"
+                    },
+                    {
+                        "left": "div p",
+                        "right": "Qualquer p dentro da div"
+                    },
+                    {
+                        "left": "h2 + p",
+                        "right": "O p logo após um h2"
+                    },
+                    {
+                        "left": "h2 ~ p",
+                        "right": "Todos os p irmãos após um h2"
+                    }
+                ],
+                "explanation": "Cada combinador descreve uma relação."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual seletor pega links que terminam em .pdf?",
+                "options": [
+                    "a[href$=\".pdf\"]",
+                    "a[href^=\".pdf\"]",
+                    "a[href~\".pdf\"]",
+                    "a.pdf"
+                ],
+                "explanation": "$= significa termina com."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Em <div><section><p>Oi</p></section></div>, qual seletor NÃO pega o p?",
+                "options": ["div > p", "div p", "section > p", "div section p"],
+                "explanation": "O p não é filho direto da div."
+            },
+            {
+                "kind": "code",
+                "prompt": "Pinte os campos de senha.",
+                "template": "input[___=\"___\"] { border-color: red; }",
+                "blanks": ["type", "password"],
+                "extra": ["name", "secret"],
+                "explanation": "O seletor de atributo compara o valor de type."
+            }
+        ]
+    },
+    {
+        "id": "combinadores-2",
+        "intro": "Pseudo-classes escolhem elementos pela posição ou pelo estado: :first-child, :last-child, :nth-child() e :not().",
+        "theory": [
+            {
+                "title": "Primeiro e último",
+                "text": ":first-child é o elemento que é o primeiro filho do seu pai; :last-child é o último.",
+                "code": "li:first-child { font-weight: bold; }\nli:last-child  { border: none; }"
+            },
+            {
+                "title": "nth-child",
+                "text": "Aceita um número (3), odd (ímpares), even (pares) ou uma fórmula como 3n (de três em três).",
+                "code": "tr:nth-child(even) { background: #ede9fe; }\nli:nth-child(3n)   { color: red; }"
+            },
+            {
+                "title": ":not",
+                "text": "Escolhe os elementos que não combinam com o seletor entre parênteses.",
+                "code": "li:not(.ativo) { opacity: 0.5; }"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "li:nth-child(3n) pega quais itens?",
+                "options": [
+                    "3º, 6º, 9º...",
+                    "Só o 3º",
+                    "1º, 3º, 5º...",
+                    "Os três primeiros"
+                ],
+                "explanation": "n começa em 0: 3, 6, 9."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual seletor cria linhas zebradas nas pares?",
+                "options": [
+                    "tr:nth-child(even)",
+                    "tr:even",
+                    "tr:nth-child(odd)",
+                    "tr:nth(2)"
+                ],
+                "explanation": "even são as posições pares."
+            },
+            {
+                "kind": "code",
+                "prompt": "Tire a borda do último item.",
+                "template": "li:___ { border: ___; }",
+                "blanks": ["last-child", "none"],
+                "extra": ["first-child", "auto"],
+                "explanation": ":last-child é o último filho."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Os botões que não são o principal deveriam ficar claros. Qual linha está errada?",
+                "lines": [
+                    "button { padding: 8px; }",
+                    "button:not(.principal) {",
+                    "  opacity: 50;",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "  opacity: 0.5;",
+                "explanation": "opacity vai de 0 a 1."
+            }
+        ]
+    },
+    {
+        "id": "combinadores-3",
+        "intro": "Pseudo-elementos estilizam partes de um elemento ou criam conteúdo decorativo: ::before, ::after, ::first-letter e ::placeholder.",
+        "theory": [
+            {
+                "title": "before e after",
+                "text": "Criam um filho virtual no começo ou no fim. Precisam de content, mesmo que vazio.",
+                "code": ".obrigatorio::after {\n  content: \" *\";\n  color: red;\n}"
+            },
+            {
+                "title": "Partes do texto",
+                "text": "::first-letter estiliza a primeira letra e ::first-line a primeira linha.",
+                "code": "p::first-letter { font-size: 2em; }"
+            },
+            {
+                "title": "Outros",
+                "text": "::placeholder muda a dica do campo e ::marker muda o marcador da lista.",
+                "code": "input::placeholder { color: gray; }\nli::marker { color: purple; }"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual propriedade é obrigatória para ::before aparecer?",
+                "options": ["content", "display", "position", "visibility"],
+                "explanation": "Sem content o pseudo-elemento não é criado."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada pseudo-elemento à parte.",
+                "pairs": [
+                    {
+                        "left": "::first-letter",
+                        "right": "A primeira letra"
+                    },
+                    {
+                        "left": "::placeholder",
+                        "right": "A dica do campo"
+                    },
+                    {
+                        "left": "::marker",
+                        "right": "O marcador da lista"
+                    },
+                    {
+                        "left": "::after",
+                        "right": "Conteúdo extra no fim"
+                    }
+                ],
+                "explanation": "Pseudo-elementos usam dois pontos duplos."
+            },
+            {
+                "kind": "code",
+                "prompt": "Acrescente um asterisco depois dos rótulos obrigatórios.",
+                "template": "label.obrigatorio::___ {\n  ___: \" *\";\n}",
+                "blanks": ["after", "content"],
+                "extra": ["before", "text"],
+                "explanation": "::after insere no fim do elemento."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha está errada?",
+                "lines": [
+                    "li::marker { color: purple; }",
+                    "p::first-letter { font-size: 32px; }",
+                    ".novo::before {",
+                    "  text: \"NOVO \";",
+                    "}"
+                ],
+                "bug": 4,
+                "fix": "  content: \"NOVO \";",
+                "explanation": "O texto gerado vai na propriedade content."
+            },
+            {
+                "kind": "page",
+                "prompt": "Dentro do <style>: deixe os li ímpares com fundo (background-color) #ede9fe usando :nth-child(odd), e o último li em negrito (bold).",
+                "starter": "<style>\n</style>\n<ul><li>Um</li><li>Dois</li><li>Três</li><li>Quatro</li></ul>",
+                "solution": "<style>\nli:nth-child(odd) { background-color: #ede9fe; }\nli:last-child { font-weight: bold; }\n</style>\n<ul><li>Um</li><li>Dois</li><li>Três</li><li>Quatro</li></ul>",
+                "checks": [
+                    {
+                        "label": "1º com fundo",
+                        "selector": "li:nth-child(1)",
+                        "property": "background-color"
+                    },
+                    {
+                        "label": "2º sem fundo",
+                        "selector": "li:nth-child(2)",
+                        "property": "background-color"
+                    },
+                    {
+                        "label": "3º com fundo",
+                        "selector": "li:nth-child(3)",
+                        "property": "background-color"
+                    },
+                    {
+                        "label": "Último em negrito",
+                        "selector": "li:last-child",
+                        "property": "font-weight"
+                    }
+                ],
+                "hint": "São duas regras.",
+                "explanation": "odd pega o 1º e o 3º; :last-child pega o 4º."
+            }
+        ]
+    },
+    {
+        "id": "combinadores-desafio",
+        "intro": "Combinadores, atributos, pseudo-classes e pseudo-elementos juntos.",
+        "theory": [
+            {
+                "title": "Revisão: relações",
+                "text": "Espaço é descendente, > é filho, + é o próximo irmão e ~ são os irmãos seguintes.",
+                "code": "nav > a + a { margin-left: 8px; }"
+            },
+            {
+                "title": "Revisão: estados e posição",
+                "text": ":nth-child, :first-child, :last-child e :not filtram sem classes extras.",
+                "code": "li:not(:last-child) { border-bottom: 1px solid; }"
+            },
+            {
+                "title": "Revisão: pseudo-elementos",
+                "text": "::before e ::after precisam de content.",
+                "code": ".link::after { content: \" →\"; }"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que li:not(:last-child) escolhe?",
+                "options": [
+                    "Todos os li menos o último filho",
+                    "Só o último li",
+                    "Nenhum li",
+                    "Os li pares"
+                ],
+                "explanation": "É útil para separadores entre itens."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Em nav > a + a, qual elemento recebe o estilo?",
+                "options": [
+                    "Cada a que vem logo depois de outro a",
+                    "O primeiro a",
+                    "O nav",
+                    "Todos os elementos do nav"
+                ],
+                "explanation": "O seletor final é o que recebe o estilo."
+            },
+            {
+                "kind": "code",
+                "prompt": "Pinte os links que começam com https.",
+                "template": "a[href___\"https\"] { color: green; }",
+                "blanks": ["^="],
+                "extra": ["$=", "*="],
+                "explanation": "^= significa começa com."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o seletor ao alvo.",
+                "pairs": [
+                    {
+                        "left": "p:first-child",
+                        "right": "p que é o primeiro filho"
+                    },
+                    {
+                        "left": "p::first-line",
+                        "right": "Primeira linha do p"
+                    },
+                    {
+                        "left": "p:nth-child(2)",
+                        "right": "p que é o segundo filho"
+                    },
+                    {
+                        "left": "p:not(.x)",
+                        "right": "p sem a classe x"
+                    }
+                ],
+                "explanation": "Um ponto duplo é parte do elemento; um ponto simples é filtro."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha está errada?",
+                "lines": [
+                    "ul > li { list-style: none; }",
+                    "a[target=\"_blank\"]::after { content: \" ↗\"; }",
+                    "li:nth-child(even { color: gray; }",
+                    "h2 + p { margin-top: 0; }"
+                ],
+                "bug": 3,
+                "fix": "li:nth-child(even) { color: gray; }",
+                "explanation": "Faltava fechar o parêntese."
+            },
+            {
+                "kind": "page",
+                "prompt": "Dentro do <style>: pinte de verde (green) os links cujo href começa com https; e dê opacity 0.5 aos li que não têm a classe ativo.",
+                "starter": "<style>\n</style>\n<a href=\"https://codly.app\">Seguro</a>\n<ul><li class=\"ativo\">Início</li><li>Sobre</li></ul>",
+                "solution": "<style>\na[href^=\"https\"] { color: green; }\nli:not(.ativo) { opacity: 0.5; }\n</style>\n<a href=\"https://codly.app\">Seguro</a>\n<ul><li class=\"ativo\">Início</li><li>Sobre</li></ul>",
+                "checks": [
+                    {
+                        "label": "Link verde",
+                        "selector": "a",
+                        "property": "color"
+                    },
+                    {
+                        "label": "Item inativo claro",
+                        "selector": "li:nth-child(2)",
+                        "property": "opacity"
+                    },
+                    {
+                        "label": "Item ativo normal",
+                        "selector": ".ativo",
+                        "property": "opacity"
+                    }
+                ],
+                "hint": "Use ^= e :not().",
+                "explanation": "O atributo filtra o link e :not exclui o item ativo."
+            }
+        ]
+    }
+]

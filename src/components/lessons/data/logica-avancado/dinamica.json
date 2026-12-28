@@ -1,0 +1,304 @@
+[
+    {
+        "id": "dinamica-1",
+        "intro": "Quando o mesmo cálculo se repete, guardar o resultado economiza muito trabalho.",
+        "theory": [
+            {
+                "title": "O desperdício",
+                "text": "No Fibonacci recursivo, os mesmos valores são recalculados muitas vezes.",
+                "code": "let n = 0;\nfunction fib(x) {\n  n++;\n  return x < 2 ? x : fib(x - 1) + fib(x - 2);\n}\nfib(10);\nconsole.log(n);",
+                "output": "177"
+            },
+            {
+                "title": "Memorizar",
+                "text": "Antes de calcular, veja se já está no mapa.",
+                "code": "const memo = new Map();\nfunction fib(x) {\n  if (x < 2) return x;\n  if (memo.has(x)) return memo.get(x);\n  const r = fib(x - 1) + fib(x - 2);\n  memo.set(x, r);\n  return r;\n}\nconsole.log(fib(40));",
+                "output": "102334155"
+            },
+            {
+                "title": "Quando usar",
+                "text": "O problema se divide em subproblemas que se repetem."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que é memorização?",
+                "options": [
+                    "Guardar resultados já calculados",
+                    "Decorar o código",
+                    "Ordenar a entrada",
+                    "Repetir a chamada duas vezes"
+                ],
+                "explanation": "Evita refazer contas."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Com memorização, o Fibonacci de n passa a custar cerca de:",
+                "options": ["O(n)", "O(2 elevado a n)", "O(n²)", "O(1)"],
+                "explanation": "Cada valor é calculado uma vez."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a memorização.",
+                "template": "const memo = new Map();\nfunction dobro(x) {\n  if (memo.___(x)) return memo.___(x);\n  memo.set(x, x * 2);\n  return x * 2;\n}\nconsole.log(dobro(4), dobro(4));",
+                "blanks": ["has", "get"],
+                "extra": ["add", "set"],
+                "explanation": "Consulta e devolve o que foi guardado."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a função com memorização.",
+                "items": [
+                    "function fib(x, memo) {",
+                    "  if (x < 2) return x;",
+                    "  if (!memo.has(x)) memo.set(x, fib(x - 1, memo) + fib(x - 2, memo));",
+                    "  return memo.get(x);",
+                    "}"
+                ],
+                "explanation": "Calcula só se ainda não guardou."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O resultado é calculado mas não fica guardado. Qual linha tem o erro?",
+                "lines": [
+                    "const memo = new Map();",
+                    "function q(x) {",
+                    "  if (memo.has(x)) return memo.get(x);",
+                    "  memo.get(x, x * x);",
+                    "  return x * x;",
+                    "}",
+                    "q(3);",
+                    "console.log(memo.size);"
+                ],
+                "bug": 4,
+                "fix": "  memo.set(x, x * x);",
+                "explanation": "Para gravar usa-se set."
+            }
+        ]
+    },
+    {
+        "id": "dinamica-2",
+        "intro": "Outra forma é preencher uma tabela do menor caso até o maior.",
+        "theory": [
+            {
+                "title": "Fibonacci em tabela",
+                "text": "Cada posição usa as duas anteriores.",
+                "code": "const t = [0, 1];\nfor (let i = 2; i <= 6; i++) t[i] = t[i - 1] + t[i - 2];\nconsole.log(t);",
+                "output": "[0,1,1,2,3,5,8]"
+            },
+            {
+                "title": "Subindo degraus",
+                "text": "Subindo 1 ou 2 degraus por vez, as formas de chegar ao degrau n são as de n - 1 mais as de n - 2.",
+                "code": "const f = [1, 1];\nfor (let i = 2; i <= 4; i++) f[i] = f[i - 1] + f[i - 2];\nconsole.log(f[4]);",
+                "output": "5"
+            },
+            {
+                "title": "Menos memória",
+                "text": "Se só os dois últimos importam, bastam duas variáveis.",
+                "code": "let a = 0, b = 1;\nfor (let i = 0; i < 5; i++) [a, b] = [b, a + b];\nconsole.log(a);",
+                "output": "5"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "const f = [1, 1];\nfor (let i = 2; i <= 5; i++) f[i] = f[i - 1] + f[i - 2];\nconsole.log(f[5]);",
+                "options": ["8", "5", "13", "10"],
+                "explanation": "1, 1, 2, 3, 5, 8."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "const s = [0];\nfor (let i = 1; i <= 4; i++) s[i] = s[i - 1] + i;\nconsole.log(s[4]);",
+                "options": ["10", "4", "6", "15"],
+                "explanation": "Cada posição soma i à anterior."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a tabela de Fibonacci.",
+                "template": "const t = [0, 1];\nfor (let i = 2; i <= 7; i++) {\n  t[i] = t[i - ___] + t[i - ___];\n}\nconsole.log(t[7]);",
+                "blanks": ["1", "2"],
+                "extra": ["0", "3"],
+                "explanation": "Usa as duas posições anteriores."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene os passos para montar uma solução em tabela.",
+                "items": [
+                    "Definir o que cada posição representa",
+                    "Preencher os casos base",
+                    "Calcular as demais posições na ordem",
+                    "Ler a resposta na última posição"
+                ],
+                "explanation": "Sem definição e base, não há como calcular."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A tabela deveria começar pelos casos base certos. Qual linha tem o erro?",
+                "lines": [
+                    "const f = [0, 0];",
+                    "for (let i = 2; i <= 4; i++) f[i] = f[i - 1] + f[i - 2];",
+                    "console.log(f[4]);"
+                ],
+                "bug": 1,
+                "fix": "const f = [1, 1];",
+                "explanation": "Há uma forma de chegar aos degraus 0 e 1."
+            }
+        ]
+    },
+    {
+        "id": "dinamica-3",
+        "intro": "Programação dinâmica também escolhe a melhor opção entre várias.",
+        "theory": [
+            {
+                "title": "Troco mínimo",
+                "text": "Para cada valor, teste cada moeda e guarde o menor número.",
+                "code": "const moedas = [1, 3, 4];\nconst m = [0];\nfor (let v = 1; v <= 6; v++) {\n  m[v] = Infinity;\n  for (const c of moedas) {\n    if (c <= v) m[v] = Math.min(m[v], m[v - c] + 1);\n  }\n}\nconsole.log(m[6]);",
+                "output": "2"
+            },
+            {
+                "title": "Por que não a maior moeda?",
+                "text": "Para 6, começar pela 4 dá 4 + 1 + 1, três moedas. Duas moedas de 3 são melhores."
+            },
+            {
+                "title": "A fórmula",
+                "text": "m[v] é 1 mais o menor m[v - moeda] entre as moedas que cabem."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Com moedas 1, 3 e 4, qual é o menor número de moedas para 7?",
+                "options": ["2", "3", "4", "7"],
+                "explanation": "3 + 4."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Com moedas 1, 5 e 6, qual é o menor número de moedas para 10?",
+                "options": ["2", "5", "3", "10"],
+                "explanation": "5 + 5, melhor que 6 mais quatro de 1."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o troco mínimo.",
+                "template": "const m = [0];\nfor (let v = 1; v <= 4; v++) {\n  m[v] = Infinity;\n  for (const c of [1, 2]) {\n    if (c <= v) m[v] = Math.___(m[v], m[v - c] + ___);\n  }\n}\nconsole.log(m[4]);",
+                "blanks": ["min", "1"],
+                "extra": ["max", "c"],
+                "explanation": "Cada moeda usada conta 1."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O programa deveria achar o menor número de moedas. Qual linha tem o erro?",
+                "lines": [
+                    "const m = [0];",
+                    "for (let v = 1; v <= 3; v++) {",
+                    "  m[v] = 0;",
+                    "  for (const c of [1, 3]) if (c <= v) m[v] = Math.min(m[v], m[v - c] + 1);",
+                    "}",
+                    "console.log(m[3]);"
+                ],
+                "bug": 3,
+                "fix": "  m[v] = Infinity;",
+                "explanation": "Começando em 0, o mínimo nunca muda."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue a ideia ao significado.",
+                "pairs": [
+                    {
+                        "left": "m[0] = 0",
+                        "right": "Caso base"
+                    },
+                    {
+                        "left": "Infinity",
+                        "right": "Ainda sem solução"
+                    },
+                    {
+                        "left": "m[v - c] + 1",
+                        "right": "Usar uma moeda"
+                    },
+                    {
+                        "left": "Math.min",
+                        "right": "Escolher a melhor opção"
+                    }
+                ],
+                "explanation": "São as peças do troco."
+            }
+        ]
+    },
+    {
+        "id": "dinamica-desafio",
+        "intro": "Desafio do módulo: memorização, tabela e escolhas.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "De cima para baixo com memo, ou de baixo para cima com tabela."
+            },
+            {
+                "title": "Maior soma sem vizinhos",
+                "text": "Em cada posição, escolha entre pular o item ou pegá-lo somando com a resposta de duas atrás.",
+                "code": "let a = 0, b = 0;\nfor (const x of [2, 7, 9]) [a, b] = [b, Math.max(b, a + x)];\nconsole.log(b);",
+                "output": "11"
+            },
+            {
+                "title": "Caminhos na grade",
+                "text": "Andando só para a direita ou para baixo, cada casa soma os caminhos de cima e da esquerda."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Itens [5, 1, 1, 5]: qual é a maior soma sem pegar vizinhos?",
+                "options": ["10", "12", "6", "5"],
+                "explanation": "O primeiro e o último."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Numa grade 2 por 2, andando só para a direita ou para baixo, quantos caminhos ligam os cantos opostos?",
+                "options": ["2", "1", "4", "3"],
+                "explanation": "Direita e baixo, ou baixo e direita."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "const t = [1];\nfor (let i = 1; i <= 4; i++) t[i] = t[i - 1] * 2;\nconsole.log(t[4]);",
+                "options": ["16", "8", "4", "32"],
+                "explanation": "Cada posição dobra a anterior."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a escolha da maior soma sem vizinhos.",
+                "template": "let a = 0, b = 0;\nfor (const x of [4, 1, 3]) [a, b] = [b, Math.___(b, a ___ x)];\nconsole.log(b);",
+                "blanks": ["max", "+"],
+                "extra": ["min", "-"],
+                "explanation": "Pular ou pegar: fica o maior."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a função dos degraus.",
+                "items": [
+                    "function degraus(n) {",
+                    "  const f = [1, 1];",
+                    "  for (let i = 2; i <= n; i++) f[i] = f[i - 1] + f[i - 2];",
+                    "  return f[n];",
+                    "}"
+                ],
+                "explanation": "Base, preenchimento e resposta."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A função deveria contar as formas de subir 3 degraus. Qual linha tem o erro?",
+                "lines": [
+                    "const f = [1, 1];",
+                    "for (let i = 2; i < 3; i++) f[i] = f[i - 1] + f[i - 2];",
+                    "console.log(f[3]);"
+                ],
+                "bug": 2,
+                "fix": "for (let i = 2; i <= 3; i++) f[i] = f[i - 1] + f[i - 2];",
+                "explanation": "A posição 3 também precisa ser calculada."
+            }
+        ]
+    }
+]

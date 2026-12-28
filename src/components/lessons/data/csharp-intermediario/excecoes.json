@@ -1,0 +1,270 @@
+[
+    {
+        "id": "excecoes-1",
+        "intro": "Uma exceção é um erro que acontece durante a execução.",
+        "theory": [
+            {
+                "title": "try e catch",
+                "text": "O código arriscado vai no try. Se algo falhar, o catch correspondente é executado.",
+                "code": "try\n{\n    int.Parse(\"x\");\n}\ncatch (FormatException)\n{\n    Console.WriteLine(\"Formato ruim\");\n}",
+                "output": "Formato ruim"
+            },
+            {
+                "title": "Ordem dos catch",
+                "text": "Coloque os tipos específicos primeiro e Exception, o mais geral, por último.",
+                "code": "catch (DivideByZeroException) { }\ncatch (Exception ex) { Console.WriteLine(ex.Message); }"
+            },
+            {
+                "title": "finally",
+                "text": "Executa ao sair do try, com ou sem erro.",
+                "code": "try { Console.Write(\"A\"); }\nfinally { Console.Write(\"B\"); }",
+                "output": "AB"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada exceção à causa.",
+                "pairs": [
+                    {
+                        "left": "DivideByZeroException",
+                        "right": "Divisão inteira por zero"
+                    },
+                    {
+                        "left": "FormatException",
+                        "right": "Texto em formato inválido"
+                    },
+                    {
+                        "left": "IndexOutOfRangeException",
+                        "right": "Posição fora do array"
+                    },
+                    {
+                        "left": "NullReferenceException",
+                        "right": "Uso de uma referência nula"
+                    }
+                ],
+                "explanation": "O tipo da exceção indica o problema."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "int z = 0;\ntry { Console.Write(10 / z); Console.Write(\"A\"); }\ncatch (DivideByZeroException) { Console.Write(\"B\"); }\nfinally { Console.Write(\"C\"); }",
+                "options": ["BC", "ABC", "B", "C"],
+                "explanation": "A divisão falha antes de mostrar A; depois vêm catch e finally."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a estrutura:",
+                "template": "try { Abrir(); }\n___ (Exception ex) { Console.WriteLine(ex.___); }\n___ { Fechar(); }",
+                "blanks": ["catch", "Message", "finally"],
+                "extra": ["throw", "Text"],
+                "explanation": "catch trata, Message descreve e finally sempre roda."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "try { Ler(); }",
+                    "catch FormatException { }",
+                    "finally { Fechar(); }"
+                ],
+                "bug": 2,
+                "fix": "catch (FormatException) { }",
+                "explanation": "O tipo capturado vai entre parênteses."
+            }
+        ]
+    },
+    {
+        "id": "excecoes-2",
+        "intro": "Seu código também pode lançar exceções quando algo está errado.",
+        "theory": [
+            {
+                "title": "throw",
+                "text": "Interrompe o método e sobe até um catch.",
+                "code": "void Sacar(decimal v)\n{\n    if (v <= 0) throw new ArgumentException(\"Valor inválido\");\n}"
+            },
+            {
+                "title": "Exceção própria",
+                "text": "Crie uma classe que herda de Exception.",
+                "code": "class SaldoException(string mensagem) : Exception(mensagem);"
+            },
+            {
+                "title": "Relançar",
+                "text": "Dentro do catch, throw; repassa o erro preservando a pilha de chamadas.",
+                "code": "catch (Exception ex)\n{\n    Console.WriteLine(ex.Message);\n    throw;\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete a validação:",
+                "template": "if (idade < 0)\n    ___ ___ ArgumentException(\"idade inválida\");",
+                "blanks": ["throw", "new"],
+                "extra": ["return", "catch"],
+                "explanation": "throw new cria e lança a exceção."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Por que preferir throw; a throw ex; no catch?",
+                "options": [
+                    "Preserva a pilha original do erro",
+                    "Ignora o erro",
+                    "Cria uma exceção nova",
+                    "É mais curto, sem diferença"
+                ],
+                "explanation": "throw ex reinicia a pilha a partir daquele ponto."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a exceção personalizada:",
+                "template": "class EstoqueException(string msg) : ___(___);",
+                "blanks": ["Exception", "msg"],
+                "extra": ["Error", "string"],
+                "explanation": "A classe herda de Exception e repassa a mensagem."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "try\n{\n    throw new InvalidOperationException(\"vazio\");\n    Console.Write(\"ok\");\n}\ncatch (InvalidOperationException e)\n{\n    Console.Write(e.Message);\n}",
+                "options": ["vazio", "ok", "vaziook", "Nada"],
+                "explanation": "A exceção interrompe o try antes de ok."
+            }
+        ]
+    },
+    {
+        "id": "excecoes-3",
+        "intro": "Arquivos e conexões precisam ser liberados quando você termina.",
+        "theory": [
+            {
+                "title": "IDisposable",
+                "text": "Tipos que seguram recursos implementam IDisposable e têm o método Dispose."
+            },
+            {
+                "title": "using",
+                "text": "A instrução using chama Dispose automaticamente, mesmo se houver erro.",
+                "code": "using (var w = new StreamWriter(\"a.txt\"))\n{\n    w.WriteLine(\"oi\");\n}"
+            },
+            {
+                "title": "Declaração using",
+                "text": "Sem chaves, o recurso é liberado ao fim do escopo atual.",
+                "code": "using var r = new StreamReader(\"a.txt\");\nConsole.WriteLine(r.ReadLine());"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que o using garante?",
+                "options": [
+                    "Que Dispose seja chamado ao sair do escopo",
+                    "Que nenhum erro aconteça",
+                    "Que o arquivo seja apagado",
+                    "Que o código rode em paralelo"
+                ],
+                "explanation": "A liberação ocorre com ou sem exceção."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a declaração que libera o leitor:",
+                "template": "___ var leitor = new StreamReader(\"dados.txt\");",
+                "blanks": ["using"],
+                "extra": ["try", "new"],
+                "explanation": "using var descarta ao fim do escopo."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída, se Porta implementa Dispose escrevendo F?",
+                "code": "using (var p = new Porta())\n{\n    Console.Write(\"A\");\n}",
+                "options": ["AF", "FA", "A", "F"],
+                "explanation": "Dispose roda quando o bloco termina."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "class Sessao : IDisposable",
+                    "{",
+                    "    public void Close() { }",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "    public void Dispose() { }",
+                "explanation": "A interface IDisposable exige o método Dispose."
+            }
+        ]
+    },
+    {
+        "id": "excecoes-desafio",
+        "intro": "Desafio: lide com falhas sem perder o controle.",
+        "theory": [
+            {
+                "title": "Revisão: captura",
+                "text": "catch específico antes do geral."
+            },
+            {
+                "title": "Revisão: lançar",
+                "text": "throw new cria; throw; relança."
+            },
+            {
+                "title": "Revisão: recursos",
+                "text": "finally e using fazem a limpeza.",
+                "code": "using var w = new StreamWriter(\"log.txt\");"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "int[] v = [1];\ntry { Console.Write(v[3]); }\ncatch (IndexOutOfRangeException) { Console.Write(\"X\"); }\nfinally { Console.Write(\"F\"); }",
+                "options": ["XF", "F", "X", "FX"],
+                "explanation": "O erro de índice é tratado e depois vem o finally."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene do try ao finally.",
+                "items": [
+                    "try",
+                    "{ Salvar(); }",
+                    "catch (IOException)",
+                    "{ Avisar(); }",
+                    "finally",
+                    "{ Fechar(); }"
+                ],
+                "explanation": "A ordem é try, catch e finally."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para relançar após registrar:",
+                "template": "catch (Exception ex)\n{\n    Log(ex.Message);\n    ___;\n}",
+                "blanks": ["throw"],
+                "extra": ["return", "break"],
+                "explanation": "throw; sozinho preserva a pilha."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "try",
+                    "{",
+                    "    var n = int.Parse(\"z\");",
+                    "}",
+                    "catch (DivideByZeroException)",
+                    "{ Console.WriteLine(\"número inválido\"); }"
+                ],
+                "bug": 5,
+                "fix": "catch (FormatException)",
+                "explanation": "Parse de texto inválido lança FormatException."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quando o bloco finally roda?",
+                "options": [
+                    "Com ou sem exceção",
+                    "Somente quando há exceção",
+                    "Somente sem exceção",
+                    "Antes do try"
+                ],
+                "explanation": "Ele é usado para limpeza."
+            }
+        ]
+    }
+]

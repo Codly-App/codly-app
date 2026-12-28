@@ -1,0 +1,290 @@
+[
+    {
+        "id": "interfaces-1",
+        "intro": "Uma interface dá nome ao formato de um objeto, para reutilizar e conferir.",
+        "theory": [
+            {
+                "title": "interface",
+                "text": "Liste as propriedades e seus tipos. O objeto precisa ter todas elas.",
+                "code": "interface Usuario {\n    nome: string;\n    idade: number;\n}\nconst u: Usuario = { nome: \"Lia\", idade: 30 };\nconsole.log(u.nome);",
+                "output": "Lia"
+            },
+            {
+                "title": "Em funções",
+                "text": "Interfaces tipam parâmetros e retornos.",
+                "code": "interface Produto {\n    nome: string;\n    preco: number;\n}\nfunction etiqueta(p: Produto): string {\n    return `${p.nome}: ${p.preco}`;\n}\nconsole.log(etiqueta({ nome: \"Mouse\", preco: 80 }));",
+                "output": "Mouse: 80"
+            },
+            {
+                "title": "Tipagem estrutural",
+                "text": "O TypeScript compara o formato, não o nome. Uma variável com propriedades a mais é aceita, mas um objeto literal com propriedade desconhecida gera erro.",
+                "code": "interface Ponto { x: number; y: number; }\nconst dado = { x: 1, y: 2, z: 3 };\nconst p: Ponto = dado;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete a interface:",
+                "template": "___ Livro {\n    titulo: ___;\n    paginas: number;\n}",
+                "blanks": ["interface", "string"],
+                "extra": ["function", "text"],
+                "explanation": "interface declara o formato e string é o tipo do título."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "interface Gato { nome: string; }",
+                    "const g: Gato = {",
+                    "    nme: \"Mia\",",
+                    "};"
+                ],
+                "bug": 3,
+                "fix": "    nome: \"Mia\",",
+                "explanation": "Um objeto literal não pode ter propriedades que a interface não declara."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que acontece aqui?",
+                "code": "interface Conta { id: number; email: string; }\nconst c: Conta = { id: 1 };",
+                "options": [
+                    "Erro: falta a propriedade email",
+                    "email vira string vazia",
+                    "email vira null",
+                    "Funciona sem avisos"
+                ],
+                "explanation": "Toda propriedade obrigatória precisa estar presente."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Sobre interfaces, o que é verdade?",
+                "options": [
+                    "Elas somem no JavaScript gerado",
+                    "Elas criam objetos em tempo de execução",
+                    "Elas validam dados vindos da internet",
+                    "Elas substituem classes na execução"
+                ],
+                "explanation": "Interfaces existem só para a checagem de tipos."
+            }
+        ]
+    },
+    {
+        "id": "interfaces-2",
+        "intro": "Propriedades podem ser opcionais ou protegidas contra alteração.",
+        "theory": [
+            {
+                "title": "Opcional com ?",
+                "text": "A propriedade pode faltar. Ao ler, o tipo inclui undefined.",
+                "code": "interface Perfil {\n    nome: string;\n    bio?: string;\n}\nconst p: Perfil = { nome: \"Gil\" };\nconsole.log(p.bio);",
+                "output": "undefined"
+            },
+            {
+                "title": "readonly",
+                "text": "Impede a reatribuição depois de criado. É uma checagem de tipos, não um congelamento em execução.",
+                "code": "interface Pedido {\n    readonly id: number;\n    status: string;\n}\nconst pedido: Pedido = { id: 7, status: \"novo\" };\npedido.status = \"pago\";"
+            },
+            {
+                "title": "?. e ??",
+                "text": "O ?. para quando o valor é null ou undefined, e o ?? fornece um padrão nesses casos.",
+                "code": "interface Perfil { bio?: string; }\nconst p: Perfil = {};\nconsole.log(p.bio?.length ?? 0);",
+                "output": "0"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada sinal ao significado.",
+                "pairs": [
+                    {
+                        "left": "?:",
+                        "right": "Propriedade opcional"
+                    },
+                    {
+                        "left": "readonly",
+                        "right": "Não pode ser reatribuída"
+                    },
+                    {
+                        "left": "?.",
+                        "right": "Acesso seguro"
+                    },
+                    {
+                        "left": "??",
+                        "right": "Padrão para null ou undefined"
+                    }
+                ],
+                "explanation": "Juntos, esses recursos tratam dados que podem faltar."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "interface Carro { readonly placa: string; km: number; }",
+                    "const c: Carro = { placa: \"ABC1D23\", km: 0 };",
+                    "c.km = 50;",
+                    "c.placa = \"XYZ0A00\";"
+                ],
+                "bug": 4,
+                "fix": "c.km = 90;",
+                "explanation": "placa é readonly e não pode ser reatribuída."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "const pontos: number | undefined = 0;\nconsole.log(pontos ?? 10);",
+                "options": ["0", "10", "undefined", "null"],
+                "explanation": "?? só usa o padrão para null ou undefined, e 0 é um valor válido."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete: apelido é opcional e id não muda.",
+                "template": "interface Membro {\n    ___ id: number;\n    apelido___ string;\n}",
+                "blanks": ["readonly", "?:"],
+                "extra": ["const", ":?"],
+                "explanation": "readonly protege a propriedade e ?: a torna opcional."
+            }
+        ]
+    },
+    {
+        "id": "interfaces-3",
+        "intro": "Tipos também podem ganhar nome com type, e formatos podem ser combinados.",
+        "theory": [
+            {
+                "title": "type",
+                "text": "Um alias dá nome a qualquer tipo, inclusive primitivos e uniões.",
+                "code": "type Id = string;\ntype Ponto = { x: number; y: number };\nconst origem: Ponto = { x: 0, y: 0 };"
+            },
+            {
+                "title": "extends",
+                "text": "Uma interface pode herdar as propriedades de outra.",
+                "code": "interface Pessoa { nome: string; }\ninterface Aluno extends Pessoa { turma: string; }\nconst a: Aluno = { nome: \"Ivo\", turma: \"B\" };"
+            },
+            {
+                "title": "Interseção",
+                "text": "Com type, o operador & junta vários formatos em um só.",
+                "code": "type ComId = { id: number };\ntype ComData = { criadoEm: Date };\ntype Registro = ComId & ComData;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete a herança de interface:",
+                "template": "interface Animal { nome: string; }\ninterface Cao ___ Animal { raca: string; }",
+                "blanks": ["extends"],
+                "extra": ["implements", "inherits"],
+                "explanation": "Interfaces herdam com extends."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual declaração só pode ser feita com type, e não com interface?",
+                "options": [
+                    "Um nome para string | number",
+                    "Um formato de objeto",
+                    "Um tipo com um método",
+                    "Um tipo com propriedade opcional"
+                ],
+                "explanation": "Uma interface não pode representar uma união."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quais propriedades um valor do tipo C precisa ter?",
+                "code": "type A = { a: number };\ntype B = { b: string };\ntype C = A & B;",
+                "options": ["a e b", "Somente a", "Somente b", "a ou b"],
+                "explanation": "A interseção exige os dois formatos ao mesmo tempo."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para declarar a base, estender e criar o objeto.",
+                "items": [
+                    "interface Base { id: number; }",
+                    "interface Post extends Base { texto: string; }",
+                    "const p: Post = { id: 1, texto: \"Oi\" };",
+                    "console.log(p.texto);"
+                ],
+                "explanation": "Cada linha depende da declaração anterior."
+            }
+        ]
+    },
+    {
+        "id": "interfaces-desafio",
+        "intro": "Desafio: interfaces, opcionais e extensão.",
+        "theory": [
+            {
+                "title": "Revisão: formatos",
+                "text": "interface e type dão nome ao formato de objetos."
+            },
+            {
+                "title": "Revisão: modificadores",
+                "text": "? torna opcional e readonly impede a reatribuição."
+            },
+            {
+                "title": "Revisão: combinar",
+                "text": "extends para interfaces e & para interseções."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "interface Item { nome: string; qtd: number; }",
+                    "const itens: Item[] = [",
+                    "    { nome: \"cabo\", qtd: 2 },",
+                    "    { nome: \"hub\", qtd: \"1\" },",
+                    "];"
+                ],
+                "bug": 4,
+                "fix": "    { nome: \"hub\", qtd: 1 },",
+                "explanation": "qtd é number."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o tipo com desconto opcional:",
+                "template": "interface Venda extends Base {\n    total: ___;\n    desconto___: number;\n}",
+                "blanks": ["number", "?"],
+                "extra": ["string", "!"],
+                "explanation": "O ? depois do nome torna a propriedade opcional."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "interface Loja { site?: string; }\nconst loja: Loja = {};\nconsole.log(loja.site ?? \"sem site\");",
+                "options": ["sem site", "undefined", "null", "Um erro"],
+                "explanation": "site não existe, então ?? usa o texto padrão."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada declaração ao resultado.",
+                "pairs": [
+                    {
+                        "left": "type T = A & B",
+                        "right": "Precisa cumprir A e B"
+                    },
+                    {
+                        "left": "interface C extends A",
+                        "right": "Herda de A e acrescenta"
+                    },
+                    {
+                        "left": "type N = number",
+                        "right": "Novo nome para number"
+                    },
+                    {
+                        "left": "x?: string",
+                        "right": "Pode faltar"
+                    }
+                ],
+                "explanation": "São as formas básicas de compor tipos."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a interface com um campo fixo e um opcional, nesta ordem.",
+                "items": [
+                    "interface Evento {",
+                    "    readonly codigo: string;",
+                    "    local?: string;",
+                    "}"
+                ],
+                "explanation": "O campo readonly foi pedido antes do opcional."
+            }
+        ]
+    }
+]

@@ -1,0 +1,297 @@
+[
+    {
+        "id": "classes-1",
+        "intro": "Uma classe é um molde para criar objetos com dados e métodos.",
+        "theory": [
+            {
+                "title": "Campos e construtor",
+                "text": "O constructor roda quando você usa new. this se refere ao objeto criado.",
+                "code": "class Pessoa {\n    nome: string;\n    constructor(nome: string) {\n        this.nome = nome;\n    }\n}\nconst p = new Pessoa(\"Íris\");\nconsole.log(p.nome);",
+                "output": "Íris"
+            },
+            {
+                "title": "Métodos",
+                "text": "São funções da classe, que acessam os dados com this.",
+                "code": "class Contador {\n    valor = 0;\n    somar() {\n        this.valor++;\n    }\n}\nconst c = new Contador();\nc.somar();\nconsole.log(c.valor);",
+                "output": "1"
+            },
+            {
+                "title": "Instâncias independentes",
+                "text": "Cada objeto criado tem seus próprios campos.",
+                "code": "class Cofre {\n    saldo = 0;\n}\nconst a = new Cofre();\nconst b = new Cofre();\na.saldo = 10;\nconsole.log(b.saldo);",
+                "output": "0"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete a classe e a criação do objeto:",
+                "template": "class Ponto {\n    x: number;\n    ___(x: number) {\n        ___.x = x;\n    }\n}\nconst p = ___ Ponto(3);",
+                "blanks": ["constructor", "this", "new"],
+                "extra": ["function", "self"],
+                "explanation": "constructor inicializa, this aponta o objeto e new o cria."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "class Luz {",
+                    "    acesa = false;",
+                    "    ligar() {",
+                    "        acesa = true;",
+                    "    }",
+                    "}"
+                ],
+                "bug": 4,
+                "fix": "        this.acesa = true;",
+                "explanation": "Campos da classe são acessados com this."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "class C {\n    n = 0;\n    mais() { this.n++; }\n}\nconst a = new C();\nconst b = new C();\na.mais();\na.mais();\nb.mais();\nconsole.log(a.n, b.n);",
+                "options": ["2 1", "1 1", "3 3", "2 2"],
+                "explanation": "Cada instância tem o próprio contador."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a classe com um método.",
+                "items": [
+                    "class Cao {",
+                    "    latir(): string {",
+                    "        return \"Au\";",
+                    "    }",
+                    "}"
+                ],
+                "explanation": "O método fica dentro das chaves da classe."
+            }
+        ]
+    },
+    {
+        "id": "classes-2",
+        "intro": "Modificadores controlam quem pode acessar cada membro.",
+        "theory": [
+            {
+                "title": "public e private",
+                "text": "public é o padrão e pode ser acessado de qualquer lugar. private só dentro da própria classe.",
+                "code": "class Banco {\n    private saldo = 0;\n    depositar(v: number) {\n        this.saldo += v;\n    }\n    ver() {\n        return this.saldo;\n    }\n}\nconst b = new Banco();\nb.depositar(20);\nconsole.log(b.ver());",
+                "output": "20"
+            },
+            {
+                "title": "protected",
+                "text": "Acessível na classe e nas subclasses, mas não de fora.",
+                "code": "class Base {\n    protected codigo = 7;\n}\nclass Filha extends Base {\n    ler() {\n        return this.codigo;\n    }\n}"
+            },
+            {
+                "title": "Atalho no construtor",
+                "text": "Colocar o modificador no parâmetro cria e preenche o campo. Lembre que private só é checado pelo TypeScript. Campos com # são privados também na execução.",
+                "code": "class Conta {\n    constructor(public readonly dono: string) {}\n}\nconsole.log(new Conta(\"Ed\").dono);",
+                "output": "Ed"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada modificador ao acesso permitido.",
+                "pairs": [
+                    {
+                        "left": "public",
+                        "right": "Qualquer lugar"
+                    },
+                    {
+                        "left": "private",
+                        "right": "Só a própria classe"
+                    },
+                    {
+                        "left": "protected",
+                        "right": "A classe e as subclasses"
+                    },
+                    {
+                        "left": "readonly",
+                        "right": "Sem reatribuição após a criação"
+                    }
+                ],
+                "explanation": "readonly controla a escrita, os outros controlam o acesso."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "class Cofre { private senha = 123; abrir() { return true; } }",
+                    "const c = new Cofre();",
+                    "console.log(c.senha);"
+                ],
+                "bug": 3,
+                "fix": "console.log(c.abrir());",
+                "explanation": "senha é private e não pode ser lida de fora."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o atalho do construtor:",
+                "template": "class Produto {\n    constructor(___ preco: number) {}\n    dobro() {\n        return ___.preco * 2;\n    }\n}",
+                "blanks": ["private", "this"],
+                "extra": ["const", "super"],
+                "explanation": "O modificador no parâmetro cria o campo."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual recurso mantém o campo privado também no JavaScript em execução?",
+                "options": [
+                    "#campo",
+                    "private campo",
+                    "protected campo",
+                    "readonly campo"
+                ],
+                "explanation": "Os campos # são parte do próprio JavaScript."
+            }
+        ]
+    },
+    {
+        "id": "classes-3",
+        "intro": "Uma classe pode herdar de outra com extends e cumprir um contrato com implements.",
+        "theory": [
+            {
+                "title": "extends e super",
+                "text": "A subclasse herda campos e métodos. Se tiver construtor, deve chamar super antes de usar this.",
+                "code": "class Animal {\n    constructor(public nome: string) {}\n}\nclass Gato extends Animal {\n    constructor() {\n        super(\"Mimi\");\n    }\n}\nconsole.log(new Gato().nome);",
+                "output": "Mimi"
+            },
+            {
+                "title": "Sobrescrever métodos",
+                "text": "A subclasse pode redefinir um método e chamar o original com super.",
+                "code": "class A {\n    falar() { return \"oi\"; }\n}\nclass B extends A {\n    falar() { return super.falar() + \"!\"; }\n}\nconsole.log(new B().falar());",
+                "output": "oi!"
+            },
+            {
+                "title": "implements",
+                "text": "A classe promete ter os membros da interface.",
+                "code": "interface Voador {\n    voar(): string;\n}\nclass Drone implements Voador {\n    voar() { return \"voando\"; }\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete a classe:",
+                "template": "class Moto ___ Veiculo ___ Ligavel {\n    ligar() {}\n}",
+                "blanks": ["extends", "implements"],
+                "extra": ["super", "interface"],
+                "explanation": "extends herda de uma classe e implements cumpre uma interface."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "interface Somador { somar(a: number): number; }",
+                    "class S implements Somador {",
+                    "    soma(a: number) { return a + 1; }",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "    somar(a: number) { return a + 1; }",
+                "explanation": "O nome do método precisa ser o definido na interface."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "class Ave {\n    som() { return \"piu\"; }\n}\nclass Pardal extends Ave {\n    som() { return \"Ave: \" + super.som(); }\n}\nconsole.log(new Pardal().som());",
+                "options": ["Ave: piu", "piu", "Ave", "piu: Ave"],
+                "explanation": "A subclasse acrescenta um prefixo ao resultado do método original."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o construtor da subclasse.",
+                "items": [
+                    "class Admin extends Usuario {",
+                    "    constructor(nome: string) {",
+                    "        super(nome);",
+                    "        this.nome = nome.trim();",
+                    "    }",
+                    "}"
+                ],
+                "explanation": "super precisa ser chamado antes de usar this."
+            }
+        ]
+    },
+    {
+        "id": "classes-desafio",
+        "intro": "Desafio: classes completas.",
+        "theory": [
+            {
+                "title": "Revisão: molde",
+                "text": "new cria instâncias e o constructor as inicializa."
+            },
+            {
+                "title": "Revisão: acesso",
+                "text": "public, private e protected definem a visibilidade."
+            },
+            {
+                "title": "Revisão: relações",
+                "text": "extends herda e implements cumpre um contrato."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "class P {\n    private total = 10;\n    add(v: number) {\n        this.total += v;\n        return this;\n    }\n    ler() { return this.total; }\n}\nconsole.log(new P().add(5).ler());",
+                "options": ["15", "10", "5", "105"],
+                "explanation": "O campo começa em 10 e recebe 5."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "class Forma { constructor(public nome: string) {} }",
+                    "class Q extends Forma {",
+                    "    constructor() { this.nome = \"q\"; }",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "    constructor() { super(\"q\"); }",
+                "explanation": "A subclasse precisa chamar super."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete: campo visível só na classe e nas filhas.",
+                "template": "class Base {\n    ___ id = 1;\n}\nclass Filha extends Base {\n    ler() { return ___.id; }\n}",
+                "blanks": ["protected", "this"],
+                "extra": ["private", "super"],
+                "explanation": "protected permite o uso nas subclasses, e o campo é lido com this."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada palavra à sua função.",
+                "pairs": [
+                    {
+                        "left": "new",
+                        "right": "Cria uma instância"
+                    },
+                    {
+                        "left": "this",
+                        "right": "O objeto atual"
+                    },
+                    {
+                        "left": "super",
+                        "right": "Acessa a classe pai"
+                    },
+                    {
+                        "left": "implements",
+                        "right": "Cumpre uma interface"
+                    }
+                ],
+                "explanation": "São as palavras centrais das classes."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Uma classe pode usar implements com várias interfaces?",
+                "options": [
+                    "Sim, separadas por vírgula",
+                    "Não, só com uma",
+                    "Só se não tiver construtor",
+                    "Só se usar também extends"
+                ],
+                "explanation": "implements A, B é válido, mas extends aceita apenas uma classe."
+            }
+        ]
+    }
+]

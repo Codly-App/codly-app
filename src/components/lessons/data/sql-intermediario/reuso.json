@@ -1,0 +1,316 @@
+[
+    {
+        "id": "reuso-1",
+        "intro": "Uma view é uma consulta salva com nome. Você a usa como se fosse uma tabela.",
+        "theory": [
+            {
+                "title": "Criar",
+                "text": "A view guarda a consulta, não uma cópia dos dados.",
+                "query": "CREATE VIEW adultos AS SELECT nome, idade FROM alunos WHERE idade >= 25; SELECT * FROM adultos;"
+            },
+            {
+                "title": "Sempre atualizada",
+                "text": "Se a tabela mudar, a view mostra o dado novo.",
+                "query": "CREATE VIEW baratos AS SELECT titulo FROM cursos WHERE preco < 110; UPDATE cursos SET preco = 105 WHERE id = 3; SELECT * FROM baratos;"
+            },
+            {
+                "title": "Remover",
+                "text": "DROP VIEW apaga só a consulta salva. Os dados continuam na tabela.",
+                "code": "DROP VIEW adultos;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que uma view guarda?",
+                "options": [
+                    "A consulta",
+                    "Uma cópia fixa dos dados",
+                    "Só o nome das colunas",
+                    "Um índice"
+                ],
+                "explanation": "Os dados são lidos da tabela na hora."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "CREATE ___ notas_altas ___ SELECT * FROM matriculas WHERE nota >= 9;",
+                "blanks": ["VIEW", "AS"],
+                "extra": ["TABLE", "IS"],
+                "explanation": "CREATE VIEW nome AS SELECT."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada objeto ao que acontece.",
+                "pairs": [
+                    {
+                        "left": "View",
+                        "right": "Lê os dados atuais"
+                    },
+                    {
+                        "left": "Tabela criada com AS",
+                        "right": "Guarda uma cópia"
+                    },
+                    {
+                        "left": "DROP VIEW",
+                        "right": "Não apaga dados"
+                    }
+                ],
+                "explanation": "A view é só uma consulta com nome."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha está errada?",
+                "lines": [
+                    "CREATE VIEW recife",
+                    "SELECT nome FROM alunos",
+                    "WHERE cidade = 'Recife';"
+                ],
+                "bug": 1,
+                "fix": "CREATE VIEW recife AS",
+                "explanation": "Falta o AS antes do SELECT."
+            },
+            {
+                "kind": "query",
+                "prompt": "Tabela alunos (id, nome, cidade, idade, indicado_por). Crie a view jovens com nome e idade de quem tem menos de 26 anos. Depois mostre tudo da view.",
+                "dataset": "escola",
+                "starter": "",
+                "solution": "CREATE VIEW jovens AS SELECT nome, idade FROM alunos WHERE idade < 26; SELECT * FROM jovens;",
+                "ordered": false,
+                "hint": "CREATE VIEW jovens AS SELECT ...; SELECT * FROM jovens;",
+                "explanation": "A view é consultada como uma tabela."
+            }
+        ]
+    },
+    {
+        "id": "reuso-2",
+        "intro": "WITH cria uma tabela temporária com nome, que vale só para aquela consulta. Ela se chama CTE.",
+        "theory": [
+            {
+                "title": "Primeiro passo",
+                "text": "Dê nome a uma parte e use depois.",
+                "query": "WITH medias AS (SELECT aluno_id, AVG(nota) AS media FROM matriculas GROUP BY aluno_id) SELECT * FROM medias WHERE media >= 8;"
+            },
+            {
+                "title": "Com JOIN",
+                "text": "A CTE pode ser juntada como qualquer tabela.",
+                "query": "WITH totais AS (SELECT curso_id, COUNT(*) AS total FROM matriculas GROUP BY curso_id) SELECT c.titulo, t.total FROM totais t JOIN cursos c ON c.id = t.curso_id;"
+            },
+            {
+                "title": "Duas CTEs",
+                "text": "Separe com vírgula, escrevendo WITH só uma vez.",
+                "code": "WITH a AS (SELECT ...),\n     b AS (SELECT ... FROM a)\nSELECT * FROM b;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Quanto tempo dura uma CTE?",
+                "options": [
+                    "Só durante a consulta",
+                    "Para sempre",
+                    "Até fechar o banco",
+                    "Até um DROP"
+                ],
+                "explanation": "Ela não é salva no banco."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "___ caros ___ (SELECT * FROM cursos WHERE preco > 100) SELECT titulo FROM caros;",
+                "blanks": ["WITH", "AS"],
+                "extra": ["VIEW", "IN"],
+                "explanation": "WITH nome AS (consulta)."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte a consulta com CTE:",
+                "items": [
+                    "WITH bons AS (",
+                    "SELECT aluno_id FROM matriculas WHERE nota >= 9",
+                    ")",
+                    "SELECT DISTINCT aluno_id FROM bons;"
+                ],
+                "explanation": "A CTE vem antes do SELECT principal."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha está errada?",
+                "lines": [
+                    "WITH a AS (SELECT id FROM alunos),",
+                    "WITH b AS (SELECT id FROM cursos)",
+                    "SELECT * FROM a;"
+                ],
+                "bug": 2,
+                "fix": "b AS (SELECT id FROM cursos)",
+                "explanation": "WITH aparece só uma vez."
+            },
+            {
+                "kind": "query",
+                "prompt": "Tabela matriculas (aluno_id, curso_id, nota, data). Com uma CTE chamada totais (aluno_id e COUNT(*) AS total), mostre aluno_id e total de quem tem mais de uma matrícula.",
+                "dataset": "escola",
+                "starter": "",
+                "solution": "WITH totais AS (SELECT aluno_id, COUNT(*) AS total FROM matriculas GROUP BY aluno_id) SELECT aluno_id, total FROM totais WHERE total > 1;",
+                "ordered": false,
+                "hint": "Agrupe dentro da CTE e filtre fora com WHERE.",
+                "explanation": "Como total já é uma coluna da CTE, o WHERE funciona."
+            }
+        ]
+    },
+    {
+        "id": "reuso-3",
+        "intro": "CROSS JOIN combina cada linha de uma tabela com cada linha da outra. Ele serve para montar todas as possibilidades.",
+        "theory": [
+            {
+                "title": "Todas as combinações",
+                "text": "2 linhas vezes 4 cursos dão 8 linhas.",
+                "query": "SELECT a.nome, c.titulo FROM alunos a CROSS JOIN cursos c WHERE a.id <= 2;"
+            },
+            {
+                "title": "O que falta",
+                "text": "Junte as combinações com as matrículas para achar o que ainda não foi feito.",
+                "query": "SELECT c.titulo FROM alunos a CROSS JOIN cursos c LEFT JOIN matriculas m ON m.aluno_id = a.id AND m.curso_id = c.id WHERE a.nome = 'Ana' AND m.aluno_id IS NULL;"
+            },
+            {
+                "title": "Cuidado",
+                "text": "Com tabelas grandes, o resultado cresce muito: 1000 vezes 1000 são um milhão de linhas.",
+                "code": "SELECT * FROM a CROSS JOIN b;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Quantas linhas dá um CROSS JOIN de 6 alunos com 4 cursos?",
+                "options": ["24", "10", "6", "4"],
+                "explanation": "Multiplica-se 6 por 4."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "SELECT a.nome, c.titulo FROM alunos a ___ ___ cursos c;",
+                "blanks": ["CROSS", "JOIN"],
+                "extra": ["ALL", "UNION"],
+                "explanation": "CROSS JOIN não usa ON."
+            },
+            {
+                "kind": "choice",
+                "prompt": "No LEFT JOIN acima, o que m.aluno_id IS NULL indica?",
+                "options": [
+                    "A combinação não tem matrícula",
+                    "O aluno não existe",
+                    "O curso é gratuito",
+                    "Há duas matrículas"
+                ],
+                "explanation": "Sem par, as colunas de matriculas ficam NULL."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada junção ao resultado.",
+                "pairs": [
+                    {
+                        "left": "INNER JOIN",
+                        "right": "Só pares que casam"
+                    },
+                    {
+                        "left": "LEFT JOIN",
+                        "right": "Toda a esquerda, com ou sem par"
+                    },
+                    {
+                        "left": "CROSS JOIN",
+                        "right": "Todas as combinações"
+                    }
+                ],
+                "explanation": "Cada junção responde uma necessidade."
+            },
+            {
+                "kind": "query",
+                "prompt": "Tabela alunos (id, nome, cidade, idade, indicado_por). Tabela cursos (id, titulo, preco). Mostre nome e titulo de todas as combinações dos alunos de Fortaleza com os cursos de preço acima de 100.",
+                "dataset": "escola",
+                "starter": "",
+                "solution": "SELECT a.nome, c.titulo FROM alunos a CROSS JOIN cursos c WHERE a.cidade = 'Fortaleza' AND c.preco > 100;",
+                "ordered": false,
+                "hint": "CROSS JOIN e um WHERE com as duas condições.",
+                "explanation": "Duas alunas vezes dois cursos dão 4 linhas."
+            }
+        ]
+    },
+    {
+        "id": "reuso-desafio",
+        "intro": "Views, CTEs e combinações ajudam a organizar consultas longas.",
+        "theory": [
+            {
+                "title": "View",
+                "text": "Para consultas que você repete sempre.",
+                "code": "CREATE VIEW v AS SELECT ...;"
+            },
+            {
+                "title": "CTE",
+                "text": "Para quebrar uma consulta em passos.",
+                "query": "WITH r AS (SELECT curso_id, SUM(nota) AS soma FROM matriculas GROUP BY curso_id) SELECT MAX(soma) FROM r;"
+            },
+            {
+                "title": "Combinações",
+                "text": "CROSS JOIN gera todos os pares possíveis.",
+                "query": "SELECT COUNT(*) FROM alunos CROSS JOIN cursos;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual usar para salvar uma consulta usada todo dia?",
+                "options": ["View", "CTE", "CROSS JOIN", "DROP"],
+                "explanation": "A view fica guardada no banco."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "___ t AS (SELECT preco FROM cursos) SELECT ___(preco) FROM t;",
+                "blanks": ["WITH", "AVG"],
+                "extra": ["VIEW", "ALL"],
+                "explanation": "A CTE alimenta a média."
+            },
+            {
+                "kind": "order",
+                "prompt": "Crie e use uma view:",
+                "items": [
+                    "CREATE VIEW v AS SELECT titulo FROM cursos;",
+                    "SELECT * FROM v;",
+                    "DROP VIEW v;"
+                ],
+                "explanation": "Cria, usa e só então remove."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha está errada?",
+                "lines": [
+                    "WITH x AS SELECT nome FROM alunos",
+                    "SELECT * FROM x;"
+                ],
+                "bug": 1,
+                "fix": "WITH x AS (SELECT nome FROM alunos)",
+                "explanation": "A consulta da CTE vai entre parênteses."
+            },
+            {
+                "kind": "choice",
+                "prompt": "A tabela mudou. O que uma view mostra?",
+                "options": [
+                    "Os dados novos",
+                    "Os dados antigos",
+                    "Nada",
+                    "Um erro"
+                ],
+                "explanation": "Ela consulta a tabela de novo."
+            },
+            {
+                "kind": "query",
+                "prompt": "Tabela cursos (id, titulo, preco). Tabela matriculas (aluno_id, curso_id, nota, data). Com uma CTE de curso_id e AVG(nota) AS media, mostre titulo e media dos cursos com média acima de 6.",
+                "dataset": "escola",
+                "starter": "",
+                "solution": "WITH medias AS (SELECT curso_id, AVG(nota) AS media FROM matriculas GROUP BY curso_id) SELECT c.titulo, m.media FROM medias m JOIN cursos c ON c.id = m.curso_id WHERE m.media > 6;",
+                "ordered": false,
+                "hint": "Monte a CTE, faça JOIN com cursos e filtre a media.",
+                "explanation": "SQL e JavaScript ficam acima de 6. Python tem média 6."
+            }
+        ]
+    }
+]

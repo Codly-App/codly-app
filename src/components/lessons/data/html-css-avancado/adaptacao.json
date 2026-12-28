@@ -1,0 +1,345 @@
+[
+    {
+        "id": "adaptacao-1",
+        "intro": "Media queries olham para a janela. Container queries olham para o tamanho de um elemento, então o mesmo componente se ajusta a qualquer lugar onde for colocado.",
+        "theory": [
+            {
+                "title": "Criando o container",
+                "text": "container-type: inline-size permite consultar a largura do elemento.",
+                "code": ".area { container-type: inline-size; }"
+            },
+            {
+                "title": "Consultando",
+                "text": "@container estiliza os descendentes conforme a largura do container.",
+                "code": "@container (min-width: 400px) {\n  .card { display: flex; }\n}"
+            },
+            {
+                "title": "Nome e unidades",
+                "text": "container-name escolhe qual container consultar. 1cqi é 1% da largura do container.",
+                "code": ".area { container: lista / inline-size; }\n@container lista (min-width: 500px) { }\nh2 { font-size: 5cqi; }"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que uma container query observa?",
+                "options": [
+                    "O tamanho de um elemento ancestral",
+                    "O tamanho da janela",
+                    "A velocidade da rede",
+                    "A orientação do mouse"
+                ],
+                "explanation": "Por isso o componente é reutilizável."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual declaração torna um elemento consultável pela largura?",
+                "options": [
+                    "container-type: inline-size",
+                    "display: container",
+                    "position: container",
+                    "width: query"
+                ],
+                "explanation": "Sem ela o @container não tem referência."
+            },
+            {
+                "kind": "code",
+                "prompt": "Coloque o cartão em linha quando o container tiver 400px.",
+                "template": ".area { container-type: ___; }\n@___ (min-width: 400px) {\n  .card { display: flex; }\n}",
+                "blanks": ["inline-size", "container"],
+                "extra": ["block", "media"],
+                "explanation": "A consulta usa @container."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha está errada?",
+                "lines": [
+                    ".area { container-type: inline-size; }",
+                    "@container (min-width 400px) {",
+                    "  .card { display: flex; }",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "@container (min-width: 400px) {",
+                "explanation": "Faltavam os dois-pontos."
+            },
+            {
+                "kind": "page",
+                "prompt": "Dentro do <style>: faça a .area ter container-type inline-size e, em @container (min-width: 400px), dê display flex à .card. A .area tem 500px.",
+                "starter": "<style>\n.area { width: 500px; }\n</style>\n<div class=\"area\"><div class=\"card\"><div>Foto</div><div>Texto</div></div></div>",
+                "solution": "<style>\n.area { width: 500px; container-type: inline-size; }\n@container (min-width: 400px) { .card { display: flex; } }\n</style>\n<div class=\"area\"><div class=\"card\"><div>Foto</div><div>Texto</div></div></div>",
+                "checks": [
+                    {
+                        "label": "Área é um container",
+                        "selector": ".area",
+                        "property": "container-type"
+                    },
+                    {
+                        "label": "Cartão em flex",
+                        "selector": ".card",
+                        "property": "display"
+                    }
+                ],
+                "hint": "Duas regras: o container e a consulta.",
+                "explanation": "A área tem 500px, então a condição vale."
+            }
+        ]
+    },
+    {
+        "id": "adaptacao-2",
+        "intro": "Propriedades lógicas usam início e fim do texto em vez de esquerda e direita, e assim funcionam em idiomas escritos da direita para a esquerda.",
+        "theory": [
+            {
+                "title": "inline e block",
+                "text": "Em português, inline é o eixo horizontal e block o vertical.",
+                "code": "margin-inline: auto;\npadding-block: 16px;"
+            },
+            {
+                "title": "Início e fim",
+                "text": "start e end substituem esquerda e direita.",
+                "code": "margin-inline-start: 8px;\nborder-inline-end: 1px solid;"
+            },
+            {
+                "title": "Tamanhos",
+                "text": "inline-size corresponde a width e block-size a height no nosso idioma. max-inline-size: 65ch mantém linhas confortáveis.",
+                "code": "max-inline-size: 65ch;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Em português, ligue a propriedade lógica à física.",
+                "pairs": [
+                    {
+                        "left": "margin-inline-start",
+                        "right": "margin-left"
+                    },
+                    {
+                        "left": "margin-inline-end",
+                        "right": "margin-right"
+                    },
+                    {
+                        "left": "inline-size",
+                        "right": "width"
+                    },
+                    {
+                        "left": "block-size",
+                        "right": "height"
+                    }
+                ],
+                "explanation": "Em textos da esquerda para a direita."
+            },
+            {
+                "kind": "choice",
+                "prompt": "padding-block: 10px define o espaço:",
+                "options": [
+                    "Em cima e embaixo",
+                    "Na esquerda e na direita",
+                    "Nos quatro lados",
+                    "Só em cima"
+                ],
+                "explanation": "block é o eixo vertical em português."
+            },
+            {
+                "kind": "code",
+                "prompt": "Centralize o conteúdo com propriedades lógicas.",
+                "template": ".pagina {\n  max-___-size: 600px;\n  margin-___: auto;\n}",
+                "blanks": ["inline", "inline"],
+                "extra": ["block", "width"],
+                "explanation": "margin-inline: auto centraliza horizontalmente."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Em uma página com dir=\"rtl\", margin-inline-start fica:",
+                "options": ["À direita", "À esquerda", "Em cima", "Embaixo"],
+                "explanation": "O início do texto passa a ser a direita."
+            }
+        ]
+    },
+    {
+        "id": "adaptacao-3",
+        "intro": "Imagens responsivas entregam o arquivo certo para cada tela, sem gastar dados à toa.",
+        "theory": [
+            {
+                "title": "srcset e sizes",
+                "text": "srcset lista arquivos com a largura de cada um; sizes diz quanto espaço a imagem ocupará. O navegador escolhe.",
+                "code": "<img src=\"p.jpg\"\n  srcset=\"p.jpg 400w, g.jpg 1200w\"\n  sizes=\"(min-width: 600px) 50vw, 100vw\"\n  alt=\"Praia\">"
+            },
+            {
+                "title": "picture",
+                "text": "picture troca o arquivo por formato ou por recorte. O img no fim é obrigatório.",
+                "code": "<picture>\n  <source srcset=\"f.avif\" type=\"image/avif\">\n  <img src=\"f.jpg\" alt=\"Flor\">\n</picture>"
+            },
+            {
+                "title": "aspect-ratio e object-fit",
+                "text": "aspect-ratio reserva a proporção e object-fit define como a imagem preenche a caixa.",
+                "code": "img {\n  width: 100%;\n  aspect-ratio: 16 / 9;\n  object-fit: cover;\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Em srcset, o que significa 400w?",
+                "options": [
+                    "O arquivo tem 400 pixels de largura",
+                    "A tela tem 400px",
+                    "O peso é 400 KB",
+                    "A imagem ocupa 400% da tela"
+                ],
+                "explanation": "O w descreve a largura real do arquivo."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte um picture com formato moderno e reserva.",
+                "items": [
+                    "<picture>",
+                    "<source srcset=\"f.avif\" type=\"image/avif\">",
+                    "<img src=\"f.jpg\" alt=\"Flor\">",
+                    "</picture>"
+                ],
+                "explanation": "O navegador testa o source antes de usar o img."
+            },
+            {
+                "kind": "code",
+                "prompt": "Recorte a imagem sem deformar, em formato quadrado.",
+                "template": "img {\n  aspect-ratio: 1 / 1;\n  object-fit: ___;\n}",
+                "blanks": ["cover"],
+                "extra": ["fill", "none"],
+                "explanation": "cover preenche e corta o excesso."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha está errada?",
+                "lines": [
+                    "<picture>",
+                    "  <source srcset=\"f.webp\" type=\"image/webp\">",
+                    "  <source src=\"f.jpg\" alt=\"Flor\">",
+                    "</picture>"
+                ],
+                "bug": 3,
+                "fix": "  <img src=\"f.jpg\" alt=\"Flor\">",
+                "explanation": "A última opção do picture é um img."
+            }
+        ]
+    },
+    {
+        "id": "adaptacao-desafio",
+        "intro": "Container queries, propriedades lógicas e imagens responsivas.",
+        "theory": [
+            {
+                "title": "Revisão: container",
+                "text": "container-type no pai e @container para os filhos.",
+                "code": "@container (min-width: 300px) { }"
+            },
+            {
+                "title": "Revisão: lógica",
+                "text": "inline e block, start e end.",
+                "code": "padding-inline: 16px;"
+            },
+            {
+                "title": "Revisão: imagens",
+                "text": "srcset e picture escolhem o arquivo; aspect-ratio e object-fit ajustam a caixa.",
+                "code": "object-fit: contain;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual mostra a imagem inteira, sem cortar nem deformar?",
+                "options": [
+                    "object-fit: contain",
+                    "object-fit: cover",
+                    "object-fit: fill",
+                    "object-fit: crop"
+                ],
+                "explanation": "contain pode deixar sobras."
+            },
+            {
+                "kind": "choice",
+                "prompt": "10cqi em um container de 300px vale:",
+                "options": ["30px", "10px", "300px", "3px"],
+                "explanation": "cqi é 1% da largura do container."
+            },
+            {
+                "kind": "code",
+                "prompt": "Espaço nas laterais com propriedade lógica.",
+                "template": "padding-___: 16px;",
+                "blanks": ["inline"],
+                "extra": ["block", "sides"],
+                "explanation": "inline é o eixo horizontal."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o recurso ao objetivo.",
+                "pairs": [
+                    {
+                        "left": "srcset",
+                        "right": "Escolher a resolução"
+                    },
+                    {
+                        "left": "picture",
+                        "right": "Trocar formato ou recorte"
+                    },
+                    {
+                        "left": "aspect-ratio",
+                        "right": "Reservar a proporção"
+                    },
+                    {
+                        "left": "@container",
+                        "right": "Adaptar ao espaço do pai"
+                    }
+                ],
+                "explanation": "Cada um resolve uma parte."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha está errada?",
+                "lines": [
+                    ".area { container-type: inline-size; }",
+                    "@container (min-width: 300px) {",
+                    "  .card { padding-inline: 24px; }",
+                    "}",
+                    ".foto { object-fit: stretch; }"
+                ],
+                "bug": 5,
+                "fix": ".foto { object-fit: fill; }",
+                "explanation": "stretch não existe em object-fit; para esticar o valor é fill."
+            },
+            {
+                "kind": "page",
+                "prompt": "A .area tem 450px. Dê a ela container-type inline-size; em @container (min-width: 400px), use na .card display grid e grid-template-columns 100px 1fr. A .card também deve ter padding-inline 20px (fora da consulta).",
+                "starter": "<style>\n.area { width: 450px; }\n</style>\n<div class=\"area\"><div class=\"card\"><div>Foto</div><div>Texto</div></div></div>",
+                "solution": "<style>\n.area { width: 450px; container-type: inline-size; }\n.card { padding-inline: 20px; }\n@container (min-width: 400px) { .card { display: grid; grid-template-columns: 100px 1fr; } }\n</style>\n<div class=\"area\"><div class=\"card\"><div>Foto</div><div>Texto</div></div></div>",
+                "checks": [
+                    {
+                        "label": "Container",
+                        "selector": ".area",
+                        "property": "container-type"
+                    },
+                    {
+                        "label": "Grid ativo",
+                        "selector": ".card",
+                        "property": "display"
+                    },
+                    {
+                        "label": "Colunas certas",
+                        "selector": ".card",
+                        "property": "grid-template-columns"
+                    },
+                    {
+                        "label": "Espaço à esquerda",
+                        "selector": ".card",
+                        "property": "padding-left"
+                    },
+                    {
+                        "label": "Espaço à direita",
+                        "selector": ".card",
+                        "property": "padding-right"
+                    }
+                ],
+                "hint": "Crie o container antes da consulta.",
+                "explanation": "O cartão se adapta ao espaço disponível."
+            }
+        ]
+    }
+]

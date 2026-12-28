@@ -1,0 +1,337 @@
+[
+    {
+        "id": "modelos-1",
+        "intro": "Métodos com dois sublinhados fazem seus objetos funcionarem com len, == e +.",
+        "theory": [
+            {
+                "title": "len",
+                "text": "__len__ responde ao len().",
+                "code": "class Fila:\n    def __init__(self):\n        self.itens = [1, 2]\n\n    def __len__(self):\n        return len(self.itens)\n\nprint(len(Fila()))",
+                "output": "2"
+            },
+            {
+                "title": "Igualdade",
+                "text": "__eq__ define o que o == compara.",
+                "code": "class P:\n    def __init__(self, x):\n        self.x = x\n\n    def __eq__(self, o):\n        return self.x == o.x\n\nprint(P(1) == P(1))",
+                "output": "True"
+            },
+            {
+                "title": "Soma",
+                "text": "__add__ define o operador +.",
+                "code": "class V:\n    def __init__(self, x):\n        self.x = x\n\n    def __add__(self, o):\n        return V(self.x + o.x)\n\nprint((V(1) + V(2)).x)",
+                "output": "3"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "class A:\n    pass\n\nprint(A() == A())",
+                "options": ["False", "True", "None", "Dá erro"],
+                "explanation": "Sem __eq__, compara se é o mesmo objeto."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada método à operação.",
+                "pairs": [
+                    {
+                        "left": "__len__",
+                        "right": "len(x)"
+                    },
+                    {
+                        "left": "__eq__",
+                        "right": "x == y"
+                    },
+                    {
+                        "left": "__add__",
+                        "right": "x + y"
+                    },
+                    {
+                        "left": "__getitem__",
+                        "right": "x[i]"
+                    }
+                ],
+                "explanation": "Cada operação chama um método."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para permitir usar índice.",
+                "template": "class Baralho:\n    def __init__(self):\n        self.cartas = ['A', 'K']\n\n    def ___(self, i):\n        return self.cartas[i]",
+                "blanks": ["__getitem__"],
+                "extra": ["__len__", "__str__"],
+                "explanation": "__getitem__ atende aos colchetes."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "class C:",
+                    "    def __len__(self):",
+                    "        return '3'",
+                    "print(len(C()))"
+                ],
+                "bug": 3,
+                "fix": "        return 3",
+                "explanation": "__len__ deve devolver um inteiro."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Crie a classe Dinheiro com valor, __add__ devolvendo um novo Dinheiro e __str__ devolvendo R$ seguido de espaço e o valor. Mostre Dinheiro(5) + Dinheiro(7).",
+                "starter": "",
+                "solution": "class Dinheiro:\n    def __init__(self, valor):\n        self.valor = valor\n\n    def __add__(self, outro):\n        return Dinheiro(self.valor + outro.valor)\n\n    def __str__(self):\n        return f'R$ {self.valor}'\n\nprint(Dinheiro(5) + Dinheiro(7))",
+                "hint": "__add__ devolve Dinheiro com a soma.",
+                "explanation": "O resultado é R$ 12."
+            }
+        ]
+    },
+    {
+        "id": "modelos-2",
+        "intro": "property transforma um método em atributo, permitindo calcular e validar.",
+        "theory": [
+            {
+                "title": "Calculado",
+                "text": "Acesse sem parênteses.",
+                "code": "class Quadrado:\n    def __init__(self, l):\n        self.l = l\n\n    @property\n    def area(self):\n        return self.l ** 2\n\nprint(Quadrado(3).area)",
+                "output": "9"
+            },
+            {
+                "title": "Validando",
+                "text": "O setter roda quando alguém atribui um valor.",
+                "code": "class Pessoa:\n    def __init__(self, idade):\n        self.idade = idade\n\n    @property\n    def idade(self):\n        return self._idade\n\n    @idade.setter\n    def idade(self, v):\n        if v < 0:\n            raise ValueError('negativa')\n        self._idade = v\n\nprint(Pessoa(5).idade)",
+                "output": "5"
+            },
+            {
+                "title": "Convenção",
+                "text": "Um sublinhado no início avisa que o atributo é interno."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "class C:\n    @property\n    def x(self):\n        return 7\n\nprint(C().x + 1)",
+                "options": ["8", "7", "71", "Dá erro"],
+                "explanation": "x é lido como atributo."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para criar uma propriedade somente leitura.",
+                "template": "class P:\n    ___property\n    def nome(___):\n        return 'Ana'",
+                "blanks": ["@", "self"],
+                "extra": ["#", "cls"],
+                "explanation": "O decorador property transforma o método."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que acontece ao atribuir a uma property sem setter?",
+                "options": [
+                    "Dá AttributeError",
+                    "Muda o valor",
+                    "É ignorado",
+                    "Cria outra classe"
+                ],
+                "explanation": "Sem setter ela é só leitura."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "class T:",
+                    "    def __init__(self):",
+                    "        self._c = 10",
+                    "    @property",
+                    "    def c(self):",
+                    "        return self._c",
+                    "print(T().c())"
+                ],
+                "bug": 7,
+                "fix": "print(T().c)",
+                "explanation": "Uma property não é chamada com parênteses."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Crie a classe Circulo com raio e a property diametro. Mostre o diametro de Circulo(6).",
+                "starter": "",
+                "solution": "class Circulo:\n    def __init__(self, raio):\n        self.raio = raio\n\n    @property\n    def diametro(self):\n        return self.raio * 2\n\nprint(Circulo(6).diametro)",
+                "hint": "Use @property e devolva raio * 2.",
+                "explanation": "O diâmetro é 12."
+            }
+        ]
+    },
+    {
+        "id": "modelos-3",
+        "intro": "@dataclass cria __init__, __repr__ e __eq__ a partir dos campos anotados.",
+        "theory": [
+            {
+                "title": "Menos código",
+                "text": "Basta declarar os campos com seus tipos.",
+                "code": "from dataclasses import dataclass\n\n@dataclass\nclass Ponto:\n    x: int\n    y: int\n\nprint(Ponto(1, 2))",
+                "output": "Ponto(x=1, y=2)"
+            },
+            {
+                "title": "Padrões",
+                "text": "Campos podem ter valor padrão e a comparação vem pronta.",
+                "code": "from dataclasses import dataclass\n\n@dataclass\nclass Item:\n    nome: str\n    qtd: int = 1\n\nprint(Item('a') == Item('a', 1))",
+                "output": "True"
+            },
+            {
+                "title": "Listas",
+                "text": "Para padrão mutável use field(default_factory=list).",
+                "code": "from dataclasses import dataclass, field\n\n@dataclass\nclass Caixa:\n    itens: list = field(default_factory=list)\n\na = Caixa()\na.itens.append(1)\nprint(Caixa().itens)",
+                "output": "[]"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "from dataclasses import dataclass\n\n@dataclass\nclass U:\n    nome: str\n\nprint(U('Ana'))",
+                "options": [
+                    "U(nome='Ana')",
+                    "Ana",
+                    "<U object>",
+                    "{'nome': 'Ana'}"
+                ],
+                "explanation": "O __repr__ é gerado automaticamente."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para declarar uma dataclass.",
+                "template": "from dataclasses import dataclass\n\n@___\nclass Livro:\n    titulo___ str",
+                "blanks": ["dataclass", ":"],
+                "extra": ["property", "="],
+                "explanation": "Aplique o decorador e anote o tipo do campo."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "from dataclasses import dataclass\n\n@dataclass\nclass N:\n    v: int = 5\n\nprint(N().v + N(1).v)",
+                "options": ["6", "10", "2", "51"],
+                "explanation": "O primeiro usa o padrão 5."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "from dataclasses import dataclass",
+                    "@dataclass",
+                    "class P:",
+                    "    nome: str = 'x'",
+                    "    idade: int"
+                ],
+                "bug": 5,
+                "fix": "    idade: int = 0",
+                "explanation": "Campo sem padrão não pode vir depois de campo com padrão."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Crie a dataclass Produto com nome e preco. Mostre o nome do mais barato entre Produto('café', 12) e Produto('chá', 8).",
+                "starter": "",
+                "solution": "from dataclasses import dataclass\n\n@dataclass\nclass Produto:\n    nome: str\n    preco: int\n\nitens = [Produto('café', 12), Produto('chá', 8)]\nprint(min(itens, key=lambda p: p.preco).nome)",
+                "hint": "Use min com key pelo preço.",
+                "explanation": "chá é o mais barato."
+            }
+        ]
+    },
+    {
+        "id": "modelos-desafio",
+        "intro": "Hora de fazer objetos parecerem nativos.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "Métodos especiais, property e dataclass deixam classes naturais de usar.",
+                "code": "from dataclasses import dataclass\n\n@dataclass\nclass A:\n    v: int\n\nprint(A(2) == A(2))",
+                "output": "True"
+            },
+            {
+                "title": "Ordenação",
+                "text": "order=True gera as comparações de maior e menor.",
+                "code": "from dataclasses import dataclass\n\n@dataclass(order=True)\nclass N:\n    v: int\n\nprint(min(N(3), N(1)).v)",
+                "output": "1"
+            },
+            {
+                "title": "Imutável",
+                "text": "frozen=True impede alterar os campos depois de criar."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "class L:\n    def __len__(self):\n        return 0\n\nprint(bool(L()))",
+                "options": ["False", "True", "0", "None"],
+                "explanation": "Tamanho zero torna o objeto falso."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o método da igualdade.",
+                "template": "class P:\n    def __init__(self, i):\n        self.i = i\n\n    def ___(self, outro):\n        return self.i ___ outro.i",
+                "blanks": ["__eq__", "=="],
+                "extra": ["__add__", "="],
+                "explanation": "__eq__ compara os dados."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene as linhas para mostrar 3.",
+                "items": [
+                    "class Saco:",
+                    "    def __len__(self):",
+                    "        return 3",
+                    "s = Saco()",
+                    "print(len(s))"
+                ],
+                "explanation": "Classe, objeto e uso."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada recurso ao que faz.",
+                "pairs": [
+                    {
+                        "left": "@property",
+                        "right": "Método lido como atributo"
+                    },
+                    {
+                        "left": "@dataclass",
+                        "right": "Gera __init__ e __eq__"
+                    },
+                    {
+                        "left": "__str__",
+                        "right": "Texto para o print"
+                    },
+                    {
+                        "left": "frozen=True",
+                        "right": "Campos não mudam"
+                    }
+                ],
+                "explanation": "Recursos do modelo de dados."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "class C:",
+                    "    def __init__(self):",
+                    "        self.v = 1",
+                    "    @property",
+                    "    def v(self):",
+                    "        return self._v"
+                ],
+                "bug": 3,
+                "fix": "        self._v = 1",
+                "explanation": "Atribuir a v chama a property sem setter; guarde em _v."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Crie a classe Time com uma lista de jogadores recebida no __init__ e os métodos __len__ e __contains__. Mostre len(t) e 'Bia' in t para Time(['Ana', 'Bia']).",
+                "starter": "",
+                "solution": "class Time:\n    def __init__(self, jogadores):\n        self.jogadores = jogadores\n\n    def __len__(self):\n        return len(self.jogadores)\n\n    def __contains__(self, nome):\n        return nome in self.jogadores\n\nt = Time(['Ana', 'Bia'])\nprint(len(t))\nprint('Bia' in t)",
+                "hint": "__contains__ atende ao operador in.",
+                "explanation": "Aparecem 2 e True."
+            }
+        ]
+    }
+]

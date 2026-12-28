@@ -1,0 +1,280 @@
+[
+    {
+        "id": "estadocomplexo-1",
+        "intro": "Objetos no estado não devem ser alterados. Crie um novo objeto com a mudança.",
+        "theory": [
+            {
+                "title": "Não faça mutação",
+                "text": "O React compara o valor novo com o antigo. Se você altera o mesmo objeto, a referência não muda e a tela pode não atualizar."
+            },
+            {
+                "title": "Copie com spread",
+                "text": "Espalhe o objeto antigo e sobrescreva só o que mudou.",
+                "code": "const [user, setUser] = useState({ nome: \"Ana\", idade: 20 });\nsetUser({ ...user, idade: 21 });"
+            },
+            {
+                "title": "Objetos aninhados",
+                "text": "O spread copia só o primeiro nível. Para mudar algo interno, copie cada nível no caminho.",
+                "code": "setUser({\n  ...user,\n  endereco: { ...user.endereco, cidade: \"Recife\" },\n});"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Por que user.idade = 21; setUser(user); não atualiza a tela?",
+                "options": [
+                    "A referência do objeto é a mesma",
+                    "Objetos não podem ir no estado",
+                    "Falta usar async",
+                    "idade é uma palavra reservada"
+                ],
+                "explanation": "O React entende que nada mudou."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a atualização do nome:",
+                "template": "setUser({ ___user, ___: \"Bia\" });",
+                "blanks": ["...", "nome"],
+                "extra": ["&", "user"],
+                "explanation": "Primeiro copia e depois sobrescreve."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "function renomear(novo) {",
+                    "  setUser(user.nome = novo);",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "  setUser({ ...user, nome: novo });",
+                "explanation": "É preciso entregar um objeto novo, sem alterar o atual."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual cópia muda só a cidade, sem mutar nada?",
+                "options": [
+                    "{ ...u, end: { ...u.end, cidade: \"Natal\" } }",
+                    "{ ...u, cidade: \"Natal\" }",
+                    "{ ...u, end: { cidade: \"Natal\" } }",
+                    "Object.assign(u.end, { cidade: \"Natal\" })"
+                ],
+                "explanation": "É preciso copiar u e u.end; a terceira perde os outros campos."
+            }
+        ]
+    },
+    {
+        "id": "estadocomplexo-2",
+        "intro": "Use métodos que devolvem um array novo: filter, map, concat e spread.",
+        "theory": [
+            {
+                "title": "Adicionar",
+                "text": "Crie um array novo com os itens antigos e o novo, em vez de usar push.",
+                "code": "setItens([...itens, novo]);      // no fim\nsetItens([novo, ...itens]);      // no começo"
+            },
+            {
+                "title": "Remover",
+                "text": "filter devolve um array sem os itens que não passam no teste.",
+                "code": "setItens(itens.filter((i) => i.id !== id));"
+            },
+            {
+                "title": "Alterar e ordenar",
+                "text": "map troca um item. Antes de sort ou reverse, que alteram o array, faça uma cópia.",
+                "code": "setItens(itens.map((i) =>\n  i.id === id ? { ...i, feito: true } : i\n));\nsetItens([...itens].sort((a, b) => a.ordem - b.ordem));"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue a operação ao código indicado.",
+                "pairs": [
+                    {
+                        "left": "Adicionar",
+                        "right": "[...lista, item]"
+                    },
+                    {
+                        "left": "Remover",
+                        "right": "lista.filter(...)"
+                    },
+                    {
+                        "left": "Alterar um item",
+                        "right": "lista.map(...)"
+                    },
+                    {
+                        "left": "Ordenar",
+                        "right": "[...lista].sort()"
+                    }
+                ],
+                "explanation": "Nenhuma delas altera o array original."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para remover pelo id:",
+                "template": "setTarefas(tarefas.___((t) => t.id ___ id));",
+                "blanks": ["filter", "!=="],
+                "extra": ["map", "==="],
+                "explanation": "Ficam os itens cujo id é diferente."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "function adicionar(item) {",
+                    "  setCarrinho(carrinho.push(item));",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "  setCarrinho([...carrinho, item]);",
+                "explanation": "push altera o array e devolve o novo tamanho."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este map faz?",
+                "code": "itens.map((i) => i.id === id ? { ...i, feito: true } : i)",
+                "options": [
+                    "Marca como feito só o item com o id igual",
+                    "Marca todos como feitos",
+                    "Remove o item com o id",
+                    "Duplica o item"
+                ],
+                "explanation": "Os outros itens são devolvidos sem mudança."
+            }
+        ]
+    },
+    {
+        "id": "estadocomplexo-3",
+        "intro": "Um estado bem organizado evita dados repetidos e contradições.",
+        "theory": [
+            {
+                "title": "Não duplique",
+                "text": "Guardar o objeto selecionado e também a lista cria duas cópias que podem divergir. Guarde só o id."
+            },
+            {
+                "title": "Derive valores",
+                "text": "Totais, filtros e contagens podem ser calculados durante o desenho.",
+                "code": "const [selecionadoId, setSelecionadoId] = useState(null);\nconst selecionado = itens.find((i) => i.id === selecionadoId);"
+            },
+            {
+                "title": "Evite contradições",
+                "text": "Em vez de dois booleanos como enviando e enviado, que podem ficar ambos verdadeiros, use um status.",
+                "code": "const [status, setStatus] = useState(\"digitando\");\n// \"digitando\" | \"enviando\" | \"enviado\""
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que guardar para lembrar o item selecionado?",
+                "options": [
+                    "O id do item",
+                    "Uma cópia do item",
+                    "O índice e uma cópia",
+                    "Outra lista só com ele"
+                ],
+                "explanation": "Com o id, o item é sempre lido da lista atual."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Por que trocar isEnviando e isEnviado por status?",
+                "options": [
+                    "Evita combinações impossíveis",
+                    "Booleanos não funcionam no estado",
+                    "Strings deixam o app menor",
+                    "O React exige strings"
+                ],
+                "explanation": "Um só valor representa uma só situação."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para contar os pendentes sem novo estado:",
+                "template": "const pendentes = tarefas.___((t) => !t.feito).___;",
+                "blanks": ["filter", "length"],
+                "extra": ["map", "size"],
+                "explanation": "O número é derivado da própria lista."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "const [nome, setNome] = useState(\"Ana\");",
+                    "const [sobrenome, setSobrenome] = useState(\"Lima\");",
+                    "const [completo] = useState(nome + \" \" + sobrenome);"
+                ],
+                "bug": 3,
+                "fix": "const completo = nome + \" \" + sobrenome;",
+                "explanation": "Como estado, completo ficaria desatualizado."
+            }
+        ]
+    },
+    {
+        "id": "estadocomplexo-desafio",
+        "intro": "Desafio: atualize listas e objetos sem mutação.",
+        "theory": [
+            {
+                "title": "Revisão: objetos",
+                "text": "Copie com spread e sobrescreva o que mudou."
+            },
+            {
+                "title": "Revisão: arrays",
+                "text": "Spread para adicionar, filter para remover, map para alterar."
+            },
+            {
+                "title": "Revisão: estrutura",
+                "text": "Guarde o mínimo e derive o resto.",
+                "code": "const total = itens.reduce((s, i) => s + i.preco, 0);"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual adiciona no começo da lista?",
+                "options": [
+                    "[novo, ...lista]",
+                    "[...lista, novo]",
+                    "lista.unshift(novo)",
+                    "lista.concat(novo)"
+                ],
+                "explanation": "O spread depois do item novo mantém os antigos a seguir."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a função que marca um item.",
+                "items": [
+                    "function marcar(id) {",
+                    "setItens(itens.map((i) =>",
+                    "i.id === id ? { ...i, ok: true } : i",
+                    "));",
+                    "}"
+                ],
+                "explanation": "O map envolve a condição."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "function ordenar() {",
+                    "  const copia = lista;",
+                    "  copia.sort();",
+                    "  setLista(copia);",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "  const copia = [...lista];",
+                "explanation": "Atribuir não copia: as duas variáveis apontam para o mesmo array."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para aumentar a quantidade:",
+                "template": "setItens(itens.___((i) =>\n  i.id === id ? { ___i, qtd: i.qtd + 1 } : i\n));",
+                "blanks": ["map", "..."],
+                "extra": ["filter", "&"],
+                "explanation": "O item certo é copiado com a nova quantidade."
+            },
+            {
+                "kind": "choice",
+                "prompt": "lista vale [1, 2]. Depois de setLista([...lista, 3]), o que a variável lista mostra na mesma função?",
+                "options": ["[1, 2]", "[1, 2, 3]", "[3]", "[]"],
+                "explanation": "O estado só muda no próximo desenho."
+            }
+        ]
+    }
+]

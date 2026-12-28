@@ -1,0 +1,263 @@
+[
+    {
+        "id": "repeticao-1",
+        "intro": "O while repete o bloco enquanto a condição for verdadeira.",
+        "theory": [
+            {
+                "title": "Como funciona",
+                "text": "A condição é testada antes de cada volta.",
+                "code": "int i = 1;\nwhile (i <= 3) {\n    printf(\"%d \", i);\n    i++;\n}",
+                "output": "1 2 3 "
+            },
+            {
+                "title": "Cuidado com o laço infinito",
+                "text": "Algo dentro do laço precisa fazer a condição ficar falsa em algum momento."
+            },
+            {
+                "title": "Pode não executar",
+                "text": "Se a condição já começar falsa, o bloco não roda nenhuma vez.",
+                "code": "int n = 10;\nwhile (n < 5) {\n    printf(\"nunca\");\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Quantas vezes o bloco roda?",
+                "options": ["4", "3", "5", "0"],
+                "code": "int i = 0;\nwhile (i < 4) {\n    i++;\n}",
+                "explanation": "i passa por 0, 1, 2 e 3 antes de a condição falhar."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["321", "3210", "123", "210"],
+                "code": "int n = 3;\nwhile (n > 0) {\n    printf(\"%d\", n);\n    n--;\n}",
+                "explanation": "Mostra antes de diminuir e para quando n chega a 0."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a soma de 1 a 5:",
+                "template": "int i = 1, soma = 0;\n___ (i <= 5) {\n    soma ___ i;\n    i++;\n}",
+                "blanks": ["while", "+="],
+                "extra": ["if", "="],
+                "explanation": "+= acumula os valores a cada volta."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro. O laço deve terminar.",
+                "lines": [
+                    "int i = 0;",
+                    "while (i < 3) {",
+                    "    printf(\"%d\", i);",
+                    "    i--;",
+                    "}"
+                ],
+                "bug": 4,
+                "fix": "    i++;",
+                "explanation": "Diminuindo i, a condição continuaria verdadeira."
+            }
+        ]
+    },
+    {
+        "id": "repeticao-2",
+        "intro": "O for reúne início, condição e passo em uma só linha.",
+        "theory": [
+            {
+                "title": "As três partes",
+                "text": "for (início; condição; passo). O início roda uma vez, a condição é testada antes de cada volta e o passo roda ao fim dela.",
+                "code": "for (int i = 0; i < 3; i++) {\n    printf(\"%d \", i);\n}",
+                "output": "0 1 2 "
+            },
+            {
+                "title": "Outros passos",
+                "text": "O passo pode subtrair ou pular de dois em dois.",
+                "code": "for (int i = 10; i > 0; i -= 4) {\n    printf(\"%d \", i);\n}",
+                "output": "10 6 2 "
+            },
+            {
+                "title": "Escopo",
+                "text": "A variável declarada no for só existe dentro dele."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["2468", "246", "12345678", "2345678"],
+                "code": "for (int i = 2; i <= 8; i += 2) {\n    printf(\"%d\", i);\n}",
+                "explanation": "Começa em 2 e soma 2 até passar de 8."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para contar de 1 a 10:",
+                "template": "for (int i = ___; i ___ 10; i___) {\n    printf(\"%d\\n\", i);\n}",
+                "blanks": ["1", "<=", "++"],
+                "extra": ["0", "--", ">"],
+                "explanation": "Começa em 1, vai até 10 inclusive e soma 1."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o que acontece em um for.",
+                "items": [
+                    "Executa o início",
+                    "Testa a condição pela primeira vez",
+                    "Executa o bloco",
+                    "Executa o passo",
+                    "Testa a condição de novo"
+                ],
+                "explanation": "Esse é o ciclo do for."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "int soma = 0;",
+                    "for (int i = 0, i < 5, i++) {",
+                    "    soma += i;",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "for (int i = 0; i < 5; i++) {",
+                "explanation": "As partes do for são separadas por ponto e vírgula."
+            }
+        ]
+    },
+    {
+        "id": "repeticao-3",
+        "intro": "Há ainda o do while e dois comandos que mudam o andamento do laço.",
+        "theory": [
+            {
+                "title": "do while",
+                "text": "O bloco roda primeiro e a condição é testada depois, então roda pelo menos uma vez.",
+                "code": "int n = 9;\ndo {\n    printf(\"%d\\n\", n);\n} while (n < 5);",
+                "output": "9"
+            },
+            {
+                "title": "break",
+                "text": "Encerra o laço na hora.",
+                "code": "for (int i = 1; i <= 5; i++) {\n    if (i == 3) break;\n    printf(\"%d\", i);\n}",
+                "output": "12"
+            },
+            {
+                "title": "continue",
+                "text": "Pula o resto da volta atual e segue para a próxima.",
+                "code": "for (int i = 1; i <= 4; i++) {\n    if (i == 2) continue;\n    printf(\"%d\", i);\n}",
+                "output": "134"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada item ao comportamento.",
+                "pairs": [
+                    {
+                        "left": "while",
+                        "right": "Testa antes de executar"
+                    },
+                    {
+                        "left": "do while",
+                        "right": "Executa antes de testar"
+                    },
+                    {
+                        "left": "break",
+                        "right": "Encerra o laço"
+                    },
+                    {
+                        "left": "continue",
+                        "right": "Vai para a próxima volta"
+                    }
+                ],
+                "explanation": "Cada um controla a repetição de um jeito."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["13", "024", "01234", "135"],
+                "code": "for (int i = 0; i < 5; i++) {\n    if (i % 2 == 0) continue;\n    printf(\"%d\", i);\n}",
+                "explanation": "Os pares são pulados."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o laço que repete até a pessoa digitar 0:",
+                "template": "___ {\n    scanf(\"%d\", &n);\n} ___ (n != 0);",
+                "blanks": ["do", "while"],
+                "extra": ["for", "until"],
+                "explanation": "do while lê pelo menos uma vez."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": ["int i = 0;", "do {", "    i++;", "} while (i < 3)"],
+                "bug": 4,
+                "fix": "} while (i < 3);",
+                "explanation": "O do while termina com ponto e vírgula."
+            }
+        ]
+    },
+    {
+        "id": "repeticao-desafio",
+        "intro": "Desafio: preveja e corrija repetições.",
+        "theory": [
+            {
+                "title": "Revisão: while e for",
+                "text": "Os dois testam a condição antes de cada volta."
+            },
+            {
+                "title": "Revisão: do while",
+                "text": "Executa pelo menos uma vez."
+            },
+            {
+                "title": "Revisão: controle",
+                "text": "break sai do laço e continue pula para a próxima volta."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["24", "10", "12", "4"],
+                "code": "int p = 1;\nfor (int i = 1; i <= 4; i++) {\n    p *= i;\n}\nprintf(\"%d\", p);",
+                "explanation": "É o fatorial de 4: 1 × 2 × 3 × 4."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["27", "9", "20", "81"],
+                "code": "int n = 1;\nwhile (n < 20) {\n    n *= 3;\n}\nprintf(\"%d\", n);",
+                "explanation": "n vale 1, 3, 9 e 27. Aí a condição falha."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para parar ao achar o primeiro múltiplo de 7:",
+                "template": "for (int i = 1; i <= 50; i++) {\n    if (i % 7 == ___) {\n        printf(\"%d\", i);\n        ___;\n    }\n}",
+                "blanks": ["0", "break"],
+                "extra": ["1", "continue"],
+                "explanation": "Resto zero indica múltiplo e break encerra a busca."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro. Devem aparecer 5 asteriscos.",
+                "lines": [
+                    "for (int i = 0; i <= 5; i++) {",
+                    "    printf(\"*\");",
+                    "}"
+                ],
+                "bug": 1,
+                "fix": "for (int i = 0; i < 5; i++) {",
+                "explanation": "Com <= seriam 6 voltas."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a contagem regressiva com while.",
+                "items": [
+                    "int n = 3;",
+                    "while (n > 0) {",
+                    "    printf(\"%d\\n\", n);",
+                    "    n--;",
+                    "}"
+                ],
+                "explanation": "Declara, testa, mostra e diminui."
+            }
+        ]
+    }
+]

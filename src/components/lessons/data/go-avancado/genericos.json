@@ -1,0 +1,277 @@
+[
+    {
+        "id": "genericos-1",
+        "intro": "Genéricos permitem que uma função funcione com vários tipos mantendo a verificação do compilador.",
+        "theory": [
+            {
+                "title": "Parâmetro de tipo",
+                "text": "Os colchetes declaram o tipo variável e sua restrição.",
+                "code": "func Primeiro[T any](s []T) T {\n    return s[0]\n}"
+            },
+            {
+                "title": "Inferência",
+                "text": "Geralmente o compilador descobre o tipo pelos argumentos.",
+                "code": "fmt.Println(Primeiro([]int{4, 5}))\nfmt.Println(Primeiro([]string{\"a\"}))",
+                "output": "4\na"
+            },
+            {
+                "title": "Explícito",
+                "text": "Também é possível informar o tipo.",
+                "code": "x := Primeiro[float64]([]float64{1.5})"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete a função genérica:",
+                "template": "func Ultimo___T any___(s []T) T {\n    return s[len(s)-1]\n}",
+                "blanks": ["[", "]"],
+                "extra": ["(", "<"],
+                "explanation": "Go usa colchetes para parâmetros de tipo."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "func Ultimo[T any](s []T) T { return s[len(s)-1] }\n\nfunc main() {\n    fmt.Println(Ultimo([]string{\"a\", \"b\"}))\n}",
+                "options": ["b", "a", "0", "Erro de compilação"],
+                "explanation": "T é inferido como string."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que any permite como T?",
+                "options": [
+                    "Qualquer tipo",
+                    "Somente números",
+                    "Somente ponteiros",
+                    "Somente strings"
+                ],
+                "explanation": "É a restrição mais ampla."
+            },
+            {
+                "kind": "bug",
+                "prompt": "any não permite somar. Ache a linha da declaração.",
+                "lines": [
+                    "func Soma[T any](a, b T) T {",
+                    "    return a + b",
+                    "}"
+                ],
+                "bug": 1,
+                "fix": "func Soma[T int | float64](a, b T) T {",
+                "explanation": "A restrição precisa garantir que o tipo aceita +."
+            }
+        ]
+    },
+    {
+        "id": "genericos-2",
+        "intro": "Restrições dizem quais tipos são aceitos e, assim, quais operações valem.",
+        "theory": [
+            {
+                "title": "comparable",
+                "text": "Permite usar == e !=.",
+                "code": "func Contem[T comparable](s []T, x T) bool {\n    for _, v := range s {\n        if v == x {\n            return true\n        }\n    }\n    return false\n}"
+            },
+            {
+                "title": "União de tipos",
+                "text": "Uma interface pode listar tipos. O ~ inclui tipos derivados.",
+                "code": "type Numero interface {\n    ~int | ~float64\n}"
+            },
+            {
+                "title": "cmp.Ordered",
+                "text": "Reúne os tipos que aceitam < e >.",
+                "code": "func Maior[T cmp.Ordered](a, b T) T {\n    if a > b {\n        return a\n    }\n    return b\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue a restrição ao que permite.",
+                "pairs": [
+                    {
+                        "left": "any",
+                        "right": "Apenas o que vale para todo tipo"
+                    },
+                    {
+                        "left": "comparable",
+                        "right": "Comparar com =="
+                    },
+                    {
+                        "left": "cmp.Ordered",
+                        "right": "Comparar com < e >"
+                    },
+                    {
+                        "left": "~int | ~float64",
+                        "right": "Fazer contas com esses tipos"
+                    }
+                ],
+                "explanation": "Quanto mais específica, mais operações."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que significa ~int?",
+                "options": [
+                    "int e tipos cujo tipo base é int",
+                    "Qualquer número",
+                    "Um ponteiro para int",
+                    "Tudo menos int"
+                ],
+                "explanation": "Inclui, por exemplo, type Idade int."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para poder comparar com ==:",
+                "template": "func Indice[T ___](s []T, x T) int {\n    for i, v := range s {\n        if v == x {\n            return i\n        }\n    }\n    return -1\n}",
+                "blanks": ["comparable"],
+                "extra": ["any", "error"],
+                "explanation": "Sem comparable, == não compila."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Idade é definida como type Idade int. Ache o erro que impede usá-la.",
+                "lines": [
+                    "type Numero interface {",
+                    "    int | float64",
+                    "}",
+                    "func Dobro[T Numero](v T) T { return v * 2 }"
+                ],
+                "bug": 2,
+                "fix": "    ~int | ~float64",
+                "explanation": "Sem o til, só os tipos exatos são aceitos."
+            }
+        ]
+    },
+    {
+        "id": "genericos-3",
+        "intro": "Structs também podem ter parâmetros de tipo.",
+        "theory": [
+            {
+                "title": "Pilha genérica",
+                "text": "O parâmetro é declarado no tipo e repetido no receptor.",
+                "code": "type Pilha[T any] struct {\n    itens []T\n}\n\nfunc (p *Pilha[T]) Push(v T) {\n    p.itens = append(p.itens, v)\n}"
+            },
+            {
+                "title": "Instanciando",
+                "text": "Ao criar o valor, informe o tipo.",
+                "code": "var p Pilha[string]\np.Push(\"a\")\nfmt.Println(p.itens)",
+                "output": "[a]"
+            },
+            {
+                "title": "Pacotes prontos",
+                "text": "slices e maps já trazem funções genéricas como Contains, Sort, Index e Keys.",
+                "code": "s := []int{3, 1, 2}\nslices.Sort(s)\nfmt.Println(s, slices.Contains(s, 2))",
+                "output": "[1 2 3] true"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete o método do tipo genérico:",
+                "template": "type Fila[T any] struct{ v []T }\n\nfunc (f *Fila[___]) Add(x ___) {\n    f.v = append(f.v, x)\n}",
+                "blanks": ["T", "T"],
+                "extra": ["any", "int"],
+                "explanation": "O receptor repete o parâmetro do tipo."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "var p Pilha[int]\np.Push(1)\np.Push(2)\nfmt.Println(len(p.itens))",
+                "options": ["2", "1", "0", "Erro de compilação"],
+                "explanation": "Dois itens foram empilhados."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro na criação.",
+                "lines": [
+                    "type Caixa[T any] struct{ V T }",
+                    "c := Caixa{V: 1}",
+                    "fmt.Println(c.V)"
+                ],
+                "bug": 2,
+                "fix": "c := Caixa[int]{V: 1}",
+                "explanation": "Em literais de tipos genéricos, o argumento de tipo é obrigatório."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "fmt.Println(slices.Index([]int{10, 20, 30}, 20))",
+                "options": ["1", "2", "-1", "3"],
+                "explanation": "O valor 20 está no índice 1."
+            }
+        ]
+    },
+    {
+        "id": "genericos-desafio",
+        "intro": "Decida quando genéricos ajudam.",
+        "theory": [
+            {
+                "title": "Quando usar",
+                "text": "São ótimos para coleções e algoritmos que não dependem do tipo. Se você só chama um método, uma interface costuma bastar."
+            },
+            {
+                "title": "Vários parâmetros",
+                "text": "É possível declarar mais de um tipo.",
+                "code": "func Map[T, R any](s []T, f func(T) R) []R {\n    out := make([]R, 0, len(s))\n    for _, v := range s {\n        out = append(out, f(v))\n    }\n    return out\n}"
+            },
+            {
+                "title": "Valor zero",
+                "text": "Para devolver o zero de T, declare uma variável.",
+                "code": "var zero T\nreturn zero, false"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "r := Map([]int{1, 2}, func(n int) int { return n * 2 })\nfmt.Println(r)",
+                "options": ["[2 4]", "[1 2]", "[1 4]", "[2 2]"],
+                "explanation": "Map aplica a função a cada item."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a assinatura de Filtrar:",
+                "template": "func Filtrar[T ___](s []T, ok func(T) ___) []T",
+                "blanks": ["any", "bool"],
+                "extra": ["cmp", "int"],
+                "explanation": "A função de teste responde verdadeiro ou falso."
+            },
+            {
+                "kind": "bug",
+                "prompt": "T pode ser qualquer tipo, então nil não serve. Ache o erro.",
+                "lines": [
+                    "func Primeiro[T any](s []T) (T, bool) {",
+                    "    if len(s) == 0 {",
+                    "        return nil, false",
+                    "    }",
+                    "    return s[0], true",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "        var zero T; return zero, false",
+                "explanation": "Use o valor zero de T."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a função de soma genérica.",
+                "items": [
+                    "func Somar[T ~int](s []T) T {",
+                    "var total T",
+                    "for _, v := range s {",
+                    "total += v",
+                    "}",
+                    "return total"
+                ],
+                "explanation": "Declara o acumulador, percorre e devolve."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quando preferir uma interface a genéricos?",
+                "options": [
+                    "Quando só se precisa chamar métodos",
+                    "Quando se quer uma pilha de qualquer tipo",
+                    "Quando o retorno deve ter o tipo de entrada",
+                    "Quando se quer evitar asserções em coleções"
+                ],
+                "explanation": "A interface descreve o comportamento necessário."
+            }
+        ]
+    }
+]

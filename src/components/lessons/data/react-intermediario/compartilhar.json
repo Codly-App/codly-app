@@ -1,0 +1,280 @@
+[
+    {
+        "id": "compartilhar-1",
+        "intro": "Quando dois componentes precisam do mesmo dado, mova o estado para o pai comum.",
+        "theory": [
+            {
+                "title": "O pai é a fonte",
+                "text": "O pai guarda o estado, passa o valor e uma função para mudá-lo.",
+                "code": "function Pai() {\n  const [texto, setTexto] = useState(\"\");\n  return (\n    <>\n      <Busca valor={texto} onMudar={setTexto} />\n      <Lista filtro={texto} />\n    </>\n  );\n}"
+            },
+            {
+                "title": "O filho avisa",
+                "text": "O filho não altera o dado; chama a função recebida."
+            },
+            {
+                "title": "Só o necessário",
+                "text": "Suba o estado apenas até o ancestral comum mais próximo de quem usa."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Busca e Lista precisam do mesmo texto. Onde fica o estado?",
+                "options": [
+                    "No pai comum dos dois",
+                    "Em Busca e copiado em Lista",
+                    "Em Lista",
+                    "Numa variável global comum"
+                ],
+                "explanation": "O pai distribui o mesmo valor."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o filho controlado pelo pai:",
+                "template": "function Busca({ valor, onMudar }) {\n  return <input value={___} onChange={(e) => ___(e.target.value)} />;\n}",
+                "blanks": ["valor", "onMudar"],
+                "extra": ["texto", "setValor"],
+                "explanation": "O valor vem por prop e a mudança sobe pela função."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o caminho de uma digitação.",
+                "items": [
+                    "A pessoa digita em Busca",
+                    "Busca chama onMudar",
+                    "O Pai atualiza o estado",
+                    "Lista recebe o filtro novo"
+                ],
+                "explanation": "O evento sobe e os dados descem."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "function Pai() {",
+                    "  const [v, setV] = useState(\"\");",
+                    "  return <Busca valor={v} onMudar={v} />;",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "  return <Busca valor={v} onMudar={setV} />;",
+                "explanation": "onMudar deve receber a função de atualização."
+            }
+        ]
+    },
+    {
+        "id": "compartilhar-2",
+        "intro": "Context leva um dado a componentes distantes sem passar props por todos.",
+        "theory": [
+            {
+                "title": "Criar e fornecer",
+                "text": "No React 19, o próprio contexto serve de provedor com a prop value.",
+                "code": "const Tema = createContext(\"claro\");\n\nfunction App() {\n  return (\n    <Tema value=\"escuro\">\n      <Pagina />\n    </Tema>\n  );\n}"
+            },
+            {
+                "title": "Ler com useContext",
+                "text": "Qualquer descendente lê o valor do provedor mais próximo acima dele.",
+                "code": "const tema = useContext(Tema);"
+            },
+            {
+                "title": "Valor padrão e uso",
+                "text": "Sem provedor, vale o argumento de createContext. Use context para tema, usuário ou idioma, sem abusar."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada peça ao papel.",
+                "pairs": [
+                    {
+                        "left": "createContext",
+                        "right": "Cria o contexto"
+                    },
+                    {
+                        "left": "<Tema value={x}>",
+                        "right": "Fornece o valor"
+                    },
+                    {
+                        "left": "useContext(Tema)",
+                        "right": "Lê o valor"
+                    }
+                ],
+                "explanation": "Criar, fornecer e ler."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Sem provedor acima, o que useContext devolve?",
+                "options": [
+                    "O valor passado a createContext",
+                    "Sempre undefined",
+                    "Um erro",
+                    "O valor do irmão"
+                ],
+                "explanation": "É o valor padrão do contexto."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "const Idioma = ___(\"pt\");\nfunction Rodape() {\n  const idioma = ___(Idioma);\n  return <p>{idioma}</p>;\n}",
+                "blanks": ["createContext", "useContext"],
+                "extra": ["useState", "useRef"],
+                "explanation": "createContext fica fora do componente."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Há dois provedores aninhados, \"claro\" por fora e \"escuro\" por dentro. O que o componente mais interno lê?",
+                "options": ["escuro", "claro", "Os dois", "O valor padrão"],
+                "explanation": "Vale o provedor mais próximo."
+            }
+        ]
+    },
+    {
+        "id": "compartilhar-3",
+        "intro": "Para um valor que muda, guarde-o em estado no provedor e forneça também a função.",
+        "theory": [
+            {
+                "title": "Um componente provedor",
+                "text": "Ele cuida do estado e envolve os filhos.",
+                "code": "function TemaProvider({ children }) {\n  const [tema, setTema] = useState(\"claro\");\n  return (\n    <Tema value={{ tema, setTema }}>\n      {children}\n    </Tema>\n  );\n}"
+            },
+            {
+                "title": "Consumir e alterar",
+                "text": "Quem lê o contexto pode chamar a função e todos os consumidores são atualizados.",
+                "code": "const { tema, setTema } = useContext(Tema);"
+            },
+            {
+                "title": "Antes de usar context",
+                "text": "Às vezes passar componentes como children evita repassar props, sem precisar de contexto."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete o provedor:",
+                "template": "function Provider({ ___ }) {\n  const [user, setUser] = useState(null);\n  return <Sessao ___={{ user, setUser }}>{children}</Sessao>;\n}",
+                "blanks": ["children", "value"],
+                "extra": ["props", "data"],
+                "explanation": "O estado é entregue em value."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "function Botao() {",
+                    "  const { tema, setTema } = useState(Tema);",
+                    "  return <button onClick={() => setTema(\"escuro\")}>{tema}</button>;",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "  const { tema, setTema } = useContext(Tema);",
+                "explanation": "O contexto é lido com useContext."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quando o valor do provedor muda, o que acontece?",
+                "options": [
+                    "Os componentes que leem o contexto são atualizados",
+                    "Nada até recarregar",
+                    "Só o provedor é atualizado",
+                    "O contexto é recriado vazio"
+                ],
+                "explanation": "O React avisa os consumidores."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual alternativa evita passar uma prop por vários níveis sem context?",
+                "options": [
+                    "Passar o elemento pronto como children",
+                    "Usar variáveis globais mutáveis",
+                    "Copiar o estado em cada nível",
+                    "Usar key"
+                ],
+                "explanation": "A composição deixa o dono dos dados montar o elemento."
+            }
+        ]
+    },
+    {
+        "id": "compartilhar-desafio",
+        "intro": "Desafio: estado no pai e context.",
+        "theory": [
+            {
+                "title": "Revisão: elevar",
+                "text": "Um dado compartilhado fica no ancestral comum."
+            },
+            {
+                "title": "Revisão: context",
+                "text": "createContext, provedor com value e useContext."
+            },
+            {
+                "title": "Revisão: mudanças",
+                "text": "Forneça o estado e a função no value.",
+                "code": "<Tema value={{ tema, alternar }}>\n  <App />\n</Tema>"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "order",
+                "prompt": "Ordene o código.",
+                "items": [
+                    "const Tema = createContext(\"claro\");",
+                    "function App() {",
+                    "return <Tema value=\"escuro\"><Caixa /></Tema>;",
+                    "}"
+                ],
+                "explanation": "O contexto é criado fora e antes do componente."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "const Tema = createContext(\"claro\");",
+                    "function App() {",
+                    "  return <Tema tema=\"escuro\"><Pagina /></Tema>;",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "  return <Tema value=\"escuro\"><Pagina /></Tema>;",
+                "explanation": "A prop do provedor é value."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Dois painéis devem abrir um de cada vez. O que fazer?",
+                "options": [
+                    "Guardar no pai qual está aberto",
+                    "Um estado aberto em cada painel",
+                    "Usar uma ref em cada um",
+                    "Abrir ambos com um efeito"
+                ],
+                "explanation": "Uma só fonte coordena os dois."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o acordeão:",
+                "template": "const [ativo, setAtivo] = useState(0);\n<Painel aberto={ativo === 0} onAbrir={() => ___(0)} />\n<Painel aberto={ativo ___ 1} onAbrir={() => setAtivo(1)} />",
+                "blanks": ["setAtivo", "==="],
+                "extra": ["ativo", "="],
+                "explanation": "O pai decide qual está aberto."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o caso à solução.",
+                "pairs": [
+                    {
+                        "left": "Dois irmãos usam o mesmo dado",
+                        "right": "Elevar o estado"
+                    },
+                    {
+                        "left": "Muitos níveis usam o usuário",
+                        "right": "Context"
+                    },
+                    {
+                        "left": "Só um componente usa o dado",
+                        "right": "Estado local"
+                    }
+                ],
+                "explanation": "Comece pelo mais simples."
+            }
+        ]
+    }
+]

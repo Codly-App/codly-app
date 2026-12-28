@@ -1,0 +1,287 @@
+[
+    {
+        "id": "decisoes-1",
+        "intro": "Com if o programa só executa um trecho quando a condição é verdadeira.",
+        "theory": [
+            {
+                "title": "if",
+                "text": "A condição vai entre parênteses e o bloco entre chaves. Se a condição for false, o bloco é pulado.",
+                "code": "const saldo = 50;\nif (saldo > 0) {\n    console.log(\"Tem saldo\");\n}",
+                "output": "Tem saldo"
+            },
+            {
+                "title": "else",
+                "text": "O else define o que fazer quando a condição é falsa. Só um dos dois blocos roda.",
+                "code": "const nota = 4;\nif (nota >= 6) {\n    console.log(\"Aprovado\");\n} else {\n    console.log(\"Reprovado\");\n}",
+                "output": "Reprovado"
+            },
+            {
+                "title": "Condições compostas",
+                "text": "Você pode usar && e || dentro do if.",
+                "code": "const chove = true;\nconst temGuardaChuva = false;\nif (chove && !temGuardaChuva) {\n    console.log(\"Espere\");\n}",
+                "output": "Espere"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "const temp = 15;\nif (temp > 25) {\n    console.log(\"Calor\");\n} else {\n    console.log(\"Frio\");\n}",
+                "options": ["Frio", "Calor", "Calor e Frio", "Nada"],
+                "explanation": "15 não é maior que 25, então roda o else."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a decisão:",
+                "template": "___ (idade >= 18) {\n    console.log(\"Adulto\");\n} ___ {\n    console.log(\"Menor\");\n}",
+                "blanks": ["if", "else"],
+                "extra": ["while", "for"],
+                "explanation": "if testa a condição e else cobre o caso contrário."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "const pontos = 100;",
+                    "if (pontos = 100) {",
+                    "    console.log(\"Máximo\");",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "if (pontos === 100) {",
+                "explanation": "= atribui um valor. Para comparar, use ===."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o if com else.",
+                "items": [
+                    "if (logado) {",
+                    "    console.log(\"Bem-vindo\");",
+                    "} else {",
+                    "    console.log(\"Entre na conta\");",
+                    "}"
+                ],
+                "explanation": "Primeiro o bloco do if (quando logado é verdadeiro) e depois o do else."
+            }
+        ]
+    },
+    {
+        "id": "decisoes-2",
+        "intro": "Para vários caminhos use else if. Para escolher entre dois valores, há o ternário.",
+        "theory": [
+            {
+                "title": "else if",
+                "text": "As condições são testadas em ordem. O primeiro bloco verdadeiro roda e os outros são ignorados.",
+                "code": "const nota = 7;\nif (nota >= 9) {\n    console.log(\"Ótimo\");\n} else if (nota >= 6) {\n    console.log(\"Bom\");\n} else {\n    console.log(\"Estude mais\");\n}",
+                "output": "Bom"
+            },
+            {
+                "title": "A ordem importa",
+                "text": "Coloque primeiro a condição mais restrita. Se nota >= 6 viesse antes, uma nota 10 cairia nela."
+            },
+            {
+                "title": "Operador ternário",
+                "text": "condição ? valorSeVerdadeiro : valorSeFalso devolve um dos dois valores.",
+                "code": "const idade = 16;\nconst tipo = idade >= 18 ? \"adulto\" : \"menor\";\nconsole.log(tipo);",
+                "output": "menor"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual mensagem aparece?",
+                "code": "const x = 70;\nif (x >= 95) {\n    console.log(\"A\");\n} else if (x >= 50) {\n    console.log(\"B\");\n} else {\n    console.log(\"C\");\n}",
+                "options": ["B", "A", "C", "A e B"],
+                "explanation": "95 não entra porque x é 70: a primeira condição verdadeira é x >= 50."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o ternário:",
+                "template": "const texto = ativo ___ \"Sim\" ___ \"Não\";",
+                "blanks": ["?", ":"],
+                "extra": ["&&", "||"],
+                "explanation": "O ? separa a condição e o : separa as duas opções."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "const n = 7;\nconsole.log(n % 2 === 0 ? \"par\" : \"ímpar\");",
+                "options": ["ímpar", "par", "7", "true"],
+                "explanation": "7 % 2 é 1, então a condição é falsa."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para classificar a idade em criança, adolescente ou adulto.",
+                "items": [
+                    "if (idade < 12) {",
+                    "    console.log(\"criança\");",
+                    "} else if (idade < 18) {",
+                    "    console.log(\"adolescente\");",
+                    "} else {",
+                    "    console.log(\"adulto\");",
+                    "}"
+                ],
+                "explanation": "As faixas são testadas da menor para a maior."
+            }
+        ]
+    },
+    {
+        "id": "decisoes-3",
+        "intro": "O switch compara um valor com várias opções.",
+        "theory": [
+            {
+                "title": "case",
+                "text": "Cada case é uma opção. O break encerra o switch depois do bloco escolhido.",
+                "code": "const dia: number = 2;\nswitch (dia) {\n    case 1:\n        console.log(\"Domingo\");\n        break;\n    case 2:\n        console.log(\"Segunda\");\n        break;\n}",
+                "output": "Segunda"
+            },
+            {
+                "title": "default",
+                "text": "O default roda quando nenhum case combina.",
+                "code": "const cor: string = \"roxo\";\nswitch (cor) {\n    case \"azul\":\n        console.log(\"Frio\");\n        break;\n    default:\n        console.log(\"Outra cor\");\n}",
+                "output": "Outra cor"
+            },
+            {
+                "title": "Sem break",
+                "text": "Sem o break, a execução continua nos casos seguintes. Isso também serve para agrupar opções.",
+                "code": "const letra: string = \"a\";\nswitch (letra) {\n    case \"a\":\n    case \"e\":\n        console.log(\"Vogal\");\n        break;\n}",
+                "output": "Vogal"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada palavra ao papel no switch.",
+                "pairs": [
+                    {
+                        "left": "switch",
+                        "right": "Recebe o valor a testar"
+                    },
+                    {
+                        "left": "case",
+                        "right": "Uma opção possível"
+                    },
+                    {
+                        "left": "break",
+                        "right": "Encerra o switch"
+                    },
+                    {
+                        "left": "default",
+                        "right": "Roda quando nada combina"
+                    }
+                ],
+                "explanation": "São as quatro peças do switch."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "const n: number = 1;\nswitch (n) {\n    case 1:\n        console.log(\"um\");\n    case 2:\n        console.log(\"dois\");\n        break;\n}",
+                "options": ["um\ndois", "um", "dois", "Nada"],
+                "explanation": "Sem break, a execução segue para o próximo case."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o switch:",
+                "template": "switch (plano) {\n    ___ \"pro\":\n        console.log(\"Tudo liberado\");\n        ___;\n    ___:\n        console.log(\"Plano grátis\");\n}",
+                "blanks": ["case", "break", "default"],
+                "extra": ["if", "else"],
+                "explanation": "case define a opção, break encerra e default cobre o resto."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "const nivel: number = 3;",
+                    "switch (nivel) {",
+                    "    case 3",
+                    "        console.log(\"Alto\");",
+                    "        break;",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "    case 3:",
+                "explanation": "Depois do valor do case vão dois pontos."
+            }
+        ]
+    },
+    {
+        "id": "decisoes-desafio",
+        "intro": "Desafio: decisões com if, ternário e switch.",
+        "theory": [
+            {
+                "title": "Revisão: if e else",
+                "text": "Um bloco roda quando a condição é verdadeira e outro quando é falsa."
+            },
+            {
+                "title": "Revisão: várias faixas",
+                "text": "Com else if, só o primeiro bloco verdadeiro roda."
+            },
+            {
+                "title": "Revisão: ternário e switch",
+                "text": "O ternário escolhe entre dois valores. O switch compara um valor com várias opções."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "const valor = 150;\nconst vip = true;\nif (valor > 100 && vip) {\n    console.log(\"Desconto\");\n} else {\n    console.log(\"Preço normal\");\n}",
+                "options": ["Desconto", "Preço normal", "Nada", "150"],
+                "explanation": "150 é maior que 100 e o cliente é vip."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para definir o status:",
+                "template": "const status = estoque > 0 ___ \"disponível\" ___ \"esgotado\";",
+                "blanks": ["?", ":"],
+                "extra": ["if", "else"],
+                "explanation": "O ternário usa ? e :."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "const hora = 10;",
+                    "if (hora < 12) {",
+                    "    console.log(\"Bom dia\");",
+                    "} else (hora < 18) {",
+                    "    console.log(\"Boa tarde\");",
+                    "}"
+                ],
+                "bug": 4,
+                "fix": "} else if (hora < 18) {",
+                "explanation": "Para testar outra condição, use else if."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual valor resultado guarda?",
+                "code": "const n = 7;\nconst resultado = n >= 9 ? \"A\" : n >= 8 ? \"B\" : \"C\";",
+                "options": ["\"C\"", "\"A\"", "\"B\"", "7"],
+                "explanation": "7 não é maior ou igual a 9 nem a 8, então sobra o último valor."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada situação à melhor escolha.",
+                "pairs": [
+                    {
+                        "left": "Um único caso opcional",
+                        "right": "if"
+                    },
+                    {
+                        "left": "Dois caminhos diferentes",
+                        "right": "if com else"
+                    },
+                    {
+                        "left": "Vários valores exatos",
+                        "right": "switch"
+                    },
+                    {
+                        "left": "Escolher um entre dois valores",
+                        "right": "ternário"
+                    }
+                ],
+                "explanation": "Cada estrutura deixa um tipo de decisão mais claro."
+            }
+        ]
+    }
+]

@@ -1,0 +1,271 @@
+[
+    {
+        "id": "mapas-1",
+        "intro": "Um map associa uma chave a um valor, como um dicionário.",
+        "theory": [
+            {
+                "title": "Criando",
+                "text": "map[K]V indica o tipo da chave e o do valor.",
+                "code": "idades := map[string]int{\n    \"Ana\": 30,\n    \"Rui\": 25,\n}\nfmt.Println(idades[\"Rui\"])",
+                "output": "25"
+            },
+            {
+                "title": "Escrevendo e apagando",
+                "text": "A atribuição cria ou substitui. delete remove a chave.",
+                "code": "m := make(map[string]int)\nm[\"a\"] = 1\nm[\"a\"] = 2\ndelete(m, \"a\")\nfmt.Println(len(m))",
+                "output": "0"
+            },
+            {
+                "title": "Map nil",
+                "text": "Um map apenas declarado é nil: pode ser lido, mas escrever nele causa pânico. Crie com make ou com chaves."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "m := map[string]int{}\nm[\"x\"] = 1\nm[\"x\"] = 1\nm[\"y\"] = 1\nfmt.Println(len(m))",
+                "options": ["2", "1", "3", "0"],
+                "explanation": "A segunda atribuição substitui o valor, não cria outra chave."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para criar um map de nome para preço:",
+                "template": "p := ___(map[___]float64)",
+                "blanks": ["make", "string"],
+                "extra": ["new", "int"],
+                "explanation": "make prepara o map para uso e a chave é o nome."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro que causa pânico.",
+                "lines": [
+                    "var estoque map[string]int",
+                    "estoque[\"caneta\"] = 10",
+                    "fmt.Println(estoque)"
+                ],
+                "bug": 1,
+                "fix": "estoque := map[string]int{}",
+                "explanation": "Não se pode escrever em um map nil."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para remover a chave:",
+                "template": "___(usuarios, \"bia\")",
+                "blanks": ["delete"],
+                "extra": ["remove", "drop"],
+                "explanation": "A função embutida é delete."
+            }
+        ]
+    },
+    {
+        "id": "mapas-2",
+        "intro": "Ler uma chave que não existe devolve o valor zero. Há uma forma de saber a diferença.",
+        "theory": [
+            {
+                "title": "A forma com ok",
+                "text": "O segundo retorno diz se a chave existe.",
+                "code": "m := map[string]int{\"a\": 0}\nv, ok := m[\"a\"]\n_, tem := m[\"z\"]\nfmt.Println(v, ok, tem)",
+                "output": "0 true false"
+            },
+            {
+                "title": "Percorrendo",
+                "text": "range devolve chave e valor. A ordem não é garantida e pode mudar a cada execução."
+            },
+            {
+                "title": "Ordem fixa",
+                "text": "Para mostrar em ordem, coloque as chaves em um slice e ordene.",
+                "code": "chaves := slices.Sorted(maps.Keys(m))\nfor _, k := range chaves {\n    fmt.Println(k, m[k])\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "m := map[string]int{}\nv, ok := m[\"k\"]\nfmt.Println(v, ok)",
+                "options": [
+                    "0 false",
+                    "0 true",
+                    "nil false",
+                    "Erro de execução"
+                ],
+                "explanation": "Chave ausente devolve o valor zero e ok falso."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a ordem de um range sobre um map?",
+                "options": [
+                    "Não é garantida",
+                    "A de inserção",
+                    "Alfabética",
+                    "Do maior valor para o menor"
+                ],
+                "explanation": "Go não garante ordem de iteração em maps."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para agir só quando a chave existir:",
+                "template": "if preco, ___ := tabela[\"pão\"]___ ok {\n    fmt.Println(preco)\n}",
+                "blanks": ["ok", ";"],
+                "extra": ["err", ":"],
+                "explanation": "Declara no if e testa o booleano."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para contar quantas vezes cada palavra aparece.",
+                "items": [
+                    "cont := map[string]int{}",
+                    "for _, p := range palavras {",
+                    "cont[p]++",
+                    "}",
+                    "fmt.Println(cont)"
+                ],
+                "explanation": "cont[p] começa em 0, então pode ser incrementado direto."
+            }
+        ]
+    },
+    {
+        "id": "mapas-3",
+        "intro": "Uma string é uma sequência de bytes em UTF-8. Um caractere Unicode é chamado de rune.",
+        "theory": [
+            {
+                "title": "Bytes e runes",
+                "text": "len conta bytes. Para contar caracteres, converta para []rune.",
+                "code": "s := \"pão\"\nfmt.Println(len(s), len([]rune(s)))",
+                "output": "4 3"
+            },
+            {
+                "title": "range em texto",
+                "text": "Percorrer uma string com range entrega cada rune. Use string(r) para mostrá-la como texto.",
+                "code": "for _, r := range \"oi\" {\n    fmt.Println(string(r))\n}",
+                "output": "o\ni"
+            },
+            {
+                "title": "Pacote strings",
+                "text": "Ele traz funções prontas como ToUpper, Contains, Split e TrimSpace. Strings são imutáveis: essas funções devolvem novos textos.",
+                "code": "fmt.Println(strings.ToUpper(\"go\"))\nfmt.Println(strings.Split(\"a,b\", \",\"))",
+                "output": "GO\n[a b]"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "fmt.Println(len(\"sofá\"))",
+                "options": ["5", "4", "6", "3"],
+                "explanation": "s, o e f ocupam 1 byte cada, e o á ocupa 2."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue a função ao que faz.",
+                "pairs": [
+                    {
+                        "left": "strings.Contains",
+                        "right": "Diz se há um trecho no texto"
+                    },
+                    {
+                        "left": "strings.Split",
+                        "right": "Divide o texto em um slice"
+                    },
+                    {
+                        "left": "strings.TrimSpace",
+                        "right": "Remove espaços das pontas"
+                    },
+                    {
+                        "left": "strings.Join",
+                        "right": "Une um slice em um texto"
+                    }
+                ],
+                "explanation": "São as mais usadas do pacote strings."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A intenção é mostrar o nome em maiúsculas. Ache o erro.",
+                "lines": [
+                    "nome := \"lia\"",
+                    "strings.ToUpper(nome)",
+                    "fmt.Println(nome)"
+                ],
+                "bug": 2,
+                "fix": "nome = strings.ToUpper(nome)",
+                "explanation": "Strings não mudam. Guarde o novo texto."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para contar os caracteres:",
+                "template": "total := len([]___(texto))",
+                "blanks": ["rune"],
+                "extra": ["byte", "string"],
+                "explanation": "Cada rune é um caractere Unicode."
+            }
+        ]
+    },
+    {
+        "id": "mapas-desafio",
+        "intro": "Combine maps, strings e runes.",
+        "theory": [
+            {
+                "title": "Conjunto com map",
+                "text": "Um map de bool ou de struct{} serve para guardar itens sem repetição.",
+                "code": "vistos := map[string]bool{}\nvistos[\"a\"] = true\nfmt.Println(vistos[\"a\"], vistos[\"b\"])",
+                "output": "true false"
+            },
+            {
+                "title": "Fields",
+                "text": "strings.Fields separa um texto em palavras, ignorando espaços repetidos.",
+                "code": "fmt.Println(len(strings.Fields(\"  um   dois \")))",
+                "output": "2"
+            },
+            {
+                "title": "Builder",
+                "text": "Para montar textos grandes em um laço, strings.Builder é mais eficiente que somar strings.",
+                "code": "var b strings.Builder\nfor range 3 {\n    b.WriteString(\"ha\")\n}\nfmt.Println(b.String())",
+                "output": "hahaha"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "m := map[rune]bool{}\nfor _, r := range \"abcab\" {\n    m[r] = true\n}\nfmt.Println(len(m))",
+                "options": ["3", "4", "2", "1"],
+                "explanation": "As chaves repetidas contam uma vez: a, b e c."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "fmt.Println(strings.Join([]string{\"x\", \"y\", \"z\"}, \"-\"))",
+                "options": ["x-y-z", "x y z", "xyz-", "[x-y-z]"],
+                "explanation": "Join coloca o separador só entre os itens."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para contar as palavras:",
+                "template": "n := len(strings.___(frase))",
+                "blanks": ["Fields"],
+                "extra": ["Join", "Repeat"],
+                "explanation": "Fields devolve um slice com as palavras."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro de tipo.",
+                "lines": ["m := map[string]int{}", "m[\"a\"] = 1", "m[2] = 3"],
+                "bug": 3,
+                "fix": "m[\"b\"] = 3",
+                "explanation": "A chave deste map é string."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para montar o texto abc.",
+                "items": [
+                    "var b strings.Builder",
+                    "for _, p := range []string{\"a\", \"b\", \"c\"} {",
+                    "b.WriteString(p)",
+                    "}",
+                    "fmt.Println(b.String())"
+                ],
+                "explanation": "O Builder acumula e no fim entrega a string."
+            }
+        ]
+    }
+]

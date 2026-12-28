@@ -1,0 +1,295 @@
+[
+    {
+        "id": "preprocessador-1",
+        "intro": "O pré-processador transforma o texto do programa antes da compilação.",
+        "theory": [
+            {
+                "title": "Constantes",
+                "text": "#define substitui um nome por um texto. Não há ponto e vírgula no final.",
+                "code": "#define MAX 10\nint v[MAX];"
+            },
+            {
+                "title": "Macros com parâmetros",
+                "text": "São substituição de texto, por isso use parênteses em cada parâmetro e no resultado.",
+                "code": "#define QUAD(x) ((x) * (x))\nprintf(\"%d\\n\", QUAD(2 + 1));",
+                "output": "9"
+            },
+            {
+                "title": "Efeitos colaterais",
+                "text": "O argumento pode ser avaliado mais de uma vez. Evite passar i++ para uma macro. Uma função static inline não tem esse problema."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["8", "12", "10", "7"],
+                "code": "#define DOBRO(x) x + x\n\nint main(void) {\n    printf(\"%d\", 3 * DOBRO(2));\n}",
+                "explanation": "A expansão é 3 * 2 + 2, pois faltam parênteses."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a macro com os parênteses necessários:",
+                "template": "#___ SOMA(a, b) (___ + (b))",
+                "blanks": ["define", "(a)"],
+                "extra": ["include", "a"],
+                "explanation": "Parênteses protegem a precedência."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "#include <stdio.h>",
+                    "#define LIMITE 5;",
+                    "int main(void) {",
+                    "    int v[LIMITE] = {0};",
+                    "    printf(\"%d\", v[0]);",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "#define LIMITE 5",
+                "explanation": "O ponto e vírgula entraria dentro dos colchetes."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada item à característica.",
+                "pairs": [
+                    {
+                        "left": "#define",
+                        "right": "Substituição de texto"
+                    },
+                    {
+                        "left": "static inline",
+                        "right": "Função com tipos conferidos"
+                    },
+                    {
+                        "left": "QUAD(i++)",
+                        "right": "Pode incrementar mais de uma vez"
+                    },
+                    {
+                        "left": "((x) * (x))",
+                        "right": "Protege a precedência"
+                    }
+                ],
+                "explanation": "Macros são poderosas e pedem cuidado."
+            }
+        ]
+    },
+    {
+        "id": "preprocessador-2",
+        "intro": "#include copia o conteúdo de um cabeçalho para o arquivo.",
+        "theory": [
+            {
+                "title": "Duas formas",
+                "text": "<...> procura nos diretórios do sistema. \"...\" procura primeiro junto ao projeto.",
+                "code": "#include <stdlib.h>\n#include \"conta.h\""
+            },
+            {
+                "title": "Guarda de inclusão",
+                "text": "Impede que o mesmo cabeçalho seja processado duas vezes no mesmo arquivo.",
+                "code": "#ifndef CONTA_H\n#define CONTA_H\n\nint saldo(void);\n\n#endif"
+            },
+            {
+                "title": "O que vai no .h",
+                "text": "Declarações, tipos e macros. As definições das funções ficam no .c."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "order",
+                "prompt": "Ordene a guarda de inclusão.",
+                "items": [
+                    "#ifndef UTIL_H",
+                    "#define UTIL_H",
+                    "int soma(int a, int b);",
+                    "#endif"
+                ],
+                "explanation": "Testa, define, declara e fecha."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Para que serve a guarda de inclusão?",
+                "options": [
+                    "Evitar declarar os mesmos tipos duas vezes",
+                    "Deixar o programa mais rápido",
+                    "Esconder o código fonte",
+                    "Liberar memória"
+                ],
+                "explanation": "Sem ela, incluir duas vezes pode gerar erros de redefinição."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "#___ LISTA_H\n#define LISTA_H\nstruct No;\n#___",
+                "blanks": ["ifndef", "endif"],
+                "extra": ["ifdef", "end"],
+                "explanation": "ifndef abre a guarda e endif fecha."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "#include <stdio.h>",
+                    "#include <meu.h>",
+                    "int main(void) { return meu(); }"
+                ],
+                "bug": 2,
+                "fix": "#include \"meu.h\"",
+                "explanation": "Cabeçalhos do próprio projeto usam aspas."
+            }
+        ]
+    },
+    {
+        "id": "preprocessador-3",
+        "intro": "Trechos do código podem ser incluídos ou não conforme macros.",
+        "theory": [
+            {
+                "title": "#ifdef",
+                "text": "Inclui o trecho se a macro estiver definida.",
+                "code": "#define DEBUG\n#ifdef DEBUG\n    printf(\"depurando\\n\");\n#endif",
+                "output": "depurando"
+            },
+            {
+                "title": "#if e #else",
+                "text": "Permitem testar expressões constantes.",
+                "code": "#define VERSAO 2\n#if VERSAO >= 2\n    printf(\"nova\\n\");\n#else\n    printf(\"antiga\\n\");\n#endif",
+                "output": "nova"
+            },
+            {
+                "title": "Macros prontas",
+                "text": "__FILE__ e __LINE__ informam o arquivo e a linha, úteis em mensagens."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["B", "A", "AB", "Nada"],
+                "code": "#define N 3\n\n#if N > 5\n    printf(\"A\");\n#else\n    printf(\"B\");\n#endif",
+                "explanation": "A condição é falsa, então só o else é compilado."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada diretiva ao significado.",
+                "pairs": [
+                    {
+                        "left": "#ifdef",
+                        "right": "Se a macro existe"
+                    },
+                    {
+                        "left": "#ifndef",
+                        "right": "Se a macro não existe"
+                    },
+                    {
+                        "left": "#elif",
+                        "right": "Senão, se"
+                    },
+                    {
+                        "left": "#undef",
+                        "right": "Remove uma macro"
+                    }
+                ],
+                "explanation": "São avaliadas antes da compilação."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o registro de depuração:",
+                "template": "#ifdef DEBUG\n    printf(\"linha %d\\n\", ___);\n#___",
+                "blanks": ["__LINE__", "endif"],
+                "extra": ["__FILE__", "else"],
+                "explanation": "__LINE__ vale o número da linha."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "#define MODO 1",
+                    "#if MODO = 1",
+                    "    int rapido = 1;",
+                    "#endif"
+                ],
+                "bug": 2,
+                "fix": "#if MODO == 1",
+                "explanation": "Em #if, a comparação usa ==."
+            }
+        ]
+    },
+    {
+        "id": "preprocessador-desafio",
+        "intro": "Desafio: expansões e condições.",
+        "theory": [
+            {
+                "title": "Revisão: macros",
+                "text": "Parênteses em parâmetros e no resultado."
+            },
+            {
+                "title": "Revisão: cabeçalhos",
+                "text": "Guardas evitam inclusão repetida."
+            },
+            {
+                "title": "Revisão: condições",
+                "text": "#if, #ifdef e #ifndef escolhem o que compilar."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["7", "9", "6", "3"],
+                "code": "#define TRIPLO(x) (x * 3)\n\nprintf(\"%d\", TRIPLO(1 + 2));",
+                "explanation": "Expande para (1 + 2 * 3)."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["não", "sim", "4", "simnão"],
+                "code": "#define X 4\n#undef X\n#ifdef X\n    printf(\"sim\");\n#else\n    printf(\"não\");\n#endif",
+                "explanation": "Depois de #undef, X não está definida."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a macro do menor valor:",
+                "template": "#define MIN(a, b) ((a) < (b) ___ (a) ___ (b))",
+                "blanks": ["?", ":"],
+                "extra": ["||", "&&"],
+                "explanation": "O operador ternário escolhe o menor."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "#define AREA(l) ((l) * (l))",
+                    "#define PERIMETRO (l) (4 * (l))",
+                    "int a = AREA(2);",
+                    "int p = PERIMETRO(2);"
+                ],
+                "bug": 2,
+                "fix": "#define PERIMETRO(l) (4 * (l))",
+                "explanation": "Com espaço antes do parêntese, a macro não recebe parâmetros."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada linha à sua ação.",
+                "pairs": [
+                    {
+                        "left": "#include \"a.h\"",
+                        "right": "Copia um cabeçalho do projeto"
+                    },
+                    {
+                        "left": "#define PI 3.14",
+                        "right": "Cria uma constante textual"
+                    },
+                    {
+                        "left": "#endif",
+                        "right": "Fecha um bloco condicional"
+                    },
+                    {
+                        "left": "__FILE__",
+                        "right": "Nome do arquivo atual"
+                    }
+                ],
+                "explanation": "Tudo isso é resolvido antes de compilar."
+            }
+        ]
+    }
+]

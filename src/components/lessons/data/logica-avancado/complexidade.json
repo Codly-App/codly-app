@@ -1,0 +1,311 @@
+[
+    {
+        "id": "complexidade-1",
+        "intro": "Para comparar algoritmos, contamos quantas operações fazem conforme a entrada cresce.",
+        "theory": [
+            {
+                "title": "Tempo não é tudo",
+                "text": "Segundos dependem da máquina. A quantidade de passos depende do algoritmo."
+            },
+            {
+                "title": "Um laço",
+                "text": "Percorrer n itens custa n passos.",
+                "code": "let n = 5, p = 0;\nfor (let i = 0; i < n; i++) p++;\nconsole.log(p);",
+                "output": "5"
+            },
+            {
+                "title": "Laço duplo",
+                "text": "Um laço de n dentro de outro de n custa n vezes n.",
+                "code": "let n = 5, p = 0;\nfor (let i = 0; i < n; i++) {\n  for (let j = 0; j < n; j++) p++;\n}\nconsole.log(p);",
+                "output": "25"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let p = 0;\nfor (let i = 0; i < 10; i++) {\n  for (let j = 0; j < 10; j++) p++;\n}\nconsole.log(p);",
+                "options": ["100", "20", "10", "90"],
+                "explanation": "10 vezes 10."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let p = 0;\nfor (let i = 0; i < 4; i++) p++;\nfor (let j = 0; j < 4; j++) p++;\nconsole.log(p);",
+                "options": ["8", "16", "4", "2"],
+                "explanation": "Laços em sequência somam."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let p = 0;\nfor (let n = 16; n > 1; n = n / 2) p++;\nconsole.log(p);",
+                "options": ["4", "8", "16", "15"],
+                "explanation": "16, 8, 4 e 2: quatro voltas."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o contador de pares de posições diferentes.",
+                "template": "let n = 4, p = 0;\nfor (let i = 0; i < n; i++) {\n  for (let j = i ___ 1; j < n; j++) p___;\n}\nconsole.log(p);",
+                "blanks": ["+", "++"],
+                "extra": ["-", "--"],
+                "explanation": "São 3 + 2 + 1 pares."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o código ao número de passos para n = 8.",
+                "pairs": [
+                    {
+                        "left": "Um laço até n",
+                        "right": "8"
+                    },
+                    {
+                        "left": "Dois laços em sequência",
+                        "right": "16"
+                    },
+                    {
+                        "left": "Dois laços aninhados",
+                        "right": "64"
+                    },
+                    {
+                        "left": "Dividir n por 2 até 1",
+                        "right": "3"
+                    }
+                ],
+                "explanation": "A estrutura define o custo."
+            }
+        ]
+    },
+    {
+        "id": "complexidade-2",
+        "intro": "A notação O descreve como o custo cresce, ignorando constantes e termos menores.",
+        "theory": [
+            {
+                "title": "As mais comuns",
+                "text": "O(1) é fixo, O(log n) divide o problema, O(n) percorre, O(n²) compara todos com todos."
+            },
+            {
+                "title": "Simplificando",
+                "text": "2n + 5 é O(n). Já n² + n é O(n²), pois o n² domina quando n cresce."
+            },
+            {
+                "title": "Exemplos",
+                "text": "Ler v[0] é O(1), busca linear é O(n), busca binária é O(log n)."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a complexidade de ler o item de índice 3 de uma lista?",
+                "options": ["O(1)", "O(n)", "O(log n)", "O(n²)"],
+                "explanation": "O acesso direto não depende do tamanho."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Um algoritmo faz 3n + 10 passos. Ele é:",
+                "options": ["O(n)", "O(3n²)", "O(1)", "O(10)"],
+                "explanation": "Constantes são ignoradas."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o algoritmo à complexidade.",
+                "pairs": [
+                    {
+                        "left": "Busca binária",
+                        "right": "O(log n)"
+                    },
+                    {
+                        "left": "Busca linear",
+                        "right": "O(n)"
+                    },
+                    {
+                        "left": "Método da bolha",
+                        "right": "O(n²)"
+                    },
+                    {
+                        "left": "Ler o primeiro item",
+                        "right": "O(1)"
+                    }
+                ],
+                "explanation": "São as referências mais usadas."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene da complexidade que cresce mais devagar para a que cresce mais rápido.",
+                "items": ["O(1)", "O(log n)", "O(n)", "O(n²)"],
+                "explanation": "Fixo, logarítmico, linear e quadrático."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Com O(n²), se n dobra, o custo aproximadamente:",
+                "options": ["Quadruplica", "Dobra", "Não muda", "Triplica"],
+                "explanation": "(2n)² é 4n²."
+            }
+        ]
+    },
+    {
+        "id": "complexidade-3",
+        "intro": "Trocar a estratégia costuma render mais do que usar uma máquina mais rápida.",
+        "theory": [
+            {
+                "title": "Fórmula",
+                "text": "A soma de 1 a n pode ser calculada em um passo.",
+                "code": "let n = 100;\nconsole.log(n * (n + 1) / 2);",
+                "output": "5050"
+            },
+            {
+                "title": "Parar cedo",
+                "text": "Quando a resposta já é conhecida, break ou return evitam trabalho."
+            },
+            {
+                "title": "Guardar o que viu",
+                "text": "Um conjunto (Set) responde se um valor já apareceu sem percorrer tudo. add guarda e has consulta.",
+                "code": "let vistos = new Set();\nvistos.add(3);\nconsole.log(vistos.has(3), vistos.has(4));",
+                "output": "true false"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let n = 10;\nconsole.log(n * (n + 1) / 2);",
+                "options": ["55", "50", "100", "45"],
+                "explanation": "10 vezes 11 dividido por 2."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para detectar repetidos em um só laço.",
+                "template": "let v = new Set(), rep = false;\nfor (const x of [4, 7, 4]) {\n  if (v.___(x)) rep = true;\n  v.___(x);\n}\nconsole.log(rep);",
+                "blanks": ["has", "add"],
+                "extra": ["push", "find"],
+                "explanation": "Consulta antes de guardar."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Trocar dois laços aninhados por um laço com Set muda o custo de:",
+                "options": [
+                    "O(n²) para O(n)",
+                    "O(n) para O(n²)",
+                    "O(1) para O(n)",
+                    "O(log n) para O(1)"
+                ],
+                "explanation": "Cada item é visto uma vez."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a função que para assim que acha um negativo.",
+                "items": [
+                    "function temNegativo(l) {",
+                    "  for (const x of l) {",
+                    "    if (x < 0) return true;",
+                    "  }",
+                    "  return false;",
+                    "}"
+                ],
+                "explanation": "return encerra o trabalho cedo."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A soma de 1 a n deveria dar 10 para n = 4. Qual linha tem o erro?",
+                "lines": [
+                    "let n = 4;",
+                    "let s = n * (n - 1) / 2;",
+                    "console.log(s);"
+                ],
+                "bug": 2,
+                "fix": "let s = n * (n + 1) / 2;",
+                "explanation": "A fórmula é n vezes n + 1 sobre 2."
+            }
+        ]
+    },
+    {
+        "id": "complexidade-desafio",
+        "intro": "Desafio do módulo: conte passos e escolha o melhor algoritmo.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "O(1), O(log n), O(n), O(n log n) e O(n²), da mais leve para a mais pesada."
+            },
+            {
+                "title": "Laços independentes",
+                "text": "Laços com tamanhos diferentes, n e m, aninhados custam n vezes m."
+            },
+            {
+                "title": "Espaço",
+                "text": "Guardar valores em um Set gasta memória para ganhar tempo."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let p = 0;\nfor (let i = 0; i < 3; i++) {\n  for (let j = 0; j < 7; j++) p++;\n}\nconsole.log(p);",
+                "options": ["21", "10", "49", "9"],
+                "explanation": "3 vezes 7."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let p = 0;\nfor (let i = 1; i < 100; i = i * 10) p++;\nconsole.log(p);",
+                "options": ["2", "100", "10", "3"],
+                "explanation": "i vale 1 e 10; em 100 o laço para."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Numa lista ordenada com um milhão de itens, a busca binária faz cerca de:",
+                "options": [
+                    "20 comparações",
+                    "1000 comparações",
+                    "500000 comparações",
+                    "2 comparações"
+                ],
+                "explanation": "2 elevado a 20 passa de um milhão."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue a expressão à notação.",
+                "pairs": [
+                    {
+                        "left": "5",
+                        "right": "O(1)"
+                    },
+                    {
+                        "left": "4n + 2",
+                        "right": "O(n)"
+                    },
+                    {
+                        "left": "n² + 3n",
+                        "right": "O(n²)"
+                    },
+                    {
+                        "left": "n log n + n",
+                        "right": "O(n log n)"
+                    }
+                ],
+                "explanation": "Fica o termo que mais cresce."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para somar até n sem laço.",
+                "template": "function soma(n) {\n  return n * (n ___ 1) / ___;\n}\nconsole.log(soma(6));",
+                "blanks": ["+", "2"],
+                "extra": ["-", "n"],
+                "explanation": "É a fórmula da soma."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A busca deveria parar ao achar o 2. Qual linha tem o erro?",
+                "lines": [
+                    "let p = 0;",
+                    "for (const x of [1, 2, 3, 4]) {",
+                    "  p++;",
+                    "  if (x === 2) continue;",
+                    "}",
+                    "console.log(p);"
+                ],
+                "bug": 4,
+                "fix": "  if (x === 2) break;",
+                "explanation": "continue segue o laço; break o encerra."
+            }
+        ]
+    }
+]

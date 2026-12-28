@@ -1,0 +1,324 @@
+[
+    {
+        "id": "grade-1",
+        "intro": "No grid, as linhas divisórias são numeradas a partir de 1. Você pode dizer onde um item começa e termina, ou quantas colunas ele ocupa com span.",
+        "theory": [
+            {
+                "title": "Linhas numeradas",
+                "text": "Um grid de 3 colunas tem 4 linhas verticais. grid-column: 1 / 3 vai da linha 1 à linha 3, ocupando 2 colunas.",
+                "code": ".destaque { grid-column: 1 / 3; }"
+            },
+            {
+                "title": "span",
+                "text": "grid-column: span 2 ocupa duas colunas a partir da posição em que o item cairia. O mesmo vale para grid-row.",
+                "code": ".grande {\n  grid-column: span 2;\n  grid-row: span 2;\n}"
+            },
+            {
+                "title": "Linha negativa",
+                "text": "-1 é a última linha da grade definida. grid-column: 1 / -1 ocupa a largura toda, não importa quantas colunas existam.",
+                "code": ".topo { grid-column: 1 / -1; }"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Um grid de 3 colunas tem quantas linhas verticais?",
+                "options": ["4", "3", "2", "6"],
+                "explanation": "São as divisas: uma antes de cada coluna e uma no fim."
+            },
+            {
+                "kind": "choice",
+                "prompt": "grid-column: 1 / 3 ocupa quantas colunas?",
+                "options": ["2", "3", "1", "4"],
+                "explanation": "Vai da linha 1 até a linha 3."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue a declaração ao resultado.",
+                "pairs": [
+                    {
+                        "left": "grid-column: 1 / -1",
+                        "right": "Largura toda"
+                    },
+                    {
+                        "left": "grid-column: span 2",
+                        "right": "Duas colunas"
+                    },
+                    {
+                        "left": "grid-row: span 2",
+                        "right": "Duas linhas de altura"
+                    }
+                ],
+                "explanation": "column é horizontal; row é vertical."
+            },
+            {
+                "kind": "code",
+                "prompt": "Faça o título ocupar toda a largura do grid.",
+                "template": ".titulo { grid-column: 1 ___ ___; }",
+                "blanks": ["/", "-1"],
+                "extra": ["-", "0"],
+                "explanation": "1 / -1 vai da primeira à última linha."
+            },
+            {
+                "kind": "page",
+                "prompt": "Na .grade (3 colunas de 100px, sem gap), faça a .destaque ocupar duas colunas com grid-column: span 2.",
+                "starter": "<style>\n.grade { display: grid; grid-template-columns: repeat(3, 100px); }\n</style>\n<div class=\"grade\"><div class=\"destaque\">A</div><div>B</div><div>C</div></div>",
+                "solution": "<style>\n.grade { display: grid; grid-template-columns: repeat(3, 100px); }\n.destaque { grid-column: span 2; }\n</style>\n<div class=\"grade\"><div class=\"destaque\">A</div><div>B</div><div>C</div></div>",
+                "checks": [
+                    {
+                        "label": "Ocupa 200px",
+                        "selector": ".destaque",
+                        "property": "width"
+                    }
+                ],
+                "hint": "Use span.",
+                "explanation": "Duas colunas de 100px somam 200px."
+            }
+        ]
+    },
+    {
+        "id": "grade-2",
+        "intro": "grid-template-areas desenha o layout com nomes. Cada texto entre aspas é uma linha do grid, e cada item escolhe sua área com grid-area.",
+        "theory": [
+            {
+                "title": "Desenhando",
+                "text": "Repita o nome para a área ocupar mais de uma coluna. Todas as linhas precisam ter o mesmo número de colunas.",
+                "code": ".pagina {\n  display: grid;\n  grid-template-areas:\n    \"topo topo\"\n    \"menu conteudo\";\n}"
+            },
+            {
+                "title": "Encaixando",
+                "text": "Cada filho informa o nome da sua área, sem aspas.",
+                "code": "header { grid-area: topo; }\nnav    { grid-area: menu; }\nmain   { grid-area: conteudo; }"
+            },
+            {
+                "title": "Espaços vazios",
+                "text": "Um ponto (.) deixa a célula vazia. As áreas precisam formar retângulos: um formato em L invalida a declaração.",
+                "code": "grid-template-areas:\n  \"topo topo\"\n  \". conteudo\";"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Como deixar uma célula vazia em grid-template-areas?",
+                "options": [
+                    "Com um ponto (.)",
+                    "Com a palavra empty",
+                    "Com um traço (-)",
+                    "Com aspas vazias"
+                ],
+                "explanation": "O ponto representa uma célula sem área."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual desenho é inválido?",
+                "options": [
+                    "\"a a\" \"a b\"",
+                    "\"a a\" \"b c\"",
+                    "\"a b\" \"a c\"",
+                    "\"a .\" \"b b\""
+                ],
+                "explanation": "Em \"a a\" \"a b\", a área a forma um L, e áreas precisam ser retangulares."
+            },
+            {
+                "kind": "code",
+                "prompt": "Coloque o rodapé na área chamada rodape.",
+                "template": "footer { ___: rodape; }",
+                "blanks": ["grid-area"],
+                "extra": ["grid-name", "area"],
+                "explanation": "grid-area liga o item ao nome usado no desenho."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha está errada?",
+                "lines": [
+                    ".pagina { display: grid; }",
+                    ".pagina { grid-template-areas: \"topo topo\" \"menu corpo\"; }",
+                    "header { grid-area: topo; }",
+                    "nav { grid-area: \"menu\"; }"
+                ],
+                "bug": 4,
+                "fix": "nav { grid-area: menu; }",
+                "explanation": "Em grid-area o nome vai sem aspas."
+            }
+        ]
+    },
+    {
+        "id": "grade-3",
+        "intro": "Um grid pode se ajustar sozinho, sem media query: repeat(auto-fit, minmax(200px, 1fr)) cria quantas colunas de pelo menos 200px couberem. Também dá para alinhar o conteúdo das células.",
+        "theory": [
+            {
+                "title": "minmax",
+                "text": "minmax(150px, 1fr) diz que a coluna nunca fica menor que 150px e pode crescer dividindo a sobra.",
+                "code": "grid-template-columns: minmax(150px, 1fr) 2fr;"
+            },
+            {
+                "title": "auto-fit e auto-fill",
+                "text": "Os dois criam várias colunas. Quando sobra espaço, auto-fit recolhe as colunas vazias e estica os itens; auto-fill mantém as colunas vazias.",
+                "code": "grid-template-columns:\n  repeat(auto-fit, minmax(200px, 1fr));"
+            },
+            {
+                "title": "Alinhar",
+                "text": "justify-items alinha os itens na horizontal e align-items na vertical, dentro das células. place-items: center faz os dois.",
+                "code": ".grade { place-items: center; }"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Em minmax(150px, 1fr), qual é a menor largura da coluna?",
+                "options": ["150px", "1fr", "0px", "300px"],
+                "explanation": "O primeiro valor é o mínimo."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Com poucos itens sobrando espaço, o que auto-fit faz?",
+                "options": [
+                    "Recolhe as colunas vazias e estica os itens",
+                    "Mantém colunas vazias",
+                    "Esconde os itens",
+                    "Cria uma barra de rolagem"
+                ],
+                "explanation": "Essa é a diferença para o auto-fill."
+            },
+            {
+                "kind": "code",
+                "prompt": "Crie colunas de no mínimo 200px que se ajustam sozinhas.",
+                "template": "grid-template-columns: repeat(___, ___(200px, 1fr));",
+                "blanks": ["auto-fit", "minmax"],
+                "extra": ["auto", "clamp"],
+                "explanation": "repeat com auto-fit e minmax dá um grid responsivo sem media query."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada propriedade ao que ela alinha.",
+                "pairs": [
+                    {
+                        "left": "justify-items",
+                        "right": "Na horizontal, dentro da célula"
+                    },
+                    {
+                        "left": "align-items",
+                        "right": "Na vertical, dentro da célula"
+                    },
+                    {
+                        "left": "place-items",
+                        "right": "Nas duas direções"
+                    }
+                ],
+                "explanation": "place-items é o atalho das outras duas."
+            }
+        ]
+    },
+    {
+        "id": "grade-desafio",
+        "intro": "Grid a fundo: linhas, span, áreas nomeadas e colunas automáticas.",
+        "theory": [
+            {
+                "title": "Revisão: posicionar",
+                "text": "grid-column e grid-row usam números de linha ou span.",
+                "code": ".a { grid-column: 2 / 4; }"
+            },
+            {
+                "title": "Revisão: áreas",
+                "text": "grid-template-areas desenha; grid-area encaixa.",
+                "code": "grid-template-areas: \"menu corpo\";"
+            },
+            {
+                "title": "Revisão: adaptar",
+                "text": "auto-fit com minmax cria colunas conforme o espaço disponível.",
+                "code": "repeat(auto-fit, minmax(180px, 1fr))"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "grid-column: 2 / 4 começa em qual linha e ocupa quantas colunas?",
+                "options": [
+                    "Linha 2, 2 colunas",
+                    "Linha 2, 4 colunas",
+                    "Linha 4, 2 colunas",
+                    "Linha 1, 3 colunas"
+                ],
+                "explanation": "Da linha 2 à linha 4 são duas colunas."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene do menor para o maior número de colunas.",
+                "items": [
+                    "repeat(1, 1fr)",
+                    "1fr 1fr",
+                    "repeat(2, 50px) 1fr",
+                    "repeat(4, 1fr)"
+                ],
+                "explanation": "São 1, 2, 3 e 4 colunas."
+            },
+            {
+                "kind": "code",
+                "prompt": "Desenhe um topo sobre duas colunas.",
+                "template": "grid-template-___:\n  \"topo ___\"\n  \"menu corpo\";",
+                "blanks": ["areas", "topo"],
+                "extra": ["rows", "menu"],
+                "explanation": "Repetir o nome faz a área ocupar as duas colunas."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada recurso ao uso.",
+                "pairs": [
+                    {
+                        "left": "span 3",
+                        "right": "Ocupar três trilhas"
+                    },
+                    {
+                        "left": "1fr",
+                        "right": "Fração do espaço livre"
+                    },
+                    {
+                        "left": "minmax()",
+                        "right": "Limitar o tamanho de uma trilha"
+                    },
+                    {
+                        "left": ".",
+                        "right": "Célula vazia nas áreas"
+                    }
+                ],
+                "explanation": "São os blocos de montar do grid."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quantas colunas tem grid-template-columns: repeat(2, 100px) 1fr?",
+                "options": ["3", "2", "4", "1"],
+                "explanation": "Duas de 100px e mais uma de 1fr."
+            },
+            {
+                "kind": "page",
+                "prompt": "Monte o layout na .pagina: display grid, grid-template-columns 100px 200px, grid-template-areas com as linhas \"topo topo\" e \"menu corpo\". Dê grid-area: topo ao header, menu ao nav e corpo ao main.",
+                "starter": "<style>\n</style>\n<div class=\"pagina\"><header>Topo</header><nav>Menu</nav><main>Corpo</main></div>",
+                "solution": "<style>\n.pagina { display: grid; grid-template-columns: 100px 200px; grid-template-areas: \"topo topo\" \"menu corpo\"; }\nheader { grid-area: topo; }\nnav { grid-area: menu; }\nmain { grid-area: corpo; }\n</style>\n<div class=\"pagina\"><header>Topo</header><nav>Menu</nav><main>Corpo</main></div>",
+                "checks": [
+                    {
+                        "label": "Topo ocupa 300px",
+                        "selector": "header",
+                        "property": "width"
+                    },
+                    {
+                        "label": "Menu com 100px",
+                        "selector": "nav",
+                        "property": "width"
+                    },
+                    {
+                        "label": "Corpo com 200px",
+                        "selector": "main",
+                        "property": "width"
+                    },
+                    {
+                        "label": "Áreas desenhadas",
+                        "selector": ".pagina",
+                        "property": "grid-template-areas"
+                    }
+                ],
+                "hint": "Cada linha do desenho fica entre aspas.",
+                "explanation": "O topo ocupa as duas colunas e menu e corpo dividem a segunda linha."
+            }
+        ]
+    }
+]

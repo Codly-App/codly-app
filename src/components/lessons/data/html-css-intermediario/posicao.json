@@ -1,0 +1,338 @@
+[
+    {
+        "id": "posicao-1",
+        "intro": "A propriedade position muda como um elemento é colocado. O padrão é static. Com relative, o elemento é deslocado a partir do próprio lugar; com absolute, sai do fluxo e se posiciona em relação ao ancestral posicionado mais próximo.",
+        "theory": [
+            {
+                "title": "relative",
+                "text": "position: relative desloca o elemento com top, right, bottom e left a partir de onde ele estaria. O espaço original continua reservado.",
+                "html": "<div style=\"position:relative;top:10px;left:20px;background:#ddd6fe;padding:8px\">Deslocado</div><div style=\"padding:8px\">Vizinho</div>"
+            },
+            {
+                "title": "absolute",
+                "text": "position: absolute tira o elemento do fluxo: os vizinhos agem como se ele não existisse. Ele usa como referência o ancestral mais próximo com position diferente de static.",
+                "code": ".card { position: relative; }\n.selo { position: absolute; top: 8px; right: 8px; }"
+            },
+            {
+                "title": "A dupla clássica",
+                "text": "Para colocar um selo no canto de um cartão, o cartão recebe relative e o selo recebe absolute. Sem isso, o selo vai para o canto da página.",
+                "code": ".card { position: relative; }"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é o valor padrão de position?",
+                "options": ["static", "relative", "absolute", "fixed"],
+                "explanation": "Todo elemento começa como static, no fluxo normal."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Um elemento absolute usa como referência:",
+                "options": [
+                    "O ancestral posicionado mais próximo",
+                    "Sempre o elemento pai",
+                    "O irmão anterior",
+                    "Sempre o rodapé da página"
+                ],
+                "explanation": "Ancestral posicionado é o que tem position diferente de static."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada valor de position ao comportamento.",
+                "pairs": [
+                    {
+                        "left": "static",
+                        "right": "Fluxo normal, ignora top e left"
+                    },
+                    {
+                        "left": "relative",
+                        "right": "Desloca e mantém o espaço original"
+                    },
+                    {
+                        "left": "absolute",
+                        "right": "Sai do fluxo da página"
+                    }
+                ],
+                "explanation": "relative mantém o lugar; absolute libera o lugar."
+            },
+            {
+                "kind": "code",
+                "prompt": "Coloque o selo no canto superior direito do cartão.",
+                "template": ".card { position: ___; }\n.selo { position: ___; top: 0; right: 0; }",
+                "blanks": ["relative", "absolute"],
+                "extra": ["static", "inline"],
+                "explanation": "O cartão vira a referência e o selo se posiciona dentro dele."
+            },
+            {
+                "kind": "page",
+                "prompt": "Dentro do <style>: faça a .card ter position relative e a .selo ter position absolute, top 10px e right 10px.",
+                "starter": "<style>\n.card { width: 200px; height: 100px; background: #ede9fe; }\n</style>\n<div class=\"card\"><span class=\"selo\">Novo</span></div>",
+                "solution": "<style>\n.card { width: 200px; height: 100px; background: #ede9fe; position: relative; }\n.selo { position: absolute; top: 10px; right: 10px; }\n</style>\n<div class=\"card\"><span class=\"selo\">Novo</span></div>",
+                "checks": [
+                    {
+                        "label": "Cartão é relative",
+                        "selector": ".card",
+                        "property": "position"
+                    },
+                    {
+                        "label": "Selo é absolute",
+                        "selector": ".selo",
+                        "property": "position"
+                    },
+                    {
+                        "label": "10px do topo",
+                        "selector": ".selo",
+                        "property": "top"
+                    },
+                    {
+                        "label": "10px da direita",
+                        "selector": ".selo",
+                        "property": "right"
+                    }
+                ],
+                "hint": "O cartão é a referência do selo.",
+                "explanation": "Com o cartão relative, top e right do selo contam a partir das bordas dele."
+            }
+        ]
+    },
+    {
+        "id": "posicao-2",
+        "intro": "position: fixed prende o elemento na tela, mesmo com a rolagem. position: sticky se comporta como relative até chegar ao limite definido (por exemplo, top: 0) e então fica grudado enquanto o pai estiver visível.",
+        "theory": [
+            {
+                "title": "fixed",
+                "text": "Um elemento fixed usa a janela como referência e não se move ao rolar. É comum em botões flutuantes. Atenção: um ancestral com transform muda essa referência.",
+                "code": ".ajuda {\n  position: fixed;\n  bottom: 16px;\n  right: 16px;\n}"
+            },
+            {
+                "title": "sticky",
+                "text": "sticky precisa de pelo menos um limite, como top: 0. Antes de chegar nele, o elemento rola normalmente.",
+                "code": "header {\n  position: sticky;\n  top: 0;\n}"
+            },
+            {
+                "title": "Espaço no fluxo",
+                "text": "fixed sai do fluxo: o conteúdo pode ficar escondido atrás dele. sticky continua ocupando o seu espaço, então nada fica por baixo no início.",
+                "code": "body { padding-bottom: 80px; }"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Um botão de ajuda que fica sempre no canto da tela usa:",
+                "options": [
+                    "position: fixed",
+                    "position: relative",
+                    "position: static",
+                    "float: right"
+                ],
+                "explanation": "fixed usa a janela como referência."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Sem top, bottom, left ou right, um elemento sticky:",
+                "options": [
+                    "Não gruda em lugar nenhum",
+                    "Gruda no topo automaticamente",
+                    "Desaparece",
+                    "Vira fixed"
+                ],
+                "explanation": "O limite é obrigatório para o sticky funcionar."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O cabeçalho deveria grudar no topo. Qual linha está errada?",
+                "lines": ["header {", "  position: stick;", "  top: 0;", "}"],
+                "bug": 2,
+                "fix": "  position: sticky;",
+                "explanation": "O valor correto é sticky."
+            },
+            {
+                "kind": "code",
+                "prompt": "Deixe o menu grudado no topo ao rolar.",
+                "template": "nav {\n  position: ___;\n  ___: 0;\n}",
+                "blanks": ["sticky", "top"],
+                "extra": ["float", "margin"],
+                "explanation": "sticky com top: 0 gruda quando chega ao topo."
+            }
+        ]
+    },
+    {
+        "id": "posicao-3",
+        "intro": "Quando elementos se sobrepõem, z-index decide quem fica na frente. Quando o conteúdo não cabe na caixa, overflow decide o que acontece.",
+        "theory": [
+            {
+                "title": "z-index",
+                "text": "Quanto maior o z-index, mais na frente. Ele funciona em elementos posicionados (e também em itens de flex e grid).",
+                "code": ".menu  { position: absolute; z-index: 10; }\n.fundo { position: absolute; z-index: 1; }"
+            },
+            {
+                "title": "overflow",
+                "text": "visible (padrão) deixa o conteúdo vazar; hidden corta; scroll mostra sempre a barra; auto mostra a barra só quando precisa.",
+                "code": ".caixa {\n  height: 100px;\n  overflow: auto;\n}"
+            },
+            {
+                "title": "Texto com reticências",
+                "text": "Para cortar uma linha com ..., combine três declarações em um elemento com largura limitada.",
+                "code": ".titulo {\n  white-space: nowrap;\n  overflow: hidden;\n  text-overflow: ellipsis;\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Dois elementos posicionados: A tem z-index 2 e B tem z-index 5. Quem fica na frente?",
+                "options": [
+                    "B",
+                    "A",
+                    "Os dois se misturam",
+                    "O que vier primeiro no HTML"
+                ],
+                "explanation": "O maior z-index fica por cima."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada valor de overflow ao efeito.",
+                "pairs": [
+                    {
+                        "left": "visible",
+                        "right": "O conteúdo vaza da caixa"
+                    },
+                    {
+                        "left": "hidden",
+                        "right": "O excesso é cortado"
+                    },
+                    {
+                        "left": "auto",
+                        "right": "Barra só quando precisa"
+                    },
+                    {
+                        "left": "scroll",
+                        "right": "Barra sempre presente"
+                    }
+                ],
+                "explanation": "auto é o mais usado para áreas roláveis."
+            },
+            {
+                "kind": "code",
+                "prompt": "Corte o título longo com reticências.",
+                "template": ".titulo {\n  white-space: ___;\n  overflow: hidden;\n  text-overflow: ___;\n}",
+                "blanks": ["nowrap", "ellipsis"],
+                "extra": ["wrap", "clip"],
+                "explanation": "Sem quebra de linha, o excesso é cortado e marcado com reticências."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A caixa deveria rolar só quando precisasse. Qual linha está errada?",
+                "lines": [
+                    ".caixa {",
+                    "  height: 100px;",
+                    "  overflow: automatic;",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "  overflow: auto;",
+                "explanation": "O valor se escreve auto."
+            }
+        ]
+    },
+    {
+        "id": "posicao-desafio",
+        "intro": "Posicionamento completo: relative, absolute, fixed, sticky, z-index e overflow.",
+        "theory": [
+            {
+                "title": "Revisão: position",
+                "text": "static é o padrão, relative desloca, absolute sai do fluxo, fixed prende na tela e sticky gruda ao rolar.",
+                "code": ".selo { position: absolute; top: 0; }"
+            },
+            {
+                "title": "Revisão: camadas",
+                "text": "z-index maior fica na frente, desde que o elemento participe do empilhamento (posicionado, item flex ou item grid).",
+                "code": ".modal { position: fixed; z-index: 100; }"
+            },
+            {
+                "title": "Cobrir um elemento",
+                "text": "Com o pai relative, um filho absolute com inset: 0 cobre o pai inteiro. inset é o atalho de top, right, bottom e left.",
+                "code": ".capa {\n  position: absolute;\n  inset: 0;\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que faz inset: 0 em um elemento absolute?",
+                "options": [
+                    "Define top, right, bottom e left como 0",
+                    "Remove a margem interna",
+                    "Esconde o elemento",
+                    "Zera o z-index"
+                ],
+                "explanation": "inset é o atalho das quatro posições."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual elemento continua ocupando o seu espaço original no fluxo?",
+                "options": [
+                    "O de position: relative",
+                    "O de position: absolute",
+                    "O de position: fixed",
+                    "O de display: none"
+                ],
+                "explanation": "relative só desloca visualmente."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene do menor para o maior nível na pilha.",
+                "items": [
+                    "z-index: -1",
+                    "z-index: 0",
+                    "z-index: 10",
+                    "z-index: 999"
+                ],
+                "explanation": "Quanto maior o número, mais na frente."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A capa deveria cobrir o cartão. Qual linha está errada?",
+                "lines": [
+                    ".card { position: relative; }",
+                    ".capa {",
+                    "  position: static;",
+                    "  inset: 0;",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "  position: absolute;",
+                "explanation": "static ignora inset; precisa ser absolute."
+            },
+            {
+                "kind": "page",
+                "prompt": "Dentro do <style>: a .foto deve ter position relative; a .legenda deve ter position absolute, bottom 0 e left 0.",
+                "starter": "<style>\n.foto { width: 240px; height: 140px; background: #ddd6fe; }\n</style>\n<div class=\"foto\"><p class=\"legenda\">Praia</p></div>",
+                "solution": "<style>\n.foto { width: 240px; height: 140px; background: #ddd6fe; position: relative; }\n.legenda { position: absolute; bottom: 0; left: 0; }\n</style>\n<div class=\"foto\"><p class=\"legenda\">Praia</p></div>",
+                "checks": [
+                    {
+                        "label": "Foto é a referência",
+                        "selector": ".foto",
+                        "property": "position"
+                    },
+                    {
+                        "label": "Legenda é absolute",
+                        "selector": ".legenda",
+                        "property": "position"
+                    },
+                    {
+                        "label": "Encostada embaixo",
+                        "selector": ".legenda",
+                        "property": "bottom"
+                    },
+                    {
+                        "label": "Encostada à esquerda",
+                        "selector": ".legenda",
+                        "property": "left"
+                    }
+                ],
+                "hint": "O pai recebe relative.",
+                "explanation": "A legenda fica no canto inferior esquerdo da foto."
+            }
+        ]
+    }
+]

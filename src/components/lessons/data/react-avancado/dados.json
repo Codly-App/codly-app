@@ -1,0 +1,288 @@
+[
+    {
+        "id": "dados-1",
+        "intro": "use lê o valor de uma promessa ou de um contexto durante a renderização.",
+        "theory": [
+            {
+                "title": "Lendo uma promessa",
+                "text": "Enquanto a promessa não termina, o componente suspende e o Suspense mostra o fallback.",
+                "code": "function Perfil({ promessa }) {\n  const user = use(promessa);\n  return <h1>{user.nome}</h1>;\n}"
+            },
+            {
+                "title": "Pode estar em condições",
+                "text": "Diferente dos hooks, use pode ser chamado dentro de if e laços, mas apenas em componentes ou hooks.",
+                "code": "if (mostrar) {\n  const tema = use(Tema);\n}"
+            },
+            {
+                "title": "Promessa estável",
+                "text": "Não crie a promessa durante a renderização no cliente: seria uma nova a cada vez. Crie fora, num evento, num cache ou no servidor."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que acontece enquanto a promessa lida por use não terminou?",
+                "options": [
+                    "O componente suspende",
+                    "use devolve null",
+                    "A tela trava",
+                    "O componente é removido para sempre"
+                ],
+                "explanation": "O Suspense acima mostra o fallback."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "const post = ___(promessa);\nreturn <h2>{post.___}</h2>;",
+                "blanks": ["use", "titulo"],
+                "extra": ["await", "then"],
+                "explanation": "use devolve o valor resolvido."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual afirmação sobre use é correta?",
+                "options": [
+                    "Pode ser chamado dentro de um if",
+                    "Só funciona no topo, como todo hook",
+                    "Pode ser chamado em qualquer função",
+                    "Substitui o useState"
+                ],
+                "explanation": "É uma exceção às regras de posição dos hooks."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "function Perfil({ id }) {",
+                    "  const user = use(fetchUser(id));",
+                    "  return <p>{user.nome}</p>;",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "  const user = use(buscarComCache(id));",
+                "explanation": "Uma promessa nova a cada renderização nunca estabiliza; reutilize a do cache."
+            }
+        ]
+    },
+    {
+        "id": "dados-2",
+        "intro": "Limites de Suspense definem quais partes aparecem juntas.",
+        "theory": [
+            {
+                "title": "Limites separados",
+                "text": "Cada Suspense revela seu conteúdo quando estiver pronto.",
+                "code": "<Suspense fallback={<p>Perfil...</p>}>\n  <Perfil />\n</Suspense>\n<Suspense fallback={<p>Posts...</p>}>\n  <Posts />\n</Suspense>"
+            },
+            {
+                "title": "Cache de promessas",
+                "text": "Guarde a promessa por chave, para que o mesmo pedido devolva o mesmo objeto.",
+                "code": "const cache = new Map();\nfunction buscar(id) {\n  if (!cache.has(id)) cache.set(id, api(id));\n  return cache.get(id);\n}"
+            },
+            {
+                "title": "O que ativa o Suspense",
+                "text": "Só fontes compatíveis, como use, lazy e bibliotecas ou frameworks preparados. Um fetch dentro de useEffect não ativa o fallback."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete o cache:",
+                "template": "if (!cache.___(id)) cache.___(id, api(id));\nreturn cache.get(id);",
+                "blanks": ["has", "set"],
+                "extra": ["get", "add"],
+                "explanation": "Só cria a promessa na primeira vez."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Um fetch dentro de useEffect ativa o Suspense?",
+                "options": [
+                    "Não",
+                    "Sim, sempre",
+                    "Só com async",
+                    "Só em produção"
+                ],
+                "explanation": "Nesse caso o carregamento é controlado por estado."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Dois componentes lentos estão no mesmo Suspense. O que se vê?",
+                "options": [
+                    "O fallback até os dois ficarem prontos",
+                    "Cada um assim que termina, sem fallback",
+                    "Só o primeiro, para sempre",
+                    "Um erro"
+                ],
+                "explanation": "O limite revela o conteúdo em conjunto."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o arranjo ao efeito.",
+                "pairs": [
+                    {
+                        "left": "Um Suspense para tudo",
+                        "right": "A tela aparece de uma vez"
+                    },
+                    {
+                        "left": "Um por seção",
+                        "right": "Cada parte aparece quando pronta"
+                    },
+                    {
+                        "left": "Suspense aninhado",
+                        "right": "Revelação em etapas"
+                    }
+                ],
+                "explanation": "Os limites desenham a experiência de carregamento."
+            }
+        ]
+    },
+    {
+        "id": "dados-3",
+        "intro": "Um limite de erro captura falhas de renderização e mostra uma alternativa.",
+        "theory": [
+            {
+                "title": "Componente de classe",
+                "text": "Ainda não há hook para isso: usa-se uma classe ou uma biblioteca como react-error-boundary.",
+                "code": "class Limite extends Component {\n  state = { erro: false };\n  static getDerivedStateFromError() {\n    return { erro: true };\n  }\n  render() {\n    return this.state.erro ? <p>Falhou</p> : this.props.children;\n  }\n}"
+            },
+            {
+                "title": "O que ele pega",
+                "text": "Erros ao renderizar os descendentes, inclusive promessas rejeitadas lidas com use. Não pega erros de manipuladores de evento nem de setTimeout; neles use try e catch."
+            },
+            {
+                "title": "Junto do Suspense",
+                "text": "Um limite de erro por fora e um Suspense por dentro cobrem falha e espera.",
+                "code": "<Limite>\n  <Suspense fallback={<p>...</p>}>\n    <Perfil />\n  </Suspense>\n</Limite>"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual erro um Error Boundary captura?",
+                "options": [
+                    "Uma exceção na renderização de um filho",
+                    "Uma exceção dentro de onClick",
+                    "Uma exceção num setTimeout",
+                    "Um erro de digitação no CSS"
+                ],
+                "explanation": "Só o que acontece ao renderizar a árvore."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o método:",
+                "template": "static ___() {\n  return { erro: ___ };\n}",
+                "blanks": ["getDerivedStateFromError", "true"],
+                "extra": ["componentDidMount", "false"],
+                "explanation": "Ele transforma o erro em estado."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "async function salvar() {",
+                    "  try {",
+                    "    enviar();",
+                    "  } catch (e) {",
+                    "    setErro(e.message);",
+                    "  }",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "    await enviar();",
+                "explanation": "Sem await, a rejeição escapa do try."
+            },
+            {
+                "kind": "choice",
+                "prompt": "A promessa lida com use é rejeitada. Quem trata?",
+                "options": [
+                    "O Error Boundary mais próximo",
+                    "O fallback do Suspense",
+                    "O useEffect",
+                    "O reducer"
+                ],
+                "explanation": "Suspense trata espera; o limite trata erro."
+            }
+        ]
+    },
+    {
+        "id": "dados-desafio",
+        "intro": "Desafio: use, Suspense e limites de erro.",
+        "theory": [
+            {
+                "title": "Revisão: use",
+                "text": "Lê promessas estáveis e contextos."
+            },
+            {
+                "title": "Revisão: espera",
+                "text": "Suspense mostra o fallback."
+            },
+            {
+                "title": "Revisão: falha",
+                "text": "O Error Boundary mostra uma alternativa.",
+                "code": "<Limite><Suspense fallback={<Spinner />}><Pedidos /></Suspense></Limite>"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "order",
+                "prompt": "Ordene o caminho de um carregamento com sucesso.",
+                "items": [
+                    "O componente chama use",
+                    "O componente suspende",
+                    "O fallback aparece",
+                    "A promessa resolve",
+                    "O conteúdo é mostrado"
+                ],
+                "explanation": "A espera é tratada sem estado manual."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue a situação a quem cuida.",
+                "pairs": [
+                    {
+                        "left": "Dados a caminho",
+                        "right": "Suspense"
+                    },
+                    {
+                        "left": "Erro ao renderizar",
+                        "right": "Error Boundary"
+                    },
+                    {
+                        "left": "Erro no clique",
+                        "right": "try e catch"
+                    }
+                ],
+                "explanation": "Cada falha tem seu lugar."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Onde criar a promessa de uma busca iniciada por clique?",
+                "options": [
+                    "No manipulador do clique, guardando no estado",
+                    "No corpo do componente, a cada renderização",
+                    "Dentro do fallback",
+                    "No método render do limite"
+                ],
+                "explanation": "Assim a mesma promessa é reutilizada."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o uso de contexto condicional:",
+                "template": "if (logado) {\n  const tema = ___(___);\n}",
+                "blanks": ["use", "Tema"],
+                "extra": ["useContext", "tema"],
+                "explanation": "use pode ler contexto dentro de um if."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Sem nenhum Error Boundary, o que um erro de renderização faz?",
+                "options": [
+                    "Remove a árvore da tela",
+                    "É ignorado",
+                    "Mostra o fallback do Suspense",
+                    "Recarrega a página"
+                ],
+                "explanation": "O React desmonta a raiz para não mostrar uma tela corrompida."
+            }
+        ]
+    }
+]

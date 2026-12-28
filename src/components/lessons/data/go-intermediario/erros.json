@@ -1,0 +1,292 @@
+[
+    {
+        "id": "erros-1",
+        "intro": "Em Go, erros são valores devolvidos pelas funções.",
+        "theory": [
+            {
+                "title": "O tipo error",
+                "text": "Por convenção, o erro é o último retorno. nil significa sucesso.",
+                "code": "n, err := strconv.Atoi(\"12\")\nfmt.Println(n, err)",
+                "output": "12 <nil>"
+            },
+            {
+                "title": "Checando",
+                "text": "Teste o erro logo depois da chamada.",
+                "code": "n, err := strconv.Atoi(\"x\")\nif err != nil {\n    fmt.Println(\"inválido\")\n    return\n}\nfmt.Println(n)",
+                "output": "inválido"
+            },
+            {
+                "title": "Criando erros",
+                "text": "errors.New cria um erro simples e fmt.Errorf formata a mensagem.",
+                "code": "func dividir(a, b int) (int, error) {\n    if b == 0 {\n        return 0, errors.New(\"divisão por zero\")\n    }\n    return a / b, nil\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que significa err == nil?",
+                "options": [
+                    "A operação deu certo",
+                    "Houve um erro vazio",
+                    "O programa vai parar",
+                    "O resultado é zero"
+                ],
+                "explanation": "Ausência de erro é nil."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a checagem:",
+                "template": "v, err := ler()\nif err ___ ___ {\n    return err\n}",
+                "blanks": ["!=", "nil"],
+                "extra": ["==", "false"],
+                "explanation": "Se há erro, devolva-o."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Em caso de sucesso a função não deve devolver erro. Ache a linha errada.",
+                "lines": [
+                    "func metade(n int) (int, error) {",
+                    "    if n%2 != 0 {",
+                    "        return 0, errors.New(\"ímpar\")",
+                    "    }",
+                    "    return n / 2, errors.New(\"\")",
+                    "}"
+                ],
+                "bug": 5,
+                "fix": "    return n / 2, nil",
+                "explanation": "Um erro com texto vazio ainda é diferente de nil."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o tratamento de erro.",
+                "items": [
+                    "f, err := os.Open(\"a.txt\")",
+                    "if err != nil {",
+                    "log.Fatal(err)",
+                    "}",
+                    "defer f.Close()"
+                ],
+                "explanation": "Primeiro abre, depois checa e só então agenda o fechamento."
+            }
+        ]
+    },
+    {
+        "id": "erros-2",
+        "intro": "Acrescentar contexto ajuda a descobrir onde algo falhou.",
+        "theory": [
+            {
+                "title": "%w",
+                "text": "fmt.Errorf com %w embrulha o erro original.",
+                "code": "return fmt.Errorf(\"ler config: %w\", err)"
+            },
+            {
+                "title": "errors.Is",
+                "text": "Verifica se um erro específico está na cadeia.",
+                "code": "_, err := os.Open(\"nada.txt\")\nif errors.Is(err, fs.ErrNotExist) {\n    fmt.Println(\"não existe\")\n}",
+                "output": "não existe"
+            },
+            {
+                "title": "errors.As",
+                "text": "Procura na cadeia um erro de certo tipo e o entrega para você ler os campos.",
+                "code": "var pe *fs.PathError\nif errors.As(err, &pe) {\n    fmt.Println(pe.Path)\n}",
+                "output": "nada.txt"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete para embrulhar o erro:",
+                "template": "return fmt.Errorf(\"salvar: ___\", ___)",
+                "blanks": ["%w", "err"],
+                "extra": ["%d", "nil"],
+                "explanation": "%w preserva o erro original."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue a ferramenta ao uso.",
+                "pairs": [
+                    {
+                        "left": "errors.New",
+                        "right": "Cria um erro simples"
+                    },
+                    {
+                        "left": "%w",
+                        "right": "Embrulha outro erro"
+                    },
+                    {
+                        "left": "errors.Is",
+                        "right": "Compara com um erro conhecido"
+                    },
+                    {
+                        "left": "errors.As",
+                        "right": "Extrai um tipo de erro"
+                    }
+                ],
+                "explanation": "Elas formam o kit básico de erros."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "base := errors.New(\"fim\")\ne := fmt.Errorf(\"x: %w\", base)\nfmt.Println(errors.Is(e, base))",
+                "options": ["true", "false", "x: fim", "Erro de compilação"],
+                "explanation": "Is percorre a cadeia criada por %w."
+            },
+            {
+                "kind": "bug",
+                "prompt": "errors.Is(err, ErrSaldo) precisa continuar verdadeiro. Ache o erro.",
+                "lines": [
+                    "if err != nil {",
+                    "    return fmt.Errorf(\"pagar: %v\", err)",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "    return fmt.Errorf(\"pagar: %w\", err)",
+                "explanation": "%v apenas copia o texto e perde o erro original."
+            }
+        ]
+    },
+    {
+        "id": "erros-3",
+        "intro": "defer adia uma chamada para o fim da função. panic e recover tratam situações excepcionais.",
+        "theory": [
+            {
+                "title": "defer",
+                "text": "A chamada adiada roda quando a função termina. Várias rodam na ordem inversa.",
+                "code": "func f() {\n    defer fmt.Println(\"1\")\n    defer fmt.Println(\"2\")\n    fmt.Println(\"3\")\n}",
+                "output": "3\n2\n1"
+            },
+            {
+                "title": "panic",
+                "text": "panic interrompe o fluxo normal. Use para erros de programação, não para falhas esperadas."
+            },
+            {
+                "title": "recover",
+                "text": "Só funciona dentro de uma função adiada. Ele captura o pânico.",
+                "code": "defer func() {\n    if r := recover(); r != nil {\n        fmt.Println(\"recuperado:\", r)\n    }\n}()\npanic(\"ops\")",
+                "output": "recuperado: ops"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "defer fmt.Println(\"a\")\ndefer fmt.Println(\"b\")\nfmt.Println(\"c\")",
+                "options": ["c\nb\na", "a\nb\nc", "c\na\nb", "a\nc\nb"],
+                "explanation": "Os defers rodam do último para o primeiro."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Onde recover tem efeito?",
+                "options": [
+                    "Dentro de uma função adiada",
+                    "Em qualquer linha",
+                    "Somente na main",
+                    "Antes do defer"
+                ],
+                "explanation": "Fora de um defer, recover devolve nil."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para fechar o arquivo ao sair:",
+                "template": "f, err := os.Open(nome)\nif err != nil {\n    return err\n}\n___ f.___()",
+                "blanks": ["defer", "Close"],
+                "extra": ["go", "Open"],
+                "explanation": "defer garante o fechamento em qualquer saída."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "x := 1\ndefer fmt.Println(x)\nx = 2",
+                "options": ["1", "2", "0", "1 2"],
+                "explanation": "Os argumentos do defer são avaliados na hora do defer."
+            }
+        ]
+    },
+    {
+        "id": "erros-desafio",
+        "intro": "Combine retorno de erros, embrulho e defer.",
+        "theory": [
+            {
+                "title": "Erros sentinela",
+                "text": "Uma variável de erro exportada permite que quem chama compare.",
+                "code": "var ErrVazio = errors.New(\"lista vazia\")"
+            },
+            {
+                "title": "Tipos de erro",
+                "text": "Qualquer tipo com Error() string é um erro e pode levar dados.",
+                "code": "type ErrCampo struct{ Nome string }\n\nfunc (e ErrCampo) Error() string {\n    return \"campo \" + e.Nome\n}"
+            },
+            {
+                "title": "Trate uma vez",
+                "text": "Ou você trata o erro, ou o devolve com contexto. Registrar e devolver em todo nível repete mensagens."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete o método que faz do tipo um error:",
+                "template": "func (e ErrNota) ___() ___ {\n    return \"nota inválida\"\n}",
+                "blanks": ["Error", "string"],
+                "extra": ["String", "error"],
+                "explanation": "A interface error exige Error() string."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "e := errors.New(\"vazio\")\nfmt.Println(fmt.Errorf(\"ler: %w\", e))",
+                "options": ["ler: vazio", "vazio", "ler vazio", "%w"],
+                "explanation": "A mensagem combina o contexto e o erro embrulhado."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A função devolve o sucesso mesmo quando falha. Ache o erro.",
+                "lines": [
+                    "n, err := strconv.Atoi(s)",
+                    "if err == nil {",
+                    "    return 0, err",
+                    "}",
+                    "return n, nil"
+                ],
+                "bug": 2,
+                "fix": "if err != nil {",
+                "explanation": "O retorno de erro deve ocorrer quando há erro."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para recuperar um pânico.",
+                "items": [
+                    "defer func() {",
+                    "if r := recover(); r != nil {",
+                    "fmt.Println(r)",
+                    "}",
+                    "}()",
+                    "panic(\"falhou\")"
+                ],
+                "explanation": "O defer precisa ser registrado antes do pânico."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue a situação à melhor escolha.",
+                "pairs": [
+                    {
+                        "left": "Arquivo não encontrado",
+                        "right": "Retornar error"
+                    },
+                    {
+                        "left": "Fechar um recurso",
+                        "right": "defer"
+                    },
+                    {
+                        "left": "Bug impossível de continuar",
+                        "right": "panic"
+                    },
+                    {
+                        "left": "Proteger um servidor de um pânico",
+                        "right": "recover"
+                    }
+                ],
+                "explanation": "Falhas esperadas são valores. Pânico é exceção."
+            }
+        ]
+    }
+]

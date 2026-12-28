@@ -1,0 +1,307 @@
+[
+    {
+        "id": "textos-1",
+        "intro": "Um texto tem tamanho e cada caractere tem uma posição, que começa em 0.",
+        "theory": [
+            {
+                "title": "length e posição",
+                "text": "length conta os caracteres. Os colchetes pegam um deles.",
+                "code": "const palavra = \"Codly\";\nconsole.log(palavra.length);\nconsole.log(palavra[0]);",
+                "output": "5\nC"
+            },
+            {
+                "title": "includes e indexOf",
+                "text": "includes responde se o trecho existe. indexOf diz onde ele começa, ou -1.",
+                "code": "const frase = \"bom dia\";\nconsole.log(frase.includes(\"dia\"));\nconsole.log(frase.indexOf(\"dia\"));\nconsole.log(frase.indexOf(\"noite\"));",
+                "output": "true\n4\n-1"
+            },
+            {
+                "title": "Começo e fim",
+                "text": "startsWith e endsWith testam as pontas do texto.",
+                "code": "console.log(\"foto.png\".endsWith(\".png\"));\nconsole.log(\"foto.png\".startsWith(\"img\"));",
+                "output": "true\nfalse"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "console.log(\"Gato\".length);",
+                "options": ["4", "3", "5", "o"],
+                "explanation": "Gato tem 4 letras."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "console.log(\"casa\"[1]);",
+                "options": ["a", "c", "s", "undefined"],
+                "explanation": "A posição 1 é a segunda letra."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada método à pergunta que ele responde.",
+                "pairs": [
+                    {
+                        "left": "includes",
+                        "right": "O trecho existe?"
+                    },
+                    {
+                        "left": "indexOf",
+                        "right": "Em que posição começa?"
+                    },
+                    {
+                        "left": "startsWith",
+                        "right": "Começa com isso?"
+                    },
+                    {
+                        "left": "endsWith",
+                        "right": "Termina com isso?"
+                    }
+                ],
+                "explanation": "Cada um testa uma coisa."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para mostrar a última letra:",
+                "template": "const nome = 'Ana';\nconsole.log(nome[nome.___ - ___]);",
+                "blanks": ["length", "1"],
+                "extra": ["size", "0"],
+                "explanation": "A última posição é o tamanho menos 1."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Com const email = \"ana@codly.com\", mostre em três linhas: o tamanho, a posição do @ e true ou false se termina com .com.",
+                "starter": "const email = \"ana@codly.com\";\n",
+                "solution": "const email = \"ana@codly.com\";\nconsole.log(email.length);\nconsole.log(email.indexOf(\"@\"));\nconsole.log(email.endsWith(\".com\"));",
+                "hint": "Use length, indexOf e endsWith.",
+                "explanation": "O @ está na posição 3."
+            }
+        ]
+    },
+    {
+        "id": "textos-2",
+        "intro": "Textos não mudam no lugar: os métodos devolvem um texto novo.",
+        "theory": [
+            {
+                "title": "slice",
+                "text": "slice(início, fim) copia um pedaço. O fim não entra.",
+                "code": "console.log(\"programar\".slice(0, 4));\nconsole.log(\"programar\".slice(-3));",
+                "output": "prog\nmar"
+            },
+            {
+                "title": "trim",
+                "text": "trim tira os espaços das pontas.",
+                "code": "console.log(\"  oi  \".trim() + \"!\");",
+                "output": "oi!"
+            },
+            {
+                "title": "Maiúsculas",
+                "text": "toUpperCase e toLowerCase devolvem o texto convertido.",
+                "code": "console.log(\"Ana\".toUpperCase());\nconsole.log(\"ANA\".toLowerCase());",
+                "output": "ANA\nana"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "console.log(\"hello\".slice(1, 4));",
+                "options": ["ell", "hel", "ello", "el"],
+                "explanation": "Vai da posição 1 até antes da 4."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "const t = \"oi\";\nt.toUpperCase();\nconsole.log(t);",
+                "options": ["oi", "OI", "Oi", "erro"],
+                "explanation": "O texto original não muda."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para limpar e deixar em minúsculas:",
+                "template": "const nome = '  ANA ';\nconsole.log(nome.___().___());",
+                "blanks": ["trim", "toLowerCase"],
+                "extra": ["slice", "lower"],
+                "explanation": "Os métodos podem ser encadeados."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Deveria mostrar MARIA. Qual linha está errada?",
+                "lines": [
+                    "const nome = \"maria\";",
+                    "const grande = nome.toUpperCase;",
+                    "console.log(grande);"
+                ],
+                "bug": 2,
+                "fix": "const grande = nome.toUpperCase();",
+                "explanation": "Sem parênteses o método não é chamado."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Com const texto = \"  codly  \", tire os espaços e mostre o resultado com a primeira letra maiúscula.",
+                "starter": "const texto = \"  codly  \";\n",
+                "solution": "const texto = \"  codly  \";\nconst limpo = texto.trim();\nconsole.log(limpo[0].toUpperCase() + limpo.slice(1));",
+                "hint": "trim, depois a primeira letra em maiúscula mais slice(1).",
+                "explanation": "O resultado é Codly."
+            }
+        ]
+    },
+    {
+        "id": "textos-3",
+        "intro": "split vira um texto em lista e join faz o caminho contrário.",
+        "theory": [
+            {
+                "title": "split",
+                "text": "Corta o texto a cada separador.",
+                "code": "const partes = \"a,b,c\".split(\",\");\nconsole.log(partes.length);\nconsole.log(partes[1]);",
+                "output": "3\nb"
+            },
+            {
+                "title": "join",
+                "text": "Junta os itens da lista com o texto escolhido.",
+                "code": "console.log([\"a\", \"b\", \"c\"].join(\"-\"));",
+                "output": "a-b-c"
+            },
+            {
+                "title": "replace e replaceAll",
+                "text": "replace troca a primeira ocorrência; replaceAll troca todas.",
+                "code": "console.log(\"1-2-3\".replace(\"-\", \"/\"));\nconsole.log(\"1-2-3\".replaceAll(\"-\", \"/\"));",
+                "output": "1/2-3\n1/2/3"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Quantos itens a lista tem?",
+                "code": "const p = \"10/05/2026\".split(\"/\");",
+                "options": ["3", "2", "5", "1"],
+                "explanation": "Dois separadores geram três partes."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para mostrar as palavras com hífen:",
+                "items": [
+                    "const frase = \"um dois tres\";",
+                    "const palavras = frase.split(\" \");",
+                    "console.log(palavras.join(\"-\"));"
+                ],
+                "explanation": "Separe, depois junte."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "console.log(\"a.b.a\".replace(\"a\", \"x\"));",
+                "options": ["x.b.a", "x.b.x", "a.b.a", "x.x.x"],
+                "explanation": "replace troca só a primeira."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada método ao efeito.",
+                "pairs": [
+                    {
+                        "left": "split",
+                        "right": "Texto vira lista"
+                    },
+                    {
+                        "left": "join",
+                        "right": "Lista vira texto"
+                    },
+                    {
+                        "left": "replaceAll",
+                        "right": "Troca todas as ocorrências"
+                    }
+                ],
+                "explanation": "Eles costumam andar juntos."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Com const data = \"2026-04-09\", mostre no formato 09/04/2026.",
+                "starter": "const data = \"2026-04-09\";\n",
+                "solution": "const data = \"2026-04-09\";\nconst [ano, mes, dia] = data.split(\"-\");\nconsole.log([dia, mes, ano].join(\"/\"));",
+                "hint": "split por - e join por / na ordem dia, mês, ano.",
+                "explanation": "Separar e reordenar resolve."
+            }
+        ]
+    },
+    {
+        "id": "textos-desafio",
+        "intro": "Junte tamanho, cortes, separação e troca.",
+        "theory": [
+            {
+                "title": "Consultar",
+                "text": "length, includes e indexOf examinam o texto.",
+                "code": "console.log(\"Codly\".includes(\"od\"));",
+                "output": "true"
+            },
+            {
+                "title": "Transformar",
+                "text": "slice, trim e toUpperCase devolvem textos novos.",
+                "code": "console.log(\" js \".trim().toUpperCase());",
+                "output": "JS"
+            },
+            {
+                "title": "Listas",
+                "text": "split e join permitem mexer palavra por palavra.",
+                "code": "console.log(\"a b\".split(\" \").reverse().join(\" \"));",
+                "output": "b a"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "console.log(\"Codly\".includes(\"codly\"));",
+                "options": ["false", "true", "-1", "0"],
+                "explanation": "A busca diferencia maiúsculas."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "console.log(\"Codly\".slice(0, 3));",
+                "options": ["Cod", "Codl", "ody", "Co"],
+                "explanation": "slice(0, 3) pega as posições 0, 1 e 2."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para contar as palavras:",
+                "template": "const f = 'eu amo js';\nconsole.log(f.___(' ').___);",
+                "blanks": ["split", "length"],
+                "extra": ["join", "size"],
+                "explanation": "Separe por espaço e conte."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para mostrar ANA:",
+                "items": [
+                    "let nome = \" ana \";",
+                    "nome = nome.trim();",
+                    "console.log(nome.toUpperCase());"
+                ],
+                "explanation": "Limpe antes de mostrar."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Deveria trocar todos os espaços por _. Qual linha está errada?",
+                "lines": [
+                    "const titulo = \"meu primeiro app\";",
+                    "console.log(titulo.replace(\" \", \"_\"));"
+                ],
+                "bug": 2,
+                "fix": "console.log(titulo.replaceAll(\" \", \"_\"));",
+                "explanation": "replace só troca o primeiro."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Com const nome = \"maria da silva\", mostre as iniciais em maiúsculas, juntas: MDS.",
+                "starter": "const nome = \"maria da silva\";\n",
+                "solution": "const nome = \"maria da silva\";\nlet iniciais = \"\";\nfor (const parte of nome.split(\" \")) {\n  iniciais += parte[0].toUpperCase();\n}\nconsole.log(iniciais);",
+                "hint": "split por espaço e pegue a primeira letra de cada parte.",
+                "explanation": "Cada parte contribui com uma letra."
+            }
+        ]
+    }
+]

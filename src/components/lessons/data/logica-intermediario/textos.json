@@ -1,0 +1,337 @@
+[
+    {
+        "id": "textos-1",
+        "intro": "Um texto funciona como uma fila de caracteres, cada um com a sua posição.",
+        "theory": [
+            {
+                "title": "Índices no texto",
+                "text": "Assim como nas listas, a primeira posição de um texto é a 0.",
+                "code": "let p = 'casa';\nconsole.log(p[0]);\nconsole.log(p[2]);",
+                "output": "c\ns"
+            },
+            {
+                "title": "Tamanho",
+                "text": "length conta os caracteres, inclusive os espaços.",
+                "code": "console.log('bom dia'.length);",
+                "output": "7"
+            },
+            {
+                "title": "Pedaços",
+                "text": "slice(início, fim) copia um trecho. A posição do fim não entra.",
+                "code": "let p = 'programa';\nconsole.log(p.slice(0, 3));\nconsole.log(p.slice(3));",
+                "output": "pro\ngrama"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let p = 'livro';\nconsole.log(p[p.length - 1]);",
+                "options": ["o", "l", "r", "5"],
+                "explanation": "length - 1 é a posição do último caractere."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "console.log('escola'.slice(1, 4));",
+                "options": ["sco", "esco", "scol", "cola"],
+                "explanation": "slice pega as posições 1, 2 e 3."
+            },
+            {
+                "kind": "match",
+                "prompt": "Para let t = 'mapa', ligue o trecho ao resultado.",
+                "pairs": [
+                    {
+                        "left": "t[0]",
+                        "right": "m"
+                    },
+                    {
+                        "left": "t[1]",
+                        "right": "a"
+                    },
+                    {
+                        "left": "t.length",
+                        "right": "4"
+                    },
+                    {
+                        "left": "t.slice(2)",
+                        "right": "pa"
+                    }
+                ],
+                "explanation": "Os índices começam em 0."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para mostrar as três primeiras letras.",
+                "template": "let mes = 'janeiro';\nconsole.log(mes.___(0, ___));",
+                "blanks": ["slice", "3"],
+                "extra": ["push", "2"],
+                "explanation": "slice(0, 3) pega as posições 0, 1 e 2."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O programa deveria mostrar a primeira letra. Qual linha tem o erro?",
+                "lines": ["let nome = 'Lia';", "console.log(nome[1]);"],
+                "bug": 2,
+                "fix": "console.log(nome[0]);",
+                "explanation": "A primeira letra está no índice 0."
+            }
+        ]
+    },
+    {
+        "id": "textos-2",
+        "intro": "Com um laço, dá para olhar letra por letra e responder perguntas sobre o texto.",
+        "theory": [
+            {
+                "title": "for...of",
+                "text": "O laço entrega um caractere por vez, na ordem.",
+                "code": "for (const letra of 'oi') {\n  console.log(letra);\n}",
+                "output": "o\ni"
+            },
+            {
+                "title": "Contando letras",
+                "text": "Um contador com if conta quantas vezes uma letra aparece.",
+                "code": "let n = 0;\nfor (const l of 'banana') {\n  if (l === 'a') n++;\n}\nconsole.log(n);",
+                "output": "3"
+            },
+            {
+                "title": "Procurando",
+                "text": "includes responde true ou false: o trecho está no texto?",
+                "code": "console.log('abacaxi'.includes('aca'));\nconsole.log('abacaxi'.includes('z'));",
+                "output": "true\nfalse"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let n = 0;\nfor (const l of 'arara') {\n  if (l === 'r') n++;\n}\nconsole.log(n);",
+                "options": ["2", "3", "5", "1"],
+                "explanation": "A letra r aparece duas vezes."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para contar as letras o da palavra.",
+                "items": [
+                    "let total = 0;",
+                    "for (const l of 'ovo') {",
+                    "  if (l === 'o') total++;",
+                    "}",
+                    "console.log(total);"
+                ],
+                "explanation": "Contador antes, teste dentro e resultado depois."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para verificar se o e-mail tem arroba.",
+                "template": "let email = 'ana@site.com';\nconsole.log(email.___('___'));",
+                "blanks": ["includes", "@"],
+                "extra": ["length", "#"],
+                "explanation": "includes procura o trecho dentro do texto."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O contador deveria contar as letras a. Qual linha tem o erro?",
+                "lines": [
+                    "let n = 0;",
+                    "for (const l of 'sala') {",
+                    "  if (l !== 'a') n++;",
+                    "}",
+                    "console.log(n);"
+                ],
+                "bug": 3,
+                "fix": "  if (l === 'a') n++;",
+                "explanation": "!== conta justamente as letras diferentes de a."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "console.log('Mesa'.includes('m'));",
+                "options": ["false", "true", "m", "0"],
+                "explanation": "Maiúscula e minúscula são diferentes: o texto tem M, não m."
+            }
+        ]
+    },
+    {
+        "id": "textos-3",
+        "intro": "Textos podem ser convertidos, juntados, separados e invertidos.",
+        "theory": [
+            {
+                "title": "Maiúsculas e minúsculas",
+                "text": "toUpperCase e toLowerCase criam um texto novo. O original não muda.",
+                "code": "let n = 'Ana';\nconsole.log(n.toUpperCase());\nconsole.log(n);",
+                "output": "ANA\nAna"
+            },
+            {
+                "title": "Separar e juntar",
+                "text": "split corta o texto em uma lista e join une a lista em um texto.",
+                "code": "let partes = 'a-b-c'.split('-');\nconsole.log(partes);\nconsole.log(partes.join('/'));",
+                "output": "[\"a\",\"b\",\"c\"]\na/b/c"
+            },
+            {
+                "title": "Montando ao contrário",
+                "text": "Colocando cada letra na frente do resultado, o texto sai invertido.",
+                "code": "let r = '';\nfor (const l of 'roma') {\n  r = l + r;\n}\nconsole.log(r);",
+                "output": "amor"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let t = 'Oi';\nt.toUpperCase();\nconsole.log(t);",
+                "options": ["Oi", "OI", "oi", "Um erro"],
+                "explanation": "O resultado de toUpperCase não foi guardado, então t não mudou."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "console.log('um dois tres'.split(' ').length);",
+                "options": ["3", "12", "2", "1"],
+                "explanation": "split por espaço gera três palavras."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada método ao que ele faz.",
+                "pairs": [
+                    {
+                        "left": "toUpperCase()",
+                        "right": "Passa para maiúsculas"
+                    },
+                    {
+                        "left": "toLowerCase()",
+                        "right": "Passa para minúsculas"
+                    },
+                    {
+                        "left": "split(',')",
+                        "right": "Corta o texto em uma lista"
+                    },
+                    {
+                        "left": "join(',')",
+                        "right": "Une a lista em um texto"
+                    }
+                ],
+                "explanation": "São as transformações mais usadas."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para inverter a palavra.",
+                "items": [
+                    "let inversa = '';",
+                    "for (const l of 'ema') {",
+                    "  inversa = l + inversa;",
+                    "}",
+                    "console.log(inversa);"
+                ],
+                "explanation": "A letra nova entra na frente do que já foi montado."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A comparação deveria ignorar maiúsculas. Qual linha tem o erro?",
+                "lines": [
+                    "let digitado = 'SIM';",
+                    "let ok = digitado === 'sim';",
+                    "console.log(ok);"
+                ],
+                "bug": 2,
+                "fix": "let ok = digitado.toLowerCase() === 'sim';",
+                "explanation": "Antes de comparar, converta para minúsculas."
+            }
+        ]
+    },
+    {
+        "id": "textos-desafio",
+        "intro": "Desafio do módulo: posições, percurso e transformações de textos.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "Índices começam em 0, slice copia um trecho e includes procura. toLowerCase, split e join transformam."
+            },
+            {
+                "title": "Palíndromo",
+                "text": "É o texto igual de trás para frente. Basta inverter e comparar.",
+                "code": "let p = 'ana';\nlet i = '';\nfor (const l of p) i = l + i;\nconsole.log(p === i);",
+                "output": "true"
+            },
+            {
+                "title": "Iniciais",
+                "text": "Separe as palavras e pegue a primeira letra de cada uma.",
+                "code": "let s = '';\nfor (const p of 'Rio Grande'.split(' ')) s += p[0];\nconsole.log(s);",
+                "output": "RG"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let s = '';\nfor (const p of 'Ana Maria Luz'.split(' ')) s += p[0];\nconsole.log(s);",
+                "options": ["AML", "Ana", "A M L", "aml"],
+                "explanation": "Cada palavra contribui com a primeira letra."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para descobrir se a palavra é um palíndromo.",
+                "template": "let p = 'osso';\nlet inv = '';\nfor (const l of p) inv = ___ + inv;\nconsole.log(inv ___ p);",
+                "blanks": ["l", "==="],
+                "extra": ["p", "!=="],
+                "explanation": "Monta o inverso letra a letra e compara."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para mostrar cada palavra em maiúsculas.",
+                "items": [
+                    "let frase = 'eu sei';",
+                    "let palavras = frase.split(' ');",
+                    "for (const p of palavras) {",
+                    "  console.log(p.toUpperCase());",
+                    "}"
+                ],
+                "explanation": "Primeiro o texto, depois a separação e o laço."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O programa deveria contar os espaços. Qual linha tem o erro?",
+                "lines": [
+                    "let n = 0;",
+                    "for (const l of 'a b c') {",
+                    "  if (l === '') n++;",
+                    "}",
+                    "console.log(n);"
+                ],
+                "bug": 3,
+                "fix": "  if (l === ' ') n++;",
+                "explanation": "'' é texto vazio; o espaço é ' '."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let t = 'teclado';\nconsole.log(t.slice(0, 1).toUpperCase() + t.slice(1));",
+                "options": ["Teclado", "TECLADO", "teclado", "Teclad"],
+                "explanation": "Só a primeira letra é convertida."
+            },
+            {
+                "kind": "match",
+                "prompt": "Para let x = 'Sol', ligue o trecho ao resultado.",
+                "pairs": [
+                    {
+                        "left": "x.toLowerCase()",
+                        "right": "sol"
+                    },
+                    {
+                        "left": "x.toUpperCase()",
+                        "right": "SOL"
+                    },
+                    {
+                        "left": "x[x.length - 1]",
+                        "right": "l"
+                    },
+                    {
+                        "left": "x.length",
+                        "right": "3"
+                    }
+                ],
+                "explanation": "Nenhum deles altera x."
+            }
+        ]
+    }
+]

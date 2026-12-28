@@ -1,0 +1,293 @@
+[
+    {
+        "id": "sincronizacao-1",
+        "intro": "Um mutex garante que apenas uma goroutine por vez acesse uma região do código.",
+        "theory": [
+            {
+                "title": "Lock e Unlock",
+                "text": "Quem chama Lock enquanto outra goroutine o detém fica esperando.",
+                "code": "var mu sync.Mutex\nvar total int\n\nmu.Lock()\ntotal++\nmu.Unlock()"
+            },
+            {
+                "title": "defer",
+                "text": "Usar defer mu.Unlock() evita esquecer o desbloqueio em retornos antecipados."
+            },
+            {
+                "title": "Junto dos dados",
+                "text": "É comum guardar o mutex na struct que ele protege e usar receptor ponteiro.",
+                "code": "type Cont struct {\n    mu sync.Mutex\n    n  int\n}\n\nfunc (c *Cont) Inc() {\n    c.mu.Lock()\n    defer c.mu.Unlock()\n    c.n++\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Para que serve um Mutex?",
+                "options": [
+                    "Para dar acesso exclusivo a um trecho",
+                    "Para criar goroutines",
+                    "Para enviar valores",
+                    "Para medir tempo"
+                ],
+                "explanation": "É a exclusão mútua."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o método seguro:",
+                "template": "c.mu.___()\ndefer c.mu.___()\nc.n++",
+                "blanks": ["Lock", "Unlock"],
+                "extra": ["Wait", "Done"],
+                "explanation": "Bloqueia e agenda o desbloqueio."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Há um deadlock. Ache o erro.",
+                "lines": ["mu.Lock()", "saldo += v", "mu.Lock()"],
+                "bug": 3,
+                "fix": "mu.Unlock()",
+                "explanation": "O Mutex do Go não é reentrante: travar de novo bloqueia."
+            },
+            {
+                "kind": "bug",
+                "prompt": "O mutex não protege nada porque é copiado a cada chamada. Ache o erro.",
+                "lines": [
+                    "type C struct { mu sync.Mutex; n int }",
+                    "func (c C) Inc() {",
+                    "    c.mu.Lock()",
+                    "    defer c.mu.Unlock()",
+                    "    c.n++",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "func (c *C) Inc() {",
+                "explanation": "Use receptor ponteiro em tipos com Mutex."
+            }
+        ]
+    },
+    {
+        "id": "sincronizacao-2",
+        "intro": "RWMutex separa leitores de escritores, e Once executa algo uma única vez.",
+        "theory": [
+            {
+                "title": "RWMutex",
+                "text": "Vários RLock podem ocorrer juntos. Lock é exclusivo.",
+                "code": "var mu sync.RWMutex\n\nmu.RLock()\nv := cache[\"a\"]\nmu.RUnlock()"
+            },
+            {
+                "title": "Maps",
+                "text": "Maps comuns não são seguros para escrita concorrente. Proteja com um mutex."
+            },
+            {
+                "title": "Once",
+                "text": "once.Do roda a função apenas na primeira chamada.",
+                "code": "var once sync.Once\nfor range 3 {\n    once.Do(func() { fmt.Println(\"iniciou\") })\n}",
+                "output": "iniciou"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "var once sync.Once\nonce.Do(func() { fmt.Println(\"x\") })\nonce.Do(func() { fmt.Println(\"y\") })",
+                "options": ["x", "x\nx", "x\ny", "y"],
+                "explanation": "A segunda chamada de Do no mesmo Once é ignorada."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o método ao uso.",
+                "pairs": [
+                    {
+                        "left": "RLock",
+                        "right": "Início de leitura"
+                    },
+                    {
+                        "left": "RUnlock",
+                        "right": "Fim de leitura"
+                    },
+                    {
+                        "left": "Lock",
+                        "right": "Início de escrita"
+                    },
+                    {
+                        "left": "Unlock",
+                        "right": "Fim de escrita"
+                    }
+                ],
+                "explanation": "Leituras podem ser simultâneas."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a leitura protegida:",
+                "template": "c.mu.___()\ndefer c.mu.___()\nreturn c.dados[k]",
+                "blanks": ["RLock", "RUnlock"],
+                "extra": ["Lock", "Done"],
+                "explanation": "Para só ler, use o bloqueio de leitura."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Duas goroutines podem escrever ao mesmo tempo neste map. Ache o erro.",
+                "lines": [
+                    "func (c *Cache) Set(k, v string) {",
+                    "    c.mu.RLock(); defer c.mu.RUnlock()",
+                    "    c.dados[k] = v",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "    c.mu.Lock(); defer c.mu.Unlock()",
+                "explanation": "Escritas exigem o bloqueio exclusivo de um RWMutex."
+            }
+        ]
+    },
+    {
+        "id": "sincronizacao-3",
+        "intro": "Para contadores há o pacote atomic. Para grupos com erro há o errgroup.",
+        "theory": [
+            {
+                "title": "Tipos atômicos",
+                "text": "atomic.Int64 oferece Add e Load seguros sem mutex.",
+                "code": "var n atomic.Int64\nvar wg sync.WaitGroup\nfor range 100 {\n    wg.Go(func() { n.Add(1) })\n}\nwg.Wait()\nfmt.Println(n.Load())",
+                "output": "100"
+            },
+            {
+                "title": "Limites",
+                "text": "Atômicos protegem uma única operação. Para manter vários valores coerentes, use mutex."
+            },
+            {
+                "title": "errgroup",
+                "text": "O pacote golang.org/x/sync/errgroup espera goroutines e devolve o primeiro erro.",
+                "code": "var g errgroup.Group\ng.Go(func() error { return baixar() })\nif err := g.Wait(); err != nil {\n    log.Println(err)\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "code": "var n atomic.Int64\nvar wg sync.WaitGroup\nfor range 5 {\n    wg.Go(func() { n.Add(1) })\n}\nwg.Wait()\nfmt.Println(n.Load())",
+                "options": ["5", "0", "1", "Um valor imprevisível"],
+                "explanation": "Add atômico não perde incrementos."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o contador atômico:",
+                "template": "var hits atomic.___\nhits.___(1)",
+                "blanks": ["Int64", "Add"],
+                "extra": ["Mutex", "Lock"],
+                "explanation": "Int64 é o tipo e Add soma."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que g.Wait() devolve em um errgroup?",
+                "options": [
+                    "O primeiro erro retornado",
+                    "Todos os erros em um slice",
+                    "O último erro retornado",
+                    "A quantidade de goroutines"
+                ],
+                "explanation": "Ele espera todas e guarda o primeiro erro."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A leitura deve ser atômica e o tipo não pode ser impresso direto como número. Ache o erro.",
+                "lines": [
+                    "var n atomic.Int64",
+                    "n.Add(3)",
+                    "var total int64 = n"
+                ],
+                "bug": 3,
+                "fix": "var total int64 = n.Load()",
+                "explanation": "Load devolve o valor int64."
+            }
+        ]
+    },
+    {
+        "id": "sincronizacao-desafio",
+        "intro": "Escolha a ferramenta certa de sincronização.",
+        "theory": [
+            {
+                "title": "Canal ou mutex",
+                "text": "Canais são bons para passar a posse de dados e coordenar etapas. Mutex é simples para proteger um estado."
+            },
+            {
+                "title": "Deadlock",
+                "text": "Travar dois mutexes em ordens diferentes pode deixar duas goroutines esperando uma à outra. Mantenha a mesma ordem."
+            },
+            {
+                "title": "sync.Map",
+                "text": "Há um map concorrente para casos específicos, como chaves escritas uma vez e lidas muitas vezes. Na maioria, map com mutex basta."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a melhor escolha para um único contador?",
+                "options": [
+                    "atomic.Int64",
+                    "Um canal sem leitor",
+                    "sync.Once",
+                    "Uma variável global sem proteção"
+                ],
+                "explanation": "É simples e sem bloqueio."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Como evitar deadlock com dois mutexes?",
+                "options": [
+                    "Travar sempre na mesma ordem",
+                    "Nunca usar defer",
+                    "Copiar os mutexes",
+                    "Travar em ordem aleatória"
+                ],
+                "explanation": "Uma ordem única impede a espera circular."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue a necessidade à ferramenta.",
+                "pairs": [
+                    {
+                        "left": "Inicializar uma vez",
+                        "right": "sync.Once"
+                    },
+                    {
+                        "left": "Muitas leituras, poucas escritas",
+                        "right": "sync.RWMutex"
+                    },
+                    {
+                        "left": "Esperar goroutines",
+                        "right": "sync.WaitGroup"
+                    },
+                    {
+                        "left": "Esperar e coletar erro",
+                        "right": "errgroup.Group"
+                    }
+                ],
+                "explanation": "Cada tipo resolve um problema."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o depósito protegido.",
+                "items": [
+                    "func (c *Conta) Depositar(v int) {",
+                    "c.mu.Lock()",
+                    "defer c.mu.Unlock()",
+                    "c.saldo += v",
+                    "}"
+                ],
+                "explanation": "O bloqueio vem antes do acesso ao saldo."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Um dos retornos deixa o mutex travado. Ache a linha onde o desbloqueio deveria ser garantido.",
+                "lines": [
+                    "mu.Lock()",
+                    "if c.saldo < v {",
+                    "    return false",
+                    "}",
+                    "c.saldo -= v",
+                    "return true"
+                ],
+                "bug": 1,
+                "fix": "mu.Lock(); defer mu.Unlock()",
+                "explanation": "Com defer, o desbloqueio vale para todos os retornos."
+            }
+        ]
+    }
+]

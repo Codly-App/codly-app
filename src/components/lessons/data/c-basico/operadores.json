@@ -1,0 +1,285 @@
+[
+    {
+        "id": "operadores-1",
+        "intro": "C tem os operadores + - * / e %, que devolve o resto da divisão.",
+        "theory": [
+            {
+                "title": "Precedência",
+                "text": "Multiplicação, divisão e resto vêm antes de soma e subtração. Parênteses mudam a ordem.",
+                "code": "printf(\"%d %d\\n\", 2 + 3 * 4, (2 + 3) * 4);",
+                "output": "14 20"
+            },
+            {
+                "title": "Divisão inteira",
+                "text": "Entre dois inteiros, a parte decimal é descartada. Se um deles for decimal, o resultado é decimal.",
+                "code": "printf(\"%d %.1f\\n\", 7 / 2, 7 / 2.0);",
+                "output": "3 3.5"
+            },
+            {
+                "title": "Resto",
+                "text": "O operador % funciona com inteiros e serve, por exemplo, para saber se um número é par.",
+                "code": "printf(\"%d\\n\", 10 % 3);",
+                "output": "1"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é o resultado de 9 / 2 em C?",
+                "options": ["4", "4.5", "5", "1"],
+                "explanation": "Os dois são inteiros, então o resultado é truncado."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["2", "3", "12", "0"],
+                "code": "printf(\"%d\", 17 % 5);",
+                "explanation": "17 = 3 × 5 + 2."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para a média sair com casas decimais:",
+                "template": "int soma = 15;\ndouble media = soma / ___;",
+                "blanks": ["2.0"],
+                "extra": ["2", "0"],
+                "explanation": "Dividir por 2.0 faz a conta ser decimal."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada expressão ao resultado.",
+                "pairs": [
+                    {
+                        "left": "10 - 4 * 2",
+                        "right": "2"
+                    },
+                    {
+                        "left": "(10 - 4) * 2",
+                        "right": "12"
+                    },
+                    {
+                        "left": "10 / 3",
+                        "right": "3"
+                    },
+                    {
+                        "left": "10 % 5",
+                        "right": "0"
+                    }
+                ],
+                "explanation": "A precedência e o tipo dos números mudam o resultado."
+            }
+        ]
+    },
+    {
+        "id": "operadores-2",
+        "intro": "Comparações resultam em 1 (verdadeiro) ou 0 (falso).",
+        "theory": [
+            {
+                "title": "Comparações",
+                "text": "Use ==, !=, >, <, >= e <=. Atenção: um só = atribui, dois == comparam.",
+                "code": "printf(\"%d %d\\n\", 5 > 3, 5 == 3);",
+                "output": "1 0"
+            },
+            {
+                "title": "E e OU",
+                "text": "&& só é verdadeiro se os dois lados forem. || é verdadeiro se pelo menos um for.",
+                "code": "printf(\"%d %d\\n\", 1 && 0, 1 || 0);",
+                "output": "0 1"
+            },
+            {
+                "title": "Negação",
+                "text": "O operador ! inverte o valor: verdadeiro vira falso e vice-versa. Em C, qualquer valor diferente de zero é verdadeiro.",
+                "code": "printf(\"%d %d\\n\", !5, !0);",
+                "output": "0 1"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada operador ao significado.",
+                "pairs": [
+                    {
+                        "left": "==",
+                        "right": "É igual a"
+                    },
+                    {
+                        "left": "!=",
+                        "right": "É diferente de"
+                    },
+                    {
+                        "left": "&&",
+                        "right": "Os dois lados verdadeiros"
+                    },
+                    {
+                        "left": "||",
+                        "right": "Pelo menos um lado verdadeiro"
+                    }
+                ],
+                "explanation": "São os operadores usados nas condições."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["0", "1", "16", "18"],
+                "code": "int idade = 16;\nprintf(\"%d\", idade >= 18);",
+                "explanation": "A comparação é falsa, então vale 0."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete: verdadeiro se n estiver entre 1 e 10.",
+                "template": "n >= 1 ___ n ___ 10",
+                "blanks": ["&&", "<="],
+                "extra": ["||", ">"],
+                "explanation": "As duas condições precisam valer ao mesmo tempo."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro. A intenção é comparar.",
+                "lines": [
+                    "int senha = 123;",
+                    "int ok = (senha = 999);",
+                    "printf(\"%d\\n\", ok);"
+                ],
+                "bug": 2,
+                "fix": "int ok = (senha == 999);",
+                "explanation": "Um só = atribui o valor. Para comparar use ==."
+            }
+        ]
+    },
+    {
+        "id": "operadores-3",
+        "intro": "Existem atalhos para mudar o valor de uma variável.",
+        "theory": [
+            {
+                "title": "Atribuição composta",
+                "text": "x += 3 é o mesmo que x = x + 3. Também há -=, *=, /= e %=.",
+                "code": "int x = 10;\nx += 5;\nx *= 2;\nprintf(\"%d\\n\", x);",
+                "output": "30"
+            },
+            {
+                "title": "Incremento",
+                "text": "x++ soma 1 e x-- subtrai 1.",
+                "code": "int n = 4;\nn++;\nprintf(\"%d\\n\", n);",
+                "output": "5"
+            },
+            {
+                "title": "Antes ou depois",
+                "text": "Em uma atribuição, a = n++ copia o valor antigo e depois soma. Já a = ++n soma primeiro.",
+                "code": "int n = 5;\nint a = n++;\nprintf(\"%d %d\\n\", a, n);",
+                "output": "5 6"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["10", "2", "13", "16"],
+                "code": "int x = 8;\nx -= 3;\nx *= 2;\nprintf(\"%d\", x);",
+                "explanation": "8 - 3 = 5 e 5 × 2 = 10."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["4 4", "3 4", "4 3", "3 3"],
+                "code": "int n = 3;\nint a = ++n;\nprintf(\"%d %d\", a, n);",
+                "explanation": "++n soma antes de entregar o valor."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para somar 10 aos pontos e perder uma vida:",
+                "template": "pontos ___ 10;\nvidas___;",
+                "blanks": ["+=", "--"],
+                "extra": ["=+", "++"],
+                "explanation": "+= acumula e -- diminui 1."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada atalho à forma longa.",
+                "pairs": [
+                    {
+                        "left": "a += 2",
+                        "right": "a = a + 2"
+                    },
+                    {
+                        "left": "a -= 2",
+                        "right": "a = a - 2"
+                    },
+                    {
+                        "left": "a *= 2",
+                        "right": "a = a * 2"
+                    },
+                    {
+                        "left": "a %= 2",
+                        "right": "a = a % 2"
+                    }
+                ],
+                "explanation": "Os atalhos deixam o código mais curto."
+            }
+        ]
+    },
+    {
+        "id": "operadores-desafio",
+        "intro": "Desafio: contas, comparações e atalhos.",
+        "theory": [
+            {
+                "title": "Revisão: contas",
+                "text": "Divisão entre inteiros trunca e % dá o resto."
+            },
+            {
+                "title": "Revisão: condições",
+                "text": "==, !=, &&, || e ! montam as condições."
+            },
+            {
+                "title": "Revisão: atalhos",
+                "text": "+=, -=, ++ e -- atualizam variáveis."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["2 5", "2 25", "2.08 5", "5 2"],
+                "code": "int s = 125;\nprintf(\"%d %d\", s / 60, s % 60);",
+                "explanation": "125 segundos são 2 minutos e 5 segundos."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete: verdadeiro se n for par.",
+                "template": "int par = n ___ 2 ___ 0;",
+                "blanks": ["%", "=="],
+                "extra": ["/", "="],
+                "explanation": "Um número é par quando o resto da divisão por 2 é zero."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["1", "0", "5", "-1"],
+                "code": "int a = 5, b = 0;\nprintf(\"%d\", a > 0 && !b);",
+                "explanation": "a > 0 é verdadeiro e !0 também."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro. A média de 7 e 8 deve ser 7.50.",
+                "lines": [
+                    "int a = 7;",
+                    "int b = 8;",
+                    "double m = (a + b) / 2;",
+                    "printf(\"%.2f\\n\", m);"
+                ],
+                "bug": 3,
+                "fix": "double m = (a + b) / 2.0;",
+                "explanation": "A divisão inteira daria 7.00."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para x terminar valendo 20 e ser mostrado.",
+                "items": [
+                    "int x = 4;",
+                    "x += 6;",
+                    "x *= 2;",
+                    "printf(\"%d\\n\", x);"
+                ],
+                "explanation": "4 + 6 = 10 e 10 × 2 = 20."
+            }
+        ]
+    }
+]

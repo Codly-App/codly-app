@@ -1,0 +1,268 @@
+[
+    {
+        "id": "repeticoes-1",
+        "intro": "O for repete um bloco um número definido de vezes.",
+        "theory": [
+            {
+                "title": "As três partes",
+                "text": "for (início; condição; passo): o início roda uma vez, a condição é testada antes de cada volta e o passo roda no fim dela.",
+                "code": "for (let i = 1; i <= 3; i++) {\n    console.log(i);\n}",
+                "output": "1\n2\n3"
+            },
+            {
+                "title": "i++ e outros passos",
+                "text": "i++ soma 1 ao contador. i-- subtrai 1 e i += 2 anda de dois em dois.",
+                "code": "for (let i = 6; i > 0; i -= 2) {\n    console.log(i);\n}",
+                "output": "6\n4\n2"
+            },
+            {
+                "title": "Acumulando",
+                "text": "Uma variável criada antes do laço guarda o resultado das voltas.",
+                "code": "let soma = 0;\nfor (let i = 1; i <= 4; i++) {\n    soma += i;\n}\nconsole.log(soma);",
+                "output": "10"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Quantas vezes o bloco roda?",
+                "code": "for (let i = 0; i < 5; i++) {\n    console.log(i);\n}",
+                "options": ["5", "4", "6", "0"],
+                "explanation": "i vale 0, 1, 2, 3 e 4."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para contar de 1 até 10:",
+                "template": "for (let i = 1; i ___ 10; i___) {\n    console.log(i);\n}",
+                "blanks": ["<=", "++"],
+                "extra": [">=", "--"],
+                "explanation": "<= inclui o 10 e ++ soma 1 a cada volta."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "for (const i = 0; i < 3; i++) {",
+                    "    console.log(i);",
+                    "}"
+                ],
+                "bug": 1,
+                "fix": "for (let i = 0; i < 3; i++) {",
+                "explanation": "O contador muda a cada volta, então não pode ser const."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para somar 1, 2 e 3 e mostrar o total.",
+                "items": [
+                    "let total = 0;",
+                    "for (let i = 1; i <= 3; i++) {",
+                    "    total += i;",
+                    "}",
+                    "console.log(total);"
+                ],
+                "explanation": "O acumulador vem antes do laço e a saída depois dele."
+            }
+        ]
+    },
+    {
+        "id": "repeticoes-2",
+        "intro": "O while repete enquanto uma condição continuar verdadeira.",
+        "theory": [
+            {
+                "title": "while",
+                "text": "A condição é testada antes de cada volta. Algo dentro do bloco precisa mudar para o laço terminar.",
+                "code": "let vidas = 3;\nwhile (vidas > 0) {\n    console.log(vidas);\n    vidas--;\n}",
+                "output": "3\n2\n1"
+            },
+            {
+                "title": "Laço infinito",
+                "text": "Se a condição nunca ficar falsa, o programa não para. Sempre confira se a variável da condição é alterada."
+            },
+            {
+                "title": "do...while",
+                "text": "O do...while executa o bloco primeiro e testa depois, então roda pelo menos uma vez.",
+                "code": "let n = 10;\ndo {\n    console.log(\"Rodou\");\n    n++;\n} while (n < 5);",
+                "output": "Rodou"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let x = 0;\nwhile (x < 3) {\n    console.log(x);\n    x++;\n}",
+                "options": ["0\n1\n2", "1\n2\n3", "0\n1\n2\n3", "3"],
+                "explanation": "O laço para quando x chega a 3."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Por que este laço nunca termina?",
+                "code": "let n = 1;\nwhile (n < 5) {\n    console.log(\"oi\");\n}",
+                "options": [
+                    "n nunca muda dentro do bloco",
+                    "while não aceita o sinal <",
+                    "Falta um ponto e vírgula",
+                    "n deveria ser uma string"
+                ],
+                "explanation": "Sem alterar n, a condição continua verdadeira."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a contagem regressiva:",
+                "template": "let t = 3;\n___ (t > 0) {\n    console.log(t);\n    t___;\n}",
+                "blanks": ["while", "--"],
+                "extra": ["if", "++"],
+                "explanation": "while repete e -- diminui o contador até a condição falhar."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada laço à sua característica.",
+                "pairs": [
+                    {
+                        "left": "for",
+                        "right": "Início, condição e passo juntos"
+                    },
+                    {
+                        "left": "while",
+                        "right": "Testa antes de cada volta"
+                    },
+                    {
+                        "left": "do...while",
+                        "right": "Roda pelo menos uma vez"
+                    }
+                ],
+                "explanation": "Escolha o laço que deixa a intenção mais clara."
+            }
+        ]
+    },
+    {
+        "id": "repeticoes-3",
+        "intro": "break interrompe o laço e continue pula para a próxima volta.",
+        "theory": [
+            {
+                "title": "break",
+                "text": "Quando o break é executado, o laço termina na hora.",
+                "code": "for (let i = 1; i <= 10; i++) {\n    if (i === 3) {\n        break;\n    }\n    console.log(i);\n}",
+                "output": "1\n2"
+            },
+            {
+                "title": "continue",
+                "text": "O continue ignora o resto da volta atual e segue para a próxima.",
+                "code": "for (let i = 1; i <= 4; i++) {\n    if (i === 2) {\n        continue;\n    }\n    console.log(i);\n}",
+                "output": "1\n3\n4"
+            },
+            {
+                "title": "Quando usar",
+                "text": "break é útil quando você já achou o que procurava. continue é útil para ignorar valores que não interessam.",
+                "code": "for (let n = 1; n <= 6; n++) {\n    if (n % 2 !== 0) continue;\n    console.log(n);\n}",
+                "output": "2\n4\n6"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "for (let i = 0; i < 5; i++) {\n    if (i === 2) break;\n    console.log(i);\n}",
+                "options": ["0\n1", "0\n1\n2", "2", "0\n1\n3\n4"],
+                "explanation": "Quando i vale 2, o break encerra o laço antes de mostrar."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete: pule o número 13 e pare no 15.",
+                "template": "for (let i = 10; i < 20; i++) {\n    if (i === 13) ___;\n    if (i === 15) ___;\n    console.log(i);\n}",
+                "blanks": ["continue", "break"],
+                "extra": ["return", "else"],
+                "explanation": "continue pula a volta e break encerra o laço."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quais números aparecem?",
+                "code": "for (let i = 1; i <= 4; i++) {\n    if (i === 3) continue;\n    console.log(i);\n}",
+                "options": ["1, 2 e 4", "1, 2, 3 e 4", "Somente 3", "1 e 2"],
+                "explanation": "Só a volta do 3 é pulada."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A ideia é mostrar 1, 2 e 3 e então parar. Encontre a linha com erro.",
+                "lines": [
+                    "for (let i = 1; i <= 5; i++) {",
+                    "    if (i < 3) break;",
+                    "    console.log(i);",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "    if (i > 3) break;",
+                "explanation": "Para encerrar o laço, use break."
+            }
+        ]
+    },
+    {
+        "id": "repeticoes-desafio",
+        "intro": "Desafio: repetições com controle.",
+        "theory": [
+            {
+                "title": "Revisão: for",
+                "text": "Bom quando você sabe quantas voltas quer."
+            },
+            {
+                "title": "Revisão: while",
+                "text": "Bom quando a repetição depende de uma condição."
+            },
+            {
+                "title": "Revisão: controle",
+                "text": "break encerra o laço e continue pula a volta.",
+                "code": "let i = 0;\nwhile (i < 10) {\n    i++;\n    if (i === 3) break;\n}\nconsole.log(i);",
+                "output": "3"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual valor aparece?",
+                "code": "let s = 0;\nfor (let i = 3; i <= 5; i++) {\n    s += i;\n}\nconsole.log(s);",
+                "options": ["12", "6", "9", "15"],
+                "explanation": "Somam-se 3, 4 e 5."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a tabuada do 7:",
+                "template": "for (let i = 1; i <= 10; i___) {\n    console.log(`7 x ${i} = ${7 ___ i}`);\n}",
+                "blanks": ["++", "*"],
+                "extra": ["--", "+"],
+                "explanation": "O contador sobe de 1 em 1 e * faz a multiplicação."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para dobrar o valor até passar de 10 e mostrar o resultado.",
+                "items": [
+                    "let valor = 1;",
+                    "while (valor <= 10) {",
+                    "    valor *= 2;",
+                    "}",
+                    "console.log(valor);"
+                ],
+                "explanation": "O valor passa por 2, 4, 8 e 16."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro: o laço não deveria ser infinito.",
+                "lines": [
+                    "let k = 5;",
+                    "while (k > 0) {",
+                    "    console.log(k);",
+                    "    k++;",
+                    "}"
+                ],
+                "bug": 4,
+                "fix": "    k--;",
+                "explanation": "Para chegar a zero, o contador precisa diminuir."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quantas linhas são mostradas?",
+                "code": "for (let i = 1; i <= 6; i++) {\n    if (i % 2 === 1) continue;\n    console.log(i);\n}",
+                "options": ["3", "6", "4", "2"],
+                "explanation": "Só os múltiplos de 2 chegam ao console.log: 2, 4 e 6."
+            }
+        ]
+    }
+]

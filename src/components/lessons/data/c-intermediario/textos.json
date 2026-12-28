@@ -1,0 +1,284 @@
+[
+    {
+        "id": "textos-1",
+        "intro": "Uma string é um vetor de char terminado pelo caractere nulo \\0.",
+        "theory": [
+            {
+                "title": "O terminador",
+                "text": "O texto \"Oi\" ocupa três posições: O, i e \\0.",
+                "code": "char s[] = \"Oi\";\nprintf(\"%zu\\n\", sizeof s);",
+                "output": "3"
+            },
+            {
+                "title": "Mostrar",
+                "text": "Use %s para mostrar a string inteira.",
+                "code": "char nome[] = \"Ana\";\nprintf(\"%s %c\\n\", nome, nome[0]);",
+                "output": "Ana A"
+            },
+            {
+                "title": "Alterar",
+                "text": "Um vetor de char pode ser alterado. Já um texto apontado por char * literal não deve ser modificado.",
+                "code": "char s[] = \"gato\";\ns[0] = 'r';\nprintf(\"%s\\n\", s);",
+                "output": "rato"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Quantos bytes ocupa char s[] = \"Codly\";?",
+                "options": ["6", "5", "4", "8"],
+                "explanation": "São 5 letras mais o \\0."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["ca", "casa", "cas", "sa"],
+                "code": "char s[] = \"casa\";\ns[2] = '\\0';\nprintf(\"%s\", s);",
+                "explanation": "O \\0 encerra a string antes."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para mostrar a string:",
+                "template": "char cidade[] = \"Recife\";\nprintf(\"___\\n\", cidade);",
+                "blanks": ["%s"],
+                "extra": ["%c", "%d"],
+                "explanation": "%s mostra até o \\0."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "char cor[5] = \"azul\";",
+                    "char letra = \"a\";",
+                    "printf(\"%s %c\\n\", cor, letra);"
+                ],
+                "bug": 2,
+                "fix": "char letra = 'a';",
+                "explanation": "Um único char usa aspas simples."
+            }
+        ]
+    },
+    {
+        "id": "textos-2",
+        "intro": "A biblioteca string.h traz funções prontas para textos.",
+        "theory": [
+            {
+                "title": "strlen",
+                "text": "Conta os caracteres sem incluir o \\0.",
+                "code": "printf(\"%zu\\n\", strlen(\"casa\"));",
+                "output": "4"
+            },
+            {
+                "title": "strcpy e strcat",
+                "text": "strcpy copia e strcat junta. O destino precisa ter espaço suficiente, contando o \\0.",
+                "code": "char s[20];\nstrcpy(s, \"bom \");\nstrcat(s, \"dia\");\nprintf(\"%s\\n\", s);",
+                "output": "bom dia"
+            },
+            {
+                "title": "strcmp",
+                "text": "Devolve 0 quando as strings são iguais. Não use == para comparar textos, pois compara endereços.",
+                "code": "printf(\"%d\\n\", strcmp(\"oi\", \"oi\") == 0);",
+                "output": "1"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada função ao que faz.",
+                "pairs": [
+                    {
+                        "left": "strlen",
+                        "right": "Mede o tamanho"
+                    },
+                    {
+                        "left": "strcpy",
+                        "right": "Copia um texto"
+                    },
+                    {
+                        "left": "strcat",
+                        "right": "Junta um texto ao final"
+                    },
+                    {
+                        "left": "strcmp",
+                        "right": "Compara dois textos"
+                    }
+                ],
+                "explanation": "São as funções mais usadas de string.h."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que strlen(\"C é\") não conta?",
+                "options": [
+                    "O caractere nulo do final",
+                    "O espaço",
+                    "A letra C",
+                    "Nenhum caractere, pois conta o \\0 também"
+                ],
+                "explanation": "strlen para no \\0 sem contá-lo. Letras acentuadas podem ocupar mais de um byte."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para verificar se a senha está certa:",
+                "template": "if (___(senha, \"abc123\") == ___) {\n    printf(\"entrou\");\n}",
+                "blanks": ["strcmp", "0"],
+                "extra": ["strlen", "1"],
+                "explanation": "strcmp devolve 0 para textos iguais."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "char destino[4];",
+                    "const char *origem = \"Brasil\";",
+                    "snprintf(destino, 10, \"%s\", origem);"
+                ],
+                "bug": 3,
+                "fix": "snprintf(destino, sizeof destino, \"%s\", origem);",
+                "explanation": "O limite deve ser o tamanho real do destino."
+            }
+        ]
+    },
+    {
+        "id": "textos-3",
+        "intro": "Para ler uma linha inteira com segurança, use fgets.",
+        "theory": [
+            {
+                "title": "fgets",
+                "text": "Recebe o vetor, o tamanho e a origem. Lê no máximo tamanho menos 1 caracteres.",
+                "code": "char nome[50];\nfgets(nome, sizeof nome, stdin);"
+            },
+            {
+                "title": "A quebra de linha",
+                "text": "O \\n digitado fica na string quando há espaço. strcspn ajuda a removê-lo.",
+                "code": "nome[strcspn(nome, \"\\n\")] = '\\0';"
+            },
+            {
+                "title": "Percorrer",
+                "text": "Um laço até o \\0 visita cada caractere.",
+                "code": "char s[] = \"abc\";\nfor (int i = 0; s[i] != '\\0'; i++) printf(\"%c.\", s[i]);",
+                "output": "a.b.c."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Por que fgets é mais seguro que ler sem limite?",
+                "options": [
+                    "Ele respeita o tamanho do vetor",
+                    "Ele converte o texto em número",
+                    "Ele apaga o vetor antes e não precisa de tamanho",
+                    "Ele aceita textos infinitos"
+                ],
+                "explanation": "Informar o tamanho evita escrever fora do vetor."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a leitura de uma linha:",
+                "template": "char linha[80];\n___(linha, ___ linha, stdin);",
+                "blanks": ["fgets", "sizeof"],
+                "extra": ["scanf", "strlen"],
+                "explanation": "fgets recebe o tamanho total do vetor."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para ler um nome e cumprimentar.",
+                "items": [
+                    "char nome[40];",
+                    "fgets(nome, sizeof nome, stdin);",
+                    "nome[strcspn(nome, \"\\n\")] = '\\0';",
+                    "printf(\"Oi, %s!\\n\", nome);"
+                ],
+                "explanation": "Cria o vetor, lê, limpa a quebra de linha e mostra."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro. O laço deve parar no fim do texto.",
+                "lines": [
+                    "char s[] = \"oi\";",
+                    "int n = 0;",
+                    "while (s[n] != '0') n++;"
+                ],
+                "bug": 3,
+                "fix": "while (s[n] != '\\0') n++;",
+                "explanation": "'0' é o dígito zero, e o terminador é '\\0'."
+            }
+        ]
+    },
+    {
+        "id": "textos-desafio",
+        "intro": "Desafio: terminador, funções e leitura segura.",
+        "theory": [
+            {
+                "title": "Revisão: terminador",
+                "text": "Toda string termina em \\0."
+            },
+            {
+                "title": "Revisão: string.h",
+                "text": "strlen, strcpy, strcat e strcmp."
+            },
+            {
+                "title": "Revisão: leitura",
+                "text": "fgets lê uma linha respeitando o tamanho."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["4", "2", "5", "10"],
+                "code": "char a[10] = \"ab\";\nstrcat(a, \"cd\");\nprintf(\"%zu\", strlen(a));",
+                "explanation": "a passa a ser abcd, com 4 caracteres."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["3", "2", "6", "1"],
+                "code": "char s[] = \"banana\";\nint c = 0;\nfor (int i = 0; s[i]; i++)\n    if (s[i] == 'a') c++;\nprintf(\"%d\", c);",
+                "explanation": "Há três letras a em banana."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a cópia manual:",
+                "template": "int i = 0;\nwhile (origem[i] != '___') {\n    destino[i] = origem[i];\n    i++;\n}\ndestino[___] = '\\0';",
+                "blanks": ["\\0", "i"],
+                "extra": ["\\n", "0"],
+                "explanation": "Copia até o terminador e depois encerra o destino."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada declaração ou expressão ao resultado.",
+                "pairs": [
+                    {
+                        "left": "sizeof \"abc\"",
+                        "right": "4"
+                    },
+                    {
+                        "left": "strlen(\"abc\")",
+                        "right": "3"
+                    },
+                    {
+                        "left": "strcmp(\"a\", \"a\")",
+                        "right": "0"
+                    },
+                    {
+                        "left": "\"xyz\"[0]",
+                        "right": "A letra x"
+                    }
+                ],
+                "explanation": "sizeof conta o \\0 e strlen não."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro. O texto precisa de espaço para o \\0.",
+                "lines": [
+                    "char pais[6];",
+                    "strcpy(pais, \"Brasil\");",
+                    "printf(\"%s\\n\", pais);"
+                ],
+                "bug": 1,
+                "fix": "char pais[7];",
+                "explanation": "Brasil tem 6 letras e precisa de 7 posições."
+            }
+        ]
+    }
+]

@@ -1,0 +1,300 @@
+[
+    {
+        "id": "primeiros-1",
+        "intro": "Todo programa em C começa pela função main. É dali que o computador parte.",
+        "theory": [
+            {
+                "title": "O que é C",
+                "text": "C é uma linguagem compilada: um programa chamado compilador transforma o seu texto em um arquivo que o computador executa."
+            },
+            {
+                "title": "A função main",
+                "text": "A execução começa em main. As chaves { } marcam o começo e o fim do que ela faz, e return 0 avisa que deu tudo certo.",
+                "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Oi!\\n\");\n    return 0;\n}",
+                "output": "Oi!"
+            },
+            {
+                "title": "Ponto e vírgula",
+                "text": "Cada instrução termina com ponto e vírgula. A linha #include <stdio.h> traz as funções de entrada e saída, como printf."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Por onde um programa em C começa a ser executado?",
+                "options": [
+                    "Pela função main",
+                    "Pela primeira linha do arquivo",
+                    "Pela função printf",
+                    "Pela linha #include"
+                ],
+                "explanation": "A função main é o ponto de entrada do programa."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o programa:",
+                "template": "#include <___>\n\nint ___(void) {\n    return 0;\n}",
+                "blanks": ["stdio.h", "main"],
+                "extra": ["printf", "start.h"],
+                "explanation": "stdio.h traz a entrada e saída, e main é o ponto de partida."
+            },
+            {
+                "kind": "order",
+                "prompt": "Coloque o programa na ordem certa.",
+                "items": [
+                    "#include <stdio.h>",
+                    "int main(void) {",
+                    "    printf(\"C!\\n\");",
+                    "    return 0;",
+                    "}"
+                ],
+                "explanation": "Primeiro a inclusão, depois main com seu conteúdo entre chaves."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "#include <stdio.h>",
+                    "int main(void) {",
+                    "    printf(\"Olá\")",
+                    "    return 0;",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "    printf(\"Olá\");",
+                "explanation": "Faltava o ponto e vírgula no fim da instrução."
+            }
+        ]
+    },
+    {
+        "id": "primeiros-2",
+        "intro": "A função printf mostra texto na tela. O texto fica entre aspas duplas.",
+        "theory": [
+            {
+                "title": "printf",
+                "text": "O que está entre aspas é mostrado na tela. O printf não pula de linha sozinho.",
+                "code": "printf(\"Bom \");\nprintf(\"dia\");",
+                "output": "Bom dia"
+            },
+            {
+                "title": "Pular linha",
+                "text": "A sequência \\n dentro do texto representa uma quebra de linha.",
+                "code": "printf(\"um\\ndois\\n\");",
+                "output": "um\ndois"
+            },
+            {
+                "title": "Caracteres especiais",
+                "text": "\\t insere uma tabulação, \\\" mostra uma aspa dupla e \\\\ mostra uma barra invertida.",
+                "code": "printf(\"Ele disse \\\"oi\\\"\\n\");",
+                "output": "Ele disse \"oi\""
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["Codly", "Co dly", "Co\ndly", "dlyCo"],
+                "code": "printf(\"Co\");\nprintf(\"dly\");",
+                "explanation": "Sem \\n nem espaço, os textos ficam grudados."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para mostrar o texto e pular de linha:",
+                "template": "___(\"Pronto___\");",
+                "blanks": ["printf", "\\n"],
+                "extra": ["print", "/n"],
+                "explanation": "A função é printf e a quebra de linha é \\n, com barra invertida."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada sequência ao que ela produz.",
+                "pairs": [
+                    {
+                        "left": "\\n",
+                        "right": "Quebra de linha"
+                    },
+                    {
+                        "left": "\\t",
+                        "right": "Tabulação"
+                    },
+                    {
+                        "left": "\\\"",
+                        "right": "Aspa dupla"
+                    },
+                    {
+                        "left": "\\\\",
+                        "right": "Barra invertida"
+                    }
+                ],
+                "explanation": "As sequências de escape começam com barra invertida."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quantas linhas aparecem na tela?",
+                "options": ["3", "1", "2", "4"],
+                "code": "printf(\"a\\nb\\nc\\n\");",
+                "explanation": "Cada \\n encerra uma linha: a, b e c."
+            }
+        ]
+    },
+    {
+        "id": "primeiros-3",
+        "intro": "Comentários são anotações para quem lê o código. O compilador os ignora.",
+        "theory": [
+            {
+                "title": "Comentário de linha",
+                "text": "Tudo o que vem depois de // até o fim da linha é ignorado.",
+                "code": "// mostra uma saudação\nprintf(\"Oi\\n\");",
+                "output": "Oi"
+            },
+            {
+                "title": "Comentário de bloco",
+                "text": "Entre /* e */ o comentário pode ocupar várias linhas.",
+                "code": "/* Autor: você\n   Versão: 1 */"
+            },
+            {
+                "title": "Organização",
+                "text": "Indente o que está dentro das chaves. O computador não exige, mas facilita muito a leitura."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["AC", "ABC", "A C", "B"],
+                "code": "printf(\"A\");\n// printf(\"B\");\nprintf(\"C\");",
+                "explanation": "A linha do meio está comentada, então não é executada."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada símbolo ao seu papel.",
+                "pairs": [
+                    {
+                        "left": "//",
+                        "right": "Comentário até o fim da linha"
+                    },
+                    {
+                        "left": "/*",
+                        "right": "Abre um comentário de bloco"
+                    },
+                    {
+                        "left": "*/",
+                        "right": "Fecha um comentário de bloco"
+                    },
+                    {
+                        "left": ";",
+                        "right": "Termina uma instrução"
+                    }
+                ],
+                "explanation": "Comentários não mudam o resultado do programa."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o comentário de bloco:",
+                "template": "___ soma os valores ___",
+                "blanks": ["/*", "*/"],
+                "extra": ["//", "<!--"],
+                "explanation": "Comentários de bloco começam com /* e terminam com */."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "int main(void) {",
+                    "    /* primeiro aviso */",
+                    "    printf(\"Aviso\\n\");",
+                    "    fim do programa",
+                    "    return 0;",
+                    "}"
+                ],
+                "bug": 4,
+                "fix": "    // fim do programa",
+                "explanation": "Uma anotação solta precisa ser marcada como comentário."
+            }
+        ]
+    },
+    {
+        "id": "primeiros-desafio",
+        "intro": "Desafio: junte main, printf e comentários.",
+        "theory": [
+            {
+                "title": "Revisão: estrutura",
+                "text": "O programa começa com as inclusões e tem a função main com as instruções entre chaves."
+            },
+            {
+                "title": "Revisão: saída",
+                "text": "printf mostra o texto entre aspas e \\n pula de linha."
+            },
+            {
+                "title": "Revisão: comentários",
+                "text": "Use // para uma linha e /* */ para blocos."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["1\n23", "1\n2\n3", "123", "12\n3"],
+                "code": "printf(\"1\\n2\");\nprintf(\"3\\n\");",
+                "explanation": "Só há quebra de linha depois do 1 e depois do 3."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o programa:",
+                "template": "#___ <stdio.h>\nint main(void) {\n    printf(\"Fim\\n\");\n    ___ 0;\n}",
+                "blanks": ["include", "return"],
+                "extra": ["import", "exit"],
+                "explanation": "#include traz a biblioteca e return 0 encerra main com sucesso."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para a tela mostrar A, B e C, um por linha.",
+                "items": [
+                    "int main(void) {",
+                    "    printf(\"A\\n\");",
+                    "    printf(\"B\\n\");",
+                    "    printf(\"C\\n\");",
+                    "}"
+                ],
+                "explanation": "As instruções são executadas de cima para baixo."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "#include <stdio.h>",
+                    "int main(void) {",
+                    "    printf('Olá\\n');",
+                    "    return 0;",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "    printf(\"Olá\\n\");",
+                "explanation": "Textos usam aspas duplas. Aspas simples são para um único caractere."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada parte ao que ela faz.",
+                "pairs": [
+                    {
+                        "left": "#include <stdio.h>",
+                        "right": "Traz as funções de entrada e saída"
+                    },
+                    {
+                        "left": "int main(void)",
+                        "right": "Ponto de partida do programa"
+                    },
+                    {
+                        "left": "printf",
+                        "right": "Mostra texto na tela"
+                    },
+                    {
+                        "left": "return 0;",
+                        "right": "Encerra indicando sucesso"
+                    }
+                ],
+                "explanation": "Essas são as peças de um programa simples."
+            }
+        ]
+    }
+]

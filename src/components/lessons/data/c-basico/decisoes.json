@@ -1,0 +1,275 @@
+[
+    {
+        "id": "decisoes-1",
+        "intro": "O if executa um bloco só quando a condição é verdadeira.",
+        "theory": [
+            {
+                "title": "if",
+                "text": "A condição fica entre parênteses e o bloco entre chaves.",
+                "code": "int nota = 8;\nif (nota >= 7) {\n    printf(\"Aprovado\\n\");\n}",
+                "output": "Aprovado"
+            },
+            {
+                "title": "else",
+                "text": "O else executa quando a condição é falsa.",
+                "code": "int n = 3;\nif (n % 2 == 0) {\n    printf(\"par\\n\");\n} else {\n    printf(\"ímpar\\n\");\n}",
+                "output": "ímpar"
+            },
+            {
+                "title": "Sempre use chaves",
+                "text": "Sem chaves, só a primeira instrução pertence ao if. As chaves evitam enganos."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["frio", "quente", "quentefrio", "Nada"],
+                "code": "int t = 15;\nif (t > 20) {\n    printf(\"quente\");\n} else {\n    printf(\"frio\");\n}",
+                "explanation": "15 > 20 é falso, então vale o else."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "___ (saldo >= 0) {\n    printf(\"ok\");\n} ___ {\n    printf(\"negativo\");\n}",
+                "blanks": ["if", "else"],
+                "extra": ["while", "then"],
+                "explanation": "C usa if e else, sem a palavra then."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["B", "AB", "A", "Nada"],
+                "code": "int x = 1;\nif (x > 5)\n    printf(\"A\");\nprintf(\"B\");",
+                "explanation": "Sem chaves, só o primeiro printf depende do if."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "int idade = 20;",
+                    "if (idade >= 18); {",
+                    "    printf(\"Maior de idade\\n\");",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "if (idade >= 18) {",
+                "explanation": "O ponto e vírgula encerrava o if antes do bloco."
+            }
+        ]
+    },
+    {
+        "id": "decisoes-2",
+        "intro": "Com else if você testa várias condições em sequência.",
+        "theory": [
+            {
+                "title": "else if",
+                "text": "As condições são testadas de cima para baixo, e só o primeiro bloco verdadeiro é executado.",
+                "code": "int n = 0;\nif (n > 0) {\n    printf(\"positivo\\n\");\n} else if (n < 0) {\n    printf(\"negativo\\n\");\n} else {\n    printf(\"zero\\n\");\n}",
+                "output": "zero"
+            },
+            {
+                "title": "A ordem importa",
+                "text": "Coloque a condição mais restrita primeiro, senão ela nunca é alcançada."
+            },
+            {
+                "title": "Operador ternário",
+                "text": "condicao ? a : b devolve a se a condição for verdadeira e b se for falsa.",
+                "code": "int x = 7;\nprintf(\"%s\\n\", x > 5 ? \"alto\" : \"baixo\");",
+                "output": "alto"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["C", "A", "CA", "Nada"],
+                "code": "int n = 85;\nif (n >= 50) {\n    printf(\"C\");\n} else if (n >= 80) {\n    printf(\"A\");\n}",
+                "explanation": "A primeira condição verdadeira vence e as outras são ignoradas."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para classificar a nota.",
+                "items": [
+                    "if (nota >= 7) {",
+                    "    printf(\"Aprovado\");",
+                    "} else if (nota >= 5) {",
+                    "    printf(\"Recuperação\");",
+                    "} else {",
+                    "    printf(\"Reprovado\");"
+                ],
+                "explanation": "Da faixa mais alta para a mais baixa."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para guardar o maior entre a e b:",
+                "template": "int maior = a > b ___ a ___ b;",
+                "blanks": ["?", ":"],
+                "extra": ["&&", ";"],
+                "explanation": "No ternário, ? separa a condição e : separa as opções."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["2", "1", "10", "0"],
+                "code": "int v = 10;\nprintf(\"%d\", v > 10 ? 1 : 2);",
+                "explanation": "10 > 10 é falso."
+            }
+        ]
+    },
+    {
+        "id": "decisoes-3",
+        "intro": "O switch escolhe um caminho comparando um valor inteiro ou char com vários casos.",
+        "theory": [
+            {
+                "title": "case",
+                "text": "Cada case indica um valor possível. O default vale quando nenhum combina.",
+                "code": "int d = 2;\nswitch (d) {\n    case 1: printf(\"um\\n\"); break;\n    case 2: printf(\"dois\\n\"); break;\n    default: printf(\"outro\\n\");\n}",
+                "output": "dois"
+            },
+            {
+                "title": "break",
+                "text": "O break sai do switch. Sem ele, a execução continua no próximo case.",
+                "code": "switch (1) {\n    case 1: printf(\"A\");\n    case 2: printf(\"B\"); break;\n}",
+                "output": "AB"
+            },
+            {
+                "title": "Casos agrupados",
+                "text": "Vários case seguidos compartilham o mesmo código.",
+                "code": "char c = 's';\nswitch (c) {\n    case 's':\n    case 'S': printf(\"sim\\n\"); break;\n}",
+                "output": "sim"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["c", "a", "b", "abc"],
+                "code": "int x = 3;\nswitch (x) {\n    case 1: printf(\"a\"); break;\n    case 2: printf(\"b\"); break;\n    default: printf(\"c\");\n}",
+                "explanation": "Nenhum case combina, então vale o default."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada palavra ao papel.",
+                "pairs": [
+                    {
+                        "left": "switch",
+                        "right": "Recebe o valor a comparar"
+                    },
+                    {
+                        "left": "case",
+                        "right": "Um valor possível"
+                    },
+                    {
+                        "left": "break",
+                        "right": "Sai do switch"
+                    },
+                    {
+                        "left": "default",
+                        "right": "Quando nada combina"
+                    }
+                ],
+                "explanation": "São as quatro peças do switch."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "___ (opcao) {\n    ___ 1: salvar(); ___;\n}",
+                "blanks": ["switch", "case", "break"],
+                "extra": ["if", "default"],
+                "explanation": "switch abre, case indica o valor e break sai."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro. A opção 1 deve mostrar só \"um\".",
+                "lines": [
+                    "switch (op) {",
+                    "    case 1: printf(\"um\");",
+                    "    case 2: printf(\"dois\"); break;",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "    case 1: printf(\"um\"); break;",
+                "explanation": "Sem break, a execução cairia no case 2."
+            }
+        ]
+    },
+    {
+        "id": "decisoes-desafio",
+        "intro": "Desafio: if, ternário e switch.",
+        "theory": [
+            {
+                "title": "Revisão: if",
+                "text": "if, else if e else testam condições em ordem."
+            },
+            {
+                "title": "Revisão: ternário",
+                "text": "condicao ? a : b escolhe entre dois valores."
+            },
+            {
+                "title": "Revisão: switch",
+                "text": "switch compara valores inteiros ou char, e break evita a queda no próximo caso."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["Y", "X", "Z", "XY"],
+                "code": "int a = 4;\nif (a % 2 == 0 && a > 5) {\n    printf(\"X\");\n} else if (a % 2 == 0) {\n    printf(\"Y\");\n} else {\n    printf(\"Z\");\n}",
+                "explanation": "a é par, mas não é maior que 5."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["23", "2", "234", "123"],
+                "code": "switch (2) {\n    case 1: printf(\"1\");\n    case 2: printf(\"2\");\n    case 3: printf(\"3\"); break;\n    default: printf(\"4\");\n}",
+                "explanation": "A execução começa no case 2 e segue até o break."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para verificar se o ano está fora do intervalo de 1900 a 2100:",
+                "template": "if (ano < 1900 ___ ano > 2100) {\n    printf(\"inválido\");\n}",
+                "blanks": ["||"],
+                "extra": ["&&", "!"],
+                "explanation": "Basta uma das condições ser verdadeira."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "int n = 5;",
+                    "if n > 0 {",
+                    "    printf(\"positivo\");",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "if (n > 0) {",
+                "explanation": "A condição do if precisa de parênteses."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada situação à melhor construção.",
+                "pairs": [
+                    {
+                        "left": "Um bloco opcional",
+                        "right": "if sem else"
+                    },
+                    {
+                        "left": "Dois caminhos",
+                        "right": "if com else"
+                    },
+                    {
+                        "left": "Vários valores exatos de um inteiro",
+                        "right": "switch"
+                    },
+                    {
+                        "left": "Escolher um valor em uma linha",
+                        "right": "Operador ternário"
+                    }
+                ],
+                "explanation": "Cada construção resolve melhor um tipo de decisão."
+            }
+        ]
+    }
+]

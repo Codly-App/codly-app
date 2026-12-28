@@ -1,0 +1,261 @@
+[
+    {
+        "id": "iteradores-1",
+        "intro": "Com yield return, um método entrega itens um de cada vez.",
+        "theory": [
+            {
+                "title": "IEnumerable<T>",
+                "text": "É a interface das sequências que podem ser percorridas com foreach."
+            },
+            {
+                "title": "yield return",
+                "text": "Cada yield entrega um item e pausa o método até o próximo ser pedido.",
+                "code": "IEnumerable<int> Ate(int n)\n{\n    for (int i = 1; i <= n; i++)\n        yield return i;\n}\nConsole.WriteLine(string.Join(\",\", Ate(3)));",
+                "output": "1,2,3"
+            },
+            {
+                "title": "yield break",
+                "text": "Encerra a sequência antes do fim.",
+                "code": "if (n < 0) yield break;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete o gerador:",
+                "template": "___<int> Pares()\n{\n    for (int i = 0; ; i += 2)\n        ___ return i;\n}",
+                "blanks": ["IEnumerable", "yield"],
+                "extra": ["List", "await"],
+                "explanation": "O iterador devolve IEnumerable e usa yield."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "IEnumerable<string> G()\n{\n    yield return \"A\";\n    yield return \"B\";\n    yield break;\n}\nforeach (var s in G()) Console.Write(s);",
+                "options": ["AB", "ABC", "C", "A"],
+                "explanation": "yield break encerra antes de entregar C."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Um laço infinito com yield return, usado com .Take(3):",
+                "options": [
+                    "Termina depois de 3 itens",
+                    "Trava o programa sempre",
+                    "Não compila em C#",
+                    "Devolve uma lista vazia"
+                ],
+                "explanation": "Os itens só são produzidos quando pedidos."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": ["IEnumerable<int> Um()", "{", "    return 1;", "}"],
+                "bug": 3,
+                "fix": "    yield return 1;",
+                "explanation": "return 1 não é uma sequência; yield return entrega um item."
+            }
+        ]
+    },
+    {
+        "id": "iteradores-2",
+        "intro": "Muitas consultas LINQ só executam quando o resultado é percorrido.",
+        "theory": [
+            {
+                "title": "Adiada",
+                "text": "A consulta guarda a receita, não o resultado.",
+                "code": "var v = new List<int> { 1, 2 };\nvar q = v.Where(x => x > 1);\nv.Add(3);\nConsole.WriteLine(string.Join(\",\", q));",
+                "output": "2,3"
+            },
+            {
+                "title": "Materializar",
+                "text": "ToList e ToArray executam na hora e guardam uma cópia dos resultados."
+            },
+            {
+                "title": "Repetição de custo",
+                "text": "Cada nova enumeração executa a consulta outra vez. Se for usar várias vezes, materialize."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "var v = new List<int> { 1, 2 };\nvar q = v.Select(x => x);\nv.Add(3);\nConsole.WriteLine(q.Count());",
+                "options": ["3", "2", "1", "0"],
+                "explanation": "A consulta só é avaliada no Count, depois do Add."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "var v = new List<int> { 1, 2 };\nvar q = v.ToList();\nv.Add(3);\nConsole.WriteLine(q.Count);",
+                "options": ["2", "3", "1", "0"],
+                "explanation": "ToList guardou o resultado antes do Add."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada chamada ao momento de execução.",
+                "pairs": [
+                    {
+                        "left": "Where",
+                        "right": "Adiada, filtra sob demanda"
+                    },
+                    {
+                        "left": "ToList()",
+                        "right": "Imediata, cria uma lista"
+                    },
+                    {
+                        "left": "Count()",
+                        "right": "Imediata, devolve um número"
+                    }
+                ],
+                "explanation": "Operadores que devolvem um valor único executam na hora."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para que a consulta não veja o item novo.",
+                "items": [
+                    "var v = new List<int> { 1 };",
+                    "var foto = v.Where(x => x > 0).ToList();",
+                    "v.Add(2);",
+                    "Console.WriteLine(foto.Count);"
+                ],
+                "explanation": "A materialização precisa ocorrer antes da alteração."
+            }
+        ]
+    },
+    {
+        "id": "iteradores-3",
+        "intro": "GroupBy e Join relacionam dados.",
+        "theory": [
+            {
+                "title": "GroupBy",
+                "text": "Cria grupos com uma Key e os itens correspondentes.",
+                "code": "string[] n = [\"ana\", \"bia\", \"alex\"];\nforeach (var g in n.GroupBy(x => x[0]))\n    Console.WriteLine($\"{g.Key}:{g.Count()}\");",
+                "output": "a:2\nb:1"
+            },
+            {
+                "title": "Join",
+                "text": "Combina duas sequências por chaves iguais.",
+                "code": "var r = pedidos.Join(clientes,\n    p => p.ClienteId,\n    c => c.Id,\n    (p, c) => $\"{c.Nome}: {p.Total}\");"
+            },
+            {
+                "title": "SelectMany",
+                "text": "Achata várias sequências em uma só.",
+                "code": "int[][] m = [[1, 2], [3]];\nConsole.WriteLine(m.SelectMany(x => x).Sum());",
+                "output": "6"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete o agrupamento por cidade:",
+                "template": "var g = pessoas.___(p => p.Cidade);\nforeach (var grupo in g)\n    Console.WriteLine(grupo.___);",
+                "blanks": ["GroupBy", "Key"],
+                "extra": ["OrderBy", "Value"],
+                "explanation": "Cada grupo expõe a chave em Key."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "int[] v = [1, 2, 3, 4, 5];\nConsole.WriteLine(v.GroupBy(x => x % 2).Count());",
+                "options": ["2", "3", "5", "1"],
+                "explanation": "Há dois grupos: pares e ímpares."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual operador transforma listas dentro de uma lista em uma sequência só?",
+                "options": ["SelectMany", "Select", "GroupBy", "Zip"],
+                "explanation": "Select devolveria uma sequência de sequências."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada argumento do Join ao papel.",
+                "pairs": [
+                    {
+                        "left": "1º",
+                        "right": "A outra sequência"
+                    },
+                    {
+                        "left": "2º",
+                        "right": "Chave do lado esquerdo"
+                    },
+                    {
+                        "left": "3º",
+                        "right": "Chave do lado direito"
+                    },
+                    {
+                        "left": "4º",
+                        "right": "Como montar o resultado"
+                    }
+                ],
+                "explanation": "Essa é a ordem dos parâmetros na forma de método."
+            }
+        ]
+    },
+    {
+        "id": "iteradores-desafio",
+        "intro": "Desafio: controle quando e como os dados são produzidos.",
+        "theory": [
+            {
+                "title": "Revisão: iteradores",
+                "text": "yield produz sob demanda."
+            },
+            {
+                "title": "Revisão: adiamento",
+                "text": "A consulta roda ao ser enumerada."
+            },
+            {
+                "title": "Revisão: relações",
+                "text": "GroupBy, Join e SelectMany.",
+                "code": "var soma = grupos.Sum(g => g.Count());"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "IEnumerable<int> G()\n{\n    Console.Write(\"x\");\n    yield return 1;\n    Console.Write(\"x\");\n    yield return 2;\n}\nforeach (var n in G()) Console.Write(n);",
+                "options": ["x1x2", "x12", "12x", "xx12"],
+                "explanation": "O gerador mostra x ao ser retomado, antes de cada item."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "int[] v = [1, 2];\nvar q = v.Select(x => { Console.Write(\"rodou\"); return x; });",
+                "options": ["Nada", "rodou", "0", "rodourodou"],
+                "explanation": "A consulta nunca foi enumerada, então a lambda não executa."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para somar o total de cada grupo:",
+                "template": "var r = vendas.GroupBy(v => v.Loja)\n    .___(g => new { g.___, Total = g.Sum(v => v.Valor) });",
+                "blanks": ["Select", "Key"],
+                "extra": ["Where", "Value"],
+                "explanation": "Select projeta cada grupo em um resumo."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o gerador dos quadrados.",
+                "items": [
+                    "IEnumerable<int> Quadrados(int[] v)",
+                    "{",
+                    "    foreach (var x in v)",
+                    "        yield return x * x;",
+                    "}"
+                ],
+                "explanation": "O método percorre a entrada e entrega cada quadrado."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "var v = new List<int> { 1, 2 };",
+                    "foreach (var x in v.Where(n => n > 0))",
+                    "    v.Add(x);"
+                ],
+                "bug": 2,
+                "fix": "foreach (var x in v.Where(n => n > 0).ToList())",
+                "explanation": "Alterar a lista enquanto uma consulta adiada a percorre lança exceção."
+            }
+        ]
+    }
+]

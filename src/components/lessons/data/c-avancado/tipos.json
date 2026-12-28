@@ -1,0 +1,284 @@
+[
+    {
+        "id": "tipos-1",
+        "intro": "Um enum dá nomes a um conjunto de valores inteiros.",
+        "theory": [
+            {
+                "title": "Declaração",
+                "text": "O primeiro vale 0 e cada seguinte soma 1, a menos que você informe um valor.",
+                "code": "enum Cor { VERMELHO, VERDE, AZUL };\nprintf(\"%d\\n\", AZUL);",
+                "output": "2"
+            },
+            {
+                "title": "Valores próprios",
+                "text": "A contagem continua a partir do valor informado.",
+                "code": "enum Nivel { BAIXO = 5, MEDIO, ALTO = 10 };\nprintf(\"%d %d\\n\", MEDIO, ALTO);",
+                "output": "6 10"
+            },
+            {
+                "title": "Com switch",
+                "text": "enum deixa os casos legíveis, e muitos compiladores avisam se algum valor ficar de fora."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é o valor de C em enum { A = 3, B, C };?",
+                "options": ["5", "2", "3", "4"],
+                "explanation": "B vale 4 e C vale 5."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "___ Dia { SEG, TER };\nenum ___ hoje = TER;",
+                "blanks": ["enum", "Dia"],
+                "extra": ["struct", "SEG"],
+                "explanation": "O nome do tipo é enum Dia."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["0 8", "0 2", "1 8", "0 7"],
+                "code": "enum E { X, Y = 7, Z };\nprintf(\"%d %d\", X, Z);",
+                "explanation": "X começa em 0 e Z vem depois de Y."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "enum Estado { PARADO, ANDANDO };",
+                    "enum Estado e = PARADO;",
+                    "PARADO = 2;"
+                ],
+                "bug": 3,
+                "fix": "e = ANDANDO;",
+                "explanation": "As constantes do enum não podem receber atribuição."
+            }
+        ]
+    },
+    {
+        "id": "tipos-2",
+        "intro": "Numa union, todos os membros ocupam o mesmo espaço de memória.",
+        "theory": [
+            {
+                "title": "Um de cada vez",
+                "text": "Só o último membro gravado deve ser lido.",
+                "code": "union Valor { int i; double d; };\nunion Valor v;\nv.i = 10;\nv.d = 2.5;"
+            },
+            {
+                "title": "Tamanho",
+                "text": "A union tem pelo menos o tamanho do maior membro."
+            },
+            {
+                "title": "União marcada",
+                "text": "Guarde um enum junto para saber qual membro vale.",
+                "code": "struct Dado {\n    enum { INT, REAL } tipo;\n    union { int i; double d; } u;\n};"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual a diferença entre struct e union?",
+                "options": [
+                    "Na union os membros dividem o mesmo espaço",
+                    "A union não pode ter membros inteiros",
+                    "A struct só aceita um membro",
+                    "A union usa mais memória que a struct"
+                ],
+                "explanation": "Por isso a union guarda um valor por vez."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada item ao seu papel.",
+                "pairs": [
+                    {
+                        "left": "union",
+                        "right": "Membros no mesmo espaço"
+                    },
+                    {
+                        "left": "struct",
+                        "right": "Membros em espaços próprios"
+                    },
+                    {
+                        "left": "enum",
+                        "right": "Nomes para inteiros"
+                    },
+                    {
+                        "left": "Campo tipo",
+                        "right": "Indica o membro válido"
+                    }
+                ],
+                "explanation": "A união marcada combina os três."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para gravar um real:",
+                "template": "struct Dado x;\nx.tipo = ___;\nx.u.___ = 1.5;",
+                "blanks": ["REAL", "d"],
+                "extra": ["INT", "i"],
+                "explanation": "A marca e o membro precisam combinar."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para gravar e mostrar um inteiro de forma segura.",
+                "items": [
+                    "struct Dado x = {.tipo = INT};",
+                    "x.u.i = 9;",
+                    "if (x.tipo == INT)",
+                    "    printf(\"%d\\n\", x.u.i);"
+                ],
+                "explanation": "Marca, grava e confere antes de ler."
+            }
+        ]
+    },
+    {
+        "id": "tipos-3",
+        "intro": "stdint.h oferece inteiros com tamanho definido, e qualificadores informam como o valor pode ser usado.",
+        "theory": [
+            {
+                "title": "stdint.h",
+                "text": "int32_t tem 32 bits e uint8_t tem 8 bits sem sinal. Para mostrar, inttypes.h traz macros como PRId32.",
+                "code": "uint8_t b = 255;\nb++;\nprintf(\"%u\\n\", (unsigned)b);",
+                "output": "0"
+            },
+            {
+                "title": "size_t",
+                "text": "É o tipo sem sinal de tamanhos e do resultado de sizeof. Mostre com %zu."
+            },
+            {
+                "title": "const e volatile",
+                "text": "const impede a alteração pelo nome declarado. volatile avisa que o valor pode mudar por fora, e o compilador deve sempre acessá-lo."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é o maior valor de um uint8_t?",
+                "options": ["255", "127", "256", "65535"],
+                "explanation": "São 8 bits sem sinal."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada declaração ao significado.",
+                "pairs": [
+                    {
+                        "left": "const int *p",
+                        "right": "Não altera o valor apontado"
+                    },
+                    {
+                        "left": "int *const p",
+                        "right": "Não altera o ponteiro"
+                    },
+                    {
+                        "left": "volatile int s",
+                        "right": "Pode mudar por fora"
+                    },
+                    {
+                        "left": "uint16_t n",
+                        "right": "Inteiro de 16 bits sem sinal"
+                    }
+                ],
+                "explanation": "A posição do const muda o que fica protegido."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "___ int32_t x = 100;\nprintf(\"%___\\n\", sizeof x);",
+                "blanks": ["const", "zu"],
+                "extra": ["void", "d"],
+                "explanation": "sizeof devolve size_t, mostrado com %zu."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "int a = 1, b = 2;",
+                    "int *const p = &a;",
+                    "*p = 10;",
+                    "p = &b;"
+                ],
+                "bug": 4,
+                "fix": "*p = b;",
+                "explanation": "p é constante, então só o valor apontado pode mudar."
+            }
+        ]
+    },
+    {
+        "id": "tipos-desafio",
+        "intro": "Desafio: enum, union e tipos exatos.",
+        "theory": [
+            {
+                "title": "Revisão: enum",
+                "text": "Começa em 0 e soma 1."
+            },
+            {
+                "title": "Revisão: union",
+                "text": "Um membro válido por vez."
+            },
+            {
+                "title": "Revisão: tipos",
+                "text": "stdint.h define tamanhos e const protege valores."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["4", "260", "255", "0"],
+                "code": "uint8_t x = 250;\nx += 10;\nprintf(\"%u\", (unsigned)x);",
+                "explanation": "A conversão para 8 bits dá 260 - 256."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["1", "3", "0", "-1"],
+                "code": "enum { P = -1, Q, R };\nprintf(\"%d\", Q + R);",
+                "explanation": "Q vale 0 e R vale 1."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a união marcada:",
+                "template": "struct Forma {\n    enum { CIRCULO, QUADRADO } tipo;\n    ___ { double raio; double lado; } m;\n};\nif (f.tipo == ___) area = f.m.lado * f.m.lado;",
+                "blanks": ["union", "QUADRADO"],
+                "extra": ["struct", "CIRCULO"],
+                "explanation": "Só se lê lado quando a marca é QUADRADO."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "const double taxa = 0.1;",
+                    "double v = 100;",
+                    "taxa = 0.2;",
+                    "v += v * taxa;"
+                ],
+                "bug": 3,
+                "fix": "double nova = 0.2;",
+                "explanation": "taxa é const e não pode ser alterada."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada tipo ao uso mais indicado.",
+                "pairs": [
+                    {
+                        "left": "size_t",
+                        "right": "Tamanhos e índices de memória"
+                    },
+                    {
+                        "left": "int64_t",
+                        "right": "Inteiro com sinal de 64 bits"
+                    },
+                    {
+                        "left": "uint8_t",
+                        "right": "Um byte sem sinal"
+                    },
+                    {
+                        "left": "enum",
+                        "right": "Conjunto fixo de opções"
+                    }
+                ],
+                "explanation": "Escolher o tipo certo evita surpresas."
+            }
+        ]
+    }
+]

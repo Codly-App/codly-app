@@ -1,0 +1,278 @@
+[
+    {
+        "id": "funcoes-1",
+        "intro": "Uma função é um bloco com nome que pode receber valores e devolver um resultado.",
+        "theory": [
+            {
+                "title": "Definição",
+                "text": "Informe o tipo do retorno, o nome e os parâmetros. O return devolve o resultado.",
+                "code": "int dobro(int n) {\n    return n * 2;\n}"
+            },
+            {
+                "title": "Chamada",
+                "text": "Para usar a função, escreva o nome e passe os argumentos.",
+                "code": "printf(\"%d\\n\", dobro(5));",
+                "output": "10"
+            },
+            {
+                "title": "void",
+                "text": "Uma função void não devolve valor. Ela apenas executa as instruções.",
+                "code": "void ola(void) {\n    printf(\"Olá\\n\");\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["9", "7", "5", "14"],
+                "code": "int soma(int a, int b) { return a + b; }\n\nint main(void) {\n    printf(\"%d\", soma(2, soma(3, 4)));\n}",
+                "explanation": "A chamada interna vale 7 e 2 + 7 = 9."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a função:",
+                "template": "___ area(int base, int altura) {\n    ___ base * altura;\n}",
+                "blanks": ["int", "return"],
+                "extra": ["void", "printf"],
+                "explanation": "Ela devolve um inteiro com return."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada parte de int soma(int a, int b) ao seu papel.",
+                "pairs": [
+                    {
+                        "left": "int (no início)",
+                        "right": "Tipo do valor devolvido"
+                    },
+                    {
+                        "left": "soma",
+                        "right": "Nome da função"
+                    },
+                    {
+                        "left": "int a, int b",
+                        "right": "Parâmetros"
+                    },
+                    {
+                        "left": "return",
+                        "right": "Entrega o resultado"
+                    }
+                ],
+                "explanation": "Assim se lê a assinatura de uma função."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "void avisar(void) {",
+                    "    printf(\"Atenção\\n\");",
+                    "    return 1;",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "    return;",
+                "explanation": "Uma função void não pode devolver um valor."
+            }
+        ]
+    },
+    {
+        "id": "funcoes-2",
+        "intro": "O compilador precisa conhecer a função antes da chamada. O protótipo resolve isso.",
+        "theory": [
+            {
+                "title": "Protótipo",
+                "text": "É a assinatura seguida de ponto e vírgula. A definição pode vir depois.",
+                "code": "int quadrado(int n);\n\nint main(void) {\n    printf(\"%d\\n\", quadrado(4));\n}\n\nint quadrado(int n) { return n * n; }",
+                "output": "16"
+            },
+            {
+                "title": "Escopo local",
+                "text": "Variáveis declaradas dentro de uma função existem só ali."
+            },
+            {
+                "title": "Passagem por valor",
+                "text": "A função recebe uma cópia do argumento. Mudar o parâmetro não altera a variável original.",
+                "code": "void zerar(int n) { n = 0; }\n\nint x = 5;\nzerar(x);\nprintf(\"%d\\n\", x);",
+                "output": "5"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["1", "11", "10", "0"],
+                "code": "void mais(int n) { n += 10; }\n\nint main(void) {\n    int v = 1;\n    mais(v);\n    printf(\"%d\", v);\n}",
+                "explanation": "A função alterou apenas a cópia."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual linha é um protótipo?",
+                "options": [
+                    "double media(double a, double b);",
+                    "double media(double a, double b) {",
+                    "media(2.0, 3.0);",
+                    "return media;"
+                ],
+                "explanation": "O protótipo tem tipos, nome e termina com ponto e vírgula."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o protótipo de uma função sem parâmetros e sem retorno:",
+                "template": "___ menu(___);",
+                "blanks": ["void", "void"],
+                "extra": ["int", "null"],
+                "explanation": "O void indica que não há retorno nem parâmetros."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "int triplo(int n) {",
+                    "    int r = n * 3;",
+                    "    return r;",
+                    "}",
+                    "int main(void) {",
+                    "    triplo(2);",
+                    "    printf(\"%d\", r);",
+                    "}"
+                ],
+                "bug": 7,
+                "fix": "    printf(\"%d\", triplo(2));",
+                "explanation": "r só existe dentro de triplo."
+            }
+        ]
+    },
+    {
+        "id": "funcoes-3",
+        "intro": "Uma função recursiva chama a si mesma com um problema menor.",
+        "theory": [
+            {
+                "title": "Caso base",
+                "text": "É a condição que encerra as chamadas. Sem ele, a recursão não termina.",
+                "code": "int fat(int n) {\n    if (n <= 1) return 1;\n    return n * fat(n - 1);\n}"
+            },
+            {
+                "title": "Como se resolve",
+                "text": "fat(3) vira 3 * fat(2), que vira 3 * 2 * fat(1), e isso dá 6."
+            },
+            {
+                "title": "Pilha de chamadas",
+                "text": "Cada chamada guarda suas variáveis. Recursão profunda demais pode estourar a pilha."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que f(4) devolve?",
+                "options": ["10", "4", "24", "6"],
+                "code": "int f(int n) {\n    if (n == 0) return 0;\n    return n + f(n - 1);\n}",
+                "explanation": "4 + 3 + 2 + 1 + 0 = 10."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a potência recursiva:",
+                "template": "int pot(int b, int e) {\n    if (e == ___) return 1;\n    return b * pot(b, e ___ 1);\n}",
+                "blanks": ["0", "-"],
+                "extra": ["1", "+"],
+                "explanation": "Qualquer base elevada a 0 é 1, e cada chamada reduz o expoente."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o que acontece ao calcular fat(2).",
+                "items": [
+                    "fat(2) é chamada",
+                    "fat(2) chama fat(1)",
+                    "fat(1) devolve 1",
+                    "fat(2) multiplica 2 por 1",
+                    "fat(2) devolve 2"
+                ],
+                "explanation": "A resposta volta pelo caminho das chamadas."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "int conta(int n) {",
+                    "    if (n == 0) return 0;",
+                    "    return 1 + conta(n + 1);",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "    return 1 + conta(n - 1);",
+                "explanation": "A chamada precisa se aproximar do caso base."
+            }
+        ]
+    },
+    {
+        "id": "funcoes-desafio",
+        "intro": "Desafio: funções, cópias e recursão.",
+        "theory": [
+            {
+                "title": "Revisão: funções",
+                "text": "Tipo de retorno, nome, parâmetros e return."
+            },
+            {
+                "title": "Revisão: valor",
+                "text": "Argumentos são copiados para os parâmetros."
+            },
+            {
+                "title": "Revisão: recursão",
+                "text": "Precisa de um caso base e de um passo que se aproxime dele."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["9", "5", "3", "17"],
+                "code": "int maior(int a, int b) { return a > b ? a : b; }\n\nint main(void) {\n    printf(\"%d\", maior(maior(3, 9), 5));\n}",
+                "explanation": "O maior entre 3 e 9 é 9, e entre 9 e 5 é 9."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["123", "321", "3210", "0123"],
+                "code": "void conta(int n) {\n    if (n == 0) return;\n    conta(n - 1);\n    printf(\"%d\", n);\n}\n\nint main(void) { conta(3); }",
+                "explanation": "Os números são mostrados na volta da recursão."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a função que diz se é par:",
+                "template": "int par(int n) {\n    ___ n % 2 ___ 0;\n}",
+                "blanks": ["return", "=="],
+                "extra": ["printf", "="],
+                "explanation": "A própria comparação já vale 1 ou 0."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada termo à definição.",
+                "pairs": [
+                    {
+                        "left": "Protótipo",
+                        "right": "Assinatura anunciada antes do uso"
+                    },
+                    {
+                        "left": "Parâmetro",
+                        "right": "Variável que recebe o valor"
+                    },
+                    {
+                        "left": "Argumento",
+                        "right": "Valor passado na chamada"
+                    },
+                    {
+                        "left": "Caso base",
+                        "right": "Condição que encerra a recursão"
+                    }
+                ],
+                "explanation": "São os conceitos centrais das funções."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": ["double metade(int n) {", "    return n / 2;", "}"],
+                "bug": 2,
+                "fix": "    return n / 2.0;",
+                "explanation": "A divisão inteira perderia a parte decimal."
+            }
+        ]
+    }
+]

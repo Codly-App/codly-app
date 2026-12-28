@@ -1,0 +1,311 @@
+[
+    {
+        "id": "componentes-1",
+        "intro": "Um componente é uma função que devolve o que deve aparecer na tela.",
+        "theory": [
+            {
+                "title": "Uma função que devolve JSX",
+                "text": "Escreva uma função e devolva JSX. Depois use o nome dela como se fosse uma tag.",
+                "code": "function Botao() {\n  return <button>Enviar</button>;\n}\n\nfunction App() {\n  return <Botao />;\n}"
+            },
+            {
+                "title": "Nome com letra maiúscula",
+                "text": "O nome do componente começa com maiúscula. É assim que o React diferencia <Botao /> de uma tag HTML como <button>."
+            },
+            {
+                "title": "Parênteses no return",
+                "text": "Quando o JSX ocupa várias linhas, coloque-o entre parênteses. Sem eles, o JavaScript encerraria o return na primeira linha.",
+                "code": "return (\n  <div>\n    <h1>Oi</h1>\n  </div>\n);"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual nome é válido para um componente próprio?",
+                "options": [
+                    "MenuPrincipal",
+                    "menuPrincipal",
+                    "menu-principal",
+                    "menu_principal"
+                ],
+                "explanation": "Componentes começam com letra maiúscula."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "function Titulo() {",
+                    "  return <h1>Blog</h1>;",
+                    "}",
+                    "function App() {",
+                    "  return <titulo />;",
+                    "}"
+                ],
+                "bug": 5,
+                "fix": "  return <Titulo />;",
+                "explanation": "Em minúscula, o React trata como tag HTML."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para criar o componente.",
+                "items": [
+                    "function Rodape() {",
+                    "return (",
+                    "<footer>Fim</footer>",
+                    ");",
+                    "}"
+                ],
+                "explanation": "A função envolve o return, que envolve o JSX."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que acontece quando o JSX começa na linha abaixo de um return sem parênteses?",
+                "code": "return\n  <h1>Oi</h1>;",
+                "options": [
+                    "O componente devolve undefined e não mostra nada",
+                    "O React junta as linhas sozinho",
+                    "A tela mostra o código como texto",
+                    "O JSX aparece duas vezes"
+                ],
+                "explanation": "O JavaScript insere um ponto e vírgula logo após o return."
+            }
+        ]
+    },
+    {
+        "id": "componentes-2",
+        "intro": "Separe componentes em arquivos e use-os onde precisar.",
+        "theory": [
+            {
+                "title": "Um arquivo por componente",
+                "text": "Projetos costumam ter um arquivo para cada componente, com o mesmo nome dele. Isso facilita achar e reutilizar o código."
+            },
+            {
+                "title": "Exportação nomeada",
+                "text": "Coloque export antes da função e importe usando o mesmo nome, entre chaves.",
+                "code": "// Botao.jsx\nexport function Botao() {\n  return <button>Ok</button>;\n}\n\n// App.jsx\nimport { Botao } from \"./Botao\";"
+            },
+            {
+                "title": "Exportação padrão",
+                "text": "Cada arquivo pode ter um export default. Na importação não se usam chaves.",
+                "code": "// Menu.jsx\nexport default function Menu() {\n  return <nav>Menu</nav>;\n}\n\n// App.jsx\nimport Menu from \"./Menu\";"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Como importar um componente exportado com export function Card?",
+                "options": [
+                    "import { Card } from \"./Card\";",
+                    "import Card from \"./Card\";",
+                    "require Card \"./Card\";",
+                    "import \"./Card\" as Card;"
+                ],
+                "explanation": "Exportações nomeadas são importadas entre chaves."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o arquivo Logo.jsx com a exportação padrão:",
+                "template": "___ ___ function Logo() {\n  return <img src=\"/logo.png\" alt=\"Logo\" />;\n}",
+                "blanks": ["export", "default"],
+                "extra": ["import", "const"],
+                "explanation": "export default marca o item principal do arquivo."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "export default function Topo() {",
+                    "  return <header>Loja</header>;",
+                    "}",
+                    "// App.jsx",
+                    "import { Topo } from \"./Topo\";"
+                ],
+                "bug": 5,
+                "fix": "import Topo from \"./Topo\";",
+                "explanation": "Uma exportação padrão é importada sem chaves."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quantos export default um arquivo pode ter?",
+                "options": ["Um", "Dois", "Quantos quiser", "Nenhum"],
+                "explanation": "Só pode haver um, mas várias exportações nomeadas."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada exportação à sua importação.",
+                "pairs": [
+                    {
+                        "left": "export function A",
+                        "right": "import { A } from \"./A\""
+                    },
+                    {
+                        "left": "export default function B",
+                        "right": "import B from \"./B\""
+                    },
+                    {
+                        "left": "export const C = 1",
+                        "right": "import { C } from \"./C\""
+                    }
+                ],
+                "explanation": "A forma de importar depende da forma de exportar."
+            }
+        ]
+    },
+    {
+        "id": "componentes-3",
+        "intro": "Componentes podem usar outros componentes, formando uma árvore.",
+        "theory": [
+            {
+                "title": "Componentes dentro de componentes",
+                "text": "Um componente pode usar outros no seu JSX. O de fora é o pai e o de dentro é o filho.",
+                "code": "function Galeria() {\n  return (\n    <section>\n      <Foto />\n      <Foto />\n    </section>\n  );\n}"
+            },
+            {
+                "title": "Reutilização",
+                "text": "Cada uso é independente. Escrever <Foto /> três vezes cria três fotos na tela, sem copiar o código."
+            },
+            {
+                "title": "Declare fora",
+                "text": "Não declare um componente dentro de outro. Ele seria recriado a cada atualização, ficando lento e perdendo dados. Declare todos no nível do arquivo."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Quantos botões aparecem?",
+                "code": "function Barra() {\n  return (\n    <div>\n      <Botao />\n      <Botao />\n      <Botao />\n    </div>\n  );\n}",
+                "options": ["3", "1", "6", "Nenhum"],
+                "explanation": "Cada uso do componente gera um botão."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Se App usa <Menu />, qual é a relação entre eles?",
+                "options": [
+                    "App é o pai e Menu é o filho",
+                    "Menu é o pai e App é o filho",
+                    "Os dois são irmãos",
+                    "Não existe relação"
+                ],
+                "explanation": "Quem usa o componente no JSX é o pai."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Onde declarar um componente usado por outro?",
+                "options": [
+                    "Fora do componente que o usa",
+                    "Dentro do componente que o usa",
+                    "Dentro do return",
+                    "Dentro do createRoot"
+                ],
+                "explanation": "Declarar dentro faz o componente ser recriado a cada atualização."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene da raiz até o elemento mais interno.",
+                "items": [
+                    "createRoot",
+                    "App",
+                    "ListaDeProdutos",
+                    "Produto",
+                    "button"
+                ],
+                "explanation": "A raiz desenha App, que contém a lista, que contém produtos, que têm botões."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para mostrar dois cartões:",
+                "template": "function Vitrine() {\n  return (\n    <div>\n      <___ />\n      <Cartao ___\n    </div>\n  );\n}",
+                "blanks": ["Cartao", "/>"],
+                "extra": ["cartao", ">"],
+                "explanation": "O nome começa com maiúscula e a tag se fecha com />."
+            }
+        ]
+    },
+    {
+        "id": "componentes-desafio",
+        "intro": "Desafio: divida uma página em componentes.",
+        "theory": [
+            {
+                "title": "Revisão: função",
+                "text": "Componente é uma função com nome em maiúscula que devolve JSX."
+            },
+            {
+                "title": "Revisão: arquivos",
+                "text": "Exporte com export ou export default e importe da forma correspondente."
+            },
+            {
+                "title": "Revisão: composição",
+                "text": "Monte telas grandes juntando componentes pequenos.",
+                "code": "function Pagina() {\n  return (\n    <>\n      <Topo />\n      <Conteudo />\n    </>\n  );\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "order",
+                "prompt": "Ordene o arquivo.",
+                "items": [
+                    "import Topo from \"./Topo\";",
+                    "export default function Pagina() {",
+                    "return <Topo />;",
+                    "}"
+                ],
+                "explanation": "Importações vêm antes do componente."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "import { Menu } from \"./Menu\";",
+                    "export function App() {",
+                    "  return <menu />;",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "  return <Menu />;",
+                "explanation": "<menu /> em minúscula é a tag HTML, não o componente."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada trecho ao seu papel.",
+                "pairs": [
+                    {
+                        "left": "function Card()",
+                        "right": "Declara um componente"
+                    },
+                    {
+                        "left": "<Card />",
+                        "right": "Usa um componente"
+                    },
+                    {
+                        "left": "export",
+                        "right": "Permite usar em outro arquivo"
+                    },
+                    {
+                        "left": "import",
+                        "right": "Traz algo de outro arquivo"
+                    }
+                ],
+                "explanation": "São as quatro operações básicas com componentes."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Por que dividir a tela em componentes?",
+                "options": [
+                    "Para reutilizar e organizar o código",
+                    "Porque o navegador exige",
+                    "Para não precisar de JavaScript",
+                    "Para o CSS deixar de existir"
+                ],
+                "explanation": "Partes pequenas são mais fáceis de entender e reaproveitar."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o componente:",
+                "template": "export ___ Aviso() {\n  return ___\n    <p>Cuidado</p>\n  );\n}",
+                "blanks": ["function", "("],
+                "extra": ["class", "{"],
+                "explanation": "O return com várias linhas usa parênteses."
+            }
+        ]
+    }
+]

@@ -1,0 +1,309 @@
+[
+    {
+        "id": "tipos-1",
+        "intro": "Dados digitados chegam como texto. Para fazer contas, converta antes.",
+        "theory": [
+            {
+                "title": "Number e String",
+                "text": "Number converte para número e String para texto.",
+                "code": "console.log(\"2\" + 3);\nconsole.log(Number(\"2\") + 3);\nconsole.log(String(10) + 5);",
+                "output": "23\n5\n105"
+            },
+            {
+                "title": "NaN",
+                "text": "Quando não dá para converter, o resultado é NaN. Teste com Number.isNaN.",
+                "code": "const n = Number(\"abc\");\nconsole.log(n);\nconsole.log(Number.isNaN(n));",
+                "output": "NaN\ntrue"
+            },
+            {
+                "title": "typeof",
+                "text": "typeof diz o tipo do valor.",
+                "code": "console.log(typeof 1);\nconsole.log(typeof \"1\");\nconsole.log(typeof true);",
+                "output": "number\nstring\nboolean"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "console.log(\"5\" + 1);",
+                "options": ["51", "6", "erro", "5 1"],
+                "explanation": "Com texto, o + junta."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "console.log(Number(\"5\") + 1);",
+                "options": ["6", "51", "NaN", "\"6\""],
+                "explanation": "Number converte antes de somar."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada expressão ao resultado.",
+                "pairs": [
+                    {
+                        "left": "Number(\"10\")",
+                        "right": "10"
+                    },
+                    {
+                        "left": "String(true)",
+                        "right": "o texto true"
+                    },
+                    {
+                        "left": "Number(\"x\")",
+                        "right": "NaN"
+                    },
+                    {
+                        "left": "typeof 3.5",
+                        "right": "number"
+                    }
+                ],
+                "explanation": "Cada função tem seu papel."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para checar se a conversão falhou:",
+                "template": "const n = ___('oi');\nconsole.log(Number.___(n));",
+                "blanks": ["Number", "isNaN"],
+                "extra": ["String", "isText"],
+                "explanation": "NaN só se testa com isNaN."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Com const a = \"12\" e const b = \"8\", mostre a soma numérica e, na linha de baixo, a junção dos textos.",
+                "starter": "const a = \"12\";\nconst b = \"8\";\n",
+                "solution": "const a = \"12\";\nconst b = \"8\";\nconsole.log(Number(a) + Number(b));\nconsole.log(a + b);",
+                "hint": "Converta com Number só na primeira linha.",
+                "explanation": "20 é soma e 128 é junção."
+            }
+        ]
+    },
+    {
+        "id": "tipos-2",
+        "intro": "Em um if, qualquer valor vira verdadeiro ou falso. São falsos: false, 0, \"\", null, undefined e NaN.",
+        "theory": [
+            {
+                "title": "Os falsos",
+                "text": "Só esses seis (além de 0n e -0) contam como falso.",
+                "code": "console.log(Boolean(0));\nconsole.log(Boolean(\"\"));\nconsole.log(Boolean(null));",
+                "output": "false\nfalse\nfalse"
+            },
+            {
+                "title": "Os verdadeiros",
+                "text": "O texto \"0\" e a lista vazia são verdadeiros.",
+                "code": "console.log(Boolean(\"0\"));\nconsole.log(Boolean([]));",
+                "output": "true\ntrue"
+            },
+            {
+                "title": "No if",
+                "text": "Um texto vazio não passa no if.",
+                "code": "const nome = \"\";\nif (nome) {\n  console.log(\"tem nome\");\n} else {\n  console.log(\"sem nome\");\n}",
+                "output": "sem nome"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual destes é falso em um if?",
+                "options": ["0", "\"0\"", "[]", "\"false\""],
+                "explanation": "O número 0 é falso; textos não vazios são verdadeiros."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "console.log(\" \" ? \"sim\" : \"não\");",
+                "options": ["sim", "não", "erro", "undefined"],
+                "explanation": "Um texto com espaço não é vazio."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para avisar quando não há itens:",
+                "items": [
+                    "const total = 0;",
+                    "if (!total) {",
+                    "  console.log(\"vazio\");",
+                    "}"
+                ],
+                "explanation": "O ! inverte o valor falso."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Deveria mostrar sem estoque quando for 0. Qual linha está errada?",
+                "lines": [
+                    "const estoque = 0;",
+                    "if (estoque) {",
+                    "  console.log(\"sem estoque\");",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "if (!estoque) {",
+                "explanation": "Sem o !, o bloco roda só quando há estoque."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Para cada valor de [0, \"a\", \"\", 5], mostre true ou false conforme ele vale em um if.",
+                "starter": "",
+                "solution": "for (const valor of [0, \"a\", \"\", 5]) {\n  console.log(Boolean(valor));\n}",
+                "hint": "Percorra a lista e use Boolean.",
+                "explanation": "A saída é false, true, false, true."
+            }
+        ]
+    },
+    {
+        "id": "tipos-3",
+        "intro": "O ternário escolhe entre dois valores em uma linha. Os operadores || e && também ajudam.",
+        "theory": [
+            {
+                "title": "Ternário",
+                "text": "condição ? se verdadeiro : se falso.",
+                "code": "const idade = 20;\nconsole.log(idade >= 18 ? \"adulto\" : \"menor\");",
+                "output": "adulto"
+            },
+            {
+                "title": "|| dá um padrão",
+                "text": "Devolve o primeiro valor verdadeiro.",
+                "code": "const apelido = \"\";\nconsole.log(apelido || \"visitante\");",
+                "output": "visitante"
+            },
+            {
+                "title": "&&",
+                "text": "Só devolve o segundo se o primeiro for verdadeiro.",
+                "code": "console.log(true && \"liberado\");\nconsole.log(0 && \"liberado\");",
+                "output": "liberado\n0"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "console.log(4 % 2 === 0 ? \"par\" : \"ímpar\");",
+                "options": ["par", "ímpar", "4", "true"],
+                "explanation": "4 % 2 é 0."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "console.log(0 || 10);",
+                "options": ["10", "0", "false", "undefined"],
+                "explanation": "0 é falso, então vem o padrão."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o ternário:",
+                "template": "const nota = 7;\nconsole.log(nota >= 6 ___ 'passou' ___ 'reprovou');",
+                "blanks": ["?", ":"],
+                "extra": ["&&", "||"],
+                "explanation": "? antes do primeiro valor e : antes do segundo."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada forma ao uso.",
+                "pairs": [
+                    {
+                        "left": "a ? b : c",
+                        "right": "Escolher entre dois"
+                    },
+                    {
+                        "left": "a || b",
+                        "right": "Usar b se a for falso"
+                    },
+                    {
+                        "left": "a && b",
+                        "right": "Usar b se a for verdadeiro"
+                    }
+                ],
+                "explanation": "Formas curtas de decidir."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Crie a função desconto(total) que devolve \"com desconto\" se total for 100 ou mais e \"sem desconto\" caso contrário. Mostre desconto(150) e desconto(50).",
+                "starter": "",
+                "solution": "function desconto(total) {\n  return total >= 100 ? \"com desconto\" : \"sem desconto\";\n}\nconsole.log(desconto(150));\nconsole.log(desconto(50));",
+                "hint": "Use um ternário no return.",
+                "explanation": "Uma linha resolve a decisão."
+            }
+        ]
+    },
+    {
+        "id": "tipos-desafio",
+        "intro": "Converta, teste e escolha.",
+        "theory": [
+            {
+                "title": "Converter",
+                "text": "Number, String e Boolean mudam o tipo.",
+                "code": "console.log(Number(\"4\") * 2);",
+                "output": "8"
+            },
+            {
+                "title": "Falsos",
+                "text": "false, 0, \"\", null, undefined e NaN.",
+                "code": "console.log(Boolean(NaN));",
+                "output": "false"
+            },
+            {
+                "title": "Escolher",
+                "text": "Ternário e || escrevem decisões curtas.",
+                "code": "console.log(\"\" || \"padrão\");",
+                "output": "padrão"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "console.log(typeof NaN);",
+                "options": ["number", "NaN", "string", "undefined"],
+                "explanation": "NaN é do tipo number."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece no console?",
+                "code": "console.log(3 + \"2\");",
+                "options": ["32", "5", "NaN", "erro"],
+                "explanation": "3 vira texto ao juntar com outro texto."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para usar um nome padrão:",
+                "template": "const nome = '';\nconsole.log(nome ___ 'anônimo');",
+                "blanks": ["||"],
+                "extra": ["&&", "??="],
+                "explanation": "|| troca o texto vazio pelo padrão."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene para mostrar o dobro de um texto numérico:",
+                "items": [
+                    "const texto = \"21\";",
+                    "const numero = Number(texto);",
+                    "console.log(numero * 2);"
+                ],
+                "explanation": "Converta antes da conta."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Deveria mostrar 7. Qual linha está errada?",
+                "lines": [
+                    "const a = \"3\";",
+                    "const b = \"4\";",
+                    "console.log(a + b);"
+                ],
+                "bug": 3,
+                "fix": "console.log(Number(a) + Number(b));",
+                "explanation": "Sem converter, os textos são juntados."
+            },
+            {
+                "kind": "script",
+                "language": "javascript",
+                "prompt": "Crie a função paraNumero(texto) que devolve o número convertido, ou 0 se a conversão der NaN. Mostre paraNumero(\"42\") e paraNumero(\"abc\").",
+                "starter": "",
+                "solution": "function paraNumero(texto) {\n  const n = Number(texto);\n  return Number.isNaN(n) ? 0 : n;\n}\nconsole.log(paraNumero(\"42\"));\nconsole.log(paraNumero(\"abc\"));",
+                "hint": "Converta e teste com Number.isNaN.",
+                "explanation": "A função nunca devolve NaN."
+            }
+        ]
+    }
+]

@@ -1,0 +1,293 @@
+[
+    {
+        "id": "memoria-1",
+        "intro": "malloc reserva memória durante a execução, e free a devolve.",
+        "theory": [
+            {
+                "title": "Reservar",
+                "text": "Informe o número de bytes. Use sizeof para não errar a conta.",
+                "code": "int *v = malloc(5 * sizeof *v);"
+            },
+            {
+                "title": "Conferir",
+                "text": "Se não houver memória, malloc devolve NULL. Teste antes de usar.",
+                "code": "if (v == NULL) {\n    return 1;\n}"
+            },
+            {
+                "title": "Liberar",
+                "text": "Todo bloco reservado deve ser liberado uma única vez. Essas funções estão em stdlib.h.",
+                "code": "free(v);\nv = NULL;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que malloc devolve quando não consegue reservar?",
+                "options": [
+                    "NULL",
+                    "0 bytes preenchidos",
+                    "O endereço de main",
+                    "-1"
+                ],
+                "explanation": "NULL indica a falha."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para reservar 10 doubles:",
+                "template": "double *d = ___(10 * ___ *d);",
+                "blanks": ["malloc", "sizeof"],
+                "extra": ["free", "strlen"],
+                "explanation": "sizeof *d é o tamanho de um double."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o uso correto da memória.",
+                "items": [
+                    "int *p = malloc(sizeof *p);",
+                    "if (p == NULL) return 1;",
+                    "*p = 7;",
+                    "printf(\"%d\\n\", *p);",
+                    "free(p);"
+                ],
+                "explanation": "Reserva, confere, usa e libera."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "int *p = malloc(sizeof *p);",
+                    "if (!p) return 1;",
+                    "free(p);",
+                    "free(p);"
+                ],
+                "bug": 4,
+                "fix": "p = NULL;",
+                "explanation": "O mesmo bloco não pode ser liberado duas vezes."
+            }
+        ]
+    },
+    {
+        "id": "memoria-2",
+        "intro": "calloc já entrega a memória zerada, e realloc muda o tamanho de um bloco.",
+        "theory": [
+            {
+                "title": "calloc",
+                "text": "Recebe a quantidade de elementos e o tamanho de cada um.",
+                "code": "int *v = calloc(4, sizeof *v);\nprintf(\"%d\\n\", v[3]);",
+                "output": "0"
+            },
+            {
+                "title": "realloc",
+                "text": "Pode mover o bloco, preservando o conteúdo até o menor dos dois tamanhos.",
+                "code": "int *t = realloc(v, 8 * sizeof *v);"
+            },
+            {
+                "title": "Ponteiro temporário",
+                "text": "Guarde o resultado em outra variável. Se falhar, o bloco antigo continua válido.",
+                "code": "if (t != NULL) v = t;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual a diferença principal de calloc para malloc?",
+                "options": [
+                    "calloc zera a memória reservada",
+                    "calloc não precisa de free",
+                    "calloc reserva na pilha",
+                    "calloc nunca falha"
+                ],
+                "explanation": "Ambos precisam de free e podem devolver NULL."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para dobrar o vetor com segurança:",
+                "template": "int *t = ___(v, 2 * n * sizeof *v);\nif (t != ___) v = t;",
+                "blanks": ["realloc", "NULL"],
+                "extra": ["calloc", "0.5"],
+                "explanation": "Só atualize v se o novo bloco existir."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Por que não escrever v = realloc(v, tam) diretamente?",
+                "options": [
+                    "Se falhar, o endereço antigo é perdido",
+                    "É um erro de sintaxe",
+                    "O conteúdo é sempre apagado",
+                    "O bloco é liberado duas vezes"
+                ],
+                "explanation": "Com NULL em v, não há mais como liberar o bloco original."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada função ao que faz.",
+                "pairs": [
+                    {
+                        "left": "malloc",
+                        "right": "Reserva sem iniciar"
+                    },
+                    {
+                        "left": "calloc",
+                        "right": "Reserva e zera"
+                    },
+                    {
+                        "left": "realloc",
+                        "right": "Redimensiona"
+                    },
+                    {
+                        "left": "free",
+                        "right": "Libera"
+                    }
+                ],
+                "explanation": "São as quatro funções de memória dinâmica."
+            }
+        ]
+    },
+    {
+        "id": "memoria-3",
+        "intro": "Erros de memória são comuns em C e nem sempre aparecem na hora.",
+        "theory": [
+            {
+                "title": "Vazamento",
+                "text": "Perder o ponteiro sem liberar deixa o bloco ocupado."
+            },
+            {
+                "title": "Liberação dupla",
+                "text": "Chamar free duas vezes no mesmo bloco é comportamento indefinido. free(NULL) é permitido e não faz nada."
+            },
+            {
+                "title": "Vida da variável",
+                "text": "Não devolva o endereço de uma variável local: ela deixa de existir quando a função termina.",
+                "code": "int *cria(void) {\n    int *p = malloc(sizeof *p);\n    if (p) *p = 1;\n    return p;\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue cada erro à descrição.",
+                "pairs": [
+                    {
+                        "left": "Vazamento",
+                        "right": "Memória nunca liberada"
+                    },
+                    {
+                        "left": "Uso após free",
+                        "right": "Acesso a um bloco já devolvido"
+                    },
+                    {
+                        "left": "Liberação dupla",
+                        "right": "free repetido no mesmo bloco"
+                    },
+                    {
+                        "left": "Estouro de vetor",
+                        "right": "Escrita além do tamanho"
+                    }
+                ],
+                "explanation": "Conhecer os erros ajuda a evitá-los."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual chamada é segura?",
+                "options": [
+                    "free(NULL);",
+                    "free(p); free(p);",
+                    "int x; free(&x);",
+                    "char *s = \"a\"; free(s);"
+                ],
+                "explanation": "free só aceita NULL ou o que veio das funções de alocação."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "int *novo(void) {",
+                    "    int valor = 5;",
+                    "    return &valor;",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "    static int valor = 5;",
+                "explanation": "Sem static, valor deixaria de existir ao sair da função."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para liberar e evitar o uso acidental:",
+                "template": "___(lista);\nlista = ___;",
+                "blanks": ["free", "NULL"],
+                "extra": ["delete", "1"],
+                "explanation": "Depois de liberar, o ponteiro fica marcado como vazio."
+            }
+        ]
+    },
+    {
+        "id": "memoria-desafio",
+        "intro": "Desafio: reserve, redimensione e libere.",
+        "theory": [
+            {
+                "title": "Revisão: reserva",
+                "text": "malloc, calloc e realloc devolvem NULL se falharem."
+            },
+            {
+                "title": "Revisão: liberação",
+                "text": "Um free para cada bloco."
+            },
+            {
+                "title": "Revisão: erros",
+                "text": "Vazamento, uso após free e liberação dupla."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["0 4", "4 0", "4 4", "0 0"],
+                "code": "int *v = calloc(3, sizeof *v);\nif (!v) return 1;\nv[1] = 4;\nprintf(\"%d %d\", v[0], v[1]);\nfree(v);",
+                "explanation": "calloc zera e depois só v[1] muda."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para copiar uma string para memória própria:",
+                "template": "char *c = malloc(strlen(s) + ___);\nif (c) ___(c, s);",
+                "blanks": ["1", "strcpy"],
+                "extra": ["0", "strcat"],
+                "explanation": "O byte extra guarda o \\0."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o crescimento seguro de um vetor.",
+                "items": [
+                    "int *t = realloc(v, 10 * sizeof *v);",
+                    "if (t == NULL) {",
+                    "    free(v);",
+                    "    return 1;",
+                    "}",
+                    "v = t;"
+                ],
+                "explanation": "Testa o resultado antes de substituir o ponteiro."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro. São necessários 100 inteiros.",
+                "lines": [
+                    "int *v = malloc(100);",
+                    "if (!v) return 1;",
+                    "v[99] = 1;"
+                ],
+                "bug": 1,
+                "fix": "int *v = malloc(100 * sizeof *v);",
+                "explanation": "100 bytes não comportam 100 inteiros."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Onde ficam os blocos reservados por malloc?",
+                "options": [
+                    "No heap, até serem liberados",
+                    "Na pilha, até a função acabar",
+                    "No arquivo do programa",
+                    "No teclado"
+                ],
+                "explanation": "A memória dinâmica vive até o free."
+            }
+        ]
+    }
+]

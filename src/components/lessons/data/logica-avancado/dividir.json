@@ -1,0 +1,315 @@
+[
+    {
+        "id": "dividir-1",
+        "intro": "Dividir e conquistar: quebrar em partes menores, resolver cada uma e combinar.",
+        "theory": [
+            {
+                "title": "Três passos",
+                "text": "Dividir, conquistar (com recursão) e combinar."
+            },
+            {
+                "title": "Busca binária recursiva",
+                "text": "Ela divide e segue apenas por uma metade.",
+                "code": "function busca(l, a, i, f) {\n  if (i > f) return -1;\n  const m = Math.floor((i + f) / 2);\n  if (l[m] === a) return m;\n  return l[m] < a ? busca(l, a, m + 1, f) : busca(l, a, i, m - 1);\n}\nconsole.log(busca([1, 4, 6, 9], 6, 0, 3));",
+                "output": "2"
+            },
+            {
+                "title": "Potência rápida",
+                "text": "x elevado a 8 é o quadrado de x elevado a 4.",
+                "code": "function pot(x, n) {\n  if (n === 0) return 1;\n  const h = pot(x, Math.floor(n / 2));\n  return n % 2 === 0 ? h * h : h * h * x;\n}\nconsole.log(pot(2, 10));",
+                "output": "1024"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "order",
+                "prompt": "Ordene os passos de dividir e conquistar.",
+                "items": [
+                    "Dividir o problema em partes menores",
+                    "Resolver cada parte com recursão",
+                    "Combinar os resultados das partes"
+                ],
+                "explanation": "Só dá para combinar depois de resolver."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "function s(l) {\n  if (l.length === 1) return l[0];\n  const m = Math.floor(l.length / 2);\n  return s(l.slice(0, m)) + s(l.slice(m));\n}\nconsole.log(s([1, 2, 3, 4]));",
+                "options": ["10", "4", "7", "3"],
+                "explanation": "As metades são somadas e combinadas."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a divisão da lista ao meio.",
+                "template": "let l = [1, 2, 3, 4];\nlet m = Math.floor(l.length / ___);\nconsole.log(l.slice(0, m), l.slice(___));",
+                "blanks": ["2", "m"],
+                "extra": ["1", "0"],
+                "explanation": "A segunda metade começa em m."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quantas vezes dá para dividir 32 pela metade até chegar a 1?",
+                "options": ["5", "16", "32", "6"],
+                "explanation": "32, 16, 8, 4, 2, 1: cinco divisões."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A potência rápida deveria dar 8. Qual linha tem o erro?",
+                "lines": [
+                    "function pot(x, n) {",
+                    "  if (n === 0) return 1;",
+                    "  const h = pot(x, Math.floor(n / 2));",
+                    "  return n % 2 === 0 ? h * h : h * h;",
+                    "}",
+                    "console.log(pot(2, 3));"
+                ],
+                "bug": 4,
+                "fix": "  return n % 2 === 0 ? h * h : h * h * x;",
+                "explanation": "Expoente ímpar pede um x a mais."
+            }
+        ]
+    },
+    {
+        "id": "dividir-2",
+        "intro": "O merge sort divide a lista até sobrar um item e depois intercala as partes ordenadas.",
+        "theory": [
+            {
+                "title": "Intercalar",
+                "text": "Comparando os começos de duas listas ordenadas, pegamos sempre o menor.",
+                "code": "function junta(a, b) {\n  const r = [];\n  while (a.length && b.length) r.push(a[0] <= b[0] ? a.shift() : b.shift());\n  return [...r, ...a, ...b];\n}\nconsole.log(junta([1, 6], [2, 3]));",
+                "output": "[1,2,3,6]"
+            },
+            {
+                "title": "O algoritmo",
+                "text": "Ordene cada metade e intercale.",
+                "code": "function junta(a, b) {\n  const r = [];\n  while (a.length && b.length) r.push(a[0] <= b[0] ? a.shift() : b.shift());\n  return [...r, ...a, ...b];\n}\nfunction ordena(l) {\n  if (l.length < 2) return l;\n  const m = Math.floor(l.length / 2);\n  return junta(ordena(l.slice(0, m)), ordena(l.slice(m)));\n}\nconsole.log(ordena([5, 2, 8, 1]));",
+                "output": "[1,2,5,8]"
+            },
+            {
+                "title": "Custo",
+                "text": "São cerca de log n níveis, cada um com n passos de intercalação: O(n log n)."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é o caso base do merge sort?",
+                "options": [
+                    "Lista com menos de 2 itens",
+                    "Lista já ordenada ao contrário",
+                    "Lista com 10 itens",
+                    "Lista sem negativos"
+                ],
+                "explanation": "Um item sozinho já está ordenado."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a complexidade do merge sort?",
+                "options": ["O(n log n)", "O(n²)", "O(n)", "O(log n)"],
+                "explanation": "log n níveis de n passos."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene os passos do merge sort em [4, 2, 3, 1].",
+                "items": [
+                    "Dividir em [4, 2] e [3, 1]",
+                    "Dividir até sobrar um item por lista",
+                    "Intercalar em [2, 4] e [1, 3]",
+                    "Intercalar em [1, 2, 3, 4]"
+                ],
+                "explanation": "Divide tudo antes de intercalar."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete a intercalação.",
+                "template": "let a = [2, 5], b = [3], r = [];\nwhile (a.length && b.___) {\n  r.push(a[0] <= b[0] ? a.___() : b.shift());\n}\nconsole.log([...r, ...a, ...b]);",
+                "blanks": ["length", "shift"],
+                "extra": ["size", "pop"],
+                "explanation": "Retira sempre o menor da frente."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A intercalação deveria gerar ordem crescente. Qual linha tem o erro?",
+                "lines": [
+                    "let a = [1, 4], b = [2, 3], r = [];",
+                    "while (a.length && b.length) {",
+                    "  r.push(a[0] >= b[0] ? a.shift() : b.shift());",
+                    "}",
+                    "console.log([...r, ...a, ...b]);"
+                ],
+                "bug": 3,
+                "fix": "  r.push(a[0] <= b[0] ? a.shift() : b.shift());",
+                "explanation": "É preciso pegar o menor."
+            }
+        ]
+    },
+    {
+        "id": "dividir-3",
+        "intro": "O quicksort escolhe um pivô e separa os menores dos maiores.",
+        "theory": [
+            {
+                "title": "Pivô",
+                "text": "O pivô é um item usado como referência.",
+                "code": "let l = [5, 8, 2, 9, 1];\nlet p = l[0];\nconsole.log(l.slice(1).filter((x) => x < p));\nconsole.log(l.slice(1).filter((x) => x >= p));",
+                "output": "[2,1]\n[8,9]"
+            },
+            {
+                "title": "O algoritmo",
+                "text": "Ordene os menores e os maiores, com o pivô no meio.",
+                "code": "function q(l) {\n  if (l.length < 2) return l;\n  const [p, ...r] = l;\n  return [...q(r.filter((x) => x < p)), p, ...q(r.filter((x) => x >= p))];\n}\nconsole.log(q([4, 7, 1, 3]));",
+                "output": "[1,3,4,7]"
+            },
+            {
+                "title": "Casos",
+                "text": "Em média é O(n log n). Com pivôs sempre ruins, chega a O(n²)."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Com pivô 6 em [6, 9, 2, 7, 4], quais vão para os menores?",
+                "options": ["[2, 4]", "[9, 7]", "[2, 4, 6]", "[9, 2]"],
+                "explanation": "Só 2 e 4 são menores que 6."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Usando o primeiro item como pivô, qual entrada é ruim para o quicksort?",
+                "options": [
+                    "Lista já ordenada",
+                    "Lista embaralhada",
+                    "Lista com um item",
+                    "Lista vazia"
+                ],
+                "explanation": "Um lado fica sempre vazio."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o quicksort.",
+                "template": "function q(l) {\n  if (l.length < 2) return l;\n  const [p, ...r] = l;\n  return [...q(r.filter((x) => x ___ p)), p, ...q(r.filter((x) => x ___ p))];\n}\nconsole.log(q([3, 1, 2]));",
+                "blanks": ["<", ">="],
+                "extra": [">", "<="],
+                "explanation": "Menores à esquerda e os demais à direita."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o termo ao papel.",
+                "pairs": [
+                    {
+                        "left": "Pivô",
+                        "right": "Item de referência"
+                    },
+                    {
+                        "left": "Partição",
+                        "right": "Separar menores e maiores"
+                    },
+                    {
+                        "left": "Intercalação",
+                        "right": "Juntar listas ordenadas"
+                    },
+                    {
+                        "left": "Caso base",
+                        "right": "Lista com menos de 2 itens"
+                    }
+                ],
+                "explanation": "São as peças das duas ordenações."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Itens iguais ao pivô estão sumindo. Qual linha tem o erro?",
+                "lines": [
+                    "function q(l) {",
+                    "  if (l.length < 2) return l;",
+                    "  const [p, ...r] = l;",
+                    "  return [...q(r.filter((x) => x < p)), p, ...q(r.filter((x) => x > p))];",
+                    "}",
+                    "console.log(q([2, 1, 2]));"
+                ],
+                "bug": 4,
+                "fix": "  return [...q(r.filter((x) => x < p)), p, ...q(r.filter((x) => x >= p))];",
+                "explanation": "Os iguais precisam ficar em um dos lados."
+            }
+        ]
+    },
+    {
+        "id": "dividir-desafio",
+        "intro": "Desafio do módulo: divida, resolva e combine.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "Merge sort trabalha na combinação; quicksort trabalha na divisão."
+            },
+            {
+                "title": "Máximo dividindo",
+                "text": "Compare o maior de cada metade.",
+                "code": "function mx(l) {\n  if (l.length === 1) return l[0];\n  const m = Math.floor(l.length / 2);\n  return Math.max(mx(l.slice(0, m)), mx(l.slice(m)));\n}\nconsole.log(mx([3, 9, 2, 5]));",
+                "output": "9"
+            },
+            {
+                "title": "Contando chamadas",
+                "text": "Cada divisão gera chamadas até chegar ao caso base."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "function c(n) {\n  if (n === 1) return 1;\n  return 1 + c(Math.floor(n / 2));\n}\nconsole.log(c(16));",
+                "options": ["5", "4", "16", "8"],
+                "explanation": "Chamadas com 16, 8, 4, 2 e 1."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual algoritmo descarta metade sem olhar para ela?",
+                "options": [
+                    "Busca binária",
+                    "Merge sort",
+                    "Busca linear",
+                    "Método da bolha"
+                ],
+                "explanation": "Só uma metade é seguida."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "let a = [3, 7], b = [1, 9], r = [];\nwhile (a.length && b.length) r.push(a[0] <= b[0] ? a.shift() : b.shift());\nconsole.log(r);",
+                "options": ["[1,3,7]", "[1,3,7,9]", "[3,7,1,9]", "[1,9]"],
+                "explanation": "O 9 ainda está em b quando a fica vazia."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o maior por metades.",
+                "template": "function mx(l) {\n  if (l.length === 1) return l[___];\n  const m = Math.floor(l.length / 2);\n  return Math.___(mx(l.slice(0, m)), mx(l.slice(m)));\n}\nconsole.log(mx([8, 1, 6]));",
+                "blanks": ["0", "max"],
+                "extra": ["1", "min"],
+                "explanation": "Combina com o maior dos dois."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene a soma por metades.",
+                "items": [
+                    "function s(l) {",
+                    "  if (l.length === 1) return l[0];",
+                    "  const m = Math.floor(l.length / 2);",
+                    "  return s(l.slice(0, m)) + s(l.slice(m));",
+                    "}"
+                ],
+                "explanation": "Caso base, divisão e combinação."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A função entra em recursão sem fim. Qual linha tem o erro?",
+                "lines": [
+                    "function s(l) {",
+                    "  if (l.length === 1) return l[0];",
+                    "  const m = Math.floor(l.length / 2);",
+                    "  return s(l.slice(0, m)) + s(l.slice(0));",
+                    "}",
+                    "console.log(s([1, 2]));"
+                ],
+                "bug": 4,
+                "fix": "  return s(l.slice(0, m)) + s(l.slice(m));",
+                "explanation": "A segunda parte começa em m."
+            }
+        ]
+    }
+]

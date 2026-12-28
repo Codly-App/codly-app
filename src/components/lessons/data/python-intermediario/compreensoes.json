@@ -1,0 +1,292 @@
+[
+    {
+        "id": "compreensoes-1",
+        "intro": "Uma list comprehension cria uma lista nova em uma única linha: [expressão for item in coleção].",
+        "theory": [
+            {
+                "title": "A forma curta",
+                "text": "Em vez de criar uma lista vazia e usar append dentro de um for, escreva tudo entre colchetes.",
+                "code": "dobros = [n * 2 for n in [1, 2, 3]]\nprint(dobros)",
+                "output": "[2, 4, 6]"
+            },
+            {
+                "title": "Com range",
+                "text": "Qualquer coisa que o for percorre serve, inclusive range.",
+                "code": "quadrados = [i ** 2 for i in range(4)]\nprint(quadrados)",
+                "output": "[0, 1, 4, 9]"
+            },
+            {
+                "title": "Com textos",
+                "text": "A expressão pode chamar métodos de cada item.",
+                "code": "nomes = [nome.upper() for nome in ['ana', 'bia']]\nprint(nomes)",
+                "output": "['ANA', 'BIA']"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "print([n + 1 for n in [5, 6, 7]])",
+                "options": [
+                    "[6, 7, 8]",
+                    "[5, 6, 7]",
+                    "[5, 6, 7, 1]",
+                    "[1, 1, 1]"
+                ],
+                "explanation": "Cada item recebe mais 1 na lista nova."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para criar a lista [0, 3, 6].",
+                "template": "print([i * 3 ___ i ___ range(3)])",
+                "blanks": ["for", "in"],
+                "extra": ["if", "of"],
+                "explanation": "A forma é [expressão for item in coleção]."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "numeros = [1, 2, 3]",
+                    "dobros = [n * 2 for numeros]",
+                    "print(dobros)"
+                ],
+                "bug": 2,
+                "fix": "dobros = [n * 2 for n in numeros]",
+                "explanation": "Faltou dizer a variável do laço e usar in."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Use uma list comprehension para criar a lista dos triplos de numeros e mostre a lista com print.",
+                "starter": "numeros = [2, 4, 6]\n",
+                "solution": "numeros = [2, 4, 6]\nprint([n * 3 for n in numeros])",
+                "hint": "A expressão é n * 3 e o laço é for n in numeros.",
+                "explanation": "A comprehension aplica a conta a cada item e devolve [6, 12, 18]."
+            }
+        ]
+    },
+    {
+        "id": "compreensoes-2",
+        "intro": "Um if no fim da comprehension deixa passar só os itens que atendem à condição.",
+        "theory": [
+            {
+                "title": "Filtro",
+                "text": "A forma é [expressão for item in coleção if condição].",
+                "code": "pares = [n for n in range(8) if n % 2 == 0]\nprint(pares)",
+                "output": "[0, 2, 4, 6]"
+            },
+            {
+                "title": "Filtrar e transformar",
+                "text": "O filtro é testado primeiro e a expressão roda só nos itens aprovados.",
+                "code": "notas = [4, 7, 9]\nprint([n * 10 for n in notas if n >= 7])",
+                "output": "[70, 90]"
+            },
+            {
+                "title": "if e else na expressão",
+                "text": "Para escolher entre dois valores, o if e else vem antes do for. Nesse caso nada é descartado.",
+                "code": "print(['par' if n % 2 == 0 else 'ímpar' for n in [1, 2]])",
+                "output": "['ímpar', 'par']"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "print([n for n in [3, 8, 1, 9] if n > 5])",
+                "options": ["[8, 9]", "[3, 1]", "[3, 8, 1, 9]", "[True, True]"],
+                "explanation": "Só passam os números maiores que 5."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene as linhas para mostrar ['ana', 'alice'].",
+                "items": [
+                    "nomes = ['ana', 'bruno', 'alice']",
+                    "filtrados = [n for n in nomes if n[0] == 'a']",
+                    "print(filtrados)"
+                ],
+                "explanation": "Primeiro a lista, depois o filtro e por fim o print."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "print([0 if n < 0 else n for n in [-2, 5]])",
+                "options": ["[0, 5]", "[5]", "[-2, 5]", "[0, 0]"],
+                "explanation": "Com else, o valor negativo é trocado por 0 e nenhum item é descartado."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Mostre com print uma lista com os números de 1 a 20 que são divisíveis por 4.",
+                "starter": "",
+                "solution": "print([n for n in range(1, 21) if n % 4 == 0])",
+                "hint": "Use range(1, 21) e teste n % 4 == 0.",
+                "explanation": "O resultado é [4, 8, 12, 16, 20]."
+            }
+        ]
+    },
+    {
+        "id": "compreensoes-3",
+        "intro": "Com chaves também dá para criar dicionários e conjuntos usando a mesma ideia.",
+        "theory": [
+            {
+                "title": "Dict comprehension",
+                "text": "Escreva chave: valor antes do for.",
+                "code": "quadrados = {n: n * n for n in [1, 2, 3]}\nprint(quadrados)",
+                "output": "{1: 1, 2: 4, 3: 9}"
+            },
+            {
+                "title": "Set comprehension",
+                "text": "Sem os dois-pontos, o resultado é um conjunto, que não repete valores.",
+                "code": "tamanhos = {len(p) for p in ['oi', 'sol', 'eu']}\nprint(len(tamanhos))",
+                "output": "2"
+            },
+            {
+                "title": "Com pares",
+                "text": "Dá para percorrer os pares de um dicionário com items().",
+                "code": "precos = {'pão': 2, 'leite': 5}\nprint({k: v * 2 for k, v in precos.items()})",
+                "output": "{'pão': 4, 'leite': 10}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "print({p: len(p) for p in ['sol', 'mar']})",
+                "options": [
+                    "{'sol': 3, 'mar': 3}",
+                    "{'sol', 'mar'}",
+                    "['sol', 'mar']",
+                    "{3: 'sol', 3: 'mar'}"
+                ],
+                "explanation": "A palavra é a chave e o tamanho é o valor."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quantos itens o conjunto tem?",
+                "code": "letras = {c for c in 'banana'}\nprint(len(letras))",
+                "options": ["3", "6", "2", "4"],
+                "explanation": "Um conjunto guarda só b, a e n."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para criar o dicionário {1: 10, 2: 20}.",
+                "template": "d = {n___ n * 10 for n in [1, 2]}\nprint(d)",
+                "blanks": [":"],
+                "extra": [",", "="],
+                "explanation": "Os dois-pontos separam a chave do valor."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro? O objetivo é criar um dicionário.",
+                "lines": [
+                    "nomes = ['ana', 'bia']",
+                    "tam = {n, len(n) for n in nomes}",
+                    "print(tam)"
+                ],
+                "bug": 2,
+                "fix": "tam = {n: len(n) for n in nomes}",
+                "explanation": "Chave e valor são separados por dois-pontos."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Crie um dicionário em que cada número de 1 a 4 é a chave e o cubo dele é o valor. Mostre o dicionário com print.",
+                "starter": "",
+                "solution": "print({n: n ** 3 for n in range(1, 5)})",
+                "hint": "Use n: n ** 3 e range(1, 5).",
+                "explanation": "O resultado é {1: 1, 2: 8, 3: 27, 4: 64}."
+            }
+        ]
+    },
+    {
+        "id": "compreensoes-desafio",
+        "intro": "Hora de filtrar e transformar coleções.",
+        "theory": [
+            {
+                "title": "Revisão",
+                "text": "Listas usam colchetes, dicionários usam chaves com dois-pontos e conjuntos usam chaves sem eles.",
+                "code": "print([n for n in range(5) if n > 2])",
+                "output": "[3, 4]"
+            },
+            {
+                "title": "Somando o resultado",
+                "text": "Funções como sum recebem a lista criada.",
+                "code": "print(sum([n * n for n in [1, 2, 3]]))",
+                "output": "14"
+            },
+            {
+                "title": "Legibilidade",
+                "text": "Se a linha ficar difícil de ler, um for comum é melhor."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que aparece na tela?",
+                "code": "print([x * x for x in range(5) if x % 2 == 1])",
+                "options": ["[1, 9]", "[0, 4, 16]", "[1, 3]", "[1, 4, 9, 16]"],
+                "explanation": "Só 1 e 3 passam e são elevados ao quadrado."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para manter só os positivos.",
+                "template": "print([n for n in [-1, 2, -3, 4] ___ n ___ 0])",
+                "blanks": ["if", ">"],
+                "extra": ["else", "<"],
+                "explanation": "O filtro vem depois do for."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene as linhas para mostrar 12.",
+                "items": [
+                    "precos = [1, 2, 3]",
+                    "dobros = [p * 2 for p in precos]",
+                    "total = sum(dobros)",
+                    "print(total)"
+                ],
+                "explanation": "Cada linha usa o resultado da anterior."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada escrita ao que ela cria.",
+                "pairs": [
+                    {
+                        "left": "[n for n in x]",
+                        "right": "Lista"
+                    },
+                    {
+                        "left": "{n for n in x}",
+                        "right": "Conjunto"
+                    },
+                    {
+                        "left": "{n: 0 for n in x}",
+                        "right": "Dicionário"
+                    }
+                ],
+                "explanation": "Os símbolos decidem o tipo."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha tem o erro?",
+                "lines": [
+                    "idades = [15, 22, 30]",
+                    "adultos = [i for i in idades where i >= 18]",
+                    "print(adultos)"
+                ],
+                "bug": 2,
+                "fix": "adultos = [i for i in idades if i >= 18]",
+                "explanation": "O filtro usa if, não where."
+            },
+            {
+                "kind": "script",
+                "language": "python",
+                "prompt": "Mostre com print a soma dos quadrados dos números pares da lista numeros.",
+                "starter": "numeros = [1, 2, 3, 4, 5, 6]\n",
+                "solution": "numeros = [1, 2, 3, 4, 5, 6]\nprint(sum([n * n for n in numeros if n % 2 == 0]))",
+                "hint": "Filtre os pares, eleve ao quadrado e use sum.",
+                "explanation": "4 + 16 + 36 = 56."
+            }
+        ]
+    }
+]

@@ -1,0 +1,266 @@
+[
+    {
+        "id": "ponteiros-1",
+        "intro": "Um ponteiro é uma variável que guarda o endereço de outra.",
+        "theory": [
+            {
+                "title": "Os operadores",
+                "text": "& obtém o endereço de uma variável. * acessa o valor no endereço guardado.",
+                "code": "int x = 10;\nint *p = &x;\nprintf(\"%d\\n\", *p);",
+                "output": "10"
+            },
+            {
+                "title": "Alterar pelo ponteiro",
+                "text": "Escrever em *p muda a própria variável apontada.",
+                "code": "int x = 1;\nint *p = &x;\n*p = 50;\nprintf(\"%d\\n\", x);",
+                "output": "50"
+            },
+            {
+                "title": "NULL",
+                "text": "NULL indica que o ponteiro não aponta para nada. Acessar *p quando p é NULL é um erro grave."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["7", "3", "4", "34"],
+                "code": "int a = 3;\nint *p = &a;\n*p = *p + 4;\nprintf(\"%d\", a);",
+                "explanation": "*p é a própria variável a."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para p apontar para n:",
+                "template": "int n = 5;\nint ___p = ___n;",
+                "blanks": ["*", "&"],
+                "extra": ["+", "%"],
+                "explanation": "* declara o ponteiro e & pega o endereço."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada expressão ao significado, com int *p = &x.",
+                "pairs": [
+                    {
+                        "left": "p",
+                        "right": "O endereço de x"
+                    },
+                    {
+                        "left": "*p",
+                        "right": "O valor de x"
+                    },
+                    {
+                        "left": "&p",
+                        "right": "O endereço do próprio ponteiro"
+                    },
+                    {
+                        "left": "int *p",
+                        "right": "Declaração de ponteiro para int"
+                    }
+                ],
+                "explanation": "Cada nível tem um significado diferente."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "int idade = 30;",
+                    "int *p = idade;",
+                    "printf(\"%d\", *p);"
+                ],
+                "bug": 2,
+                "fix": "int *p = &idade;",
+                "explanation": "O ponteiro precisa receber o endereço."
+            }
+        ]
+    },
+    {
+        "id": "ponteiros-2",
+        "intro": "Passando o endereço, a função consegue alterar a variável de quem chamou.",
+        "theory": [
+            {
+                "title": "Trocar dois valores",
+                "text": "A função recebe dois ponteiros e usa uma variável temporária.",
+                "code": "void troca(int *a, int *b) {\n    int t = *a;\n    *a = *b;\n    *b = t;\n}"
+            },
+            {
+                "title": "Na chamada",
+                "text": "Passe os endereços com &.",
+                "code": "int x = 1, y = 2;\ntroca(&x, &y);\nprintf(\"%d %d\\n\", x, y);",
+                "output": "2 1"
+            },
+            {
+                "title": "Vários resultados",
+                "text": "Ponteiros permitem devolver mais de um resultado, um em cada endereço recebido."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["12", "6", "36", "8"],
+                "code": "void dobra(int *n) { *n *= 2; }\n\nint main(void) {\n    int v = 6;\n    dobra(&v);\n    printf(\"%d\", v);\n}",
+                "explanation": "A função alterou v pelo endereço."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "void zera(int ___n) {\n    ___n = 0;\n}",
+                "blanks": ["*", "*"],
+                "extra": ["&", "&"],
+                "explanation": "O parâmetro é um ponteiro e *n acessa o valor."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o corpo da troca de valores.",
+                "items": ["int t = *a;", "*a = *b;", "*b = t;"],
+                "explanation": "Guarde o valor antes de sobrescrevê-lo."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "void soma(int a, int b, int *r) {",
+                    "    r = a + b;",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "    *r = a + b;",
+                "explanation": "É preciso gravar no valor apontado."
+            }
+        ]
+    },
+    {
+        "id": "ponteiros-3",
+        "intro": "O nome de um vetor, na maioria das expressões, vira o endereço do primeiro elemento.",
+        "theory": [
+            {
+                "title": "Aritmética",
+                "text": "p + 1 aponta para o próximo elemento, não para o próximo byte.",
+                "code": "int v[3] = {10, 20, 30};\nint *p = v;\nprintf(\"%d\\n\", *(p + 2));",
+                "output": "30"
+            },
+            {
+                "title": "Equivalência",
+                "text": "v[i] é o mesmo que *(v + i)."
+            },
+            {
+                "title": "Vetor como parâmetro",
+                "text": "A função recebe só um ponteiro, então o tamanho deve ser passado junto.",
+                "code": "int soma(const int *v, int n) {\n    int s = 0;\n    for (int i = 0; i < n; i++) s += v[i];\n    return s;\n}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["8", "4", "12", "5"],
+                "code": "int v[] = {4, 8, 12};\nint *p = v;\np++;\nprintf(\"%d\", *p);",
+                "explanation": "p passou a apontar para o segundo elemento."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual expressão é igual a v[3]?",
+                "options": ["*(v + 3)", "*v + 3", "v + 3", "&v[3]"],
+                "explanation": "*(v + 3) soma ao endereço e depois acessa o valor."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para percorrer com ponteiro:",
+                "template": "int v[3] = {1, 2, 3};\nfor (int *p = v; p < v + ___; p___) {\n    printf(\"%d\", ___p);\n}",
+                "blanks": ["3", "++", "*"],
+                "extra": ["2", "--"],
+                "explanation": "O laço vai até a posição logo após o fim, sem acessá-la."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "void mostra(const int *v, int n) {",
+                    "    for (int i = 0; i < n; i++)",
+                    "        printf(\"%d\", *v[i]);",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "        printf(\"%d\", v[i]);",
+                "explanation": "v[i] já é um int e não pode ser desreferenciado."
+            }
+        ]
+    },
+    {
+        "id": "ponteiros-desafio",
+        "intro": "Desafio: acompanhe valores através de ponteiros.",
+        "theory": [
+            {
+                "title": "Revisão: operadores",
+                "text": "& pega o endereço e * acessa o valor."
+            },
+            {
+                "title": "Revisão: funções",
+                "text": "Passe endereços para alterar variáveis."
+            },
+            {
+                "title": "Revisão: vetores",
+                "text": "*(v + i) é o mesmo que v[i]."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["5 9", "1 2", "9 9", "5 2"],
+                "code": "int a = 1, b = 2;\nint *p = &a;\n*p = 5;\np = &b;\n*p = 9;\nprintf(\"%d %d\", a, b);",
+                "explanation": "p apontou primeiro para a e depois para b."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que este código mostra?",
+                "options": ["3", "5", "2", "7"],
+                "code": "int v[] = {2, 5, 7};\nprintf(\"%d\", *v + 1);",
+                "explanation": "Primeiro acessa v[0] e depois soma 1."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para a função devolver o menor e o maior:",
+                "template": "void extremos(int a, int b, int *menor, int *maior) {\n    ___menor = a < b ? a : b;\n    ___maior = a > b ? a : b;\n}",
+                "blanks": ["*", "*"],
+                "extra": ["&", "&"],
+                "explanation": "Cada resultado é gravado no endereço recebido."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada item ao que representa.",
+                "pairs": [
+                    {
+                        "left": "NULL",
+                        "right": "Ponteiro que não aponta para nada"
+                    },
+                    {
+                        "left": "&x",
+                        "right": "Endereço de x"
+                    },
+                    {
+                        "left": "p + 1",
+                        "right": "Próximo elemento"
+                    },
+                    {
+                        "left": "*p = 0",
+                        "right": "Zera o valor apontado"
+                    }
+                ],
+                "explanation": "São as operações essenciais com ponteiros."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "int n = 10;",
+                    "int *p = &n;",
+                    "printf(\"%d\\n\", p);"
+                ],
+                "bug": 3,
+                "fix": "printf(\"%d\\n\", *p);",
+                "explanation": "%d espera um int, que se obtém com *p."
+            }
+        ]
+    }
+]

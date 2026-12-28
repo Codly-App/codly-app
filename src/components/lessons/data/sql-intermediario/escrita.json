@@ -1,0 +1,302 @@
+[
+    {
+        "id": "escrita-1",
+        "intro": "INSERT INTO adiciona linhas. Você diz a tabela, as colunas e os valores, na mesma ordem.",
+        "theory": [
+            {
+                "title": "Inserir uma linha",
+                "text": "Depois de inserir, um SELECT confirma o resultado.",
+                "query": "INSERT INTO cursos (id, titulo, preco) VALUES (5, 'Go', 130); SELECT * FROM cursos;"
+            },
+            {
+                "title": "Várias de uma vez",
+                "text": "Separe cada conjunto de valores com vírgula.",
+                "code": "INSERT INTO cursos (id, titulo, preco)\nVALUES (5, 'Go', 130), (6, 'Rust', 160);"
+            },
+            {
+                "title": "Colunas omitidas",
+                "text": "Coluna que você não informa fica NULL, a menos que tenha um valor padrão.",
+                "query": "INSERT INTO alunos (id, nome) VALUES (7, 'Gil'); SELECT * FROM alunos WHERE id = 7;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual comando adiciona uma linha?",
+                "options": ["INSERT INTO", "ADD ROW", "UPDATE", "CREATE"],
+                "explanation": "INSERT INTO grava linhas novas."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "___ INTO cursos (id, titulo, preco) ___ (5, 'Go', 130);",
+                "blanks": ["INSERT", "VALUES"],
+                "extra": ["SELECT", "SET"],
+                "explanation": "A forma é INSERT INTO ... VALUES."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha causa erro?",
+                "lines": [
+                    "INSERT INTO cursos",
+                    "(id, titulo, preco)",
+                    "VALUES (5, 'Go');"
+                ],
+                "bug": 3,
+                "fix": "VALUES (5, 'Go', 130);",
+                "explanation": "São três colunas, então precisam ser três valores."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Se cidade não for informada no INSERT em alunos, o que ela guarda?",
+                "options": ["NULL", "Zero", "Texto vazio", "A cidade anterior"],
+                "explanation": "Sem valor padrão, fica NULL."
+            },
+            {
+                "kind": "query",
+                "prompt": "Tabela cursos (id, titulo, preco). Insira o curso de id 5, titulo 'Git' e preco 80. Depois mostre titulo e preco de todos os cursos.",
+                "dataset": "escola",
+                "starter": "",
+                "solution": "INSERT INTO cursos (id, titulo, preco) VALUES (5, 'Git', 80); SELECT titulo, preco FROM cursos;",
+                "ordered": false,
+                "hint": "Faça o INSERT, coloque ; e depois o SELECT.",
+                "explanation": "O SELECT final mostra a linha nova junto das antigas."
+            }
+        ]
+    },
+    {
+        "id": "escrita-2",
+        "intro": "UPDATE muda valores de linhas que já existem. O WHERE escolhe quais.",
+        "theory": [
+            {
+                "title": "Alterar uma linha",
+                "text": "SET diz o novo valor e WHERE diz onde.",
+                "query": "UPDATE cursos SET preco = 110 WHERE id = 1; SELECT * FROM cursos;"
+            },
+            {
+                "title": "Usar o valor atual",
+                "text": "Dá para calcular a partir do valor que já está lá.",
+                "query": "UPDATE cursos SET preco = preco + 10; SELECT titulo, preco FROM cursos;"
+            },
+            {
+                "title": "Sem WHERE",
+                "text": "Sem WHERE, todas as linhas são alteradas. Confira o filtro antes com um SELECT.",
+                "code": "UPDATE alunos SET cidade = 'Recife'; -- muda todo mundo"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que acontece em um UPDATE sem WHERE?",
+                "options": [
+                    "Todas as linhas são alteradas",
+                    "Nada muda",
+                    "Só a primeira linha muda",
+                    "O banco apaga a tabela"
+                ],
+                "explanation": "Sem filtro, o comando vale para tudo."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte o comando que muda a cidade da aluna de id 1:",
+                "items": [
+                    "UPDATE alunos",
+                    "SET cidade = 'Natal'",
+                    "WHERE id = 1;"
+                ],
+                "explanation": "UPDATE, SET e por último WHERE."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para somar 1 à nota de quem tem menos de 10:",
+                "template": "UPDATE matriculas ___ nota = nota + 1 ___ nota < 10;",
+                "blanks": ["SET", "WHERE"],
+                "extra": ["VALUES", "FROM"],
+                "explanation": "SET altera e WHERE filtra."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha está errada?",
+                "lines": [
+                    "UPDATE cursos",
+                    "preco = 200",
+                    "WHERE titulo = 'SQL';"
+                ],
+                "bug": 2,
+                "fix": "SET preco = 200",
+                "explanation": "Falta o SET antes da coluna."
+            },
+            {
+                "kind": "query",
+                "prompt": "Tabela cursos (id, titulo, preco). Aumente em 20 o preço do curso Python e depois mostre titulo e preco de todos os cursos.",
+                "dataset": "escola",
+                "starter": "",
+                "solution": "UPDATE cursos SET preco = preco + 20 WHERE titulo = 'Python'; SELECT titulo, preco FROM cursos;",
+                "ordered": false,
+                "hint": "SET preco = preco + 20, com WHERE pelo titulo. Termine com um SELECT.",
+                "explanation": "Só o Python passa de 120 para 140."
+            }
+        ]
+    },
+    {
+        "id": "escrita-3",
+        "intro": "DELETE apaga linhas inteiras. O WHERE é o que impede de apagar tudo.",
+        "theory": [
+            {
+                "title": "Apagar com filtro",
+                "text": "Só as linhas que passam no WHERE saem.",
+                "query": "DELETE FROM matriculas WHERE nota < 7; SELECT * FROM matriculas;"
+            },
+            {
+                "title": "Sem WHERE",
+                "text": "DELETE FROM tabela esvazia a tabela, mas ela continua existindo.",
+                "code": "DELETE FROM matriculas;"
+            },
+            {
+                "title": "Confira antes",
+                "text": "Rode um SELECT com o mesmo WHERE para ver o que vai sair.",
+                "query": "SELECT * FROM matriculas WHERE nota < 7;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "O que DELETE FROM alunos; faz?",
+                "options": [
+                    "Apaga todas as linhas de alunos",
+                    "Apaga a tabela alunos",
+                    "Apaga só o primeiro aluno",
+                    "Dá erro por falta de WHERE"
+                ],
+                "explanation": "A tabela fica, mas vazia."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "DELETE ___ matriculas ___ curso_id = 3;",
+                "blanks": ["FROM", "WHERE"],
+                "extra": ["INTO", "SET"],
+                "explanation": "DELETE FROM tabela WHERE condição."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada comando à sua ação.",
+                "pairs": [
+                    {
+                        "left": "INSERT",
+                        "right": "Cria linhas"
+                    },
+                    {
+                        "left": "UPDATE",
+                        "right": "Muda linhas existentes"
+                    },
+                    {
+                        "left": "DELETE",
+                        "right": "Remove linhas"
+                    },
+                    {
+                        "left": "SELECT",
+                        "right": "Apenas lê"
+                    }
+                ],
+                "explanation": "São as quatro operações básicas com dados."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Qual linha está errada?",
+                "lines": ["DELETE * FROM alunos", "WHERE cidade = 'Natal';"],
+                "bug": 1,
+                "fix": "DELETE FROM alunos",
+                "explanation": "DELETE apaga a linha inteira, então não se usa *."
+            },
+            {
+                "kind": "query",
+                "prompt": "Tabela alunos (id, nome, cidade, idade, indicado_por). Apague os alunos de Recife e depois mostre o nome dos que sobraram.",
+                "dataset": "escola",
+                "starter": "",
+                "solution": "DELETE FROM alunos WHERE cidade = 'Recife'; SELECT nome FROM alunos;",
+                "ordered": false,
+                "hint": "DELETE FROM ... WHERE, depois ; e o SELECT.",
+                "explanation": "Bruno e Elisa são removidos."
+            }
+        ]
+    },
+    {
+        "id": "escrita-desafio",
+        "intro": "Insira, altere e apague sempre pensando no filtro.",
+        "theory": [
+            {
+                "title": "Três comandos",
+                "text": "INSERT cria, UPDATE muda e DELETE remove.",
+                "code": "INSERT INTO t (a) VALUES (1);\nUPDATE t SET a = 2 WHERE a = 1;\nDELETE FROM t WHERE a = 2;"
+            },
+            {
+                "title": "Conferir",
+                "text": "Depois de mudar, consulte para ver o efeito.",
+                "query": "UPDATE alunos SET idade = idade + 1 WHERE cidade = 'Natal'; SELECT nome, idade FROM alunos;"
+            },
+            {
+                "title": "Vários campos",
+                "text": "No SET, separe as mudanças com vírgula.",
+                "query": "UPDATE alunos SET cidade = 'Natal', idade = 23 WHERE id = 1; SELECT * FROM alunos WHERE id = 1;"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Como mudar duas colunas no mesmo UPDATE?",
+                "options": [
+                    "SET a = 1, b = 2",
+                    "SET a = 1 AND b = 2",
+                    "SET a = 1 SET b = 2",
+                    "SET (a, b) 1, 2"
+                ],
+                "explanation": "As atribuições são separadas por vírgula."
+            },
+            {
+                "kind": "order",
+                "prompt": "Monte o INSERT:",
+                "items": [
+                    "INSERT INTO matriculas",
+                    "(aluno_id, curso_id, nota)",
+                    "VALUES",
+                    "(2, 4, 8);"
+                ],
+                "explanation": "Tabela, colunas, VALUES e os valores."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete:",
+                "template": "___ cursos SET preco = 0 ___ id = 4;",
+                "blanks": ["UPDATE", "WHERE"],
+                "extra": ["DELETE", "HAVING"],
+                "explanation": "UPDATE altera a linha filtrada."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A intenção é apagar só o curso 4. Qual linha está errada?",
+                "lines": ["DELETE FROM cursos", "WHERE id <> 4;"],
+                "bug": 2,
+                "fix": "WHERE id = 4;",
+                "explanation": "<> pegaria todos os outros cursos."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Quantas matrículas sobram após o comando? (Há 8 no total e duas são do curso 2.)",
+                "code": "DELETE FROM matriculas WHERE curso_id = 2;",
+                "options": ["6", "8", "2", "4"],
+                "explanation": "Só as duas do curso 2 saem."
+            },
+            {
+                "kind": "query",
+                "prompt": "Tabela matriculas (aluno_id, curso_id, nota, data). Matricule o aluno 2 no curso 4 com nota 9 e data '2026-04-01'. Depois mostre aluno_id, curso_id e nota das matrículas do aluno 2.",
+                "dataset": "escola",
+                "starter": "",
+                "solution": "INSERT INTO matriculas (aluno_id, curso_id, nota, data) VALUES (2, 4, 9, '2026-04-01'); SELECT aluno_id, curso_id, nota FROM matriculas WHERE aluno_id = 2;",
+                "ordered": false,
+                "hint": "INSERT e depois SELECT com WHERE aluno_id = 2.",
+                "explanation": "O aluno 2 passa a ter duas matrículas."
+            }
+        ]
+    }
+]

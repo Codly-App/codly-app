@@ -1,0 +1,251 @@
+[
+    {
+        "id": "condicionais-1",
+        "intro": "Um tipo condicional escolhe um resultado conforme uma relação entre tipos.",
+        "theory": [
+            {
+                "title": "A forma",
+                "text": "T extends U ? X : Y. Se T é atribuível a U, vale X, senão Y.",
+                "code": "type EhTexto<T> = T extends string ? \"sim\" : \"não\";\ntype A = EhTexto<\"oi\">; // \"sim\"\ntype B = EhTexto<5>; // \"não\""
+            },
+            {
+                "title": "Encadeando",
+                "text": "Vários testes podem ser combinados.",
+                "code": "type Nome<T> = T extends string\n    ? \"texto\"\n    : T extends number\n      ? \"número\"\n      : \"outro\";"
+            },
+            {
+                "title": "Extraindo com índice",
+                "text": "A condição também permite usar o tipo com segurança no ramo verdadeiro.",
+                "code": "type IdDe<T> = T extends { id: unknown } ? T[\"id\"] : never;\ntype I = IdDe<{ id: number }>; // number"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é o tipo R?",
+                "code": "type F<T> = T extends string ? true : false;\ntype R = F<number>;",
+                "options": ["false", "true", "boolean", "never"],
+                "explanation": "number não é atribuível a string."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o tipo condicional:",
+                "template": "type Elemento<T> = T ___ unknown[] ___ T[number] ___ T;",
+                "blanks": ["extends", "?", ":"],
+                "extra": ["is", "="],
+                "explanation": "A forma é T extends U ? X : Y."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o tipo R?",
+                "code": "type K<T> = T extends unknown[] ? \"lista\" : T extends object ? \"objeto\" : \"outro\";\ntype R = K<string[]>;",
+                "options": ["\"lista\"", "\"objeto\"", "\"outro\"", "never"],
+                "explanation": "Um array também é um object, mas o primeiro teste verdadeiro vence."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A ideia é devolver o tipo de id ou never. Encontre a linha com erro.",
+                "lines": [
+                    "type IdDe<T> =",
+                    "    T extends { id: unknown }",
+                    "        ? T[\"chave\"]",
+                    "        : never;"
+                ],
+                "bug": 3,
+                "fix": "        ? T[\"id\"]",
+                "explanation": "No ramo verdadeiro, só id é garantido."
+            }
+        ]
+    },
+    {
+        "id": "condicionais-2",
+        "intro": "infer declara um tipo a ser descoberto dentro da condição.",
+        "theory": [
+            {
+                "title": "Capturando",
+                "text": "O compilador deduz o tipo que ocupa a posição do infer.",
+                "code": "type Item<T> = T extends (infer U)[] ? U : never;\ntype A = Item<string[]>; // string"
+            },
+            {
+                "title": "Retorno de função",
+                "text": "É assim que ReturnType é implementado.",
+                "code": "type Retorno<T> = T extends (...args: never[]) => infer R ? R : never;\ntype B = Retorno<() => boolean>; // boolean"
+            },
+            {
+                "title": "Em textos",
+                "text": "infer também funciona dentro de template literal types.",
+                "code": "type Depois<T> = T extends `id-${infer N}` ? N : never;\ntype C = Depois<\"id-42\">; // \"42\""
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "code",
+                "prompt": "Complete o tipo que abre uma Promise:",
+                "template": "type Abrir<T> = T extends Promise<___ V> ? ___ : T;",
+                "blanks": ["infer", "V"],
+                "extra": ["keyof", "T"],
+                "explanation": "infer V captura o valor, usado no ramo verdadeiro."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o tipo R?",
+                "code": "type P1<T> = T extends (a: infer A) => void ? A : never;\ntype R = P1<(x: number) => void>;",
+                "options": ["number", "number[]", "never", "string"],
+                "explanation": "A posição do infer corresponde ao primeiro parâmetro."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Onde infer pode ser usado?",
+                "options": [
+                    "Na cláusula extends de um condicional",
+                    "Em qualquer anotação de variável",
+                    "Somente em classes",
+                    "No corpo de uma função"
+                ],
+                "explanation": "Ele só existe dentro da condição de um tipo condicional."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Encontre a linha com erro.",
+                "lines": [
+                    "type Primeiro<T> =",
+                    "    T extends [infer P, ...unknown[]]",
+                    "        ? U",
+                    "        : never;"
+                ],
+                "bug": 3,
+                "fix": "        ? P",
+                "explanation": "O tipo capturado se chama P."
+            }
+        ]
+    },
+    {
+        "id": "condicionais-3",
+        "intro": "Quando o parâmetro testado aparece sozinho, o condicional se distribui pela união.",
+        "theory": [
+            {
+                "title": "Um membro por vez",
+                "text": "F<A | B> vira F<A> | F<B>.",
+                "code": "type Lista<T> = T extends unknown ? T[] : never;\ntype R = Lista<string | number>; // string[] | number[]"
+            },
+            {
+                "title": "Filtrando",
+                "text": "Devolver never remove o membro. Exclude é definido assim.",
+                "code": "type Sem<T, U> = T extends U ? never : T;\ntype S = Sem<\"a\" | \"b\", \"a\">; // \"b\""
+            },
+            {
+                "title": "Evitando a distribuição",
+                "text": "Envolva os dois lados em colchetes.",
+                "code": "type Junto<T> = [T] extends [unknown] ? T[] : never;\ntype J = Junto<string | number>; // (string | number)[]"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é o tipo R?",
+                "code": "type L<T> = T extends unknown ? T[] : never;\ntype R = L<string | boolean>;",
+                "options": [
+                    "string[] | boolean[]",
+                    "(string | boolean)[]",
+                    "never",
+                    "string[] & boolean[]"
+                ],
+                "explanation": "O condicional se distribui pelos membros."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete para impedir a distribuição:",
+                "template": "type N<T> = ___T___ extends ___string___ ? 1 : 0;",
+                "blanks": ["[", "]", "[", "]"],
+                "extra": ["(", ")"],
+                "explanation": "Envolver em tupla faz a união ser testada inteira."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o tipo R?",
+                "code": "type SemTexto<T> = T extends string ? never : T;\ntype R = SemTexto<string | number>;",
+                "options": ["number", "string | number", "string", "never"],
+                "explanation": "O membro string vira never e desaparece."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o resultado de F<never>, com type F<T> = T extends string ? 1 : 2?",
+                "options": ["never", "1", "2", "1 | 2"],
+                "explanation": "never é a união vazia, então não há membros para distribuir."
+            }
+        ]
+    },
+    {
+        "id": "condicionais-desafio",
+        "intro": "Desafio: condicionais, infer e distribuição.",
+        "theory": [
+            {
+                "title": "Revisão: condicional",
+                "text": "T extends U ? X : Y."
+            },
+            {
+                "title": "Revisão: infer",
+                "text": "Captura partes de um tipo."
+            },
+            {
+                "title": "Revisão: uniões",
+                "text": "O parâmetro nu distribui; em colchetes, não."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é o tipo R?",
+                "code": "type S<T> = T extends `${infer A},${infer B}` ? A | S<B> : T;\ntype R = S<\"a,b\">;",
+                "options": ["\"a\" | \"b\"", "string", "\"a,b\"", "never"],
+                "explanation": "A recursão separa o texto e reúne as partes em união."
+            },
+            {
+                "kind": "code",
+                "prompt": "Complete o tipo do último item da tupla:",
+                "template": "type Ultimo<T> = T extends [...unknown[], ___ U] ? ___ : never;",
+                "blanks": ["infer", "U"],
+                "extra": ["keyof", "T"],
+                "explanation": "infer U captura a última posição."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue cada tipo ao resultado, com type X<T> = T extends string ? T : never.",
+                "pairs": [
+                    {
+                        "left": "X<number>",
+                        "right": "never"
+                    },
+                    {
+                        "left": "X<\"a\" | 1>",
+                        "right": "\"a\""
+                    },
+                    {
+                        "left": "X<string | boolean>",
+                        "right": "string"
+                    }
+                ],
+                "explanation": "Só os membros atribuíveis a string sobrevivem."
+            },
+            {
+                "kind": "bug",
+                "prompt": "A ideia é recriar o NonNullable. Encontre a linha com erro.",
+                "lines": [
+                    "type SemNulo<T> =",
+                    "    T extends null | undefined ? T : never;",
+                    "const a: SemNulo<string | null> = \"x\";"
+                ],
+                "bug": 2,
+                "fix": "    T extends null | undefined ? never : T;",
+                "explanation": "Os nulos devem virar never e o resto permanecer."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é o tipo R?",
+                "code": "type T<X> = [X] extends [string] ? \"sim\" : \"não\";\ntype R = T<string | number>;",
+                "options": ["\"não\"", "\"sim\"", "\"sim\" | \"não\"", "never"],
+                "explanation": "Sem distribuição, a união inteira não é atribuível a string."
+            }
+        ]
+    }
+]

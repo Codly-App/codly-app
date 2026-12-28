@@ -1,0 +1,279 @@
+[
+    {
+        "id": "memoria-1",
+        "intro": "A JVM executa o bytecode e divide a memória em áreas, principalmente pilha e heap.",
+        "theory": [
+            {
+                "title": "Pilha",
+                "text": "Cada thread tem a sua. Guarda as chamadas de método e as variáveis locais."
+            },
+            {
+                "title": "Heap",
+                "text": "Área compartilhada onde ficam os objetos criados com new."
+            },
+            {
+                "title": "Estouro",
+                "text": "Recursão sem fim causa StackOverflowError; objetos demais causam OutOfMemoryError.",
+                "code": "static void f() { f(); } // StackOverflowError"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue o item ao lugar.",
+                "pairs": [
+                    {
+                        "left": "variável local int",
+                        "right": "pilha"
+                    },
+                    {
+                        "left": "objeto criado com new",
+                        "right": "heap"
+                    },
+                    {
+                        "left": ".class compilado",
+                        "right": "bytecode"
+                    },
+                    {
+                        "left": "quem executa o bytecode",
+                        "right": "JVM"
+                    }
+                ],
+                "explanation": "Pilha e heap têm papéis diferentes."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Que erro a recursão sem parada causa?",
+                "options": [
+                    "StackOverflowError",
+                    "OutOfMemoryError no heap",
+                    "NullPointerException",
+                    "IOException"
+                ],
+                "explanation": "Cada chamada ocupa um quadro na pilha."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que o javac gera?",
+                "options": [
+                    "Bytecode",
+                    "Código nativo do processador",
+                    "Um arquivo .java",
+                    "Um script"
+                ],
+                "explanation": "O bytecode é portátil entre JVMs."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "static int fat(int n) {",
+                    "    if (n < 0) return 1;",
+                    "    return n * fat(n);",
+                    "}"
+                ],
+                "bug": 3,
+                "fix": "    return n * fat(n - 1);",
+                "explanation": "Sem diminuir n, a recursão não termina."
+            }
+        ]
+    },
+    {
+        "id": "memoria-2",
+        "intro": "Java passa argumentos por valor. Para objetos, o valor copiado é a referência.",
+        "theory": [
+            {
+                "title": "Mesmo objeto",
+                "text": "O método pode alterar o objeto recebido.",
+                "code": "static void f(List<Integer> l) { l.add(1); }"
+            },
+            {
+                "title": "Reatribuir não vaza",
+                "text": "Trocar a referência dentro do método não afeta quem chamou.",
+                "code": "static void g(List<Integer> l) {\n    l = new ArrayList<>();\n}"
+            },
+            {
+                "title": "Cópia defensiva",
+                "text": "List.copyOf cria uma cópia imutável, protegendo o estado interno.",
+                "code": "this.itens = List.copyOf(itens);"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "static void f(int x) { x = 2; }\n// ...\nint a = 1;\nf(a);\nSystem.out.println(a);",
+                "options": ["1", "2", "0", "Erro"],
+                "explanation": "A variável do chamador não muda."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "var a = new ArrayList<>(List.of(1));\nvar b = a;\nb.add(2);\nSystem.out.println(a);",
+                "options": ["[1, 2]", "[1]", "[2]", "[]"],
+                "explanation": "a e b apontam para a mesma lista."
+            },
+            {
+                "kind": "code",
+                "prompt": "Guarde uma cópia protegida.",
+                "template": "Turma(List<String> alunos) {\n    this.alunos = List.___(alunos);\n}",
+                "blanks": ["copyOf"],
+                "extra": ["sort", "addAll"],
+                "explanation": "copyOf impede alterações externas."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "static void f(StringBuilder s) {\n    s.append(\"b\");\n    s = new StringBuilder(\"z\");\n}\n// ...\nvar t = new StringBuilder(\"a\");\nf(t);\nSystem.out.println(t);",
+                "options": ["ab", "a", "b", "Erro"],
+                "explanation": "append altera o mesmo objeto; a reatribuição é só local."
+            }
+        ]
+    },
+    {
+        "id": "memoria-3",
+        "intro": "O coletor de lixo libera objetos que ninguém mais consegue alcançar.",
+        "theory": [
+            {
+                "title": "Alcançável",
+                "text": "Um objeto pode ser coletado quando não há caminho de referências até ele."
+            },
+            {
+                "title": "Sem controle direto",
+                "text": "System.gc() é apenas um pedido; a JVM decide quando coletar."
+            },
+            {
+                "title": "Vazamento",
+                "text": "Guardar referências para sempre, como num cache static sem limite, impede a coleta.",
+                "code": "static final List<byte[]> CACHE = new ArrayList<>();"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Quando um objeto pode ser coletado?",
+                "options": [
+                    "Quando não é mais alcançável",
+                    "Assim que o método que o usa lê um campo",
+                    "Quando chamamos delete",
+                    "A cada segundo"
+                ],
+                "explanation": "Java não tem delete; vale a alcançabilidade."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que System.gc() garante?",
+                "options": [
+                    "Nada: é só um pedido",
+                    "Coleta imediata",
+                    "Zera o heap",
+                    "Encerra o programa"
+                ],
+                "explanation": "A JVM pode ignorar."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "// quer liberar o objeto",
+                    "var dados = new int[1000];",
+                    "delete dados;"
+                ],
+                "bug": 3,
+                "fix": "dados = null;",
+                "explanation": "Não existe delete; basta soltar as referências."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o problema à causa.",
+                "pairs": [
+                    {
+                        "left": "vazamento",
+                        "right": "referências nunca soltas"
+                    },
+                    {
+                        "left": "StackOverflowError",
+                        "right": "chamadas em excesso"
+                    },
+                    {
+                        "left": "OutOfMemoryError",
+                        "right": "heap sem espaço"
+                    }
+                ],
+                "explanation": "Entender a causa guia a correção."
+            }
+        ]
+    },
+    {
+        "id": "memoria-desafio",
+        "intro": "Pilha, heap, referências e coleta.",
+        "theory": [
+            {
+                "title": "String pool",
+                "text": "Literais iguais reaproveitam o mesmo objeto; new String cria outro.",
+                "code": "String a = \"x\", b = \"x\";\nSystem.out.println(a == b);",
+                "output": "true"
+            },
+            {
+                "title": "Integer",
+                "text": "Autoboxing reaproveita objetos entre -128 e 127. Compare sempre com equals."
+            },
+            {
+                "title": "JIT",
+                "text": "O compilador JIT converte os trechos mais usados em código nativo durante a execução."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "String a = \"oi\";\nString b = new String(\"oi\");\nSystem.out.println((a == b) + \" \" + a.equals(b));",
+                "options": [
+                    "false true",
+                    "true true",
+                    "false false",
+                    "true false"
+                ],
+                "explanation": "new cria outro objeto, mas o conteúdo é igual."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Como comparar dois Integer com segurança?",
+                "options": ["a.equals(b)", "a == b", "a = b", "a.compare"],
+                "explanation": "== compara referências fora do cache."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que o JIT faz?",
+                "options": [
+                    "Compila trechos quentes para código nativo",
+                    "Libera objetos",
+                    "Cria threads",
+                    "Gera o .java"
+                ],
+                "explanation": "Ele acelera o que mais roda."
+            },
+            {
+                "kind": "code",
+                "prompt": "Solte a referência.",
+                "template": "byte[] buffer = new byte[1024];\nusar(buffer);\nbuffer = ___;",
+                "blanks": ["null"],
+                "extra": ["0", "delete"],
+                "explanation": "Sem referências, o array pode ser coletado."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "String s = lerEntrada();",
+                    "if (s == \"sair\") {",
+                    "    encerrar();",
+                    "}"
+                ],
+                "bug": 2,
+                "fix": "if (s.equals(\"sair\")) {",
+                "explanation": "Texto lido é outro objeto; compare o conteúdo."
+            }
+        ]
+    }
+]

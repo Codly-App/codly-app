@@ -1,0 +1,264 @@
+[
+    {
+        "id": "streams-1",
+        "intro": "Um stream processa elementos em uma sequência de etapas, sem alterar a coleção original.",
+        "theory": [
+            {
+                "title": "Etapas",
+                "text": "filter escolhe e map transforma.",
+                "code": "List.of(1, 2, 3, 4).stream()\n    .filter(n -> n % 2 == 0)\n    .map(n -> n * 10)\n    .forEach(System.out::println);",
+                "output": "20\n40"
+            },
+            {
+                "title": "Preguiçoso",
+                "text": "Etapas intermediárias só executam quando há uma operação terminal."
+            },
+            {
+                "title": "Mais etapas",
+                "text": "sorted ordena, distinct remove repetidos e limit corta.",
+                "code": "Stream.of(3, 1, 3).distinct().sorted() // 1, 3"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "match",
+                "prompt": "Ligue a operação ao efeito.",
+                "pairs": [
+                    {
+                        "left": "filter",
+                        "right": "escolhe elementos"
+                    },
+                    {
+                        "left": "map",
+                        "right": "transforma cada um"
+                    },
+                    {
+                        "left": "distinct",
+                        "right": "tira repetidos"
+                    },
+                    {
+                        "left": "limit",
+                        "right": "corta a quantidade"
+                    }
+                ],
+                "explanation": "Todas são intermediárias."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que é impresso?",
+                "code": "Stream.of(1, 2, 3).map(n -> {\n    System.out.print(n);\n    return n;\n});",
+                "options": ["Nada", "123", "321", "Erro"],
+                "explanation": "Sem operação terminal, nada executa."
+            },
+            {
+                "kind": "code",
+                "prompt": "Mostre os nomes longos em maiúsculas.",
+                "template": "nomes.stream()\n    .___(n -> n.length() > 3)\n    .___(String::toUpperCase)\n    .forEach(System.out::println);",
+                "blanks": ["filter", "map"],
+                "extra": ["sorted", "limit"],
+                "explanation": "Primeiro filtra, depois transforma."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "Stream.of(3, 1, 2)\n    .sorted()\n    .skip(1)\n    .limit(2)\n    .forEach(System.out::print);",
+                "options": ["23", "12", "45", "34"],
+                "explanation": "Ordena 1,2,3; pula o primeiro e pega dois."
+            }
+        ]
+    },
+    {
+        "id": "streams-2",
+        "intro": "A operação terminal encerra o stream e produz o resultado.",
+        "theory": [
+            {
+                "title": "Contar e somar",
+                "text": "count conta; mapToInt permite sum, max e average.",
+                "code": "int s = List.of(1, 2, 3).stream()\n    .mapToInt(Integer::intValue)\n    .sum(); // 6"
+            },
+            {
+                "title": "reduce",
+                "text": "Combina os elementos partindo de um valor inicial.",
+                "code": "Stream.of(2, 3, 4).reduce(1, (a, b) -> a * b) // 24"
+            },
+            {
+                "title": "Perguntas",
+                "text": "anyMatch, allMatch e noneMatch devolvem boolean. Um stream só pode ser usado uma vez."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "System.out.println(\n    Stream.of(1, 2, 3, 4).reduce(0, Integer::sum));",
+                "options": ["10", "24", "1234", "0"],
+                "explanation": "Soma de 1 a 4 partindo de 0."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "System.out.println(\n    Stream.of(2, 3).allMatch(n -> n % 2 == 0));",
+                "options": ["false", "true", "2", "Erro"],
+                "explanation": "Nem todos são pares."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "Stream<Integer> s = Stream.of(1, 2);",
+                    "long a = s.count();",
+                    "long b = s.count();"
+                ],
+                "bug": 3,
+                "fix": "long b = a;",
+                "explanation": "Um stream consumido não pode ser reutilizado."
+            },
+            {
+                "kind": "code",
+                "prompt": "Some os tamanhos das palavras.",
+                "template": "int t = l.stream()\n    .___(String::length)\n    .___();",
+                "blanks": ["mapToInt", "sum"],
+                "extra": ["map", "count"],
+                "explanation": "IntStream tem sum()."
+            }
+        ]
+    },
+    {
+        "id": "streams-3",
+        "intro": "collect junta o resultado em listas, conjuntos, mapas ou textos.",
+        "theory": [
+            {
+                "title": "toList",
+                "text": "toList() devolve uma lista que não pode ser modificada.",
+                "code": "var pares = Stream.of(1, 2, 4)\n    .filter(n -> n % 2 == 0)\n    .toList(); // [2, 4]"
+            },
+            {
+                "title": "joining",
+                "text": "Junta textos com separador.",
+                "code": "Stream.of(\"a\", \"b\").collect(Collectors.joining(\"-\")) // a-b"
+            },
+            {
+                "title": "groupingBy",
+                "text": "Agrupa em um Map pelo critério.",
+                "code": "Stream.of(\"oi\", \"sol\", \"eu\")\n    .collect(Collectors.groupingBy(String::length))\n// {2=[oi, eu], 3=[sol]}"
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "System.out.println(\n    Stream.of(\"a\", \"b\").collect(Collectors.joining(\", \")));",
+                "options": ["a, b", "ab", "[a, b]", "a b"],
+                "explanation": "joining usa o separador informado."
+            },
+            {
+                "kind": "choice",
+                "prompt": "O que acontece ao chamar add no resultado de toList()?",
+                "options": [
+                    "Lança UnsupportedOperationException",
+                    "Adiciona normalmente",
+                    "Não compila",
+                    "Ignora o valor"
+                ],
+                "explanation": "A lista é imutável."
+            },
+            {
+                "kind": "code",
+                "prompt": "Agrupe por primeira letra.",
+                "template": "var m = nomes.stream()\n    .___(Collectors.___(n -> n.charAt(0)));",
+                "blanks": ["collect", "groupingBy"],
+                "extra": ["map", "joining"],
+                "explanation": "collect recebe o coletor groupingBy."
+            },
+            {
+                "kind": "match",
+                "prompt": "Ligue o coletor ao resultado.",
+                "pairs": [
+                    {
+                        "left": "toSet()",
+                        "right": "conjunto sem repetidos"
+                    },
+                    {
+                        "left": "joining()",
+                        "right": "um único texto"
+                    },
+                    {
+                        "left": "groupingBy()",
+                        "right": "mapa de grupos"
+                    },
+                    {
+                        "left": "counting()",
+                        "right": "quantidade"
+                    }
+                ],
+                "explanation": "Todos estão em Collectors."
+            }
+        ]
+    },
+    {
+        "id": "streams-desafio",
+        "intro": "Monte pipelines completos.",
+        "theory": [
+            {
+                "title": "flatMap",
+                "text": "Junta listas de listas em um só fluxo.",
+                "code": "Stream.of(List.of(1, 2), List.of(3))\n    .flatMap(List::stream) // 1, 2, 3"
+            },
+            {
+                "title": "IntStream",
+                "text": "range exclui o fim; rangeClosed inclui.",
+                "code": "IntStream.range(0, 3) // 0, 1, 2"
+            },
+            {
+                "title": "Ordem",
+                "text": "Filtrar cedo evita trabalho nas etapas seguintes."
+            }
+        ],
+        "exercises": [
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "System.out.println(IntStream.rangeClosed(1, 3).sum());",
+                "options": ["6", "10", "15", "3"],
+                "explanation": "rangeClosed inclui o 3."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "System.out.println(Stream.of(List.of(1, 2), List.of(3))\n    .flatMap(List::stream)\n    .count());",
+                "options": ["3", "2", "1", "6"],
+                "explanation": "flatMap produz três elementos."
+            },
+            {
+                "kind": "choice",
+                "prompt": "Qual é a saída?",
+                "code": "System.out.println(Stream.of(1, 2, 3, 4)\n    .filter(n -> n % 2 == 0)\n    .map(n -> n * n)\n    .toList());",
+                "options": ["[4, 16]", "[1, 9]", "[2, 4]", "[1, 4, 9, 16]"],
+                "explanation": "Filtra os pares 2 e 4 e eleva ao quadrado."
+            },
+            {
+                "kind": "order",
+                "prompt": "Ordene o pipeline: filtrar, maiúsculas e listar.",
+                "items": [
+                    "var r = nomes.stream()",
+                    ".filter(n -> !n.isEmpty())",
+                    ".map(String::toUpperCase)",
+                    ".toList();"
+                ],
+                "explanation": "Fonte, filtro, transformação e término."
+            },
+            {
+                "kind": "bug",
+                "prompt": "Ache o erro.",
+                "lines": [
+                    "List<Integer> r = Stream.of(1, 2)",
+                    "    .map(n -> n * 2)",
+                    "    .toSet();"
+                ],
+                "bug": 3,
+                "fix": "    .toList();",
+                "explanation": "Stream não tem toSet() e o destino é uma List."
+            }
+        ]
+    }
+]
