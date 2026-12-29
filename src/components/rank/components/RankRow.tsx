@@ -23,7 +23,11 @@ export function RankRow({ entry }: RankRowProps) {
             >
                 {entry.rank}
             </span>
-            <Avatar name={entry.name} src={entry.avatarUrl} />
+            <Avatar
+                name={entry.name}
+                src={entry.avatarUrl}
+                level={entry.level}
+            />
             <div className="min-w-0 flex-1">
                 <p className="truncate font-semibold text-title">
                     {entry.name}

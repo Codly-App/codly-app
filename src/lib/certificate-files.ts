@@ -1,27 +1,28 @@
-// Salva o certificado como imagem (PNG) ou PDF, montado no próprio aparelho.
-function save(blob: Blob, name: string) {
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-
-    link.href = url;
-    link.download = name;
-    link.click();
-    URL.revokeObjectURL(url);
-}
+// Monta o PNG e o PDF do certificado (ou de qualquer canvas A4), prontos para baixar.
+import { saveBlob } from "@/lib/share-image";
 
 export function savePng(canvas: HTMLCanvasElement, name: string) {
-    canvas.toBlob((blob) => blob && save(blob, `${name}.png`), "image/png");
+    canvas.toBlob((blob) => blob && saveBlob(blob, `${name}.png`), "image/png");
 }
 
-// PDF de uma página A4 deitada com a imagem do certificado ocupando a folha toda.
-export function savePdf(canvas: HTMLCanvasElement, name: string) {
+// PDF de uma página A4 com a imagem do canvas ocupando a folha toda, deitada ou em pé
+// conforme o formato do canvas (certificado é deitado, relatório é em pé).
+export function pdfBlob(canvas: HTMLCanvasElement): Blob {
     const jpeg = atob(canvas.toDataURL("image/jpeg", 0.95).split(",")[1]);
-    const draw = "q 842 0 0 595 0 0 cm /Im0 Do Q";
+    const long = 842;
+    const landscape = canvas.width >= canvas.height;
+    const width = landscape
+        ? long
+        : Math.round((long * canvas.width) / canvas.height);
+    const height = landscape
+        ? Math.round((long * canvas.height) / canvas.width)
+        : long;
+    const draw = `q ${width} 0 0 ${height} 0 0 cm /Im0 Do Q`;
     const image = `/Type /XObject /Subtype /Image /Width ${canvas.width} /Height ${canvas.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length}`;
     const objects = [
         "<< /Type /Catalog /Pages 2 0 R >>",
         "<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
-        "<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>",
+        `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${width} ${height}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`,
         `<< ${image} >>\nstream\n${jpeg}\nendstream`,
         `<< /Length ${draw.length} >>\nstream\n${draw}\nendstream`,
     ];
@@ -40,5 +41,9 @@ export function savePdf(canvas: HTMLCanvasElement, name: string) {
 
     const bytes = Uint8Array.from(pdf, (char) => char.charCodeAt(0));
 
-    save(new Blob([bytes], { type: "application/pdf" }), `${name}.pdf`);
+    return new Blob([bytes], { type: "application/pdf" });
+}
+
+export function savePdf(canvas: HTMLCanvasElement, name: string) {
+    saveBlob(pdfBlob(canvas), `${name}.pdf`);
 }

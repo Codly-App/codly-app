@@ -8,6 +8,7 @@ import { Avatar } from "@/components/ui/display/Avatar";
 interface ProfileHeaderProps {
     readonly user: Pick<ProfileUser, "name" | "email" | "picture"> & {
         plan?: string;
+        level?: number;
     };
 }
 
@@ -17,7 +18,12 @@ export function ProfileHeader({ user }: ProfileHeaderProps) {
             <div className="flex w-full justify-end">
                 <ThemeToggle />
             </div>
-            <Avatar name={user.name} src={user.picture} size="lg" />
+            <Avatar
+                name={user.name}
+                src={user.picture}
+                size="lg"
+                level={user.level}
+            />
             <ChangeAvatarButton />
             <div className="w-full">
                 <ProfileName />

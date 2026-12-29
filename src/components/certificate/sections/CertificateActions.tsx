@@ -4,7 +4,7 @@
 import { Capacitor } from "@capacitor/core";
 import { useState } from "react";
 import { FiCopy, FiDownload, FiExternalLink } from "react-icons/fi";
-import { ActionButton } from "@/components/certificate/components/ActionButton";
+import { ActionButton } from "@/components/ui/buttons/ActionButton";
 import { savePdf, savePng } from "@/lib/certificate-files";
 import { certificateLink } from "@/lib/certificate-link";
 

@@ -30,7 +30,11 @@ export function FriendCard({ friend }: FriendCardProps) {
     return (
         <article className="flex items-center gap-3 rounded-2xl bg-surface p-4">
             <div className="relative shrink-0">
-                <Avatar name={friend.name} src={friend.avatarUrl} />
+                <Avatar
+                    name={friend.name}
+                    src={friend.avatarUrl}
+                    level={friend.level}
+                />
                 {friend.online && (
                     <span
                         role="img"

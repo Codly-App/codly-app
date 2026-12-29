@@ -30,7 +30,11 @@ export function HomeHeader({ stats }: HomeHeaderProps) {
             <div className="flex items-center justify-between gap-3">
                 <div className="flex min-w-0 items-center gap-3 sm:gap-4">
                     <div className="relative flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-primary/10 shadow-lg shadow-primary/10 sm:size-14">
-                        <Avatar name={displayName} src={photoURL} />
+                        <Avatar
+                            name={displayName}
+                            src={photoURL}
+                            level={level}
+                        />
                     </div>
 
                     <div className="min-w-0">

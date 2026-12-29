@@ -1,6 +1,7 @@
 // Tela de perfil: junta cabeçalho, nível, números, conquistas e menu.
 "use client";
 
+import { DownloadReportButton } from "@/components/profile/components/DownloadReportButton";
 import { PLAN_LABELS } from "@/components/profile/data/plan-labels";
 import { ProfileAchievements } from "@/components/profile/sections/ProfileAchievements";
 import { ProfileColorTheme } from "@/components/profile/sections/ProfileColorTheme";
@@ -38,16 +39,23 @@ export function ProfileMain() {
 
     return (
         <AppShell>
-            <ProfileHeader user={{ ...identity, plan }} />
+            <ProfileHeader
+                user={{ ...identity, plan, level: data?.stats.level }}
+            />
 
-            {user ? (
+            {user && data ? (
                 <>
                     <ProfileStats user={user} />
                     <ProfileLevelCard user={user} />
                     <ProfileHeatmap entries={history ?? []} />
                     <ProfileAchievements
-                        achievements={data?.achievements ?? []}
+                        achievements={data.achievements}
                         userName={identity.name}
+                    />
+                    <DownloadReportButton
+                        userName={identity.name}
+                        summary={data}
+                        history={history ?? []}
                     />
                 </>
             ) : (

@@ -1,26 +1,31 @@
-// Compartilha a imagem de um canvas pelo sistema, ou baixa se não for possível.
-import { savePng } from "@/lib/certificate-files";
+// Baixa ou compartilha um arquivo gerado no aparelho (imagem ou PDF), pelo sistema quando possível.
 
-export async function shareCanvas(
-    canvas: HTMLCanvasElement,
-    name: string,
-    text: string,
-) {
-    const blob = await new Promise<Blob | null>((resolve) =>
-        canvas.toBlob(resolve, "image/png"),
-    );
+export function saveBlob(blob: Blob, name: string) {
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
 
-    if (!blob) return;
+    link.href = url;
+    link.download = name;
+    link.click();
+    URL.revokeObjectURL(url);
+}
 
-    const file = new File([blob], `${name}.png`, { type: "image/png" });
+export async function shareBlob(blob: Blob, name: string, text: string) {
+    const file = new File([blob], name, { type: blob.type });
 
     if (navigator.canShare?.({ files: [file] })) {
         try {
             await navigator.share({ files: [file], text });
             return;
         } catch {
-            // a pessoa cancelou o compartilhamento; baixa a imagem
+            // a pessoa cancelou o compartilhamento; baixa o arquivo
         }
     }
-    savePng(canvas, name);
+    saveBlob(blob, name);
+}
+
+export function pngBlob(canvas: HTMLCanvasElement) {
+    return new Promise<Blob | null>((resolve) =>
+        canvas.toBlob(resolve, "image/png"),
+    );
 }

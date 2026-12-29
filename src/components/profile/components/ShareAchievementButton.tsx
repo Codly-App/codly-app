@@ -5,7 +5,7 @@ import { useRef } from "react";
 import { FiShare2 } from "react-icons/fi";
 import { IconButton } from "@/components/ui/buttons/IconButton";
 import { drawAchievementCard } from "@/lib/achievement-canvas";
-import { shareCanvas } from "@/lib/share-image";
+import { pngBlob, shareBlob } from "@/lib/share-image";
 import type { Achievement } from "@/types/summary";
 
 interface ShareAchievementButtonProps {
@@ -29,11 +29,15 @@ export function ShareAchievementButton({
             title: achievement.title,
             description: achievement.description,
         });
-        await shareCanvas(
-            canvas.current,
-            `conquista-codly-${achievement.id}`,
-            `Desbloqueei "${achievement.title}" no Codly!`,
-        );
+        const blob = await pngBlob(canvas.current);
+
+        if (blob) {
+            await shareBlob(
+                blob,
+                `conquista-codly-${achievement.id}.png`,
+                `Desbloqueei "${achievement.title}" no Codly!`,
+            );
+        }
         sharing.current = false;
     }
 

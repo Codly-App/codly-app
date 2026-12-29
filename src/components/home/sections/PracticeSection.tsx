@@ -1,19 +1,26 @@
-// Atalhos para praticar: desafio do dia, playground, revisão e projetos.
+// Atalhos para praticar: desafio do dia, playground, revisão, projetos e o Tutor.
 import Link from "next/link";
-import { FiCode, FiRefreshCw, FiTool, FiZap } from "react-icons/fi";
+import {
+    FiCode,
+    FiMessageCircle,
+    FiRefreshCw,
+    FiTool,
+    FiZap,
+} from "react-icons/fi";
 
 const LINKS = [
     { href: "/daily", label: "Desafio do dia", icon: FiZap },
     { href: "/playground", label: "Playground", icon: FiCode },
     { href: "/review", label: "Revisar", icon: FiRefreshCw },
     { href: "/projects", label: "Projetos", icon: FiTool },
+    { href: "/tutor", label: "Tutor", icon: FiMessageCircle },
 ];
 
 export function PracticeSection() {
     return (
         <section className="flex flex-col gap-3">
             <h2 className="font-bold text-title">Praticar</h2>
-            <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-5">
                 {LINKS.map(({ href, label, icon: Icon }) => (
                     <Link
                         key={href}
