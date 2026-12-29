@@ -86,17 +86,31 @@ function stem(word: string) {
     return word;
 }
 
-function tokenize(text: string) {
+function baseWords(text: string) {
     return normalizeText(text)
         .split(/[^a-z0-9]+/)
+        .filter(Boolean);
+}
+
+function tokenize(text: string) {
+    return baseWords(text)
         .filter((word) => word.length > 2 && !STOPWORDS.has(word))
         .map(stem);
+}
+
+// Um título curto como "if" ou "E e OU" só tem palavras de ligação ou siglas
+// de 1-2 letras: o filtro normal apagaria o título inteiro. Nesse caso, guarda
+// as palavras sem filtrar, para o título continuar com algo para buscar.
+function tokenizeTitle(text: string) {
+    const strict = tokenize(text);
+
+    return strict.length > 0 ? strict : baseWords(text).map(stem);
 }
 
 function buildIndex(chunks: TutorChunk[]) {
     const docs = chunks.map((chunk) => ({
         chunk,
-        titleWords: new Set(tokenize(chunk.title)),
+        titleWords: new Set(tokenizeTitle(chunk.title)),
         textWords: new Set(tokenize(chunk.text)),
     }));
 
@@ -116,6 +130,10 @@ function buildIndex(chunks: TutorChunk[]) {
 }
 
 const TITLE_COVERAGE_BONUS = 40;
+// Garante que perguntar o título de uma lição (ex.: tocar num tópico sugerido)
+// sempre acha a lição certa, mesmo quando o radical de outra palavra colide
+// (ex.: "Limites" e "Limite" viram o mesmo radical).
+const EXACT_TITLE_BONUS = 1000;
 
 export interface TutorMatch {
     chunk: TutorChunk;
@@ -127,9 +145,22 @@ export function matchChunks(
     chunks: TutorChunk[],
 ): TutorMatch[] {
     const { docs, idf } = buildIndex(chunks);
-    const questionWords = [...new Set(tokenize(question))];
+    const normalizedQuestion = normalizeText(question).trim();
+    let questionWords = [...new Set(tokenize(question))];
 
-    if (questionWords.length === 0) return [];
+    // Pergunta só com palavras de ligação ou siglas curtas (ex.: "if", "E e OU"):
+    // sem isso, a busca ficaria sem nenhuma palavra para comparar.
+    if (questionWords.length === 0) {
+        questionWords = [...new Set(baseWords(question).map(stem))];
+    }
+
+    // Título só com símbolos (ex.: "&&", "||") não vira nenhuma palavra:
+    // sem essa checagem, perguntar o título exato não acharia nada.
+    const hasExactTitle = docs.some(
+        (doc) => normalizeText(doc.chunk.title).trim() === normalizedQuestion,
+    );
+
+    if (questionWords.length === 0 && !hasExactTitle) return [];
 
     const scored = docs.map((doc) => {
         let keywordScore = 0;
@@ -148,7 +179,12 @@ export function matchChunks(
         }
 
         const titleCoverage = matchedTitleWords / (doc.titleWords.size || 1);
-        const score = keywordScore + titleCoverage * TITLE_COVERAGE_BONUS;
+        const exactTitle =
+            normalizeText(doc.chunk.title).trim() === normalizedQuestion;
+        const score =
+            keywordScore +
+            titleCoverage * TITLE_COVERAGE_BONUS +
+            (exactTitle ? EXACT_TITLE_BONUS : 0);
 
         return { chunk: doc.chunk, score };
     });
