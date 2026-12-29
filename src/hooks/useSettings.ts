@@ -19,6 +19,7 @@ export const DEFAULT_SETTINGS: UserSettings = {
         soundEffects: true,
         reduceMotion: false,
         colorTheme: "purple",
+        avatarFrame: "auto",
     },
     onboarding: { completed: true, goal: "career", experience: "none" },
     notifications: {

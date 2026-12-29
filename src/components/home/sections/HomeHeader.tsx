@@ -8,6 +8,7 @@ import { Avatar } from "@/components/ui/display/Avatar";
 import { StatPill } from "@/components/ui/display/StatPill";
 import { StreakIcon } from "@/components/ui/display/StreakIcon";
 import { useProfile } from "@/hooks/useProfile";
+import { useSettings } from "@/hooks/useSettings";
 import { getAuthUserInfo } from "@/lib/auth-user";
 import type { UserStats } from "@/types/summary";
 
@@ -17,6 +18,7 @@ interface HomeHeaderProps {
 
 export function HomeHeader({ stats }: HomeHeaderProps) {
     const { data: profile, isLoading } = useProfile();
+    const { data: settings } = useSettings();
 
     const displayName = profile?.name || "Estudante";
     const firstName = displayName.trim().split(/\s+/)[0];
@@ -34,6 +36,7 @@ export function HomeHeader({ stats }: HomeHeaderProps) {
                             name={displayName}
                             src={photoURL}
                             level={level}
+                            frame={settings.preferences.avatarFrame}
                         />
                     </div>
 

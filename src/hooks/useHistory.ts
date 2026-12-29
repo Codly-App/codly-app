@@ -9,6 +9,10 @@ export function useHistory() {
     return useQuery({
         queryKey: HISTORY_KEY,
         queryFn: async () =>
-            (await api.get<HistoryEntry[]>("/me/history")).data,
+            (
+                await api.get<HistoryEntry[]>("/me/history", {
+                    params: { limit: 100 },
+                })
+            ).data,
     });
 }

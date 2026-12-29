@@ -4,6 +4,7 @@
 import { DownloadReportButton } from "@/components/profile/components/DownloadReportButton";
 import { PLAN_LABELS } from "@/components/profile/data/plan-labels";
 import { ProfileAchievements } from "@/components/profile/sections/ProfileAchievements";
+import { ProfileAvatarShop } from "@/components/profile/sections/ProfileAvatarShop";
 import { ProfileColorTheme } from "@/components/profile/sections/ProfileColorTheme";
 import { ProfileHeader } from "@/components/profile/sections/ProfileHeader";
 import { ProfileHeatmap } from "@/components/profile/sections/ProfileHeatmap";
@@ -11,6 +12,7 @@ import { ProfileLearningGoal } from "@/components/profile/sections/ProfileLearni
 import { ProfileLevelCard } from "@/components/profile/sections/ProfileLevelCard";
 import { ProfileMenu } from "@/components/profile/sections/ProfileMenu";
 import { ProfileStats } from "@/components/profile/sections/ProfileStats";
+import { ProfileXpChart } from "@/components/profile/sections/ProfileXpChart";
 import type { ProfileUser } from "@/components/profile/types";
 import { LogoutButton } from "@/components/ui/buttons/LogoutButton";
 import { AppShell } from "@/components/ui/navigation/AppShell";
@@ -40,14 +42,26 @@ export function ProfileMain() {
     return (
         <AppShell>
             <ProfileHeader
-                user={{ ...identity, plan, level: data?.stats.level }}
+                user={{
+                    ...identity,
+                    plan,
+                    level: data?.stats.level,
+                    frame: settings.preferences.avatarFrame,
+                }}
             />
 
             {user && data ? (
                 <>
                     <ProfileStats user={user} />
                     <ProfileLevelCard user={user} />
+                    <ProfileXpChart entries={history ?? []} />
                     <ProfileHeatmap entries={history ?? []} />
+                    <ProfileAvatarShop
+                        name={identity.name}
+                        picture={identity.picture}
+                        level={user.level}
+                        xp={user.xp}
+                    />
                     <ProfileAchievements
                         achievements={data.achievements}
                         userName={identity.name}

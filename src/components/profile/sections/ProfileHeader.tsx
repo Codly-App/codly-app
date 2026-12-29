@@ -4,11 +4,13 @@ import { ProfileName } from "@/components/profile/components/ProfileName";
 import type { ProfileUser } from "@/components/profile/types";
 import { ThemeToggle } from "@/components/ui/buttons/ThemeToggle";
 import { Avatar } from "@/components/ui/display/Avatar";
+import type { AvatarFrameId } from "@/types/settings";
 
 interface ProfileHeaderProps {
     readonly user: Pick<ProfileUser, "name" | "email" | "picture"> & {
         plan?: string;
         level?: number;
+        frame?: AvatarFrameId;
     };
 }
 
@@ -23,6 +25,7 @@ export function ProfileHeader({ user }: ProfileHeaderProps) {
                 src={user.picture}
                 size="lg"
                 level={user.level}
+                frame={user.frame}
             />
             <ChangeAvatarButton />
             <div className="w-full">

@@ -21,8 +21,17 @@ export type ColorTheme =
     | "ocean"
     | "crimson";
 
+export type AvatarFrameId =
+    | "auto"
+    | "none"
+    | "bronze"
+    | "prata"
+    | "ouro"
+    | "diamante";
+
 export interface PreferenceSettings {
     colorTheme: ColorTheme;
+    avatarFrame: AvatarFrameId;
     dailyGoalXp: DailyGoalXp;
     soundEffects: boolean;
     reduceMotion: boolean;
