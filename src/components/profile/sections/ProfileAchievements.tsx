@@ -4,10 +4,12 @@ import type { AchievementStatus } from "@/types/summary";
 
 interface ProfileAchievementsProps {
     readonly achievements: AchievementStatus[];
+    readonly userName: string;
 }
 
 export function ProfileAchievements({
     achievements,
+    userName,
 }: ProfileAchievementsProps) {
     const unlocked = achievements.filter((item) => item.unlocked).length;
 
@@ -21,7 +23,11 @@ export function ProfileAchievements({
             </div>
             <ul className="flex flex-col gap-2 md:grid md:grid-cols-2">
                 {achievements.map((item) => (
-                    <AchievementBadge key={item.id} achievement={item} />
+                    <AchievementBadge
+                        key={item.id}
+                        achievement={item}
+                        userName={userName}
+                    />
                 ))}
             </ul>
         </section>

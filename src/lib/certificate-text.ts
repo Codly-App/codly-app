@@ -7,6 +7,7 @@ interface TextStyle {
     weight?: number;
     x?: number;
     spacing?: number;
+    maxWidth?: number;
 }
 
 // Diminui a letra até o texto caber, para nomes e títulos grandes.
@@ -20,6 +21,7 @@ export function write(
         weight = 400,
         x = WIDTH / 2,
         spacing = 0,
+        maxWidth = WIDTH - 320,
     }: TextStyle,
 ) {
     const family = getComputedStyle(document.body).fontFamily;
@@ -29,7 +31,7 @@ export function write(
     do {
         ctx.font = `${weight} ${fitted}px ${family}`;
         fitted -= 2;
-    } while (ctx.measureText(text).width > WIDTH - 320 && fitted > 16);
+    } while (ctx.measureText(text).width > maxWidth && fitted > 16);
 
     ctx.fillStyle = certificateColor(color);
     ctx.textAlign = "center";

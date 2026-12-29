@@ -1,13 +1,18 @@
 // Medalha de uma conquista, mostrada colorida ou bloqueada.
 import clsx from "clsx";
 import { FiAward, FiLock } from "react-icons/fi";
+import { ShareAchievementButton } from "@/components/profile/components/ShareAchievementButton";
 import type { AchievementStatus } from "@/types/summary";
 
 interface AchievementBadgeProps {
     readonly achievement: AchievementStatus;
+    readonly userName: string;
 }
 
-export function AchievementBadge({ achievement }: AchievementBadgeProps) {
+export function AchievementBadge({
+    achievement,
+    userName,
+}: AchievementBadgeProps) {
     const { title, description, unlocked } = achievement;
 
     return (
@@ -28,10 +33,16 @@ export function AchievementBadge({ achievement }: AchievementBadgeProps) {
             >
                 {unlocked ? <FiAward /> : <FiLock />}
             </span>
-            <div className="min-w-0">
+            <div className="min-w-0 flex-1">
                 <p className="font-semibold text-title">{title}</p>
                 <p className="text-xs text-foreground/70">{description}</p>
             </div>
+            {unlocked && (
+                <ShareAchievementButton
+                    achievement={achievement}
+                    userName={userName}
+                />
+            )}
         </li>
     );
 }

@@ -5,6 +5,7 @@ import { PLAN_LABELS } from "@/components/profile/data/plan-labels";
 import { ProfileAchievements } from "@/components/profile/sections/ProfileAchievements";
 import { ProfileColorTheme } from "@/components/profile/sections/ProfileColorTheme";
 import { ProfileHeader } from "@/components/profile/sections/ProfileHeader";
+import { ProfileHeatmap } from "@/components/profile/sections/ProfileHeatmap";
 import { ProfileLearningGoal } from "@/components/profile/sections/ProfileLearningGoal";
 import { ProfileLevelCard } from "@/components/profile/sections/ProfileLevelCard";
 import { ProfileMenu } from "@/components/profile/sections/ProfileMenu";
@@ -12,6 +13,7 @@ import { ProfileStats } from "@/components/profile/sections/ProfileStats";
 import type { ProfileUser } from "@/components/profile/types";
 import { LogoutButton } from "@/components/ui/buttons/LogoutButton";
 import { AppShell } from "@/components/ui/navigation/AppShell";
+import { useHistory } from "@/hooks/useHistory";
 import { useProfile } from "@/hooks/useProfile";
 import { useSettings } from "@/hooks/useSettings";
 import { useSummary } from "@/hooks/useSummary";
@@ -21,6 +23,7 @@ export function ProfileMain() {
     const { data, isError } = useSummary();
     const { data: profile } = useProfile();
     const { data: settings, dataUpdatedAt } = useSettings();
+    const { data: history } = useHistory();
     const identity = {
         ...getAuthUserInfo(),
     };
@@ -41,8 +44,10 @@ export function ProfileMain() {
                 <>
                     <ProfileStats user={user} />
                     <ProfileLevelCard user={user} />
+                    <ProfileHeatmap entries={history ?? []} />
                     <ProfileAchievements
                         achievements={data?.achievements ?? []}
+                        userName={identity.name}
                     />
                 </>
             ) : (

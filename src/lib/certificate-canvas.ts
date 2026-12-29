@@ -4,16 +4,7 @@ import { drawFrame, HEIGHT, WIDTH } from "@/lib/certificate-frame";
 import { certificateLink } from "@/lib/certificate-link";
 import { drawQrCode } from "@/lib/certificate-qr";
 import { goldLine, write } from "@/lib/certificate-text";
-
-function loadLogo() {
-    return new Promise<HTMLImageElement>((resolve, reject) => {
-        const image = new Image();
-
-        image.onload = () => resolve(image);
-        image.onerror = reject;
-        image.src = "/icons/logo.png";
-    });
-}
+import { loadLogo } from "@/lib/load-logo";
 
 function drawFooter(ctx: CanvasRenderingContext2D, data: Certificate) {
     const date = new Date(data.issuedAt).toLocaleDateString("pt-BR", {

@@ -7,6 +7,8 @@
         "src/components/onboarding/OnboardingMain.tsx": "exceção: o primeiro acesso não tem menu e usa o próprio layout, sem AppShell"
     },
     "sem-style-inline": {
-        "src/components/trail/components/TrailNode.tsx": "exceção: o left em % da lição é dinâmico"
+        "src/components/trail/components/TrailNode.tsx": "exceção: o left em % da lição é dinâmico",
+        "src/components/profile/components/HeatmapCell.tsx": "exceção: a linha e a coluna de cada dia no mapa de calor são calculadas em tempo de execução",
+        "src/components/profile/sections/ProfileHeatmap.tsx": "exceção: o número de colunas do mapa de calor é calculado em tempo de execução"
     }
 }
