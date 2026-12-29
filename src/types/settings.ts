@@ -10,7 +10,16 @@ export interface PrivacySettings {
     showLastSeen: boolean;
 }
 
-export type ColorTheme = "purple" | "blue" | "green" | "gray" | "yellow";
+export type ColorTheme =
+    | "purple"
+    | "blue"
+    | "green"
+    | "gray"
+    | "yellow"
+    | "cyberpunk"
+    | "sunset"
+    | "ocean"
+    | "crimson";
 
 export interface PreferenceSettings {
     colorTheme: ColorTheme;

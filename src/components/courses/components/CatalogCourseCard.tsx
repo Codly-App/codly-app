@@ -21,6 +21,7 @@ export function CatalogCourseCard({ course }: CatalogCourseCardProps) {
                     </h3>
                     <span className="text-xs text-foreground/70">
                         {course.lessonsTotal} lições
+                        {course.version && ` • ${course.version}`}
                     </span>
                 </div>
             </div>

@@ -4,6 +4,8 @@
 import { useState } from "react";
 import { FiCheckCircle, FiSearch } from "react-icons/fi";
 import { CatalogCourseCard } from "@/components/courses/components/CatalogCourseCard";
+import { CourseFamilyCard } from "@/components/courses/components/CourseFamilyCard";
+import { groupByFamily } from "@/components/courses/data/course-family";
 import type { Course } from "@/components/courses/types";
 import { SearchInput } from "@/components/ui/buttons/SearchInput";
 import { EmptyState } from "@/components/ui/display/EmptyState";
@@ -22,7 +24,9 @@ function matchesQuery(course: Course, query: string) {
 export function ExploreCoursesSection({ courses }: ExploreCoursesSectionProps) {
     const [query, setQuery] = useState("");
     const available = courses.filter((course) => !course.enrolled);
+    const trimmedQuery = query.trim();
     const results = available.filter((course) => matchesQuery(course, query));
+    const families = groupByFamily(available);
 
     if (available.length === 0) {
         return (
@@ -42,7 +46,13 @@ export function ExploreCoursesSection({ courses }: ExploreCoursesSectionProps) {
                 value={query}
                 onChange={setQuery}
             />
-            {results.length === 0 ? (
+            {trimmedQuery === "" ? (
+                <ul className="flex flex-col gap-3 md:grid md:grid-cols-2">
+                    {families.map((family) => (
+                        <CourseFamilyCard key={family.key} family={family} />
+                    ))}
+                </ul>
+            ) : results.length === 0 ? (
                 <EmptyState
                     icon={<FiSearch />}
                     title="Nenhum curso encontrado"

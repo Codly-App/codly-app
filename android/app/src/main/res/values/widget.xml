@@ -30,4 +30,12 @@
     <color name="widget_gray_end">#1F2937</color>
     <color name="widget_yellow_start">#A16207</color>
     <color name="widget_yellow_end">#713F12</color>
+    <color name="widget_cyberpunk_start">#A21CAF</color>
+    <color name="widget_cyberpunk_end">#701A75</color>
+    <color name="widget_sunset_start">#C2410C</color>
+    <color name="widget_sunset_end">#7C2D12</color>
+    <color name="widget_ocean_start">#0F766E</color>
+    <color name="widget_ocean_end">#134E4A</color>
+    <color name="widget_crimson_start">#B91C1C</color>
+    <color name="widget_crimson_end">#7F1D1D</color>
 </resources>

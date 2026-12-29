@@ -3,6 +3,7 @@
 
 import { Capacitor } from "@capacitor/core";
 import { FirebaseAuthentication } from "@capacitor-firebase/authentication";
+import { clearDismissedNotifications } from "@/lib/dismissed-notifications";
 import { clearHomeWidget } from "@/lib/home-widget";
 import { clearSavedCache } from "@/lib/offline-cache";
 import { unregisterPush } from "@/lib/push";
@@ -16,6 +17,7 @@ export async function signOutUser() {
     }
 
     clearSavedCache();
+    clearDismissedNotifications();
     await clearHomeWidget();
     await supabase.auth.signOut();
 }

@@ -24,6 +24,14 @@ public final class WidgetColor {
                 return R.drawable.widget_background_gray;
             case "yellow":
                 return R.drawable.widget_background_yellow;
+            case "cyberpunk":
+                return R.drawable.widget_background_cyberpunk;
+            case "sunset":
+                return R.drawable.widget_background_sunset;
+            case "ocean":
+                return R.drawable.widget_background_ocean;
+            case "crimson":
+                return R.drawable.widget_background_crimson;
             default:
                 return R.drawable.widget_background;
         }

@@ -1,6 +1,7 @@
 // Tela de amigos: junta o cabeçalho, a busca, os pedidos e a lista de amigos.
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { DuosSection } from "@/components/friends/sections/DuosSection";
 import { FriendsHeader } from "@/components/friends/sections/FriendsHeader";
@@ -13,7 +14,10 @@ import { AppShell } from "@/components/ui/navigation/AppShell";
 import { useFriends } from "@/hooks/useFriends";
 
 export function FriendsMain() {
-    const [tab, setTab] = useState<FriendsTab>("friends");
+    const searchParams = useSearchParams();
+    const initialTab: FriendsTab =
+        searchParams.get("tab") === "requests" ? "requests" : "friends";
+    const [tab, setTab] = useState<FriendsTab>(initialTab);
     const { data, isLoading, isError } = useFriends();
 
     const pending = data?.received.length ?? 0;

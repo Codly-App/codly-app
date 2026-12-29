@@ -1,8 +1,8 @@
 // Cabeçalho da tela inicial: saudação, sequência e XP da pessoa.
 "use client";
 
-import { FiBell, FiStar } from "react-icons/fi";
-import { IconButton } from "@/components/ui/buttons/IconButton";
+import { FiStar } from "react-icons/fi";
+import { NotificationBell } from "@/components/home/components/NotificationBell";
 import { ThemeToggle } from "@/components/ui/buttons/ThemeToggle";
 import { Avatar } from "@/components/ui/display/Avatar";
 import { StatPill } from "@/components/ui/display/StatPill";
@@ -20,7 +20,7 @@ export function HomeHeader({ stats }: HomeHeaderProps) {
 
     const displayName = profile?.name || "Estudante";
     const firstName = displayName.trim().split(/\s+/)[0];
-    const photoURL = getAuthUserInfo().picture;
+    const photoURL = profile?.photoURL || getAuthUserInfo().picture;
     const streak = stats?.streak ?? 0;
     const xp = stats?.xp ?? 0;
     const level = stats?.level ?? 1;
@@ -45,7 +45,7 @@ export function HomeHeader({ stats }: HomeHeaderProps) {
                 </div>
 
                 <div className="flex shrink-0 items-center gap-2">
-                    <IconButton icon={<FiBell />} label="Notificações" />
+                    <NotificationBell />
                     <ThemeToggle />
                 </div>
             </div>

@@ -130,12 +130,104 @@
     --on-primary: #1c1400;
 }
 
+:root[data-color="cyberpunk"] {
+    --background: #fdf4ff;
+    --foreground: #4a044e;
+    --surface: #fae8ff;
+    --selection: #f5d0fe;
+    --title: #86198f;
+    --primary: #c026d3;
+    --primary-strong: #a21caf;
+    --on-primary: #ffffff;
+}
+
+:root.dark[data-color="cyberpunk"] {
+    --background: #1a0320;
+    --foreground: #fdf4ff;
+    --surface: #2b0a33;
+    --selection: #701a75;
+    --title: #f5d0fe;
+    --primary: #e879f9;
+    --primary-strong: #d946ef;
+    --on-primary: #1a0320;
+}
+
+:root[data-color="sunset"] {
+    --background: #fff7ed;
+    --foreground: #431407;
+    --surface: #ffedd5;
+    --selection: #fed7aa;
+    --title: #9a3412;
+    --primary: #ea580c;
+    --primary-strong: #c2410c;
+    --on-primary: #ffffff;
+}
+
+:root.dark[data-color="sunset"] {
+    --background: #230d04;
+    --foreground: #fff7ed;
+    --surface: #341505;
+    --selection: #7c2d12;
+    --title: #fed7aa;
+    --primary: #fb923c;
+    --primary-strong: #f97316;
+    --on-primary: #230d04;
+}
+
+:root[data-color="ocean"] {
+    --background: #f0fdfa;
+    --foreground: #042f2e;
+    --surface: #ccfbf1;
+    --selection: #99f6e4;
+    --title: #115e59;
+    --primary: #0d9488;
+    --primary-strong: #0f766e;
+    --on-primary: #ffffff;
+}
+
+:root.dark[data-color="ocean"] {
+    --background: #021715;
+    --foreground: #f0fdfa;
+    --surface: #042f2e;
+    --selection: #134e4a;
+    --title: #99f6e4;
+    --primary: #2dd4bf;
+    --primary-strong: #14b8a6;
+    --on-primary: #021715;
+}
+
+:root[data-color="crimson"] {
+    --background: #fef2f2;
+    --foreground: #450a0a;
+    --surface: #fee2e2;
+    --selection: #fecaca;
+    --title: #991b1b;
+    --primary: #dc2626;
+    --primary-strong: #b91c1c;
+    --on-primary: #ffffff;
+}
+
+:root.dark[data-color="crimson"] {
+    --background: #220505;
+    --foreground: #fef2f2;
+    --surface: #450a0a;
+    --selection: #7f1d1d;
+    --title: #fecaca;
+    --primary: #f87171;
+    --primary-strong: #ef4444;
+    --on-primary: #220505;
+}
+
 :root {
     --swatch-purple: #7c3aed;
     --swatch-blue: #2563eb;
     --swatch-green: #047857;
     --swatch-gray: #4b5563;
     --swatch-yellow: #eab308;
+    --swatch-cyberpunk: #d946ef;
+    --swatch-sunset: #f97316;
+    --swatch-ocean: #14b8a6;
+    --swatch-crimson: #dc2626;
 }
 
 @theme inline {
@@ -144,6 +236,10 @@
     --color-swatch-green: var(--swatch-green);
     --color-swatch-gray: var(--swatch-gray);
     --color-swatch-yellow: var(--swatch-yellow);
+    --color-swatch-cyberpunk: var(--swatch-cyberpunk);
+    --color-swatch-sunset: var(--swatch-sunset);
+    --color-swatch-ocean: var(--swatch-ocean);
+    --color-swatch-crimson: var(--swatch-crimson);
     --color-background: var(--background);
     --color-foreground: var(--foreground);
     --color-surface: var(--surface);

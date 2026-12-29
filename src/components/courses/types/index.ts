@@ -10,6 +10,7 @@ export interface Course {
     title: string;
     description: string;
     iconKey: string;
+    version: string;
     lessonsTotal: number;
     lessonsDone: number;
     enrolled: boolean;

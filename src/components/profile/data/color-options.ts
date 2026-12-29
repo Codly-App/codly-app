@@ -11,4 +11,8 @@ export const COLOR_OPTIONS: {
     { value: "green", label: "Verde", swatch: "bg-swatch-green" },
     { value: "gray", label: "Cinza", swatch: "bg-swatch-gray" },
     { value: "yellow", label: "Amarelo", swatch: "bg-swatch-yellow" },
+    { value: "cyberpunk", label: "Cyberpunk", swatch: "bg-swatch-cyberpunk" },
+    { value: "sunset", label: "Pôr do sol", swatch: "bg-swatch-sunset" },
+    { value: "ocean", label: "Oceano", swatch: "bg-swatch-ocean" },
+    { value: "crimson", label: "Carmesim", swatch: "bg-swatch-crimson" },
 ];

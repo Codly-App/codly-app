@@ -28,6 +28,7 @@ export function EnrolledCourseCard({ course }: EnrolledCourseCardProps) {
                     </h3>
                     <span className="text-xs text-foreground/70">
                         {course.lessonsDone} de {course.lessonsTotal} lições
+                        {course.version && ` • ${course.version}`}
                     </span>
                 </div>
             </div>

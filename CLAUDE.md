@@ -29,6 +29,8 @@ App web (Next.js 16, React 19, TypeScript) empacotado com Capacitor para Android
 - Planos: existem só o gratuito (`free`) e o Pro (`pro`). Quem decide o acesso e o limite de cursos é a API: até 3 cursos em andamento em qualquer plano, e curso concluído não ocupa vaga. O app nunca calcula plano nem limite: mostra o `lockReason` (`plan` ou `limit`) que a API devolve em cada curso, com as mensagens em `courses/data/lock-messages.ts`, e deixa a API recusar o pedido (`403`).
 - XP, nível, sequência, meta do dia e cursos ativos da tela inicial e do perfil vêm do resumo da API (`useSummary`, `GET /me/summary`). O app nunca calcula nível nem sequência: só mostra o que recebe. Nome e foto vêm de `GET /me` (`name` e `photoURL`).
 - Ícone de curso é sempre o `CourseIcon` de `ui/display/`, escolhido pela chave `iconKey` que a API devolve.
+- No catálogo (aba Explorar), os cursos não matriculados são agrupados por tema usando `course.iconKey` (`courses/data/course-family.ts`, `groupByFamily`): cada tema tem até 3 níveis (do zero, intermediário, avançado) e vira uma pasta (`CourseFamilyCard`) que expande para mostrar os níveis. A busca por texto ignora o agrupamento e mostra a lista plana de cursos, como antes.
+- Cada curso tem uma `version` (texto como "Dezembro 2026", vinda de `scripts/seed-courses.ts` da API) mostrada no cartão do curso. Atualizar o conteúdo de um curso exige também atualizar essa versão na seed.
 - Remover um curso não apaga o progresso: a API só marca o curso como não ativo. Diga isso ao usuário na confirmação.
 - Estados vazios usam o `EmptyState` de `ui/display/`, sem montar um bloco novo em cada tela.
 - Buscas em listas usam o `SearchInput` de `ui/buttons/` e comparam o texto com o `normalizeText` de `src/lib/normalize-text.ts`, para ignorar acentos e maiúsculas. Não escreva campo de busca nem comparação de texto nova em cada tela.
@@ -124,7 +126,7 @@ Use apenas classes de cor desta tabela. Classes como `text-muted` só podem ser 
 
 ## Temas de cor
 
-- A pessoa escolhe no perfil a cor do Codly (roxo, azul, verde, cinza ou amarelo), gravada em `settings.preferences.colorTheme`. As cores de cada tema ficam só no `globals.css` (`:root[data-color=...]`), e as classes da tabela valem em todos: por isso nunca escreva uma cor fixa numa tela. `lib/accent.ts` aplica a cor, o ícone da aba e, no Android, o ícone do app (um `activity-alias` por cor, trocado pelo `AppIconPlugin`). O widget também segue a cor (`WidgetColor.java` e um `widget_background_<cor>.xml` por tema). Os ícones de cada cor saem de `node scripts/generate-theme-icons.mjs`.
+- A pessoa escolhe no perfil a cor do Codly (roxo, azul, verde, cinza, amarelo, cyberpunk, pôr do sol, oceano ou carmesim), gravada em `settings.preferences.colorTheme`. As cores de cada tema ficam só no `globals.css` (`:root[data-color=...]`), e as classes da tabela valem em todos: por isso nunca escreva uma cor fixa numa tela. `lib/accent.ts` aplica a cor, o ícone da aba e, no Android, o ícone do app (um `activity-alias` por cor, trocado pelo `AppIconPlugin`). O widget também segue a cor (`WidgetColor.java` e um `widget_background_<cor>.xml` por tema). Os ícones de cada cor saem de `node scripts/generate-theme-icons.mjs`.
 
 ## Código
 
