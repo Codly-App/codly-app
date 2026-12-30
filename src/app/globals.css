@@ -23,6 +23,11 @@
     --cert-muted: #6b6480;
     --cert-accent: #5b21b6;
     --cert-gold: #b8912f;
+    /* molduras do avatar: cor fixa de cada metal/pedra, igual em qualquer tema */
+    --frame-bronze: #b45309;
+    --frame-silver: #94a3b8;
+    --frame-gold: #d4af37;
+    --frame-diamond: #67e8f9;
 }
 
 /*(tema escuro) */
@@ -130,92 +135,115 @@
     --on-primary: #1c1400;
 }
 
+/* temas especiais: misturam duas cores em vez de uma só (ver "Temas de cor" no CLAUDE.md) */
 :root[data-color="cyberpunk"] {
     --background: #fdf4ff;
-    --foreground: #4a044e;
+    --foreground: #2a0a33;
     --surface: #fae8ff;
-    --selection: #f5d0fe;
+    --selection: #cffafe;
     --title: #86198f;
     --primary: #c026d3;
-    --primary-strong: #a21caf;
+    --primary-strong: #0e7490;
     --on-primary: #ffffff;
 }
 
 :root.dark[data-color="cyberpunk"] {
-    --background: #1a0320;
+    --background: #0b0014;
     --foreground: #fdf4ff;
-    --surface: #2b0a33;
-    --selection: #701a75;
-    --title: #f5d0fe;
-    --primary: #e879f9;
-    --primary-strong: #d946ef;
-    --on-primary: #1a0320;
-}
-
-:root[data-color="sunset"] {
-    --background: #fff7ed;
-    --foreground: #431407;
-    --surface: #ffedd5;
-    --selection: #fed7aa;
-    --title: #9a3412;
-    --primary: #ea580c;
-    --primary-strong: #c2410c;
+    --surface: #1a0520;
+    --selection: #164e63;
+    --title: #67e8f9;
+    --primary: #d946ef;
+    --primary-strong: #06b6d4;
     --on-primary: #ffffff;
 }
 
-:root.dark[data-color="sunset"] {
-    --background: #230d04;
-    --foreground: #fff7ed;
-    --surface: #341505;
-    --selection: #7c2d12;
-    --title: #fed7aa;
-    --primary: #fb923c;
-    --primary-strong: #f97316;
-    --on-primary: #230d04;
+:root[data-color="reino"] {
+    --background: #fdf6ec;
+    --foreground: #3f1d12;
+    --surface: #f5e6c8;
+    --selection: #e9d5a9;
+    --title: #7f1d1d;
+    --primary: #9f1239;
+    --primary-strong: #a16207;
+    --on-primary: #ffffff;
 }
 
-:root[data-color="ocean"] {
+:root.dark[data-color="reino"] {
+    --background: #1c0f08;
+    --foreground: #fdf6ec;
+    --surface: #2e1a0d;
+    --selection: #78350f;
+    --title: #fbbf24;
+    --primary: #be123c;
+    --primary-strong: #d97706;
+    --on-primary: #ffffff;
+}
+
+:root[data-color="aurora"] {
     --background: #f0fdfa;
-    --foreground: #042f2e;
-    --surface: #ccfbf1;
-    --selection: #99f6e4;
-    --title: #115e59;
+    --foreground: #1e1033;
+    --surface: #d1fae5;
+    --selection: #e0e7ff;
+    --title: #3730a3;
     --primary: #0d9488;
-    --primary-strong: #0f766e;
+    --primary-strong: #4f46e5;
     --on-primary: #ffffff;
 }
 
-:root.dark[data-color="ocean"] {
-    --background: #021715;
-    --foreground: #f0fdfa;
+:root.dark[data-color="aurora"] {
+    --background: #04140f;
+    --foreground: #ecfdf5;
     --surface: #042f2e;
-    --selection: #134e4a;
+    --selection: #312e81;
     --title: #99f6e4;
     --primary: #2dd4bf;
-    --primary-strong: #14b8a6;
-    --on-primary: #021715;
+    --primary-strong: #818cf8;
+    --on-primary: #ffffff;
 }
 
-:root[data-color="crimson"] {
+:root[data-color="floresta"] {
+    --background: #f3f8ee;
+    --foreground: #1a2e05;
+    --surface: #dcefc8;
+    --selection: #fef3c7;
+    --title: #3f6212;
+    --primary: #4d7c0f;
+    --primary-strong: #92400e;
+    --on-primary: #ffffff;
+}
+
+:root.dark[data-color="floresta"] {
+    --background: #0c1505;
+    --foreground: #ecfccb;
+    --surface: #1a2e05;
+    --selection: #451a03;
+    --title: #bef264;
+    --primary: #65a30d;
+    --primary-strong: #b45309;
+    --on-primary: #ffffff;
+}
+
+:root[data-color="inferno"] {
     --background: #fef2f2;
     --foreground: #450a0a;
     --surface: #fee2e2;
-    --selection: #fecaca;
+    --selection: #fef3c7;
     --title: #991b1b;
     --primary: #dc2626;
-    --primary-strong: #b91c1c;
+    --primary-strong: #b45309;
     --on-primary: #ffffff;
 }
 
-:root.dark[data-color="crimson"] {
-    --background: #220505;
+:root.dark[data-color="inferno"] {
+    --background: #1f0a0a;
     --foreground: #fef2f2;
     --surface: #450a0a;
-    --selection: #7f1d1d;
-    --title: #fecaca;
+    --selection: #78350f;
+    --title: #fcd34d;
     --primary: #f87171;
-    --primary-strong: #ef4444;
-    --on-primary: #220505;
+    --primary-strong: #fbbf24;
+    --on-primary: #ffffff;
 }
 
 :root {
@@ -224,10 +252,57 @@
     --swatch-green: #047857;
     --swatch-gray: #4b5563;
     --swatch-yellow: #eab308;
-    --swatch-cyberpunk: #d946ef;
-    --swatch-sunset: #f97316;
-    --swatch-ocean: #14b8a6;
-    --swatch-crimson: #dc2626;
+    /* pares de cor dos temas especiais, para o degradê da amostra na loja */
+    --swatch-cyberpunk-a: #c026d3;
+    --swatch-cyberpunk-b: #0e7490;
+    --swatch-reino-a: #9f1239;
+    --swatch-reino-b: #a16207;
+    --swatch-aurora-a: #0d9488;
+    --swatch-aurora-b: #4f46e5;
+    --swatch-floresta-a: #4d7c0f;
+    --swatch-floresta-b: #92400e;
+    --swatch-inferno-a: #dc2626;
+    --swatch-inferno-b: #b45309;
+}
+
+.swatch-gradient-cyberpunk {
+    background: linear-gradient(
+        135deg,
+        var(--swatch-cyberpunk-a),
+        var(--swatch-cyberpunk-b)
+    );
+}
+
+.swatch-gradient-reino {
+    background: linear-gradient(
+        135deg,
+        var(--swatch-reino-a),
+        var(--swatch-reino-b)
+    );
+}
+
+.swatch-gradient-aurora {
+    background: linear-gradient(
+        135deg,
+        var(--swatch-aurora-a),
+        var(--swatch-aurora-b)
+    );
+}
+
+.swatch-gradient-floresta {
+    background: linear-gradient(
+        135deg,
+        var(--swatch-floresta-a),
+        var(--swatch-floresta-b)
+    );
+}
+
+.swatch-gradient-inferno {
+    background: linear-gradient(
+        135deg,
+        var(--swatch-inferno-a),
+        var(--swatch-inferno-b)
+    );
 }
 
 @theme inline {
@@ -236,10 +311,10 @@
     --color-swatch-green: var(--swatch-green);
     --color-swatch-gray: var(--swatch-gray);
     --color-swatch-yellow: var(--swatch-yellow);
-    --color-swatch-cyberpunk: var(--swatch-cyberpunk);
-    --color-swatch-sunset: var(--swatch-sunset);
-    --color-swatch-ocean: var(--swatch-ocean);
-    --color-swatch-crimson: var(--swatch-crimson);
+    --color-frame-bronze: var(--frame-bronze);
+    --color-frame-silver: var(--frame-silver);
+    --color-frame-gold: var(--frame-gold);
+    --color-frame-diamond: var(--frame-diamond);
     --color-background: var(--background);
     --color-foreground: var(--foreground);
     --color-surface: var(--surface);

@@ -12,9 +12,10 @@ const COLORS = {
     gray: ["#6b7280", "#4b5563", "#374151", "#111827"],
     yellow: ["#facc15", "#eab308", "#a16207", "#422006"],
     cyberpunk: ["#e879f9", "#c026d3", "#86198f", "#4a044e"],
-    sunset: ["#fb923c", "#ea580c", "#9a3412", "#431407"],
-    ocean: ["#2dd4bf", "#0d9488", "#115e59", "#042f2e"],
-    crimson: ["#f87171", "#dc2626", "#991b1b", "#450a0a"],
+    reino: ["#fb7185", "#e11d48", "#9f1239", "#4c0519"],
+    aurora: ["#2dd4bf", "#0d9488", "#115e59", "#042f2e"],
+    floresta: ["#a3e635", "#65a30d", "#3f6212", "#1a2e05"],
+    inferno: ["#f87171", "#dc2626", "#991b1b", "#450a0a"],
 };
 
 const logo = readFileSync("public/icons/logo.svg", "utf8");

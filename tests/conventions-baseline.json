@@ -4,7 +4,8 @@
     },
     "largura-so-no-shell": {
         "src/components/login/LoginMain.tsx": "exceção: o login não tem menu e usa o próprio layout, sem AppShell",
-        "src/components/onboarding/OnboardingMain.tsx": "exceção: o primeiro acesso não tem menu e usa o próprio layout, sem AppShell"
+        "src/components/onboarding/OnboardingMain.tsx": "exceção: o primeiro acesso não tem menu e usa o próprio layout, sem AppShell",
+        "src/components/profile/components/ColorThemeModal.tsx": "exceção: a largura máxima é do painel do seletor de cor, não da tela"
     },
     "sem-style-inline": {
         "src/components/trail/components/TrailNode.tsx": "exceção: o left em % da lição é dinâmico",

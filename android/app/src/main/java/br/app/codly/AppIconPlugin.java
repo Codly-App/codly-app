@@ -14,7 +14,7 @@ import java.util.List;
 
 @CapacitorPlugin(name = "AppIcon")
 public class AppIconPlugin extends Plugin {
-    private static final List<String> COLORS = Arrays.asList("purple", "blue", "green", "gray", "yellow", "cyberpunk", "sunset", "ocean", "crimson");
+    private static final List<String> COLORS = Arrays.asList("purple", "blue", "green", "gray", "yellow", "cyberpunk", "reino", "aurora", "floresta", "inferno");
     private String pending;
 
     @PluginMethod

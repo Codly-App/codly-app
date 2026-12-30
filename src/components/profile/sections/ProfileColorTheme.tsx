@@ -1,37 +1,41 @@
-// Bloco do perfil para escolher a cor do Codly. A escolha fica salva na conta.
+// Bloco do perfil para escolher a cor do Codly. Abre um seletor com as opções agrupadas.
 "use client";
 
-import { ColorSwatch } from "@/components/profile/components/ColorSwatch";
-import { COLOR_OPTIONS } from "@/components/profile/data/color-options";
+import { useState } from "react";
+import { ColorThemeButton } from "@/components/profile/components/ColorThemeButton";
+import { ColorThemeModal } from "@/components/profile/components/ColorThemeModal";
 import { SettingsGroup } from "@/components/ui/display/SettingsGroup";
 import { useSettings } from "@/hooks/useSettings";
 import { useUpdateSettings } from "@/hooks/useUpdateSettings";
+import type { ColorTheme } from "@/types/settings";
 
 export function ProfileColorTheme() {
     const { data } = useSettings();
     const update = useUpdateSettings();
+    const [open, setOpen] = useState(false);
+
+    function select(value: ColorTheme) {
+        update.mutate({ preferences: { colorTheme: value } });
+        setOpen(false);
+    }
 
     return (
         <SettingsGroup title="Cor do Codly">
-            <div className="flex justify-between gap-2 p-4">
-                {COLOR_OPTIONS.map(({ value, label, swatch }) => (
-                    <ColorSwatch
-                        key={value}
-                        label={label}
-                        swatch={swatch}
-                        selected={data.preferences.colorTheme === value}
-                        onSelect={() =>
-                            update.mutate({
-                                preferences: { colorTheme: value },
-                            })
-                        }
-                    />
-                ))}
-            </div>
+            <ColorThemeButton
+                value={data.preferences.colorTheme}
+                onOpen={() => setOpen(true)}
+            />
             {update.isError && (
                 <p role="alert" className="px-4 pb-3 text-sm text-danger">
                     Não foi possível salvar a cor.
                 </p>
+            )}
+            {open && (
+                <ColorThemeModal
+                    current={data.preferences.colorTheme}
+                    onSelect={select}
+                    onClose={() => setOpen(false)}
+                />
             )}
         </SettingsGroup>
     );

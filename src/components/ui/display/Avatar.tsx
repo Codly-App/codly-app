@@ -13,10 +13,10 @@ interface AvatarProps {
 
 const FRAME_CLASSES: Record<Exclude<AvatarFrameId, "auto">, string | null> = {
     none: null,
-    bronze: "ring-2 ring-primary/50",
-    prata: "ring-2 ring-primary",
-    ouro: "ring-2 ring-flame",
-    diamante: "ring-2 ring-success",
+    bronze: "ring-2 ring-frame-bronze",
+    prata: "ring-2 ring-frame-silver shadow-md shadow-frame-silver/30",
+    ouro: "ring-2 ring-frame-gold shadow-md shadow-frame-gold/50",
+    diamante: "ring-4 ring-frame-diamond shadow-md shadow-frame-diamond/60",
 };
 
 function autoFrame(level?: number): Exclude<AvatarFrameId, "auto"> {

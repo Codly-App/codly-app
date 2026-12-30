@@ -17,9 +17,10 @@ export type ColorTheme =
     | "gray"
     | "yellow"
     | "cyberpunk"
-    | "sunset"
-    | "ocean"
-    | "crimson";
+    | "reino"
+    | "aurora"
+    | "floresta"
+    | "inferno";
 
 export type AvatarFrameId =
     | "auto"

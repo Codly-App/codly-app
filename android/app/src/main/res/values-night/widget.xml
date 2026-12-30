@@ -13,10 +13,12 @@
     <color name="widget_yellow_end">#241C08</color>
     <color name="widget_cyberpunk_start">#701A75</color>
     <color name="widget_cyberpunk_end">#2B0A33</color>
-    <color name="widget_sunset_start">#7C2D12</color>
-    <color name="widget_sunset_end">#341505</color>
-    <color name="widget_ocean_start">#134E4A</color>
-    <color name="widget_ocean_end">#042F2E</color>
-    <color name="widget_crimson_start">#7F1D1D</color>
-    <color name="widget_crimson_end">#450A0A</color>
+    <color name="widget_reino_start">#881337</color>
+    <color name="widget_reino_end">#78350F</color>
+    <color name="widget_aurora_start">#115E59</color>
+    <color name="widget_aurora_end">#312E81</color>
+    <color name="widget_floresta_start">#3F6212</color>
+    <color name="widget_floresta_end">#78350F</color>
+    <color name="widget_inferno_start">#7F1D1D</color>
+    <color name="widget_inferno_end">#78350F</color>
 </resources>

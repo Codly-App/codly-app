@@ -106,12 +106,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".IconSunset"
+            android:name=".IconReino"
             android:targetActivity=".MainActivity"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_sunset"
-            android:roundIcon="@mipmap/ic_launcher_round_sunset"
+            android:icon="@mipmap/ic_launcher_reino"
+            android:roundIcon="@mipmap/ic_launcher_round_reino"
             android:label="@string/title_activity_main">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -120,12 +120,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".IconOcean"
+            android:name=".IconAurora"
             android:targetActivity=".MainActivity"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_ocean"
-            android:roundIcon="@mipmap/ic_launcher_round_ocean"
+            android:icon="@mipmap/ic_launcher_aurora"
+            android:roundIcon="@mipmap/ic_launcher_round_aurora"
             android:label="@string/title_activity_main">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -134,12 +134,26 @@
         </activity-alias>
 
         <activity-alias
-            android:name=".IconCrimson"
+            android:name=".IconFloresta"
             android:targetActivity=".MainActivity"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_crimson"
-            android:roundIcon="@mipmap/ic_launcher_round_crimson"
+            android:icon="@mipmap/ic_launcher_floresta"
+            android:roundIcon="@mipmap/ic_launcher_round_floresta"
+            android:label="@string/title_activity_main">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <activity-alias
+            android:name=".IconInferno"
+            android:targetActivity=".MainActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_inferno"
+            android:roundIcon="@mipmap/ic_launcher_round_inferno"
             android:label="@string/title_activity_main">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
